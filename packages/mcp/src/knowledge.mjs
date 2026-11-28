@@ -72,18 +72,28 @@ function loadUi(dist, project) {
       });
     }
   }
+  const proFrameworks = new Map([...(bundled.pro || []).map((p) => [`block:${p.name}`, p.frameworks]), ...(bundled.proComponents || []).map((p) => [`component:${p.name}`, p.frameworks])]);
   for (const p of bundled.pro) {
     const key = `block:${p.name}`;
     if (!items.has(key)) items.set(key, { name: p.name, kind: "block", package: "@birdycom/omniaui-pro", description: p.description, pro: true, locked: true });
   }
   for (const p of proComponents.values()) {
     const key = `component:${p.name}`;
-    if (!items.has(key)) items.set(key, { name: p.name, kind: "component", package: "@birdycom/omniaui-pro", description: p.description, pro: true, locked: true });
+    if (!items.has(key)) items.set(key, { name: p.name, kind: "component", package: "@birdycom/omniaui-pro", description: p.description, pro: true, locked: true, ...(p.extends ? { extends: p.extends } : {}) });
+    else if (p.extends) items.get(key).extends = p.extends;
     // The free component it adds to gets the site's "Free + Pro" label and the name of its Pro addition.
     const base = p.extends && items.get(`component:${p.extends}`);
     if (base) Object.assign(base, { tier: TIER.some, proAddition: p.name });
   }
-  for (const i of items.values()) if (i.pro) i.tier = TIER.pro;
+  for (const i of items.values()) {
+    if (i.pro) i.tier = TIER.pro;
+    // The licensed React, Vue and Blade names of a Pro block or component (from the bundled Pro list).
+    if (i.pro && proFrameworks.get(`${i.kind}:${i.name}`)) i.proFrameworks = proFrameworks.get(`${i.kind}:${i.name}`);
+  }
+  // Guides (forms, theming …): explanation pages without a component of their own. Listed, with their URL, never added.
+  for (const g of bundled.guides || []) {
+    if (!items.has(`guide:${g.name}`)) items.set(`guide:${g.name}`, { name: g.name, kind: "guide", description: `Guide: ${g.title}`, url: g.url, guide: true });
+  }
   return { items: [...items.values()], installed };
 }
 
@@ -131,7 +141,7 @@ export class Knowledge {
       results: hits.slice(0, limit).map(({ item: i }) => ({
         name: i.name, kind: i.kind, description: i.description, package: i.package,
         ...(i.pro ? { pro: true } : {}), ...(i.tier ? { label: i.tier } : {}), ...(i.proAddition ? { proAddition: i.proAddition } : {}),
-        ...(i.locked ? { locked: "OmniaUI Pro licence needed" } : {}),
+        ...(i.locked ? { locked: "OmniaUI Pro licence needed" } : {}), ...(i.guide ? { guide: i.url } : {}),
       })),
     };
   }
@@ -139,33 +149,54 @@ export class Knowledge {
   /** One component or block: its HTML, the packages it needs and how to add it (CSS, React, Vue, Blade). */
   getComponent(name, { kind } = {}) {
     const n = name.trim().toLowerCase().replace(/^oc-(block-)?/, "");
-    const matches = this.ui.items.filter((i) => i.name === n && (!kind || i.kind === kind));
+    let matches = this.ui.items.filter((i) => i.name === n && (!kind || i.kind === kind));
+    // A guide shares its name with a block (showcase): the block or component wins.
+    if (matches.length > 1 && matches.some((i) => i.guide)) matches = matches.filter((i) => !i.guide);
+    if (!matches.length && !kind) matches = this.ui.items.filter((i) => (i.frameworks?.aliases || []).includes(n));
     if (matches.length > 1) return { error: `"${n}" is both a component and a block: pass kind "component" or "block".` };
     const item = matches[0];
     if (!item) {
       const near = closest(n, this.ui.items.map((i) => i.name));
       return { error: `No OmniaUI component or block "${n}".${near ? ` Did you mean "${near}"?` : ""} Use list_components to search.` };
     }
+    if (item.guide) {
+      return { name: item.name, kind: "guide", description: item.description, docs: item.url, note: "A guide (an explanation page), not a component: there is nothing to add. Read it with read_docs; it links the components it uses." };
+    }
+    // Pro in React, Vue and Blade: not copied by the CLI, imported from the licensed package.
+    const proAdd = (pf) => ({
+      ...(pf?.react ? { react: `import { ${pf.react} } from "@birdycom/omniaui-pro-react";   # licensed package, not copied` } : {}),
+      ...(pf?.vue ? { vue: `import { ${pf.vue} } from "@birdycom/omniaui-pro-vue";   # licensed package, not copied` } : {}),
+      ...(pf?.blade ? { blade: `${pf.blade}   # composer require birdycom/omniaui-pro-laravel (licensed)` } : {}),
+    });
     if (item.locked) {
       return {
         name: item.name, kind: item.kind, pro: true, label: TIER.pro, description: item.description,
         locked: `This is an OmniaUI Pro ${item.kind}. Its HTML comes with a Pro licence (${PRO_URL}). With @birdycom/omniaui-pro installed in the project, this tool returns it.`,
+        ...(item.extends ? { extends: `An addition to the free "${item.extends}": get_component("${item.extends}")` } : {}),
+        ...(item.proFrameworks ? { use: proAdd(item.proFrameworks) } : {}),
       };
     }
-    const flag = item.kind === "block" ? " --kind block" : "";
+    // --kind when the name is both a component and a block (site-header, site-footer, data-table): the CLI cannot choose.
+    const both = this.ui.items.filter((i) => i.name === item.name && !i.guide && i.kind !== item.kind).length > 0;
+    const flag = item.kind === "block" || both ? ` --kind ${item.kind}` : "";
     const packages = [...new Set(item.requires || [item.package])];
     const free = packages.filter((p) => !p.endsWith("-pro"));
+    const fw = item.frameworks || {};
+    // Every flavour takes the same name. Without a wrapper there, the CLI copies the HTML (oc- classes work everywhere).
+    const free4 = {
+      css: `npx omniaui add ${item.name}${flag}`,
+      react: `npx omniaui add ${item.name}${flag} -f react   # ${fw.react ? `<${fw.react}>` : "HTML (no React component)"}`,
+      vue: `npx omniaui add ${item.name}${flag} -f vue   # ${fw.vue ? `<${fw.vue}>` : "HTML (no Vue component)"}`,
+      blade: `npx omniaui add ${item.name}${flag} -f blade   # ${fw.blade ? `<${fw.blade}>` : "HTML as a Blade view"}`,
+      ...(fw.livewire ? { livewire: `<${fw.livewire} wire:model="…">   # birdycom/omniaui-livewire` } : {}),
+    };
     return {
       name: item.name, kind: item.kind, description: item.description, package: item.package, source: item.source,
       ...(item.pro ? { pro: true } : {}), ...(item.tier ? { label: item.tier } : {}),
       ...(item.proAddition ? { proAddition: `${item.proAddition} (OmniaUI Pro): get_component("${item.proAddition}")` } : {}),
+      ...(fw.aliases ? { aliases: fw.aliases } : {}),
       install: `npm install -D ${free.join(" ")}${item.pro ? "  # and @birdycom/omniaui-pro from your Pro release" : ""}`,
-      add: {
-        css: `npx omniaui add ${item.name}${flag}`,
-        ...(item.frameworks?.react ? { react: `npx omniaui add ${item.name}${flag} -f react   # <${item.frameworks.react}>` } : {}),
-        ...(item.frameworks?.vue ? { vue: `npx omniaui add ${item.name}${flag} -f vue   # <${item.frameworks.vue}>` } : {}),
-        blade: `npx omniaui add ${item.name}${flag} -f blade`,
-      },
+      add: item.pro ? { css: `npx omniaui add ${item.name}${flag}   # with @birdycom/omniaui-pro installed`, ...proAdd(item.proFrameworks) } : free4,
       note: "The CSS comes from the package (or from the OmniaCSS build when @birdycom/omniaui is installed). The HTML is the reference markup; interactive parts use native HTML (dialog, popover, invoker commands), no JavaScript.",
       html: item.html,
     };

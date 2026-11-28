@@ -7,6 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { SEMANTIC_NAMES, semanticColor } from "./semantic.mjs";
+
+/** shadcn color names that OmniaCSS has no token for, and the Omnia token they follow. */
+const SEMANTIC_ALIASES = { "card-foreground": "foreground" };
+
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const COLOR_MAP = JSON.parse(fs.readFileSync(path.join(here, "data/colors.json"), "utf8"));
@@ -168,6 +173,10 @@ export function color(v, mod, ctx, { hinted = false } = {}) {
   else if (ctx.hasTheme(`--color-${v}`)) out = `var(--color-${v})`;
   else if (ctx.customColors?.has(v)) out = ctx.customColors.get(v);
   else if (COLOR_MAP[v]) out = `var(${COLOR_MAP[v]})`;
+  // Omnia semantic names (text-primary, bg-muted, border-border …) without a project definition follow the theme
+  else if (SEMANTIC_NAMES.has(v)) out = semanticColor(v);
+  // 0.18.0: shadcn names without an Omnia token of their own: the text on a card is the normal foreground
+  else if (SEMANTIC_ALIASES[v]) out = `var(--oc-${v}, ${semanticColor(SEMANTIC_ALIASES[v])})`;
   if (out == null) return null;
   if (mod != null && mod !== "") {
     const ma = arb(mod);

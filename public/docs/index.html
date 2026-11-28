@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=86dfebfd01"><link rel="stylesheet" href="/css/oc-components.css?v=9d5bf76b34"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=700e13dcc1"><link rel="stylesheet" href="/css/oc-blocks.css?v=b8f4335dd1"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=58ef7397a9"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=31a269ac36"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=7e6af10f78"><link rel="stylesheet" href="/css/oc-components.css?v=f3a4591197"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=700e13dcc1"><link rel="stylesheet" href="/css/oc-blocks.css?v=379e3c87b9"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=4a4d6bc078"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=bd9e5b602d"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -63,11 +63,17 @@
     .dx-start b { font-family: var(--ocd-display); font-size: 1.1rem; }
     .dx-start span { font-size: 0.85rem; }
     .dx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; }
+    /* The cards share the rows of the grid (subgrid): titles, texts and page counts start on one line, the texts are as high as the longest one (1fr), also across rows. */
+    .dx-grid { grid-auto-rows: auto 1fr; }
+    .dx-grid > .dx-card { grid-row: span 2; grid-template-rows: subgrid; }
+    .dx-grid:has(> .dx-card > small) { grid-auto-rows: auto 1fr auto; }
+    .dx-grid:has(> .dx-card > small) > .dx-card { grid-row: span 3; }
+    @media (max-width: 40rem) { .dx-grid, .dx-grid:has(> .dx-card > small) { grid-auto-rows: auto; } }
     .dx-card { display: grid; gap: 0.3rem; align-content: start; padding: 1rem 1.1rem; border: 1px solid var(--oc-border); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color 0.2s, translate 0.2s; }
     .dx-card:hover { border-color: var(--oc-primary); translate: 0 -2px; }
     .dx-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
     .dx-card b { font-family: var(--ocd-display); font-size: 1.02rem; }
-    .dx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
+    .dx-card span { min-block-size: 2lh; font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); }
     .dx-card small { font: 500 0.7rem var(--ocd-mono); color: var(--oc-primary); }
     .dx-new { display: grid; gap: 1rem; margin-block: 1.5rem 0.5rem; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in oklch, var(--color-green-60) 45%, var(--oc-border)); border-radius: 14px; background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 60%); }
     .dx-new-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.35rem 0.75rem; }
@@ -125,21 +131,21 @@
           <a class="dx-tile" href="functions/"><b>Modern CSS</b><span>Functions, selectors, at-rules</span></a>
           <a class="dx-tile" href="creative/"><b>Creative CSS</b><span>Effects that impress, in pure CSS</span></a>
         </nav>
-        <p class="dx-release">Latest release <a href="/release-notes#v0-17-3"><b>v0.17.3</b></a> on 24 November 2026. What is new in v0.18.0: <a href="https://omniaui.test/ui/components#whats-new">27 updated components</a>.</p>
+        <p class="dx-release">Latest release <a href="/release-notes#v0-17-3"><b>v0.17.3</b></a> on 24 November 2026. What is new in v0.18.0: <a href="https://omniaui.test/ui/components#whats-new">1 new, 29 updated components</a> · <a href="https://omniaui.test/ui/blocks#whats-new">2 updated blocks</a>.</p>
       </section>
 
       <section class="oc-docs-section" id="core-foundations">
         <div class="oc-section-header"><h2 id="core-foundations-2" class="oc-section-header__title">Core Foundations</h2></div>
         <div class="oc-section-content"><div class="dx-grid">
           <a class="dx-card" href="configuration"><b>Configuration</b><span>Content globs, layers, components and the omnia.config.json options.</span></a>
-          <a class="dx-card" href="editor"><b>Editor extension</b><span>OmniaCSS IntelliSense for VS Code and Cursor: autocomplete, hover CSS, swatches and linting, OmniaUI classes included.</span></a>
-          <a class="dx-card" href="ai"><b>AI assistants (MCP)</b><span>Let Claude, Cursor or Copilot check OmniaCSS classes instead of guessing: lookup, variants, tokens, docs and Tailwind conversion.</span></a>
-          <a class="dx-card" href="fluid"><b>Fluid values (clamp, min, max)</b><span>Font sizes and widths that scale with the viewport and stay within bounds.</span></a>
-          <a class="dx-card" href="functions/"><b>CSS Functions</b><span>From clamp() to progress(), stepped values, trigonometry, sibling-index() and typed attr().</span></a>
-          <a class="dx-card" href="variables/"><b>Variables</b><span>Custom properties, the Omnia tokens, @property and theming with :has().</span></a>
+          <a class="dx-card" href="editor"><b>Editor extension</b><span>IntelliSense for VS Code and Cursor: autocomplete, hover, linting.</span></a>
+          <a class="dx-card" href="ai"><b>AI assistants (MCP)</b><span>Let your AI assistant look up classes, tokens and docs.</span></a>
+          <a class="dx-card" href="fluid"><b>Fluid values</b><span>Sizes that scale with the viewport, within bounds.</span></a>
+          <a class="dx-card" href="functions/"><b>CSS Functions</b><span>clamp(), progress(), stepped values, trigonometry, typed attr().</span></a>
+          <a class="dx-card" href="variables/"><b>Variables</b><span>Custom properties, Omnia tokens, @property and theming.</span></a>
           <a class="dx-card" href="units/"><b>Units</b><span>lh, rlh, cap, ch, small and dynamic viewport units, container units.</span></a>
-          <a class="dx-card" href="at-rules/"><b>At-rules (@supports, @layer …)</b><span>Feature queries as variants, cascade layers, @scope, @property and @function.</span></a>
-          <a class="dx-card" href="selectors/"><b>Selectors &amp; Pseudo-classes</b><span>Every pseudo-class and pseudo-element as a variant: user-invalid:, target:, has-[…]:.</span></a>
+          <a class="dx-card" href="at-rules/"><b>At-rules</b><span>@supports variants, @layer, @scope, @property, @function.</span></a>
+          <a class="dx-card" href="selectors/"><b>Selectors &amp; Pseudo-classes</b><span>Every pseudo-class and pseudo-element as a variant.</span></a>
           <a class="dx-card" href="responsive"><b>Responsive &amp; Dark Mode</b><span>Breakpoint and container variants, the CSS-only theme switch.</span></a>
           <a class="dx-card" href="utilities"><b>Utilities</b><span>Cursor, scrolling, touch, SVG, accessibility and state variants.</span></a>
         </div></div>
@@ -148,17 +154,17 @@
       <section class="oc-docs-section" id="core-families">
         <div class="oc-section-header"><h2 id="core-families-2" class="oc-section-header__title">Core Families</h2></div>
         <div class="oc-section-content"><div class="dx-grid">
-          <a class="dx-card" href="alignment/"><b>Alignment</b><span>Justify, align and place (content/items/self) for flex and grid layouts.</span><small>9 pages</small></a>
+          <a class="dx-card" href="alignment/"><b>Alignment</b><span>Justify, align and place for flex and grid.</span><small>9 pages</small></a>
           <a class="dx-card" href="borders/"><b>Borders</b><span>Radius, width, style, color, outlines, focus rings and corner-shape.</span><small>11 pages</small></a>
-          <a class="dx-card" href="colors/"><b>Colors</b><span>Omnia, HTML and RAL palettes in OKLCH, tones, mix steps and color functions.</span><small>4 pages</small></a>
+          <a class="dx-card" href="colors/"><b>Colors</b><span>Omnia, HTML and RAL palettes in OKLCH, mix steps.</span><small>4 pages</small></a>
           <a class="dx-card" href="effects/"><b>Effects</b><span>Opacity, shadows, blend modes, filters, transforms and transitions.</span><small>8 pages</small></a>
-          <a class="dx-card" href="flex-grid/"><b>Flex &amp; Grid</b><span>Flexbox and CSS Grid utilities with direction, wrap, basis, grow, shrink, cols, rows.</span><small>10 pages</small></a>
-          <a class="dx-card" href="layout/"><b>Layout</b><span>Display, overflow, visibility, z-index, position, columns, float, clear, order.</span><small>7 pages</small></a>
+          <a class="dx-card" href="flex-grid/"><b>Flex &amp; Grid</b><span>Flexbox and grid: direction, wrap, grow, columns and rows.</span><small>10 pages</small></a>
+          <a class="dx-card" href="layout/"><b>Layout</b><span>Display, overflow, visibility, float, columns, order.</span><small>7 pages</small></a>
           <a class="dx-card" href="position/"><b>Position</b><span>Static, relative, absolute, fixed and sticky, inset and z-index.</span><small>3 pages</small></a>
           <a class="dx-card" href="sizing/"><b>Sizing</b><span>Width, height, min and max sizes, aspect ratio and containers.</span><small>7 pages</small></a>
           <a class="dx-card" href="spacing/"><b>Spacing</b><span>Padding and margin on every side, logical properties included.</span><small>2 pages</small></a>
           <a class="dx-card" href="tables/"><b>Tables</b><span>Table layout, border-collapse, border-spacing, caption-side.</span><small>5 pages</small></a>
-          <a class="dx-card" href="typography/"><b>Typography</b><span>Font family, size, weight, style, text-align, decoration, transform and more.</span><small>15 pages</small></a>
+          <a class="dx-card" href="typography/"><b>Typography</b><span>Font family, size, weight, alignment and decoration.</span><small>15 pages</small></a>
         </div></div>
       </section>
 
@@ -167,36 +173,36 @@
         <div class="oc-section-content"><div class="dx-grid">
           <a class="dx-card" href="interactivity/"><b>Interactivity</b><span>Cursor, selection, scrolling, touch, form controls and performance.</span><small>4 pages</small></a>
           <a class="dx-card" href="scroll-snap/"><b>Scroll Snap</b><span>Carousels with generated arrows and dots, full-height sections.</span></a>
-          <a class="dx-card" href="pagination/"><b>Pagination</b><span>Pagination patterns, CSS-generated page buttons and print pages.</span></a>
-          <a class="dx-card" href="scrollbars/"><b>Scrollbars</b><span>Thin, hidden and colored scrollbars with scrollbar-color and scrollbar-width.</span></a>
+          <a class="dx-card" href="pagination/"><b>Pagination</b><span>Page buttons generated in CSS, and print pages.</span></a>
+          <a class="dx-card" href="scrollbars/"><b>Scrollbars</b><span>Thin, hidden and colored scrollbars.</span></a>
           <a class="dx-card" href="gradients/"><b>Gradients</b><span>Linear, radial and conic gradients with Omnia color stops.</span></a>
           <a class="dx-card" href="svg/"><b>SVG</b><span>fill, stroke, paint-order and vector-effect utilities.</span></a>
-          <a class="dx-card" href="lists/"><b>Lists &amp; Counters</b><span>List style type, position, CSS counters (counter-reset, counter-increment, counter-set).</span></a>
-          <a class="dx-card" href="images/"><b>Images &amp; Object Fit</b><span>Object-fit, object-position, image-rendering for controlling replaced element sizing.</span></a>
+          <a class="dx-card" href="lists/"><b>Lists &amp; Counters</b><span>List style type and position, CSS counters.</span></a>
+          <a class="dx-card" href="images/"><b>Images &amp; Object Fit</b><span>Object-fit, object-position and image-rendering.</span></a>
           <a class="dx-card" href="columns/"><b>Columns</b><span>Multi-column layout: count, width, rule, span and fill.</span></a>
-          <a class="dx-card" href="container-queries/"><b>Container Queries</b><span>Container-type, container-name, cq-* query variants, contain, content-visibility for component-level responsive design.</span></a>
-          <a class="dx-card" href="writing-modes/"><b>Writing Modes</b><span>Writing-mode, direction, text-orientation, unicode-bidi, logical inset and logical sizing.</span></a>
-          <a class="dx-card" href="shapes/"><b>Shapes &amp; Clipping</b><span>Clip-path (incl. shape()), shape-outside, shape-margin for geometric clipping and text wrapping.</span></a>
-          <a class="dx-card" href="fragmentation/"><b>Fragmentation</b><span>Break-before/after/inside, orphans, widows, box-decoration-break for print and column breaks.</span></a>
-          <a class="dx-card" href="generated-content/"><b>Generated Content</b><span>Content property, quotes for ::before/::after pseudo-element content.</span></a>
+          <a class="dx-card" href="container-queries/"><b>Container Queries</b><span>Container queries, cq-* variants, contain, content-visibility.</span></a>
+          <a class="dx-card" href="writing-modes/"><b>Writing Modes</b><span>Writing-mode, direction, text-orientation and unicode-bidi.</span></a>
+          <a class="dx-card" href="shapes/"><b>Shapes &amp; Clipping</b><span>Clip-path, shape() and shape-outside for text wrapping.</span></a>
+          <a class="dx-card" href="fragmentation/"><b>Fragmentation</b><span>Page and column breaks, orphans, widows, box-decoration-break.</span></a>
+          <a class="dx-card" href="generated-content/"><b>Generated Content</b><span>content and quotes for ::before and ::after.</span></a>
         </div></div>
       </section>
 
       <section class="oc-docs-section" id="showcase">
         <div class="oc-section-header"><h2 id="showcase-2" class="oc-section-header__title">Showcase</h2></div>
         <div class="oc-section-content"><div class="dx-grid">
-          <a class="dx-card" href="creative/"><b>Creative CSS</b><span>Glowing borders, neon buttons, 3D cards, glass, text effects and loaders in pure CSS.</span></a>
+          <a class="dx-card" href="creative/"><b>Creative CSS</b><span>Glowing borders, neon, 3D cards, glass and loaders.</span></a>
         </div></div>
       </section>
 
       <section class="oc-docs-section" id="experimental">
         <div class="oc-section-header"><h2 id="experimental-2" class="oc-section-header__title">Experimental</h2></div>
         <div class="oc-section-content"><div class="dx-grid">
-          <a class="dx-card" href="anchor-positioning/"><b>Anchor Positioning</b><span>Position elements relative to anchors without JS (anchor-name, position-anchor, position-area).</span></a>
-          <a class="dx-card" href="view-transitions/"><b>View Transitions</b><span>Animated transitions between view states and page navigations (view-transition-name).</span></a>
-          <a class="dx-card" href="scroll-animations/"><b>Scroll Animations</b><span>Drive animations with scroll progress (animation-timeline, scroll(), view() functions).</span></a>
-          <a class="dx-card" href="starting-style/"><b>Entry Animations</b><span>@starting-style, transition-behavior: allow-discrete, interpolate-size and animated &lt;details&gt;.</span></a>
-          <a class="dx-card" href="experimental-css/"><b>Newest CSS</b><span>Features that are still in one engine: gap decorations, caret shape, reading order.</span></a>
+          <a class="dx-card" href="anchor-positioning/"><b>Anchor Positioning</b><span>Place elements next to an anchor, without JavaScript.</span></a>
+          <a class="dx-card" href="view-transitions/"><b>View Transitions</b><span>Animated transitions between states and pages.</span></a>
+          <a class="dx-card" href="scroll-animations/"><b>Scroll Animations</b><span>Animations driven by scroll progress: scroll() and view().</span></a>
+          <a class="dx-card" href="starting-style/"><b>Entry Animations</b><span>@starting-style, allow-discrete, interpolate-size, &lt;details&gt;.</span></a>
+          <a class="dx-card" href="experimental-css/"><b>Newest CSS</b><span>Features in one engine: gap lines, caret shape.</span></a>
         </div></div>
       </section>
 

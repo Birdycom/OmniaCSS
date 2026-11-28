@@ -204,7 +204,6 @@
     --color-duskblue-95: oklch(15.2337979622% 0.0855218396 267.3373656153deg);
     --color-duskblue-100: oklch(22.402644062% 0.0505798218 267.3373656153deg);
     --color-twilightblue-2: oklch(67.2533403715% 0.0496326913 267.3409460705deg);
-    --color-twilightblue-10: oklch(53.8569796144% 0.0532643516 267.3409460705deg);
     --color-twilightblue-40: oklch(35.9951652716% 0.056896012 267.3409460705deg);
     --color-twilightblue-60: oklch(24.0412271573% 0.0673171189 267.3409460705deg);
     --color-twilightblue-100: oklch(25.5757735716% 0.0605276723 267.3409460705deg);
@@ -1009,10 +1008,6 @@ select {
   color: var(--color-blue-100);
 }
 
-.text-twilightblue-10 {
-  color: var(--color-twilightblue-10);
-}
-
 .bg-mistblue-10 {
   background-color: var(--color-mistblue-10);
 }
@@ -1761,10 +1756,30 @@ select {
   .text-contrast {
     color: contrast-color(var(--oc-contrast-bg, var(--oc-background)));
   }
-  .text-contrast-red-2, .text-contrast-red-80, .text-contrast-red-95, .text-contrast-red, .text-contrast-orange-50, .text-contrast-yellow-50, .text-contrast-indigo-60, .text-contrast-lime-30, .text-contrast-green-60, .text-contrast-teal-70, .text-contrast-mistblue-10, .text-contrast-vividblue-80, .text-contrast-vividblue-95 {
-    color: contrast-color(var(--oc-contrast-bg));
-  }
 }
+/* ===================================================================
+   SEMANTIC THEME COLORS
+   .bg-card                    -> background-color: var(--oc-card)
+   .bg-foreground.text-background -> an inverted band (dark in light mode, light in dark mode)
+   .bg-primary.text-primary-foreground -> a band in the accent color
+   =================================================================== */
+
+.bg-primary {
+  background-color: var(--oc-primary);
+}
+
+.text-muted {
+  color: var(--oc-muted);
+}
+
+.text-muted-foreground {
+  color: var(--oc-muted-foreground);
+}
+
+.text-primary {
+  color: var(--oc-primary);
+}
+
 /* The font family property */
 .font-roboto {
   font-family: "Roboto Flex", sans-serif;
@@ -5585,6 +5600,8 @@ select {
 .grid-rows-subgrid {
   grid-template-rows: subgrid;
 }
+
+/* Label + content (0.18.0): a column as wide as its widest label, the rest for the content (a form or a list of rows). */
 
 /* End Grid property */
 /* The Alignment properties */
@@ -12099,6 +12116,14 @@ responsive breakpoint mixin:
   opacity: 0.5;
 }
 
+.paused\:d-none:paused {
+  display: none;
+}
+
+.paused\:d-none[data-paused] {
+  display: none;
+}
+
 .paused\:opacity-50:paused {
   opacity: 0.5;
 }
@@ -12931,14 +12956,6 @@ responsive breakpoint mixin:
   }
 }
 
-@supports (color: contrast-color(red)) {
-  @container style(--tone: info) {
-    .style-\[--tone\:info\]\:text-contrast-vividblue-80 {
-    color: contrast-color(var(--oc-contrast-bg));
-    }
-  }
-}
-
 @container style(--tone: ok) {
   .style-\[--tone\:ok\]\:bg-green-60 {
   background-color: var(--color-green-60);
@@ -12958,14 +12975,6 @@ responsive breakpoint mixin:
   }
 }
 
-@supports (color: contrast-color(red)) {
-  @container style(--tone: ok) {
-    .style-\[--tone\:ok\]\:text-contrast-green-60 {
-    color: contrast-color(var(--oc-contrast-bg));
-    }
-  }
-}
-
 @container style(--tone: warn) {
   .style-\[--tone\:warn\]\:bg-orange-50 {
   background-color: var(--color-orange-50);
@@ -12982,13 +12991,5 @@ responsive breakpoint mixin:
   .style-\[--tone\:warn\]\:text-contrast-orange-50 {
   --oc-contrast-bg: var(--color-orange-50);
   color: #000;
-  }
-}
-
-@supports (color: contrast-color(red)) {
-  @container style(--tone: warn) {
-    .style-\[--tone\:warn\]\:text-contrast-orange-50 {
-    color: contrast-color(var(--oc-contrast-bg));
-    }
   }
 }

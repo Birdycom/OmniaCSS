@@ -112,7 +112,11 @@ export function splitTop(str, sep = ":") {
 /** `[a_b]` -> `a b` (underscore = space, `\_` stays an underscore). */
 const arbitrary = (s) => {
   const m = s.match(/^\[([\s\S]+)\]$/);
-  return m ? m[1].replace(/\\_/g, "\u0000").replace(/_/g, " ").replace(/\u0000/g, "_") : null;
+  if (!m) return null;
+  // 0.18.0: a ; { or } outside quotes would end the selector or at-rule and start a rule of its own
+  // (style-[--a:b;x]: wrote "@container style(--a: b;x)"): such a variant is not a variant
+  if (/[;{}]/.test(m[1].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, ""))) return null;
+  return m[1].replace(/\\_/g, "\u0000").replace(/_/g, " ").replace(/\u0000/g, "_");
 };
 
 const quoteAttr = (s) => {
@@ -168,6 +172,8 @@ export function applyVariant(name, branches) {
   const mapSel = (fn) => branches.map((b) => ({ ...b, sel: fn(b.sel) }));
   const wrap = (at) => branches.map((b) => ({ ...b, at: [...b.at, at] }));
   let m;
+  // 0.18.0: a ; { or } (outside quotes) in a variant would end the selector or at-rule: never a variant
+  if (/[;{}]/.test(name.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, ""))) return null;
 
   if (Object.hasOwn(PSEUDO_CLASS, name)) return mapSel((s) => addSimple(s, PSEUDO_CLASS[name]));
   if (Object.hasOwn(MEDIA_STATE, name)) {

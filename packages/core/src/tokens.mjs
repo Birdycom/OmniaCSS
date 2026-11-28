@@ -227,6 +227,9 @@ export function toCss(semantic, version) {
   lines.push("/* Fixed theme: <html data-theme=\"dark\"> or <html class=\"dark\"> (also on any element: it themes that subtree). */");
   lines.push("[data-theme=\"light\"], .light { color-scheme: light; }");
   lines.push("[data-theme=\"dark\"], .dark { color-scheme: dark; }", "");
+  // 0.18.0: paper is white: a print always uses the light tokens, also with a dark theme on the page or a dark OS.
+  lines.push("/* Print: always the light tokens (a dark theme or a dark OS would print a dark page). */");
+  lines.push("@media print { :root, [data-theme=\"dark\"], .dark { color-scheme: light; } }", "");
   return lines.join("\n");
 }
 

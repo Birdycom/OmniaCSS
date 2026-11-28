@@ -155,7 +155,9 @@ test("dist: text-contrast-* with a black/white fallback and contrast-color() und
     assert.match(css, /\.text-contrast-white-50 ?\{ ?--oc-contrast-bg: ?var\(--color-white-50\); ?color: ?#000;? ?\}/, `${file}: light background -> black`);
     assert.match(css, /\.text-contrast-black ?\{ ?--oc-contrast-bg: ?var\(--color-black-100\); ?color: ?#fff;? ?\}/, `${file}: dark background -> white`);
     assert.match(css, /@supports ?\(color: ?contrast-color\(red\)\) ?\{ ?\.text-contrast ?\{ ?color: ?contrast-color\(var\(--oc-contrast-bg, ?var\(--oc-background\)\)\)/, `${file}: .text-contrast`);
-    assert.match(css, /\.text-contrast-red-50[^{}]*\{ ?color: ?contrast-color\(var\(--oc-contrast-bg\)\);? ?\}/, `${file}: contrast-color() survives the minifier`);
+    // 0.18.0 (fix A36): the named classes keep their computed black / white in every browser (no contrast-color() override)
+    assert.doesNotMatch(css, /\.text-contrast-red-50[^{}]*\{ ?color: ?contrast-color\(/, `${file}: no contrast-color() on a named class`);
+    assert.match(css, /\.text-contrast-red-60 ?\{ ?--oc-contrast-bg: ?var\(--color-red-60\); ?color: ?#000;? ?\}/, `${file}: red-60 -> black (4.77:1; contrast-color() picked white, 4.40:1, in Firefox and WebKit)`);
     assert.doesNotMatch(css, /\.text-contrast-ral/, `${file}: no RAL contrast classes`);
   }
   assert.ok((await read("packages/core/dist/media-states.js")).includes("OmniaMediaStates"), "script shipped in dist");

@@ -33,9 +33,15 @@ export function compatCss(gridClasses, utilityClasses, { version: v, breakpoints
   if ([...grid].some((c) => c.startsWith("container"))) {
     const list = [...grid].filter((c) => c.startsWith("container"));
     add(0, `${list.map((c) => "." + c).join(", ")} {\n  width: 100%;\n  margin-inline: auto;\n  padding-inline: calc(${gutter} * 0.5);\n  max-width: none;\n}`);
+    // 0.18.0: two Bootstrap steps can land on the same OmniaCSS breakpoint (xl 1200 and xxl 1400 both on 80rem): the
+    // later one then keeps its own Bootstrap width, otherwise 1320px would win at 80rem and 1140px never show
+    const used = new Set();
     for (const [bp, max] of Object.entries(CONTAINERS[v])) {
       const sel = list.filter((c) => c === "container" || (/^container-(sm|md|lg|xl|xxl)$/.test(c) && BREAKPOINTS[v][c.slice(10)] <= BREAKPOINTS[v][bp]));
-      if (sel.length) add(minRem(bp, v, mode), `${sel.map((c) => "." + c).join(", ")} { max-width: ${max}px; }`);
+      let at = minRem(bp, v, mode);
+      if (used.has(at)) at = BREAKPOINTS[v][bp] / 16;
+      used.add(at);
+      if (sel.length) add(at, `${sel.map((c) => "." + c).join(", ")} { max-width: ${max}px; }`);
     }
   }
   if (grid.has("row") || [...grid].some((c) => /^(col|offset|g|row-cols)/.test(c))) {

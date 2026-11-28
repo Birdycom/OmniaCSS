@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=86dfebfd01"><link rel="stylesheet" href="/css/oc-colors.min.css?v=e192c73976"><link rel="stylesheet" href="/css/oc-components.css?v=9d5bf76b34"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=700e13dcc1"><link rel="stylesheet" href="/css/oc-blocks.css?v=b8f4335dd1"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=58ef7397a9"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=31a269ac36"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=7e6af10f78"><link rel="stylesheet" href="/css/oc-colors.min.css?v=e192c73976"><link rel="stylesheet" href="/css/oc-components.css?v=f3a4591197"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=700e13dcc1"><link rel="stylesheet" href="/css/oc-blocks.css?v=379e3c87b9"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=4a4d6bc078"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=bd9e5b602d"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -114,7 +114,7 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-red-mix-30</code><div class="oc-eg__note">30% red.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="bg-red-mix-30 p-1 round-2 font-semibold" style="min-block-size: 6rem; display: grid; align-content: end; color: var(--oc-foreground)">red-mix-30</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-red-mix-50</code><div class="oc-eg__note">Half red, half see-through.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="bg-red-mix-50 p-1 round-2 font-semibold" style="min-block-size: 6rem; display: grid; align-content: end; color: var(--oc-foreground)">red-mix-50</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-red-mix-80</code><div class="oc-eg__note">80% red: almost the full color.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="bg-red-mix-80 p-1 round-2 font-semibold" style="min-block-size: 6rem; display: grid; align-content: end; color: var(--oc-foreground)">red-mix-80</div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.text-blue-mix-50</code><div class="oc-eg__note">Text at 50% strength: lighter on purpose, so use it for large text or decoration, not for body copy.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="p-1 round-2" style="background: var(--color-white-50)"><span class="text-blue-mix-50 font-2 font-bold">Order 1</span></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.text-blue-mix-50</code><div class="oc-eg__note">Text at 50% strength: for large text or decoration only.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="p-1 round-2" style="background: var(--color-white-50)"><span class="text-blue-mix-50 font-2 font-bold">Order 1</span></div></div></div>
 </div></div></div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
@@ -235,7 +235,8 @@
 
           return '<section class="oc-swatch-group ocd-swatch-group mt-6"><h3 class="oc-swatch-group-title ocd-swatch-group-title">' + group.label + ' (' + keys.length + ' colors)</h3>'
             + '<div class="oc-block-grid">'
-            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
+            // the group card gets a stripe too (the colors of the group side by side), so its text starts on the line of the swatches beside it
+            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="background: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
             + cards 
             + '</div></section>';
         }).join("");

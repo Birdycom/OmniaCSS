@@ -76,6 +76,9 @@
 [data-theme="light"], .light { color-scheme: light; }
 [data-theme="dark"], .dark { color-scheme: dark; }
 
+/* Print: always the light tokens (a dark theme or a dark OS would print a dark page). */
+@media print { :root, [data-theme="dark"], .dark { color-scheme: light; } }
+
 /* File: packages/ui/src/components.css */
 /* Map: design tokens (light-dark) -> theme switching -> component primitives -> native components -> block helpers */
 /* Version: 0.4.0 — light-dark() tokens, CSS-first components */
@@ -278,6 +281,8 @@
 .oc-block-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* 0.18.0: every row as high as the highest card, so the cards are equally high across rows too */
+  grid-auto-rows: 1fr;
   gap: 12px;
 }
 
@@ -1640,9 +1645,10 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 .oc-tooltip {
   --oc-tooltip-bg: oklch(from var(--oc-popover) l c h / 0.94);
   --oc-tooltip-gap: 8px;
-  position: relative;
   cursor: help;
 }
+/* 0.18.0: without specificity, so an element that is positioned itself (absolute, sticky) keeps its own position. */
+:where(.oc-tooltip) { position: relative; }
 
 .oc-tooltip::after,
 .oc-tooltip > .oc-tooltip__content {
@@ -1669,6 +1675,9 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
 .oc-tooltip::after { content: attr(data-tooltip); }
+/* 0.18.0: a button, link or label with a tooltip keeps its pointer (the tooltip replaces a native title). */
+.oc-tooltip:is(a[href], button, label, summary, .oc-btn) { cursor: pointer; }
+.oc-tooltip:is(button, .oc-btn):is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
 /* Rich content only: no empty ::after bubble. */
 .oc-tooltip:not([data-tooltip])::after { content: none; }
 
@@ -3567,7 +3576,29 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
   background: var(--oc-primary);
   border-color: var(--oc-primary);
 }
-.oc-stepper-item:disabled { cursor: not-allowed; }
+/* 0.18.0: a step you may not open (disabled) is clearly dimmed, with a dashed outline; an upcoming step you may open
+   (an enabled button, React/Vue isStepEnabled, Blade 'enabled') looks clickable: full text colour, pointer, hover. */
+.oc-stepper-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: transparent;
+  border-style: dashed;
+}
+.oc-stepper-item:disabled::before { border-style: dashed; }
+button.oc-stepper-item:not(:disabled, .oc-stepper-item--done, .oc-stepper-item--active, [aria-current="step"]) {
+  color: var(--oc-foreground);
+  background: var(--oc-card);
+  border-color: var(--oc-border-strong);
+  cursor: pointer;
+  opacity: 1;
+}
+button.oc-stepper-item:not(:disabled, .oc-stepper-item--done, .oc-stepper-item--active, [aria-current="step"])::before {
+  color: var(--oc-primary);
+  border-color: var(--oc-primary);
+}
+button.oc-stepper-item:not(:disabled, .oc-stepper-item--done, .oc-stepper-item--active, [aria-current="step"]):hover {
+  background: var(--oc-accent);
+}
 .oc-stepper-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
 
 /* ===================================================================
@@ -3853,7 +3884,8 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 
 /* --fit (0.17.0): the cells shrink with the room the parent gives (a phone with an 8-character code). The parent
    becomes the size reference (container-type: inline-size), at most the normal 1.5rem. */
-:where(*:has(> .oc-otp--fit)) { container-type: inline-size; }
+/* 0.18.0: with a content width to start from, so the parent does not collapse in a table cell or a fit-content box */
+:where(*:has(> .oc-otp--fit)) { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-otp-block-size, 18rem); }
 .oc-otp.oc-otp--fit { font-size: min(1.5rem, calc(100cqi / (var(--oc-otp-length) * 1.75))); }
 /* --group (0.17.0): a darker divider after every --oc-otp-group cells (default 4: "ABCD EFGH"), so a long code reads
    in parts. Still one input: paste, autofill and the caret work as before. */
@@ -3950,7 +3982,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
    .oc-copy-field-caption is a short explanation in the frame under the code (also on paper; the button is not printed).
    --lg for a code that is read from a distance. The size shrinks to fit a narrow field: set --oc-copy-chars to the
    number of characters shown (the components do). */
-.oc-copy-field--display { container-type: inline-size; flex-wrap: wrap; background: var(--oc-card); }
+.oc-copy-field--display { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-copy-field-block-size, 18rem); flex-wrap: wrap; background: var(--oc-card); }
 .oc-copy-field--display .oc-copy-field-value {
   padding: 0.75rem 1rem;
   font-size: min(1.5rem, calc((100cqi - 6rem) / (var(--oc-copy-chars, 9) * 0.75)));
@@ -3961,6 +3993,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 }
 .oc-copy-field--display.oc-copy-field--lg .oc-copy-field-value { padding-block: 1rem; font-size: min(2.25rem, calc((100cqi - 6rem) / (var(--oc-copy-chars, 9) * 0.75))); }
 .oc-copy-field--display .oc-copy-field-button { padding-inline: 1rem; font-size: 0.8125rem; }
+/* 0.18.0: the display field is a grid (code and buttons on the first row, the caption under them). Two fields side by
+   side in a row are equally high; the extra height goes to the code row, so the captions and buttons of both line up. */
+.oc-copy-field--display:has(> .oc-copy-field-caption) { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); grid-template-rows: 1fr auto; }
+.oc-copy-field--display:has(> .oc-copy-field-caption) > :not(.oc-copy-field-caption) { grid-row: 1; }
+.oc-copy-field--display > .oc-copy-field-caption { grid-row: 2; grid-column: 1 / -1; }
 .oc-copy-field-caption {
   flex-basis: 100%;
   margin: 0;
@@ -4163,6 +4200,9 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-table-sort:hover { color: var(--oc-foreground); }
 .oc-table-sort:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
 .oc-table-actions { white-space: nowrap; text-align: end; }
+/* 0.18.0: the header of the action column (<th class="oc-table-actions">) lines up with its buttons; .oc-table th
+   (start) would win otherwise. */
+.oc-table th.oc-table-actions { text-align: end; }
 .oc-table-actions > * + * { margin-inline-start: 0.25rem; }
 .oc-table-row-action {
   display: inline-flex;
@@ -4402,6 +4442,8 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-split { display: grid; grid-template-columns: var(--oc-split-cols, repeat(auto-fit, minmax(min(100%, 24rem), 1fr))); gap: var(--oc-split-gap, 3rem); align-items: center; }
 /* Ratio presets (one column up to 960px): --lead makes the text column wider, --media the image column.
    Your own ratio: set --oc-split-cols in a class (and to 1fr in a media query for small screens). */
+/* Timelines (and a split with the align-items-start utility) start at the top, so lists side by side share their first line. */
+.oc-split:has(> .oc-timeline), .oc-split.align-items-start { align-items: start; }
 .oc-split--lead { --oc-split-cols: 1.25fr 1fr; }
 .oc-split--media { --oc-split-cols: 1fr 1.15fr; }
 .oc-split__media { display: grid; place-items: center; container-type: inline-size; }
@@ -4516,6 +4558,70 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* --fit: the cards stretch over the full width when there are fewer than fit in a row (auto-fit instead of auto-fill). */
 .oc-card-grid--fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); }
 @media (min-width: 1280px) { .oc-card-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* --subgrid (0.18.0): the cards share the rows of the grid (subgrid), so the same part of every card in a row starts on
+   the same line: titles, a tagline under a title of one or two lines, descriptions, prices, buttons and footers. Works for
+   any card: each direct child of a card takes one row. The grid counts the parts of its fullest card (up to 10; hidden
+   ones and <template> do not count) and gives every card that many rows; a card with fewer parts leaves its last rows
+   empty. A card header with a title and a description (.oc-card-header) and a toggle field (.oc-toggle-field) split into
+   a title row and a description row. --oc-card-rows on the grid sets the number of rows yourself (a card with an extra
+   absolutely positioned child, for instance). --oc-card-tracks sizes the rows of every card (default auto): give the
+   part that differs in length a 1fr row ("auto 1fr" for a toggle field, "auto 1fr auto auto" for a card with a header
+   description, content and footer) and the cards are equally high across rows too. A card that is a size container
+   (container-type, like the tint card) cannot share rows (layout containment) and keeps its own. */
+.oc-card-grid--subgrid { --_oc-card-rows: 1; --_oc-card-extra: 0; grid-auto-rows: var(--oc-card-tracks, auto); }
+.oc-card-grid--subgrid:has(> * > :nth-child(2 of :not([hidden], template, script, style))) { --_oc-card-rows: 2; }
+.oc-card-grid--subgrid:has(> * > :nth-child(3 of :not([hidden], template, script, style))) { --_oc-card-rows: 3; }
+.oc-card-grid--subgrid:has(> * > :nth-child(4 of :not([hidden], template, script, style))) { --_oc-card-rows: 4; }
+.oc-card-grid--subgrid:has(> * > :nth-child(5 of :not([hidden], template, script, style))) { --_oc-card-rows: 5; }
+.oc-card-grid--subgrid:has(> * > :nth-child(6 of :not([hidden], template, script, style))) { --_oc-card-rows: 6; }
+.oc-card-grid--subgrid:has(> * > :nth-child(7 of :not([hidden], template, script, style))) { --_oc-card-rows: 7; }
+.oc-card-grid--subgrid:has(> * > :nth-child(8 of :not([hidden], template, script, style))) { --_oc-card-rows: 8; }
+.oc-card-grid--subgrid:has(> * > :nth-child(9 of :not([hidden], template, script, style))) { --_oc-card-rows: 9; }
+.oc-card-grid--subgrid:has(> * > :nth-child(10 of :not([hidden], template, script, style))) { --_oc-card-rows: 10; }
+.oc-card-grid.oc-card-grid--subgrid > * {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: span var(--oc-card-rows, calc(var(--_oc-card-rows) + var(--_oc-card-extra)));
+  align-content: start;
+  /* every part at the top of its row (a card that centers its parts in a flex column would center them vertically) */
+  align-items: start;
+  min-inline-size: 0;
+}
+/* A card header with a title and a description: two rows, so the descriptions start on one line too. */
+.oc-card-grid--subgrid:has(> .oc-card > .oc-card-header > .oc-card-description) { --_oc-card-extra: 1; }
+.oc-card-grid--subgrid:has(> .oc-card > .oc-card-header > .oc-card-description) > .oc-card > .oc-card-header { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+/* A toggle field: a title row and a description row, the switch beside the title (or centered on both rows). */
+.oc-card-grid.oc-card-grid--subgrid > .oc-toggle-field { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.125rem; align-items: start; }
+.oc-card-grid--subgrid > .oc-toggle-field > .oc-toggle-field-text { display: contents; }
+.oc-card-grid--subgrid > .oc-toggle-field .oc-toggle-field-label { grid-area: 1 / 1; }
+.oc-card-grid--subgrid > .oc-toggle-field .oc-toggle-field-description { grid-area: 2 / 1; }
+.oc-card-grid--subgrid > .oc-toggle-field > .oc-switch { grid-area: 1 / 2 / -1 / 3; align-self: center; }
+.oc-card-grid--subgrid > .oc-toggle-field--start > .oc-switch { grid-row: 1; align-self: start; }
+.oc-card-grid.oc-card-grid--subgrid > .oc-toggle-field--reverse { grid-template-columns: auto minmax(0, 1fr); }
+.oc-card-grid--subgrid > .oc-toggle-field--reverse .oc-toggle-field-label,
+.oc-card-grid--subgrid > .oc-toggle-field--reverse .oc-toggle-field-description { grid-column: 2; }
+.oc-card-grid--subgrid > .oc-toggle-field--reverse > .oc-switch { grid-column: 1; }
+/* Cards that center their parts (empty state) keep them centered in their rows. */
+.oc-card-grid.oc-card-grid--subgrid > .oc-empty { justify-items: center; }
+/* Product cards: the summary row takes the spare room, so the cards are equally high across rows too (top bar, name,
+   tagline, summary, link; without a top bar: name, tagline, summary, link). --oc-card-tracks on the grid still wins. */
+.oc-card-grid--subgrid:has(> .oc-product-card > .oc-product-card__summary) { --oc-card-tracks: auto auto 1fr auto; }
+.oc-card-grid--subgrid:has(> .oc-product-card > .oc-product-card__top + * + * + .oc-product-card__summary) { --oc-card-tracks: auto auto auto 1fr auto; }
+/* Media cards: the body and its text share two rows (title, meta), so the meta lines start on one line under a title of
+   one or two lines. */
+.oc-card-grid--subgrid:has(> .oc-media-card > .oc-media-card__body > .oc-media-card__text) { --_oc-card-extra: 1; }
+.oc-card-grid--subgrid > .oc-media-card > .oc-media-card__body:has(> .oc-media-card__text),
+.oc-card-grid--subgrid > .oc-media-card > .oc-media-card__body > .oc-media-card__text { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.2rem; }
+/* Price cards: the monthly, yearly and lifetime prices share one row (only one shows at a time), so the features and
+   the buttons line up whichever period is chosen; a longer description or name only moves its own row. */
+.oc-card-grid--subgrid:has(> .oc-price-card > .oc-price-card__price--yearly) { --_oc-card-extra: -1; }
+.oc-card-grid--subgrid:has(> .oc-price-card > .oc-price-card__price--yearly):has(> .oc-price-card > .oc-price-card__price--lifetime) { --_oc-card-extra: -2; }
+.oc-card-grid--subgrid > .oc-price-card > .oc-price-card__price { grid-row: var(--_oc-price-row); }
+.oc-card-grid--subgrid > .oc-price-card { --_oc-price-row: 3; }
+.oc-card-grid--subgrid > .oc-price-card:has(> .oc-price-card__desc) { --_oc-price-row: 4; }
+.oc-card-grid--subgrid > .oc-price-card:has(> .oc-price-card__desc):not(:has(> .oc-price-card__toggle)) { --_oc-price-row: 3; }
+.oc-card-grid--subgrid > .oc-price-card:not(:has(> .oc-price-card__desc)):not(:has(> .oc-price-card__toggle)) { --_oc-price-row: 2; }
 .oc-product-card {
   position: relative;
   display: flex;
@@ -4599,6 +4705,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-auto-rows: 1fr; /* 0.18.0: on two rows (a phone) every cell as high as the highest */
   overflow: hidden;
   border-block: 1px solid var(--oc-border);
   background: var(--oc-surface);
@@ -5777,6 +5884,8 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
 }
 .oc-combobox:focus-within::after,
 .oc-combobox[data-open]:not([data-open="false"])::after { rotate: 225deg; translate: 0 3px; }
+/* Focused but closed (0.18.0: a dialog focused the field, or Escape): the chevron points down again. */
+.oc-combobox[data-open="false"]::after { rotate: 45deg; translate: none; }
 .oc-combobox-list {
   position: absolute;
   inset-inline: 0;
@@ -6011,10 +6120,12 @@ input.oc-input[type="date"],
 input.oc-input[type="time"],
 input.oc-input[type="datetime-local"],
 input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
+/* Chromium pads the date fields 1px top and bottom: without it a date, time or month field is as high as a text field. */
+input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"])::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
 
 /* ===================================================================
    CHART TOKENS — categorical series colors from the Omnia palette (light-dark). Use as fill/stroke/background.
-   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from inline stops)
+   Helpers: .oc-chart-legend · .oc-chart-swatch · .oc-chart-bars (+ --oc-bar) · .oc-chart-pie (conic-gradient from --oc-pie-stops)
    Series: nth-child auto-assigns --oc-chart-color 1..5 on .oc-chart-bars > *, .oc-chart-legend > *.
    =================================================================== */
 :root {
@@ -6063,7 +6174,8 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
 .oc-chart-bars > :nth-child(5n + 3) { --oc-chart-color: var(--oc-chart-3); }
 .oc-chart-bars > :nth-child(5n + 4) { --oc-chart-color: var(--oc-chart-4); }
 .oc-chart-bars > :nth-child(5n + 5) { --oc-chart-color: var(--oc-chart-5); }
-.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-chart-1) 0 40%, var(--oc-chart-2) 0 65%, var(--oc-chart-3) 0 82%, var(--oc-chart-4) 0 100%); }
+/* Pie: stops from --oc-pie-stops (or an inline background); without them an empty muted disc, never sample slices */
+.oc-chart-pie { --oc-pie-size: 9rem; inline-size: var(--oc-pie-size); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--oc-pie-stops, var(--oc-muted) 0 100%)); }
 .oc-chart-pie--donut { mask: radial-gradient(circle, transparent 0 52%, var(--color-black-60) 53%); }
 
 /* ===================================================================
@@ -7605,7 +7717,9 @@ input.oc-input[type="month"] { inline-size: auto; min-inline-size: 11rem; }
   row-gap: 0; /* the gap of the grid stays between the cards, not between band and content */
 }
 .oc-card-grid--bands > .oc-card:has(> .oc-card-footer) { grid-row: span 3; }
-.oc-card-grid--bands > .oc-card > .oc-card-band { --oc-card-band-min-h: 0; }
+/* 0.18.0: in a taller band the parts stay at the top (not centered), so the badges and titles of the bands side by side
+   start on one line. */
+.oc-card-grid--bands > .oc-card > .oc-card-band { --oc-card-band-min-h: 0; align-items: flex-start; align-content: flex-start; }
 
 /* Code plate: a QR code or barcode on its own white plate, always light (scans in any theme and on paper), with an
    optional caption ON the plate, so the label is on a photo or a print too. data-mode / data-tone colors the caption. */
@@ -8136,9 +8250,11 @@ dialog.oc-sheet::backdrop { background: var(--oc-sheet-scrim, oklch(from var(--c
 
 /* Glass: the panel lets the page show through (blurred), the scrim is light and not blurred, so the rest of the page
    stays visible. --oc-sheet-bg (panel), --oc-sheet-blur (blur radius), --oc-sheet-scrim (scrim). */
+/* 0.18.0: 64 % (was 84 %) and a stronger blur, so the glass is actually visible over a busy view; the blur keeps the
+   text readable. */
 dialog.oc-sheet--glass {
-  --oc-sheet-bg: color-mix(in oklab, var(--oc-background) 84%, transparent);
-  --oc-sheet-blur: 16px;
+  --oc-sheet-bg: color-mix(in oklab, var(--oc-background) 64%, transparent);
+  --oc-sheet-blur: 20px;
   --oc-sheet-scrim: color-mix(in oklab, var(--oc-foreground) 16%, transparent);
   --oc-sheet-line: color-mix(in oklab, var(--oc-border) 70%, transparent);
 }
@@ -8147,8 +8263,8 @@ dialog.oc-sheet--glass::backdrop {
   backdrop-filter: none;
 }
 dialog.oc-sheet--glass .oc-sheet-content {
-  -webkit-backdrop-filter: blur(var(--oc-sheet-blur)) saturate(1.2);
-  backdrop-filter: blur(var(--oc-sheet-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--oc-sheet-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--oc-sheet-blur)) saturate(1.5);
   border-color: var(--oc-sheet-line);
 }
 dialog.oc-sheet--glass .oc-sheet-footer { border-color: var(--oc-sheet-line); }
@@ -8209,6 +8325,10 @@ dialog.oc-sheet--floating {
   padding: var(--oc-sheet-margin);
   inline-size: min(calc(24rem + 2 * var(--oc-sheet-margin)), 100%);
 }
+/* 0.18.0: the free margin around the panel is part of the dialog box; without pointer events there a click in it lands on
+   the ::backdrop, so closedby="any" closes the sheet as it does beside a normal sheet. */
+dialog.oc-sheet--floating { pointer-events: none; }
+dialog.oc-sheet--floating > * { pointer-events: auto; }
 dialog.oc-sheet--floating:has(> .oc-sheet-content--wide) { inline-size: min(calc(40rem + 2 * var(--oc-sheet-margin)), 100%); }
 dialog.oc-sheet--floating .oc-sheet-content {
   overflow: clip;
@@ -8492,9 +8612,12 @@ ol.oc-sortable-list > .oc-sortable-item > .oc-sortable-item__body::before {
 }
 
 /* Drag ghost: a copy of the item that follows the pointer, slightly tilted, above everything. */
+/* It is a popover="manual" (top layer, so above an open dialog or sheet): inset and overflow undo the popover defaults. */
 .oc-drag-ghost {
   position: fixed;
   z-index: 2147483000;
+  inset: auto;
+  overflow: visible;
   margin: 0;
   list-style: none;
   pointer-events: none;
@@ -9645,7 +9768,7 @@ button.oc-block-type-picker-item {
 
 /* parts/data-chart-line.css */
 /* File: packages/ui/src/parts/data-chart-line.css | Map: figure (head, legend) -> plot (y axis, gridlines, svg) -> series colors
-   -> line + area paths -> hover columns (cursor line, dots, tooltip) -> x axis -> modifiers (--area, --dots, --spark) -> reduced motion
+   -> line + area paths -> hover columns (cursor line, dots, tooltip) -> x axis (last grid column) -> modifiers (--area, --dots, --spark: no axes, grid or legend) -> reduced motion
    Line and area chart: an inline SVG in a 0..100 viewBox, stretched to the plot (preserveAspectRatio="none", strokes keep their
    width with vector-effect). Data points are HTML columns laid over the plot at --x / --n, each with one dot per series at --y
    (percent of the plot height) and a tooltip that opens on :hover and :focus-visible. Colors are the --oc-chart-1..5 tokens. */
@@ -9666,7 +9789,12 @@ button.oc-block-type-picker-item {
 .oc-chart-line__value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
 /* ---- Body: y axis | plot, x axis below the plot ---- */
-.oc-chart-line__body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.5rem; row-gap: 0.4rem; }
+/* 0.18.0: --oc-chart-line-axis-width fixes the width of the y axis column (default: as wide as its labels). Set it on a
+   parent (a dashboard row, a card grid) and the plots of charts side by side start on the same line, also when one axis
+   reads "80" and the other "12,000". */
+.oc-chart-line__body { display: grid; grid-template-columns: var(--oc-chart-line-axis-width, auto) minmax(0, 1fr); column-gap: 0.5rem; row-gap: 0.4rem; }
+/* No y axis (no data yet, or a sparkline): the plot takes the full width */
+.oc-chart-line__body:not(:has(> .oc-chart-line__y)) { grid-template-columns: minmax(0, 1fr); }
 .oc-chart-line__y {
   display: flex;
   flex-direction: column;
@@ -9732,6 +9860,8 @@ button.oc-block-type-picker-item {
   border-inline-start: 1px dashed var(--oc-chart-axis, var(--oc-muted-foreground));
   opacity: 0;
 }
+/* 0.18.0: a gap in a series (null, or a shorter series) has no dot and no tooltip row; they stay in place for the colors. */
+.oc-chart-line__dot[hidden], .oc-chart-line__row[hidden] { display: none; }
 .oc-chart-line__dot {
   --oc-chart-color: var(--oc-chart-1);
   position: absolute;
@@ -9790,7 +9920,7 @@ button.oc-block-type-picker-item {
 
 /* ---- X axis ---- */
 .oc-chart-line__x {
-  grid-column: 2;
+  grid-column: -2 / -1;
   display: flex;
   justify-content: space-between;
   margin: 0;
@@ -9805,9 +9935,10 @@ button.oc-block-type-picker-item {
 /* ---- Modifiers ---- */
 .oc-chart-line--dots .oc-chart-line__dot { scale: 0.8; }
 .oc-chart-line--dots .oc-chart-line__col:is(:hover, :focus-visible) > .oc-chart-line__dot { scale: 1.15; }
-/* Sparkline: no axes, no grid; for stat cards and table cells */
+/* Sparkline: no axes, no grid, no legend; stays inside a narrow stat card or table cell */
 .oc-chart-line--spark { --oc-chart-line-height: 3rem; gap: 0.25rem; }
 .oc-chart-line--spark .oc-chart-line__body { grid-template-columns: minmax(0, 1fr); }
+.oc-chart-line--spark :is(.oc-chart-line__y, .oc-chart-line__x, .oc-chart-legend) { display: none; }
 .oc-chart-line--spark .oc-chart-line__plot { border: 0; background: none; }
 .oc-chart-line--spark .oc-chart-line__tip { inset-block-start: auto; inset-block-end: calc(100% + 0.4rem); min-inline-size: 0; }
 
@@ -10170,11 +10301,15 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
 .oc-progress--split {
   display: flex;
   gap: 2px;
+  /* 0.18.0: no clipping, so the tooltip of a part (.oc-tooltip + data-tooltip) shows; the ends are rounded on the parts */
+  overflow: visible;
+  contain: none;
 }
 .oc-progress-segment {
   --oc-progress-color: var(--oc-primary);
   display: block;
-  flex: none;
+  /* 0.18.0: parts shrink a little to make room for the 2px gaps, so the last one never falls off the end */
+  flex: 0 1 auto;
   min-inline-size: 0;
   block-size: 100%;
   background: var(--oc-progress-color);
@@ -11292,8 +11427,12 @@ img.oc-combobox-option-image {
    Below 14rem the button keeps only its icon (the label stays for screen readers). */
 .oc-copy-field.oc-copy-field--block {
   container-type: inline-size;
+  /* 0.18.0: a size container has no content width of its own; where the width comes from the content (a table cell, a
+     flex row, inline-block, a fit-content dialog) it collapsed to its padding: this is the content width to start from */
+  contain-intrinsic-inline-size: var(--oc-copy-field-block-size, 18rem);
   flex: 1 1 auto;
-  align-self: stretch;
+  /* 0.18.0: centre, not stretch: in a flex row next to a label the field kept growing to the height of its card */
+  align-self: center;
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -11442,11 +11581,14 @@ img.oc-combobox-option-image {
    Extras of .oc-field (0.17.0): a label row with a tooltip icon and content at its end (a link, a counter), a mark for a
    required field, and the message the input-mask script writes on blur. Theme tokens only; flat. */
 
+/* min-block-size: as high as the info icon button, so label rows with and without an icon or trailing text are equally
+   high and the inputs of fields side by side start on one line. */
 .oc-field-label-row {
   display: flex;
   align-items: center;
   gap: 0.375rem;
   min-inline-size: 0;
+  min-block-size: 1.125rem;
 }
 .oc-field-label-row > .oc-field-label { min-inline-size: 0; }
 .oc-field-label-trailing {
@@ -12300,7 +12442,9 @@ textarea.oc-textarea--ledger,
   padding-block: 0.8rem;
 }
 
-:where(*:has(> .oc-otp--block)) { container-type: inline-size; }
+/* 0.18.0: the parent is a size container; where its width comes from its content (a table cell, a flex row, inline-block,
+   a fit-content dialog) it collapsed to 0: contain-intrinsic-inline-size is the content width to start from. */
+:where(*:has(> .oc-otp--block)) { container-type: inline-size; contain-intrinsic-inline-size: var(--oc-otp-block-size, 18rem); }
 .oc-otp.oc-otp--block {
   --oc-otp-cell: calc(100cqi / var(--oc-otp-length));
   inline-size: 100cqi;
@@ -12637,6 +12781,153 @@ a.oc-rating-summary__count:hover { color: var(--oc-foreground); }
   .oc-rating, .oc-rating-input::before { --oc-rating-color: CanvasText; --oc-rating-empty: GrayText; forced-color-adjust: none; }
 }
 
+/* parts/forms-rich-text.css */
+/* File: packages/ui/src/parts/forms-rich-text.css
+   Map: frame (input look, focus ring) -> toolbar (toggle groups, dividers) -> content (min height, placeholder, lists, links,
+        images, tables) -> paper canvas -> notice -> link popover -> disabled / read-only / unavailable / busy
+   Rich text (0.18.0): a small editor for mail texts and signatures, by rich-text.js with an engine (squire-rte) and a sanitizer
+   (DOMPurify) the app passes in. The toolbar reuses .oc-toggle-group / .oc-toggle and .oc-tooltip; the link field is an
+   .oc-popover with .oc-input and .oc-btn. Only tokens: no fixed colours. */
+
+.oc-rich-text {
+  --oc-rich-text-min-height: 10rem;
+  --oc-rich-text-max-height: none;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  color: var(--oc-foreground);
+  background: var(--oc-input-bg, transparent);
+  border: 1px solid var(--oc-input-border, var(--oc-input));
+  border-radius: var(--oc-input-radius, var(--oc-radius));
+  transition: border-color var(--oc-transition-fast), box-shadow var(--oc-transition-fast);
+}
+
+/* Focus ring as on .oc-input, while the text has focus (not while the link popover has it). */
+.oc-rich-text:has(.oc-rich-text__content:focus) {
+  border-color: var(--oc-ring);
+  box-shadow: 0 0 0 var(--oc-ring-width, 2px) color-mix(in srgb, var(--oc-ring) var(--oc-ring-alpha, 25%), transparent);
+}
+
+/* Error state, as on .oc-input. */
+.oc-rich-text[aria-invalid="true"],
+.oc-rich-text--error { border-color: var(--oc-destructive); }
+
+/* Toolbar: groups of toggles, a thin divider between the groups; wraps on a phone. */
+.oc-rich-text__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-block-end: 1px solid var(--oc-border);
+}
+.oc-rich-text__toolbar > .oc-toggle-group + .oc-toggle-group {
+  padding-inline-start: 0.25rem;
+  border-inline-start: 1px solid var(--oc-border);
+}
+.oc-rich-text__toolbar .oc-toggle { color: var(--oc-muted-foreground); }
+.oc-rich-text__toolbar .oc-toggle:hover,
+.oc-rich-text__toolbar .oc-toggle[aria-pressed="true"] { color: var(--oc-foreground); }
+/* .oc-tooltip shows a help cursor; these are buttons. */
+.oc-rich-text__toolbar .oc-toggle.oc-tooltip { cursor: pointer; }
+.oc-rich-text__toolbar .oc-toggle :is(svg, iconify-icon) { inline-size: 1.125rem; block-size: 1.125rem; font-size: 1.125rem; flex: none; }
+
+/* The text. */
+.oc-rich-text__content {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: var(--oc-rich-text-min-height);
+  max-block-size: var(--oc-rich-text-max-height);
+  overflow-y: auto;
+  /* the Omnia scrollbar, as on .oc-scroll-area (the .oc-scrollbar tokens restyle it too) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--oc-scrollbar-thumb, var(--oc-border-strong)) var(--oc-scrollbar-track, transparent);
+  padding: 0.625rem 0.75rem;
+  font-size: var(--oc-input-size, 0.875rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  outline: none;
+  cursor: text;
+}
+.oc-rich-text__content[data-empty][data-placeholder]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline: 0.75rem;
+  color: var(--oc-muted-foreground);
+  pointer-events: none;
+}
+.oc-rich-text__content > :first-child { margin-block-start: 0; }
+.oc-rich-text__content > :last-child { margin-block-end: 0; }
+.oc-rich-text__content :where(p) { margin-block: 0 0.75em; }
+.oc-rich-text__content :where(ul, ol) { margin-block: 0.25em 0.75em; padding-inline-start: 1.5em; }
+.oc-rich-text__content :where(ul) { list-style: disc; }
+.oc-rich-text__content :where(ol) { list-style: decimal; }
+.oc-rich-text__content :where(li) { margin-block: 0.125em; }
+/* list items follow the text colour, also inside a page that colours its own lists */
+.oc-rich-text__content li { color: inherit; }
+.oc-rich-text__content :where(a) { color: var(--oc-primary); text-decoration: underline; text-underline-offset: 0.15em; }
+.oc-rich-text__content :where(img) { max-inline-size: 100%; block-size: auto; vertical-align: middle; }
+.oc-rich-text__content :where(table) { border-collapse: collapse; max-inline-size: 100%; }
+.oc-rich-text__content :where(td, th) { vertical-align: top; }
+.oc-rich-text__content :where(blockquote) { margin: 0 0 0.75em; padding-inline-start: 0.75em; border-inline-start: 3px solid var(--oc-border); color: var(--oc-muted-foreground); }
+
+/* Paper: a light canvas in both themes, as the message looks in a mail program (pasted dark text stays readable). */
+.oc-rich-text--paper .oc-rich-text__content {
+  color-scheme: light;
+  color: var(--color-black-40);
+  background: var(--color-white-50);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.oc-rich-text--paper .oc-rich-text__content[data-empty][data-placeholder]::before { color: var(--color-black-2); }
+
+/* Status line under the text: a pasted local image, an image that is too large, an upload that failed. */
+.oc-rich-text__notice {
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--oc-muted-foreground);
+  border-block-start: 1px solid var(--oc-border);
+}
+.oc-rich-text__notice:empty { display: none; }
+.oc-rich-text__notice[data-type="warning"] {
+  color: light-dark(oklch(from var(--oc-warning) min(l, 0.5) c h), oklch(from var(--oc-warning) max(l, 0.8) c h));
+}
+.oc-rich-text__notice[data-type="error"] {
+  color: light-dark(oklch(from var(--oc-destructive) min(l, 0.55) c h), oklch(from var(--oc-destructive) max(l, 0.78) c h));
+}
+
+/* Link popover: label, field, error, actions. */
+.oc-rich-text__link .oc-field-label { display: block; margin-block-end: 0.375rem; }
+.oc-rich-text__link-error { margin-block-start: 0.375rem; }
+.oc-rich-text__link-error:empty { display: none; }
+.oc-rich-text__link-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-block-start: 0.75rem; }
+
+/* States. */
+.oc-rich-text--disabled { opacity: 0.6; }
+.oc-rich-text--disabled .oc-rich-text__content { cursor: not-allowed; }
+.oc-rich-text--readonly .oc-rich-text__toolbar { display: none; }
+.oc-rich-text--readonly .oc-rich-text__content { cursor: default; }
+.oc-rich-text[aria-busy="true"] .oc-rich-text__content { cursor: progress; }
+/* No engine or sanitizer: nothing is editable, the notice says why. */
+.oc-rich-text--unavailable .oc-rich-text__toolbar { display: none; }
+.oc-rich-text--unavailable .oc-rich-text__content { min-block-size: 0; padding: 0; }
+.oc-rich-text--unavailable .oc-rich-text__notice { border-block-start: 0; }
+
+/* Small screens: a little less padding, the toolbar wraps on its own. */
+@media (max-width: 30rem) {
+  .oc-rich-text__content { padding: 0.5rem 0.625rem; }
+  .oc-rich-text__toolbar > .oc-toggle-group + .oc-toggle-group { padding-inline-start: 0.125rem; }
+}
+
+/* Print (0.18.0): only the text: no toolbar, no frame, no focus ring, no scrolling box. */
+@media print {
+  .oc-rich-text__toolbar { display: none; }
+  .oc-rich-text { border: 0; box-shadow: none; }
+  .oc-rich-text__content { max-block-size: none; overflow: visible; padding: 0; }
+}
+
 /* parts/forms-time-input.css */
 /* File: packages/ui/src/parts/forms-time-input.css
    Map: 24h text field (HH:mm) -> invalid state -> slot list (radio chips) -> slot states -> time picker (0.18.0) -> --sm
@@ -12720,8 +13011,10 @@ a.oc-rating-summary__count:hover { color: var(--oc-foreground); }
   max-inline-size: 100%;
 }
 .oc-time-picker > .oc-btn { flex: none; }
-.oc-time-picker > .oc-popover[popover] { inline-size: 16rem; padding: 0.5rem; }
-.oc-time-picker > .oc-popover .oc-time-slots { padding: 0; }
+/* 0.18.0: the room around the slots lives inside the scrolling list (not on the popover), so the bottom border and the
+   focus ring of the last row are never cut off by the list's overflow (fractional heights at 125 % zoom did that). */
+.oc-time-picker > .oc-popover[popover] { inline-size: 16rem; padding: 0.25rem; }
+.oc-time-picker > .oc-popover .oc-time-slots { padding: 0.25rem; scroll-padding-block: 0.25rem; }
 
 /* Small slots for dense layouts. */
 .oc-time-slots--sm { grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); }
@@ -12797,6 +13090,10 @@ a.oc-rating-summary__count:hover { color: var(--oc-foreground); }
   flex-direction: row-reverse;
   justify-content: flex-end;
 }
+
+/* 0.18.0: --start: the switch at the top, beside the title, instead of centered on title and description (a long
+   description of several lines). In an .oc-card-grid--subgrid the titles and descriptions of the cards line up too. */
+.oc-toggle-field--start { align-items: flex-start; }
 
 /* parts/media-art.css */
 /* File: packages/ui/src/parts/media-art.css | Map: base placeholder -> palette variants (--2 … --6)
@@ -13068,6 +13365,14 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
   .oc-barcode--qr svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 .oc-barcode--qr .oc-barcode__group { margin: 0; }
+/* Centred by default: a QR is a block as wide as its plate, centred in a card, a grid cell, a flex column, a code plate
+   and a button; its caption is centred under it. (Next to text in a flex row, set margin-inline: 0.) */
+.oc-barcode.oc-barcode--qr { display: flex; inline-size: fit-content; max-inline-size: 100%; margin-inline: auto; }
+.oc-barcode--qr svg { margin-inline: auto; }
+/* In a button: the QR stands centred above the label (or alone), and the button grows around it in proportion. */
+.oc-btn:has(> .oc-barcode--qr) { flex-direction: column; block-size: auto; min-block-size: 0; padding: 0.625rem 0.75rem; gap: 0.5rem; line-height: 1.25; }
+.oc-btn > .oc-barcode--qr { --oc-barcode-qr-size: 5rem; padding: 0.25rem; margin-inline: auto; border-radius: calc(var(--oc-radius) - 2px); }
+.oc-btn > .oc-barcode--qr.oc-barcode--compact { --oc-barcode-qr-size: 3.5rem; }
 
 /* parts/media-browser-frame.css */
 /* File: packages/ui/src/parts/media-browser-frame.css | Map: frame -> chrome bar (dots, address pill, actions)
@@ -16618,6 +16923,79 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
 }
 .oc-paper--smooth { --oc-paper-grain: none; }
 
+/* Light color scope on a dark page. color-scheme: light is enough for the OmniaCSS theme tokens (a light and a dark value), but
+   an app that switches its tokens with fixed values under .dark / [data-theme="dark"] (a shadcn bridge such as
+   --oc-foreground: hsl(var(--foreground))) would still put dark-mode ink and surfaces on the light sheet. On a dark
+   page the paper therefore sets the light values itself (tokens/semantic.json, light column) plus the component
+   tokens that :root derives from them, so a table, a card, an input or a link on the sheet stays readable.
+   --oc-paper-primary / --oc-paper-primary-foreground set the accent on the sheet (default: the OmniaCSS light primary).
+   On a light page nothing changes, so an app's own brand tokens keep working on the paper.
+   Limit (0.18.0): an app that switches its tokens only in @media (prefers-color-scheme: dark) on :root, without a class or
+   data-theme, is not seen here; put class="dark" or data-theme="dark" on <html> in that media query (or set the --oc-*
+   tokens on .oc-paper yourself). */
+:where([data-theme="dark"], .dark, .oc-theme-docs) .oc-paper,
+:where(:root:has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .oc-paper,
+:where(.oc-theme-scope:has(.oc-theme-switch input[value="dark"]:checked)) .oc-paper {
+  --oc-background: var(--color-frostblue-2);
+  --oc-foreground: var(--oc-paper-ink);
+  --oc-muted: var(--color-frostblue-60);
+  --oc-muted-foreground: var(--color-stormblue-40);
+  --oc-subtle-foreground: var(--color-stormblue-10);
+  --oc-card: var(--color-white-50);
+  --oc-popover: var(--color-white-50);
+  --oc-popover-foreground: var(--oc-foreground);
+  --oc-surface: oklch(from var(--color-stormblue-50) l c h / 0.04);
+  --oc-surface-strong: oklch(from var(--color-stormblue-50) l c h / 0.08);
+  --oc-primary: var(--oc-paper-primary, var(--color-vividblue-95));
+  --oc-primary-foreground: var(--oc-paper-primary-foreground, var(--color-white-50));
+  --oc-secondary: var(--oc-muted);
+  --oc-secondary-foreground: var(--oc-foreground);
+  --oc-accent: var(--oc-muted);
+  --oc-accent-foreground: var(--oc-foreground);
+  --oc-destructive: var(--color-red-70);
+  --oc-destructive-foreground: var(--color-white-50);
+  --oc-success: var(--color-green-60);
+  --oc-success-foreground: var(--color-white-50);
+  --oc-warning: var(--color-orange-95);
+  --oc-warning-foreground: var(--color-white-50);
+  --oc-info: var(--color-deepskyblue-70);
+  --oc-info-foreground: var(--color-shallowblue-95);
+  --oc-border: var(--color-frostblue-80);
+  --oc-border-strong: var(--color-mistblue-80);
+  --oc-input: var(--oc-border);
+  --oc-ring: var(--oc-primary);
+  --oc-row-alt: var(--color-frostblue-2);
+  --oc-hover: var(--color-frostblue-100);
+  --oc-pressed: var(--color-frostblue-60);
+  --oc-selected: var(--color-mistblue-2);
+  --oc-selected-foreground: var(--oc-foreground);
+  --oc-disabled-foreground: var(--color-duskblue-2);
+  /* Component tokens that :root derives from the ones above (resolved there, so they are set again here). */
+  --oc-card-background: var(--oc-card);
+  --oc-card-border: var(--oc-border);
+  --oc-card-foreground: var(--oc-foreground);
+  --oc-card-muted-foreground: var(--oc-muted-foreground);
+  --oc-table-border: var(--oc-border);
+  --oc-table-text: var(--oc-foreground);
+  --oc-table-text-soft: var(--oc-muted-foreground);
+  --oc-table-code: var(--oc-primary);
+  --oc-table-expandable-text: var(--oc-foreground);
+  --oc-table-expandable-border: var(--oc-border);
+  --oc-link-color: var(--oc-primary);
+  --oc-link-hover: var(--oc-primary);
+  --oc-bg-swatch: var(--oc-muted);
+  --oc-border-swatch: var(--oc-border);
+  --oc-text-swatch: var(--oc-foreground);
+  --oc-text-swatch-soft: var(--oc-muted-foreground);
+  --oc-preview-border: var(--oc-border);
+  --oc-preview-text: var(--oc-foreground);
+  --oc-preview-text-soft: var(--oc-muted-foreground);
+  --oc-section-border: 1px solid var(--oc-border);
+  --oc-section-footer-border-top: 1px solid var(--oc-border);
+  --oc-chart-grid: var(--oc-border);
+  --oc-chart-axis: var(--oc-muted-foreground);
+}
+
 /* Tones. The default is off-white. */
 .oc-paper--bright { --oc-paper-l: 0.992; --oc-paper-c: 0.006; }
 .oc-paper--ivory { --oc-paper-tint: var(--color-gold-50); --oc-paper-l: 0.955; --oc-paper-c: 0.03; }
@@ -16772,6 +17150,13 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
 }
 .oc-paper-theme.oc-paper { --oc-paper-color: var(--oc-background); color: var(--oc-foreground); }
 
+/* Print (0.18.0): the sheet is the paper itself: white, no grain, no shadow or lift (the rules and the margin line stay). */
+@media print {
+  .oc-paper { --oc-paper-color: var(--color-white-50); --oc-paper-grain: none; }
+  .oc-paper--sheet, .oc-paper-lift > .oc-paper--sheet { box-shadow: none; }
+  .oc-paper-lift { filter: none; }
+}
+
 /* parts/site-price-card.css */
 /* File: packages/ui/src/parts/site-price-card.css
    Map: card -> head + discount badge -> period toggle -> monthly / yearly / lifetime price (:has) -> features -> featured
@@ -16789,7 +17174,9 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
   color: var(--oc-foreground);
 }
 
-.oc-price-card__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+/* 0.18.0: the badge wraps under the name when both do not fit (the name keeps its line), so the names of cards side by
+   side stay on one line. */
+.oc-price-card__head { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; justify-content: space-between; gap: 0.35rem 0.75rem; }
 .oc-price-card__name { margin: 0; font-size: 1.2rem; font-weight: 700; }
 .oc-price-card__desc { margin: 0; color: var(--oc-muted-foreground); font-size: 0.92rem; }
 
@@ -16817,6 +17204,9 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  /* 0.18.0: in a taller row (cards side by side) the lines stay at the top: the note under the price starts on one line
+     in every card instead of moving down with the spare room */
+  align-content: flex-start;
   gap: 0.35rem;
   margin: 0;
 }

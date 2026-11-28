@@ -1,0 +1,37 @@
+// SCSS Document
+// File: src/scss/utilities/_colors_semantic.scss
+// Description: background and text color from the semantic theme tokens: .bg-{token} and .text-{token}.
+// Copyright: 2021-2026 Birdycom
+// Author: Serge Cools
+// Version: 0.18.0
+// Framework: OmniaCSS
+// Purpose: A band, card or panel in the theme colors (light and dark follow the theme) without a style attribute.
+// Source: the color names of tokens/semantic.json (--oc-{token} in dist/oc-theme.css).
+
+/* ===================================================================
+   SEMANTIC THEME COLORS
+   .bg-card                    -> background-color: var(--oc-card)
+   .bg-foreground.text-background -> an inverted band (dark in light mode, light in dark mode)
+   .bg-primary.text-primary-foreground -> a band in the accent color
+   =================================================================== */
+
+$oc-semantic-color-tokens: (
+  "background", "foreground",
+  "card", "popover", "popover-foreground",
+  "muted", "muted-foreground", "subtle-foreground",
+  "surface", "surface-strong",
+  "primary", "primary-foreground",
+  "secondary", "secondary-foreground",
+  "accent", "accent-foreground",
+  "destructive", "destructive-foreground",
+  "success", "success-foreground",
+  "warning", "warning-foreground",
+  "info", "info-foreground"
+);
+
+@each $token in $oc-semantic-color-tokens {
+  .bg-#{$token} { background-color: var(--oc-#{$token}); }
+}
+@each $token in $oc-semantic-color-tokens {
+  .text-#{$token} { color: var(--oc-#{$token}); }
+}

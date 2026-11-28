@@ -114,6 +114,11 @@
 
 /* ---- Old and new side by side (one row: equal height) ---- */
 .st-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+/* 0.18.0: both sides share the rows of the compare (subgrid): caption, example and code start on one line, also when one
+   code block has more lines than the other. */
+.st-compare { grid-auto-rows: auto 1fr auto; }
+.st-compare > .st-side { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.st-compare > .st-side > .st-side-body { align-content: start; }
 .st-side { display: grid; grid-template-rows: auto 1fr auto; margin: 0; min-inline-size: 0; border: 1px solid var(--hm-rule); border-radius: var(--oc-radius); background: var(--oc-background); overflow: hidden; }
 .st-side .hm-fig-cap b { color: var(--oc-foreground); font-weight: 600; }
 .st-side--now .hm-fig-cap b { color: var(--hm-accent); }
@@ -150,7 +155,7 @@
   .st-old-nav ul a { padding: 4px 6px; }
   .st-old-main { overflow: visible; padding: 20px 16px 24px; }
   .st-old-main h3 { font-size: 28px; }
-  .st-compare { grid-template-columns: minmax(0, 1fr); }
+  .st-compare { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
   .st-address { display: none; }
   .st-browser-bar { justify-content: space-between; }
 }

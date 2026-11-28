@@ -22,8 +22,18 @@ test("utilities map on their declarations, not their names", () => {
   assert.equal(conv("justify-content-between").to, "justify-between");
   assert.equal(conv("text-center").to, "text-center");
   assert.equal(conv("w-100").to, "w-full");
-  assert.equal(conv("text-primary").to, "text-blue-30");
   assert.equal(conv("img-fluid").to, "max-w-full h-auto");
+});
+
+test("theme colors follow light and dark mode (text, border), backgrounds stay fixed", () => {
+  // No OmniaCSS class has the themed value: the class keeps its name and the compat stylesheet serves it
+  for (const cls of ["text-primary", "text-muted", "text-danger", "text-body", "border-primary", "border-danger"]) assert.equal(conv(cls).kind, "unmapped", cls);
+  const css = compatCss([], ["text-primary", "text-muted", "border-danger", "bg-body"], { version: 5 });
+  assert.match(css, /\.text-primary \{ color: var\(--oc-primary, light-dark\(/);
+  assert.match(css, /\.text-muted \{ color: var\(--oc-muted-foreground, light-dark\(/);
+  assert.match(css, /\.border-danger \{ border-color: var\(--oc-destructive, light-dark\(/);
+  assert.match(css, /\.bg-body \{ background-color: var\(--oc-background, light-dark\(/);
+  assert.equal(conv("bg-primary").to, "bg-blue-30");
 });
 
 test("responsive infixes become variants", () => {
@@ -58,7 +68,7 @@ test("compat stylesheet: only the grid classes in use, at OmniaCSS breakpoints",
   assert.match(css, /\.col-12 \{ flex: 0 0 auto; width: 100%; \}/);
   assert.match(css, /@media \(min-width: 50rem\) \{\n  \.col-md-6 \{ flex: 0 0 auto; width: 50%; \}/);
   assert.match(css, /\.g-3 \{ --oc-gutter-x: 1rem; --oc-gutter-y: 1rem; \}/);
-  assert.match(css, /\.border \{ border-width: 1px; border-style: solid; border-color: var\(--color-snow-60\); \}/);
+  assert.match(css, /\.border \{ border-width: 1px; border-style: solid; border-color: var\(--oc-border, light-dark\(var\(--color-[a-z]+-\d+\), var\(--color-[a-z]+-\d+\)\)\); \}/);
   assert.doesNotMatch(css, /col-lg/);
 });
 

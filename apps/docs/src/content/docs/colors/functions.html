@@ -121,7 +121,7 @@
 .cf-dark { color-scheme: dark; }      /* force one area */</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="contrast-color">contrast-color(): readable text on any background</h3>
-          <p class="oc-section-content__desc"><code>contrast-color(bg)</code> returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support.</p>
+          <p class="oc-section-content__desc"><code>contrast-color(bg)</code> returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support. The named classes <code>.text-contrast-{color}-{step}</code> do not ask the browser (0.18.0): their black or white is computed per Omnia color at build time, because on mid tones (red-60, magenta-80) Firefox and WebKit picked the weaker one (4.40:1). <code>.text-contrast</code> on a background of your own still uses <code>contrast-color()</code>.</p>
           <oc-demo title="color: contrast-color(var(--bg))">
 <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
 <div class="oc-eg__panel"><code class="oc-eg__name">color: contrast-color(var(--bg))</code><div class="oc-eg__note">For each background the browser picks black or white text, whichever reads better.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-grid">
@@ -216,7 +216,7 @@
                 <tbody>
                   <tr><td><code>src/scss/utilities/_css_functions.scss</code></td><td>.bg-current-*, .border-current-*</td></tr>
                   <tr><td><code>src/scss/utilities/_colors_mix.scss</code></td><td>--color-*-mix-* tokens and classes</td></tr>
-                  <tr><td><code>src/scss/utilities/_colors_contrast.scss</code></td><td>.text-contrast, .text-contrast-* (contrast-color() with a fallback)</td></tr>
+                  <tr><td><code>src/scss/utilities/_colors_contrast.scss</code></td><td>.text-contrast (contrast-color() with a fallback), .text-contrast-* (black or white computed per color)</td></tr>
                 </tbody>
               </table>
             </div>

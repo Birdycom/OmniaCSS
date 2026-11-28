@@ -5,6 +5,8 @@
 // Map: breakpoints -> colors -> spacing/value scales -> utility(decls) -> components -> manual hints
 // Author: Serge Cools | Framework: OmniaCSS
 
+import { semanticColor } from "../semantic.mjs";
+
 /** Bootstrap breakpoints in px (min-width). In Bootstrap 3, `xs` is the base (no media query). */
 export const BREAKPOINTS = {
   3: { xs: 0, sm: 768, md: 992, lg: 1200 },
@@ -39,6 +41,19 @@ export const COLORS = {
   },
 };
 COLORS[4] = COLORS[5];
+
+/**
+ * Bootstrap theme colors that have an OmniaCSS theme token (tokens/semantic.json). Text and border colors use these,
+ * so `text-primary`, `text-muted` or `border-danger` follow light and dark mode instead of freezing into one palette
+ * color (unreadable on a dark page). Backgrounds keep the palette color: Bootstrap pairs them with a fixed
+ * `text-white` / `text-dark`, except `bg-body`, which is the page background.
+ */
+export const THEMED = {
+  text: { primary: "primary", secondary: "muted-foreground", success: "success", danger: "destructive", warning: "warning", info: "info", body: "foreground", muted: "muted-foreground" },
+  border: { primary: "primary", secondary: "border-strong", success: "success", danger: "destructive", warning: "warning", info: "info", border: "border" },
+  bg: { body: "background" },
+};
+const themed = (kind, name, c) => (THEMED[kind][name] && semanticColor(THEMED[kind][name])) || (c[name] ? `var(--color-${c[name]})` : null);
 
 const SPACE = { 0: "0", 1: "0.25rem", 2: "0.5rem", 3: "1rem", 4: "1.5rem", 5: "3rem", auto: "auto" };
 const SIDES = {
@@ -101,18 +116,18 @@ export function utilityDecls(name, v) {
   if ((m = name.match(/^fs-([1-6])$/))) return one("font-size", FS[m[1]]);
   if ((m = name.match(/^lh-(1|sm|base|lg)$/))) return one("line-height", { 1: 1, sm: 1.25, base: 1.5, lg: 2 }[m[1]]);
   // colors: text-*, bg-*, border-* (theme names -> Omnia tokens)
-  if ((m = name.match(/^text-(.+)$/)) && c[m[1]] && m[1] !== "border") return one("color", `var(--color-${c[m[1]]})`);
-  if ((m = name.match(/^bg-(.+)$/)) && c[m[1]] && !["muted", "border"].includes(m[1])) return one("background-color", `var(--color-${c[m[1]]})`);
+  if ((m = name.match(/^text-(.+)$/)) && c[m[1]] && m[1] !== "border") return one("color", themed("text", m[1], c));
+  if ((m = name.match(/^bg-(.+)$/)) && c[m[1]] && !["muted", "border"].includes(m[1])) return one("background-color", themed("bg", m[1], c));
   if (name === "bg-transparent") return one("background-color", "transparent");
   // borders
-  if (name === "border") return [["border-width:1px"], ["border-style:solid"], [`border-color:var(--color-${c.border})`]];
+  if (name === "border") return [["border-width:1px"], ["border-style:solid"], [`border-color:${themed("border", "border", c)}`]];
   if (name === "border-0") return one("border-width", "0");
   if ((m = name.match(/^border-(top|bottom|start|end|left|right)$/))) {
     const side = { start: "left", end: "right" }[m[1]] ?? m[1];
-    return [[`border-${side}-width:1px`], [`border-${side}-style:solid`], [`border-${side}-color:var(--color-${c.border})`]];
+    return [[`border-${side}-width:1px`], [`border-${side}-style:solid`], [`border-${side}-color:${themed("border", "border", c)}`]];
   }
   if ((m = name.match(/^border-([1-5])$/))) return one("border-width", `${m[1]}px`);
-  if ((m = name.match(/^border-(.+)$/)) && c[m[1]] && m[1] !== "border") return one("border-color", `var(--color-${c[m[1]]})`);
+  if ((m = name.match(/^border-(.+)$/)) && c[m[1]] && m[1] !== "border") return one("border-color", themed("border", m[1], c));
   if ((m = name.match(/^rounded(?:-(.+))?$/))) {
     const r = (ROUNDED[v] || ROUNDED[5])[m[1] ?? ""] ?? ROUNDED[5][m[1] ?? ""];
     return r ? one("border-radius", r) : null;

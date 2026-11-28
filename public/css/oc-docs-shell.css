@@ -865,18 +865,43 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__key--strong { font-weight: 700; }
 .oc-eg__swatch { inline-size: 2rem; block-size: 1.1rem; border: 1.5px solid var(--oc-border-strong); border-radius: 4px; background: var(--eg-hatch), var(--eg-bg); }
 .oc-eg__swatch--solid { background: var(--eg-c, var(--eg-c1)); border-color: transparent; }
-.oc-eg__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr)); grid-auto-rows: 1fr; gap: 1rem; min-inline-size: 0; }
-/* --rows: every row as tall as its own tallest panel, for a group where one panel is much taller than the rest.
+/* Every panel spans three rows of the panels grid (name, note, stage) and takes them over with subgrid, so the
+   names, notes and stages of the panels in one row always start on the same line, whether a note runs one, two or
+   three lines. The stage rows are 1fr: every stage in the group is as tall as the tallest one, also across rows,
+   so all panels end on the same line. A note keeps room for two lines, which keeps the panels of different rows
+   equally high as well; only a note of three lines or more makes its own row taller.
+   --rows: every row as tall as its own tallest panel, for a group where one panel is much taller than the rest.
    On a phone (one column) panels always take their own height: equal heights would only add empty space there. */
+.oc-eg__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr)); grid-auto-rows: auto auto 1fr; gap: 1rem; min-inline-size: 0; }
 .oc-eg__panels--rows { grid-auto-rows: auto; }
 @media (max-width: 40rem) { .oc-eg__panels { grid-auto-rows: auto; } }
-.oc-eg__panel { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-inline-size: 0; padding: 0.875rem; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
+.oc-eg__panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-inline-size: 0; padding: 0.875rem; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
 .oc-eg__name { justify-self: start; max-inline-size: 100%; font-size: 0.8rem; font-weight: 600; }
 .oc-eg__note { font-size: 0.8rem; line-height: 1.45; color: var(--oc-muted-foreground); }
-/* The stage follows its note at the top of the panel; when panels in a row are equal height, the spare room stays
-   under the stage instead of opening a gap between the note and the demo. */
-.oc-eg__stage { box-sizing: border-box; align-self: start; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
+@media (min-width: 40.001rem) { .oc-eg__panels:not(.oc-eg__panels--rows) .oc-eg__note { min-block-size: 2lh; } }
+/* The stage fills its row, so the stages of a row (and of the whole group) end on the same line. A sheet of paper
+   (or its lift wrapper) inside the stage grows with it. */
+.oc-eg__stage { box-sizing: border-box; align-self: stretch; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
+.oc-eg__stage:has(> .oc-paper, > .oc-paper-lift), .oc-eg__stage > .oc-paper-lift { display: grid; }
 .oc-eg__stage--plain { background: var(--eg-bg); }
+/* 0.18.0 stage and panel modifiers, so an example needs no style attribute (they come after the stage rules on
+   purpose: a utility such as .bg-card would lose against .oc-eg__stage, which is loaded later).
+   --card: the card surface · --inverse: an inverted band (text in the page background) · --h-5 / --h-6: stage height
+   5rem / 6rem (--eg-h) · panels --min-11: narrowest panel 11rem (--eg-min; the default is 15rem). */
+.oc-eg__stage--card { background: var(--oc-card); }
+.oc-eg__stage--inverse { background: var(--oc-foreground); color: var(--oc-background); }
+.oc-eg__stage--h-5 { --eg-h: 5rem; }
+.oc-eg__stage--h-6 { --eg-h: 6rem; }
+.oc-eg__panels--min-11 { --eg-min: 11rem; }
+/* Button page, "Theming tokens": the button tokens of the "With tokens" stage. */
+.oc-eg__stage--btn-tokens {
+  --oc-btn-radius: 2px;
+  --oc-btn-hover-mix: 82%;
+  --oc-btn-hover-tint: var(--oc-info);
+  --oc-btn-hover-opacity: 1;
+  --oc-btn-outline-mix: 55%;
+  --oc-btn-disabled-opacity: 0.45;
+}
 .oc-eg__item { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; padding: 0.5rem 0.8rem; border-radius: 6px; background: var(--eg-c, var(--eg-c1)); color: var(--color-white-50); font-size: 0.85rem; font-weight: 600; line-height: 1.25; text-align: center; }
 .oc-eg__item:nth-child(6n+2) { --eg-c: var(--eg-c2); }
 .oc-eg__item:nth-child(6n+3) { --eg-c: var(--eg-c3); }

@@ -235,6 +235,14 @@
   flex-direction: column;
 }
 
+/* The cards share the rows of the grid (subgrid): name, description, price, features, button. A longer name or
+   description only moves its own row, so the prices, the lists and the buttons stay on one line in every card. */
+@supports (grid-template-rows: subgrid) {
+  .oc-block-pricing-grid { grid-auto-rows: auto auto auto 1fr auto; }
+  .oc-block-pricing-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .oc-block-pricing-card:not(:has(> .oc-block-pricing-desc)) > .oc-block-pricing-name { grid-row: span 2; }
+}
+
 .oc-block-pricing-card--featured {
   border-color: var(--oc-block-accent);
   box-shadow: 0 0 0 1px var(--oc-block-accent);
@@ -2506,6 +2514,18 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   grid-auto-rows: 1fr; /* every card as tall as the tallest, also on the next row */
   gap: 1.25rem;
+}
+/* 0.18.0: the cards share the rows of the grid (subgrid): the titles and every line start on one line in the cards of a
+   row, also when a title or an address wraps in one card only. The grid counts the parts of its fullest card. */
+@supports (grid-template-rows: subgrid) {
+  .oc-block-contact-grid { --_oc-contact-rows: 2; grid-auto-rows: auto; }
+.oc-block-contact-grid:has(> * > :nth-child(3 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 3; }
+.oc-block-contact-grid:has(> * > :nth-child(4 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 4; }
+.oc-block-contact-grid:has(> * > :nth-child(5 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 5; }
+.oc-block-contact-grid:has(> * > :nth-child(6 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 6; }
+.oc-block-contact-grid:has(> * > :nth-child(7 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 7; }
+.oc-block-contact-grid:has(> * > :nth-child(8 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 8; }
+  .oc-block-contact-grid > .oc-block-contact-card { grid-row: span var(--_oc-contact-rows); grid-template-rows: subgrid; }
 }
 /* Exactly three items: narrower minimum, so they share one row instead of two plus a lone one. */
 .oc-block-contact-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }

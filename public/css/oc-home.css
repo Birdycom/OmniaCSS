@@ -267,12 +267,19 @@
 .hm-fig-body { display: grid; gap: 0.5rem; padding: 1rem 1.1rem 0; }
 .hm-fig h3 { font-size: 1.15rem; font-weight: 700; }
 .hm-fig p { font-size: 0.92rem; line-height: 1.6; color: var(--oc-muted-foreground); }
+/* 0.18.0: the figures share the rows of .hm-figs (subgrid): caption, title, text and the try box start on one line in
+   every figure of a row, with a text of two or three lines too; the try boxes are as high as the highest (1fr), also
+   across rows. On a phone (one column) every figure keeps its own height. */
+.hm-figs { grid-auto-rows: auto auto auto 1fr; }
+.hm-figs > .hm-fig { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.hm-figs > .hm-fig > .hm-fig-body { grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+@media (max-width: 40rem) { .hm-figs { grid-auto-rows: auto; } }
 .hm-fig p code { padding: 0.05em 0.3em; border-radius: 4px; background: oklch(from var(--oc-foreground) l c h / 0.06); }
-.hm-try { align-self: end; min-block-size: 6.5rem; display: grid; align-content: center; justify-items: start; margin: 1rem 1.1rem 1.1rem; padding: 1rem; border: 1px dashed var(--hm-rule); border-radius: calc(var(--oc-radius) - 2px); background-image: radial-gradient(circle at 1px 1px, var(--hm-grid-major) 1px, transparent 0); background-size: 8px 8px; }
+.hm-try { align-self: stretch; min-block-size: 6.5rem; display: grid; align-content: center; justify-items: start; margin: 1rem 1.1rem 1.1rem; padding: 1rem; border: 1px dashed var(--hm-rule); border-radius: calc(var(--oc-radius) - 2px); background-image: radial-gradient(circle at 1px 1px, var(--hm-grid-major) 1px, transparent 0); background-size: 8px 8px; }
 
 /* Numbers: one row of cells, lines between them, a mono caption. */
 .hm-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hm-rule); background: var(--oc-background); }
-.hm-numbers > div { position: relative; display: grid; gap: 0.4rem; padding: 2rem 1.5rem 1.6rem; }
+.hm-numbers > div { position: relative; display: grid; align-content: start; gap: 0.4rem; padding: 2rem 1.5rem 1.6rem; }
 .hm-numbers > div + div { border-inline-start: 1px solid var(--hm-rule); }
 .hm-numbers b { font: 800 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--hm-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .hm-numbers > div > span { font-size: 0.9rem; color: var(--oc-muted-foreground); }

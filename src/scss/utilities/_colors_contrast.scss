@@ -33,7 +33,9 @@
 
 /// WCAG relative luminance of a color (mapped into the sRGB gamut first).
 @function _oc-luminance($c) {
-  $rgb: color.to-gamut(color.to-space($c, rgb), $space: rgb, $method: local-minde);
+  // 0.18.0: clip, as browsers draw an out-of-gamut color on an sRGB screen (local-minde gave another luminance
+  // near the black / white turning point: red-60 and magenta-80 had 4.40:1 in Firefox and WebKit)
+  $rgb: color.to-gamut(color.to-space($c, rgb), $space: rgb, $method: clip);
   $r: _oc-linear(math.div(color.channel($rgb, "red", $space: rgb), 255));
   $g: _oc-linear(math.div(color.channel($rgb, "green", $space: rgb), 255));
   $b: _oc-linear(math.div(color.channel($rgb, "blue", $space: rgb), 255));
@@ -86,7 +88,7 @@ $_contrast-selectors: ();
   .text-contrast {
     color: contrast-color(var(--oc-contrast-bg, var(--oc-background)));
   }
-  #{$_contrast-selectors} {
-    color: contrast-color(var(--oc-contrast-bg));
-  }
+  // 0.18.0: the named classes keep the black or white computed here for their own Omnia color: contrast-color() works
+  // on the unclipped color in Firefox and WebKit and could pick the weaker one (4.40:1 on red-60). Only .text-contrast,
+  // on a background that is not known at build time, asks the browser.
 }

@@ -30,6 +30,16 @@
   `oc-combobox--header`, `oc-combobox--icon-only`, `oc-combobox-code`), the radio group in a dropdown and the bulk
   action bar of the data table (`oc-data-table-bulk`).
 
+## 0.17.1
+
+- Completions and hover CSS for the OmniaUI additions of 0.17.1: `oc-btn--inherit` (an outline or ghost button that
+  follows the text color around it) and the button theming tokens `--oc-btn-radius`, `--oc-btn-hover-mix`,
+  `--oc-btn-hover-tint`, `--oc-btn-hover-opacity`, `--oc-btn-outline-mix` and `--oc-btn-disabled-opacity`.
+- The status badges (`oc-badge--status` with `data-status`), the read-only badge, the compound breadcrumb parts
+  (`oc-breadcrumb-item`, `oc-breadcrumb-separator`, `oc-breadcrumb-ellipsis`), the active cell of the one-time code
+  (`data-otp-active` on `oc-otp`) and the collapsible search of the app header (`oc-block-appbar-search--collapse`).
+- The `--oc-info` token is sky blue, and `.dark` / `.light` on `<html>` also set `color-scheme`.
+
 ## 0.17.0
 
 - Completions and hover CSS for the OmniaUI additions of 0.17.0: module colors (`data-module`, `--oc-module`,
@@ -40,16 +50,6 @@
   `oc-otp--fit` and `--group`, the sortable row (`oc-sortable-row`, `oc-sortable-row-grip`) and `oc-dl--numbered`.
 - The OmniaCSS additions of 0.17.0: the `d-*` display aliases (`d-block`, `d-flex` ...) with their responsive variants and
   the print utilities `print-hidden`, `print-only`, `print-light` and `page-a4`.
-
-## 0.17.1
-
-- Completions and hover CSS for the OmniaUI additions of 0.17.1: `oc-btn--inherit` (an outline or ghost button that
-  follows the text color around it) and the button theming tokens `--oc-btn-radius`, `--oc-btn-hover-mix`,
-  `--oc-btn-hover-tint`, `--oc-btn-hover-opacity`, `--oc-btn-outline-mix` and `--oc-btn-disabled-opacity`.
-- The status badges (`oc-badge--status` with `data-status`), the read-only badge, the compound breadcrumb parts
-  (`oc-breadcrumb-item`, `oc-breadcrumb-separator`, `oc-breadcrumb-ellipsis`), the active cell of the one-time code
-  (`data-otp-active` on `oc-otp`) and the collapsible search of the app header (`oc-block-appbar-search--collapse`).
-- The `--oc-info` token is sky blue, and `.dark` / `.light` on `<html>` also set `color-scheme`.
 
 ## 0.16.1
 
