@@ -64,7 +64,8 @@ $_container-sizes: (
 .max-w-dvw { max-width: 100dvw; }
 
 /* Logical size scale: inline-size-{n} / block-size-{n} (n * 0.25rem) */
-$_logical-scale: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96);
+// 0.18.0: 68, 88, 104 … 176 (17rem, 22rem, 26rem … 44rem) for panels, forms and previews.
+$_logical-scale: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 160, 176);
 @each $n in $_logical-scale {
   $v: #{$n * 0.25}rem;
   @if $n == 0 { $v: 0; }
@@ -74,6 +75,13 @@ $_logical-scale: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 
   .min-block-size-#{$n} { min-block-size: $v; }
   .max-inline-size-#{$n} { max-inline-size: $v; }
   .max-block-size-#{$n} { max-block-size: $v; }
+}
+/* Capped inline size (0.18.0): .inline-size-cap-{n} = min(100%, n * 0.25rem): that width, never wider than the
+   parent (a form, a card or a preview that shrinks on a phone). */
+@each $n in $_logical-scale {
+  @if $n >= 40 {
+    .inline-size-cap-#{$n} { inline-size: min(100%, #{$n * 0.25}rem); }
+  }
 }
 @each $axis in (inline, block) {
   .#{$axis}-size-px { #{$axis}-size: 1px; }

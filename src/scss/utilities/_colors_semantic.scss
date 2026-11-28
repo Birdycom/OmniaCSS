@@ -8,6 +8,8 @@
 // Purpose: A band, card or panel in the theme colors (light and dark follow the theme) without a style attribute.
 // Source: the color names of tokens/semantic.json (--oc-{token} in dist/oc-theme.css).
 
+@use "sass:list";
+
 /* ===================================================================
    SEMANTIC THEME COLORS
    .bg-card                    -> background-color: var(--oc-card)
@@ -35,3 +37,10 @@ $oc-semantic-color-tokens: (
 @each $token in $oc-semantic-color-tokens {
   .text-#{$token} { color: var(--oc-#{$token}); }
 }
+/* Border color from the theme (0.18.0): .border-border (the default line), .border-border-strong, .border-input,
+   .border-ring and every token above. With a width and a style: .border.border-solid.border-border. */
+@each $token in list.join(("border", "border-strong", "input", "ring"), $oc-semantic-color-tokens) {
+  .border-#{$token} { border-color: var(--oc-#{$token}); }
+}
+/* Corner radius from the theme (0.18.0): .round-theme follows --oc-radius, like the OmniaUI components. */
+.round-theme { border-radius: var(--oc-radius); }

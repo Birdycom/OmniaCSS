@@ -672,5 +672,19 @@
 
 /* Label + content (0.18.0): a column as wide as its widest label, the rest for the content (a form or a list of rows). */
 .grid-cols-max-1fr { grid-template-columns: max-content 1fr; }
+/* 0.18.0: a narrow column (as wide as its content) and the rest; two equal columns that grow with their content. */
+.grid-cols-auto-1fr { grid-template-columns: auto 1fr; }
+.grid-cols-1fr-1fr { grid-template-columns: 1fr 1fr; }
+/* 0.18.0: a header row and a row that takes the rest (.grid-rows-auto-1fr); rows as tall as the tallest one
+   (.grid-rows-1fr, equal-height cards in a grid). */
+.grid-rows-auto-1fr { grid-template-rows: auto 1fr; }
+.grid-rows-1fr { grid-auto-rows: 1fr; }
+/* Responsive columns without media queries (0.18.0): .grid-cols-fit-{n} / .grid-cols-fill-{n} = as many columns of at
+   least n * 0.25rem as fit (fit: the columns stretch over the free room; fill: empty tracks keep their place), and
+   one full-width column on a narrow screen (min(100%, …), so nothing sticks out). */
+@each $n in (40, 44, 48, 52, 56, 60, 64, 72, 80) {
+  .grid-cols-fit-#{$n} { grid-template-columns: repeat(auto-fit, minmax(min(100%, #{$n * 0.25}rem), 1fr)); }
+  .grid-cols-fill-#{$n} { grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$n * 0.25}rem), 1fr)); }
+}
 
 /* End Grid property */
