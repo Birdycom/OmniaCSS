@@ -36,6 +36,11 @@ export const DATA_PROPS = new Set([
   // (--tone, --status, --fn-state). Decoration (--fx-c, --sz-c …) and frame sizes (--fx-rw, --eg-h …) are not data.
   "--c", "--p", "--at", "--sp-m", "--sp-g", "--step", "--gr-rot", "--vw", "--cw", "--oc-typing-chars",
   "--bg", "--mix-a", "--mix-b", "--sw", "--eg-c", "--dot", "--tone", "--status", "--fn-state",
+  // 0.18.0 component code: the scale of a rating (out of 7), the index of a node of a graph (its entry delay), the
+  // shape of one barcode (its bars over 50), the background a showcase item asks for, and the place of a floating
+  // list measured by the script (top / left / width of a combobox list in the top layer)
+  "--oc-rating-max", "--oc-graph-i", "--oc-barcode-ratio", "--oc-browser-frame-bg",
+  "--oc-portal-top", "--oc-portal-left", "--oc-portal-width",
 ]);
 
 /** Sizes a component takes as a prop and hands to its CSS as a custom property. Allowed only when the value comes in
@@ -45,6 +50,11 @@ export const PROP_SIZES = new Set([
   "--oc-card-min", "--oc-card-gap", "--oc-logo-w", "--oc-logo-h", "--oc-shot-min", "--oc-terminal-log-height",
   "--oc-block-shell-height", "--oc-block-sb-height", "--oc-rich-text-min-height", "--oc-scrim-size",
   "--oc-popover-offset", "--oc-chart-line-axis-width", "--oc-data-table-truncate",
+  // 0.18.0 component code: props of a component handed to its CSS (a duration, a ratio, a zoom level, a scrim, a
+  // fly-in distance, a tooltip delay, the tracks of a card grid) and the width / min-width of a table column
+  "--oc-orbit-duration", "--oc-aspect", "--oc-browser-frame-ratio", "--oc-card-tracks", "--oc-zoom", "--oc-image-zoom-ratio",
+  "--oc-lazy-ratio", "--oc-fly-x", "--oc-scrim-strength", "--oc-scrim-color", "--oc-shot-ratio", "--oc-tooltip-delay",
+  "--oc-col-width", "--oc-col-min",
 ]);
 
 /** Code examples that teach design tokens: in exactly this file, only inside its code tabs (<oc-code>), a style

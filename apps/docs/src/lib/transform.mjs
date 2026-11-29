@@ -84,7 +84,7 @@ const PAGE_FEATURES = {
   "min-max-height": ["min-height", "max-height"], "min-max-width": ["min-width", "max-width"], "size-icon": ["width", "height"],
   "box-sizing": ["box-sizing"], backgrounds: ["background", "background-clip"], flow: ["display.flow-root"], "z-index": ["z-index"],
   inset: ["inset"], types: ["position"], direction: ["flex-direction"], wrap: ["flex-wrap"], gap: ["gap"],
-  "place-content": ["place-content"], "place-items": ["place-items"], "place-self": ["place-self"], "font-family": ["font-family"],
+  "place-content": ["place-content"], "place-items": ["place-items"], "place-self": ["place-self"], "font-family": ["font-family", "css.at-rules.font-face"],
   "font-size": ["font-size"], "font-weight": ["font-weight"], "letter-spacing": ["letter-spacing"], "line-height": ["line-height"],
   "text-decoration": ["text-decoration", "text-underline-offset"], "text-transform": ["text-transform"], advanced: ["text-wrap", "hyphens"],
   families: ["font-family", "css.at-rules.font-face"], usage: ["font-family", "font-variation-settings"], "border-collapse": ["border-collapse"],

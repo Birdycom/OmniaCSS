@@ -20,6 +20,8 @@ export async function buildSearchIndex(dist, outFile, { siteName, featured = [] 
     const url = "/" + rel.split(path.sep).join("/");
     if (/(^|\/)404\.html$/.test(url)) continue;
     const html = await fs.readFile(path.join(dist, rel), "utf8");
+    // Moved pages ("robots": "noindex" in the page meta) only point to their new place: not in the search.
+    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
     const { document } = parseHTML(html);
     const main = document.querySelector(".oc-docs-content, .ocd-content");
     if (!main) continue;
