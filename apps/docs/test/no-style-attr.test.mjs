@@ -137,6 +137,12 @@ export const STYLE_FREE = [
   "apps/docs/src/content/docs/typography/text-transform.html",
   "apps/docs/src/content/docs/typography/variants.html",
   "apps/docs/src/content/docs/units/index.html",
+  "apps/docs/src/content/docs/utilities.html",
+  "apps/docs/src/content/docs/writing-modes/index.html",
+  "apps/docs/src/content/index.html",
+  "apps/docs/src/content/pages/position.html",
+  "apps/docs/src/partials/story-2022.html",
+  "apps/docs/src/partials/story-steps.html",
 ];
 
 test("the shared rule is loaded: data custom properties may stay, layout may not", () => {

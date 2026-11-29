@@ -33,10 +33,10 @@
           <h3 class="oc-section-content__title mt-10" id="scope">Scope, inheritance and fallback</h3>
           <p class="oc-section-content__desc">A variable set on an element applies to that element and all its descendants. <code>var(--x, fallback)</code> uses the fallback when <code>--x</code> is not set. The same card component below gets three looks from one inline variable.</p>
           <oc-demo title="One component, three values of --va-accent">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">--va-accent: (not set)</code><div class="oc-eg__note">No variable is set, so the border and button fall back to grey.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage va-stage--fill"><div class="va-card"><strong>Default</strong><span>No variable: fallback colors.</span><button type="button">Action</button></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">--va-accent: vividblue-90</code><div class="oc-eg__note">The same card, with the variable set inline to blue.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage va-stage--fill"><div class="va-card" style="--va-accent: var(--color-vividblue-90)"><strong>Blue</strong><span>--va-accent set inline.</span><button type="button">Action</button></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">--va-accent: magenta-90</code><div class="oc-eg__note">Another value, another color. The CSS of the card stays the same.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage va-stage--fill"><div class="va-card" style="--va-accent: var(--color-magenta-90)"><strong>Magenta</strong><span>Same component, another value.</span><button type="button">Action</button></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--va-accent: vividblue-90</code><div class="oc-eg__note">The same card, with the variable set inline to blue.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage va-stage--fill"><div class="va-card va-card--blue"><strong>Blue</strong><span>--va-accent set inline.</span><button type="button">Action</button></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--va-accent: magenta-90</code><div class="oc-eg__note">Another value, another color. The CSS of the card stays the same.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage va-stage--fill"><div class="va-card va-card--magenta"><strong>Magenta</strong><span>Same component, another value.</span><button type="button">Action</button></div></div></div>
             </div></div>
           <oc-code lang="html">&lt;div class="va-card"&gt;
   &lt;strong&gt;Default&lt;/strong&gt;&lt;span&gt;No variable: fallback colors.&lt;/span&gt;&lt;button type="button"&gt;Action&lt;/button&gt;
@@ -93,7 +93,7 @@
           <h3 class="oc-section-content__title mt-10" id="property">@property: typed variables you can animate</h3>
           <p class="oc-section-content__desc">An unregistered variable is just text and jumps from value to value. Register it with <code>@property</code> and the browser can interpolate it: an integer becomes a counter, a color becomes a gradient you can transition.</p>
           <oc-demo title="Hover: an integer counts up, a gradient color fades">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 14rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14">
 <div class="oc-eg__panel"><code class="oc-eg__name">@property --va-num (integer)</code><div class="oc-eg__note">Hover the box: the number counts up to 2500 instead of jumping there.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage"><div class="va-count-wrap"><span class="va-counter"></span><small>hover me</small></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">@property --va-from (color)</code><div class="oc-eg__note">Hover the box: the start color of the gradient fades to orange.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage"><div class="va-grad">hover me</div></div></div>
             </div></div>
@@ -113,12 +113,12 @@
           <h3 class="oc-section-content__title mt-10" id="utilities">Variables in OmniaCSS utilities</h3>
           <p class="oc-section-content__desc">Utilities that read a variable can be tuned without new classes: set it inline, on a parent, or in a state.</p>
           <oc-demo title="--oc-fan and --oc-stagger set inline">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.fan + style="--oc-fan: 12deg"</code><div class="oc-eg__note">--oc-fan inline: each card turns 12deg (default 6deg).</div><div class="oc-eg__stage oc-eg__stage--plain va-stage">
-<div class="va-hand" style="--oc-fan: 12deg"><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div></div>
+<div class="va-hand va-hand--fan-12"><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div></div>
 </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.delay-stagger + style="--oc-stagger: 250ms"</code><div class="oc-eg__note">Hover the list: a 250ms step moves the items one by one.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage">
-<ul class="va-list group" style="--oc-stagger: 250ms">
+<ul class="va-list group stagger-250">
   <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 1</li>
   <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 2</li>
   <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 3</li>
@@ -130,7 +130,7 @@
   &lt;div class="fan"&gt;&lt;/div&gt;&lt;div class="fan"&gt;&lt;/div&gt;&lt;div class="fan"&gt;&lt;/div&gt;&lt;div class="fan"&gt;&lt;/div&gt;&lt;div class="fan"&gt;&lt;/div&gt;
 &lt;/div&gt;
 
-&lt;ul class="group" style="--oc-stagger: 250ms"&gt;
+&lt;ul class="group stagger-250"&gt;
   &lt;li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger"&gt;Invoice 1&lt;/li&gt;
   &lt;li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger"&gt;Invoice 2&lt;/li&gt;
   &lt;li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger"&gt;Invoice 3&lt;/li&gt;
@@ -146,7 +146,7 @@
           <h3 class="oc-section-content__title mt-10" id="space-toggle">Advanced: the space toggle</h3>
           <p class="oc-section-content__desc">A variable set to a single space is valid but empty; set to <code>initial</code> it is "guaranteed invalid", so <code>var()</code> falls back. That makes an on/off switch inside a single value.</p>
           <oc-demo title="--va-on: ; (on) versus --va-on: initial (off)">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 14rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14">
 <div class="oc-eg__panel"><code class="oc-eg__name">--va-on: ;</code><div class="oc-eg__note">A single space is a valid, empty value, so the green background applies.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage"><span class="va-toggle">On: green background</span></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--va-on: initial</code><div class="oc-eg__note">Invalid on purpose: var() fails, so the background falls back to none.</div><div class="oc-eg__stage oc-eg__stage--plain va-stage"><span class="va-toggle is-off">Off: no background</span></div></div>
             </div></div>
