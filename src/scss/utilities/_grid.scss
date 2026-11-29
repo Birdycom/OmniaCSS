@@ -682,9 +682,14 @@
 /* Responsive columns without media queries (0.18.0): .grid-cols-fit-{n} / .grid-cols-fill-{n} = as many columns of at
    least n * 0.25rem as fit (fit: the columns stretch over the free room; fill: empty tracks keep their place), and
    one full-width column on a narrow screen (min(100%, …), so nothing sticks out). */
-@each $n in (40, 44, 48, 52, 56, 60, 64, 72, 80) {
+@each $n in (30, 40, 44, 48, 52, 56, 60, 64, 72, 80) {
   .grid-cols-fit-#{$n} { grid-template-columns: repeat(auto-fit, minmax(min(100%, #{$n * 0.25}rem), 1fr)); }
   .grid-cols-fill-#{$n} { grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$n * 0.25}rem), 1fr)); }
 }
 
 /* End Grid property */
+
+/* A fixed label column and the rest (0.18.0): .grid-cols-{n}-1fr = n * 0.25rem, then 1fr (labels of one width). */
+@each $n in (20, 24, 26, 28, 32, 40) {
+  .grid-cols-#{$n}-1fr { grid-template-columns: #{$n * 0.25}rem 1fr; }
+}
