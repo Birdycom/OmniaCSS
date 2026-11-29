@@ -2374,7 +2374,7 @@ a.oc-breadcrumb-item:hover {
   box-shadow: 0 0 10px -2px color-mix(in oklch, var(--oc-progress-color) 60%, transparent);
 }
 
-/* Marker: a short upright line at a target or schedule point, placed with style="left: 20%". Give it an aria-label
+/* Marker: a short upright line at a target or schedule point, placed with style="--oc-progress-at: 20%" (data). Give it an aria-label
    on the progressbar or a text next to it; the line itself is decoration. */
 .oc-progress:has(> .oc-progress-marker) { position: relative; overflow: visible; }
 .oc-progress-marker {
@@ -4218,6 +4218,8 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* 0.18.0: the header of the action column (<th class="oc-table-actions">) lines up with its buttons; .oc-table th
    (start) would win otherwise. */
 .oc-table th.oc-table-actions { text-align: end; }
+/* A centered header or cell (a short label above a column of icon buttons); a utility would lose to .oc-table th. */
+.oc-table :is(th, td).oc-table-center { text-align: center; }
 .oc-table-actions > * + * { margin-inline-start: 0.25rem; }
 .oc-table-row-action {
   display: inline-flex;
@@ -5617,7 +5619,7 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
 .oc-item-group > .oc-item-separator { block-size: 1px; margin: 0; background: var(--oc-border); border: 0; }
 
 /* ===================================================================
-   ASPECT RATIO — box that keeps a ratio; child img/video/iframe fills it. Custom: style="--oc-aspect: 5 / 2"
+   ASPECT RATIO — box that keeps a ratio; child img/video/iframe fills it. Presets: .oc-aspect--square / --photo / --portrait / --wide / --5-2; another ratio: --oc-aspect in a class of your own
    =================================================================== */
 .oc-aspect {
   --oc-aspect: 16 / 9;
@@ -10146,9 +10148,18 @@ button.oc-block-type-picker-item {
 /* File: packages/ui/src/parts/data-dl-numbered.css */
 /* Map: dl numbered -> counter per row (01, 02, ...) above the term */
 /* .oc-dl--numbered puts a counter (01, 02, ... decimal-leading-zero) above each term, in the muted color with
-   tabular figures. Works with --glossary and --flush. Start at another number: style="counter-reset: oc-dl 4". */
+   tabular figures. Works with --glossary and --flush. Start at another number: .oc-dl--start-5 (the first row is 05; --start-2 to --start-10). */
 
 .oc-dl--numbered { counter-reset: oc-dl; }
+.oc-dl--numbered.oc-dl--start-2 { counter-reset: oc-dl 1; }
+.oc-dl--numbered.oc-dl--start-3 { counter-reset: oc-dl 2; }
+.oc-dl--numbered.oc-dl--start-4 { counter-reset: oc-dl 3; }
+.oc-dl--numbered.oc-dl--start-5 { counter-reset: oc-dl 4; }
+.oc-dl--numbered.oc-dl--start-6 { counter-reset: oc-dl 5; }
+.oc-dl--numbered.oc-dl--start-7 { counter-reset: oc-dl 6; }
+.oc-dl--numbered.oc-dl--start-8 { counter-reset: oc-dl 7; }
+.oc-dl--numbered.oc-dl--start-9 { counter-reset: oc-dl 8; }
+.oc-dl--numbered.oc-dl--start-10 { counter-reset: oc-dl 9; }
 .oc-dl--numbered > .oc-dl-row { counter-increment: oc-dl; }
 .oc-dl--numbered .oc-dl-term::before {
   content: counter(oc-dl, decimal-leading-zero);
@@ -10342,8 +10353,8 @@ button.oc-block-type-picker-item {
 /* File: packages/ui/src/parts/data-meter-row.css | Map: row grid -> label and value -> bar and fill (or a fill element) -> levels -> reset line -> sub-line -> list (compact, dense) */
 /* Usage meter row: a label, the usage as text, a bar and when it resets. The fill comes from
    --oc-meter (0–100%); data-level="warn" or "critical" changes the color.
-   A live meter can also carry its own fill element (<span class="oc-meter-row__fill" style="inline-size: 42%">):
-   patch its inline width in place; the bar then draws no fill of its own. */
+   A live meter can also carry its own fill element (<span class="oc-meter-row__fill" style="--oc-meter-fill: 42%">):
+   patch that value in place; the bar then draws no fill of its own. */
 
 .oc-meter-row {
   display: grid;
@@ -10696,7 +10707,7 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
 /* Step list: a compact numbered list of steps inside a card or a disclosure ("How to remove this", the steps per
    service, what a scan does). One row per step: the number on the left in the display font, the text on the right.
    The number takes --oc-step-list-color, else the color of the severity card it sits in (--oc-severity-color), else
-   primary. Start at another number: style="counter-reset: oc-step-list 3" (the first step is then 4).
+   primary. Start at another number: .oc-step-list--start-4 (the first step is 4; --start-2 to --start-10).
    Not to be confused with .oc-steps, the large process section of a website. */
 
 .oc-step-list {
@@ -10739,6 +10750,17 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
 
 /* Small: tighter rows and a smaller text, for a dense panel. */
 .oc-step-list--sm { gap: 0.4rem; font-size: 0.8125rem; }
+
+/* Start at another number (a list that goes on after a paragraph): the first step is N. */
+.oc-step-list--start-2 { counter-reset: oc-step-list 1; }
+.oc-step-list--start-3 { counter-reset: oc-step-list 2; }
+.oc-step-list--start-4 { counter-reset: oc-step-list 3; }
+.oc-step-list--start-5 { counter-reset: oc-step-list 4; }
+.oc-step-list--start-6 { counter-reset: oc-step-list 5; }
+.oc-step-list--start-7 { counter-reset: oc-step-list 6; }
+.oc-step-list--start-8 { counter-reset: oc-step-list 7; }
+.oc-step-list--start-9 { counter-reset: oc-step-list 8; }
+.oc-step-list--start-10 { counter-reset: oc-step-list 9; }
 
 /* parts/data-stock.css */
 /* File: packages/ui/src/parts/data-stock.css | Map: indicator (dot + text) -> levels (ok, low, out, order) -> badge variant -> count */
@@ -14712,7 +14734,9 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 /* ---- Zoom levels: fixed classes, or radio chips (value = level) ---- */
 .oc-image-zoom--150 { --oc-zoom: 1.5; }
 .oc-image-zoom--200 { --oc-zoom: 2; }
+.oc-image-zoom--250 { --oc-zoom: 2.5; }
 .oc-image-zoom--300 { --oc-zoom: 3; }
+.oc-image-zoom--400 { --oc-zoom: 4; }
 .oc-image-zoom:has(.oc-image-zoom__level input[value="1"]:checked) { --oc-zoom: 1; }
 .oc-image-zoom:has(.oc-image-zoom__level input[value="1.5"]:checked) { --oc-zoom: 1.5; }
 .oc-image-zoom:has(.oc-image-zoom__level input[value="2"]:checked) { --oc-zoom: 2; }
@@ -18188,7 +18212,7 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
   }
 }
 
-/* Tones (or set --oc-tint yourself: style="--oc-tint: #e8590c"). */
+/* Tones (or set --oc-tint yourself in a class of your own: .my-tint { --oc-tint: #e8590c; }). */
 .oc-tint-card--success { --oc-tint: var(--oc-success); --oc-tint-foreground: var(--oc-success-foreground); }
 .oc-tint-card--warning { --oc-tint: var(--oc-warning); --oc-tint-foreground: var(--oc-warning-foreground); }
 .oc-tint-card--destructive { --oc-tint: var(--oc-destructive); --oc-tint-foreground: var(--oc-destructive-foreground); }
