@@ -40,7 +40,7 @@
           <h3 class="oc-section-content__title mt-10" id="progress">From clamp() to progress()</h3>
           <p class="oc-section-content__desc"><code>clamp(min, value, max)</code> limits a value. <code>progress(value, start, end)</code> goes one step further: it tells you <strong>how far</strong> a value is between two points, as a number from 0 to 1. Use that number for anything: width, opacity, a color mix, a counter. Below, the width of a dashed box (<code>100cqi</code>), between 10rem and the full width of its stage, gives that number; four panels use it for a bar, a font size, a color and spacing. Drag the bottom-right corner of each box. <code>progress()</code> works in current Chrome, Edge and Firefox; where it is missing, every value sits at its middle (the <code>--p: 0.5</code> fallback).</p>
           <oc-demo title="progress(): one number from 0 to 1 drives width, size, color and spacing">
-            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--rows" style="--eg-min: 30rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-30">
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → inline-size, color, counter</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box. At its narrowest the bar is empty, at its widest it is full; the color and the number follow.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
 <div class="fn-drag"><div class="fn-drag__in">
 <div class="fn-track"><div class="fn-progress"></div></div>
@@ -225,7 +225,7 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 
           <p class="oc-section-content__desc">Move the mouse over a list: the items turn and slide right one after the other. One class on the list sets the step, <code>.delay-stagger</code> on each item multiplies it by the item's position from the top, <code>.delay-stagger-reverse</code> from the bottom.</p>
           <oc-demo title="Hover the lists: .delay-stagger and .delay-stagger-reverse">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.stagger-100 + .delay-stagger</code><div class="oc-eg__note">Hover the list: the first item moves first, the others follow 100 ms apart.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage">
 <ul class="fn-list group stagger-100">
               <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">First item</li>
@@ -263,7 +263,7 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 
           <p class="oc-section-content__desc"><code>.fan</code> turns each card by its distance from the middle card. <code>.fan-3</code> … <code>.fan-15</code> on the hand set the angle step (the default is 6deg).</p>
           <oc-demo title="A hand of cards: .fan and .fan-3 … .fan-15">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 20rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">.fan (6deg)</code><div class="oc-eg__note">The default step. Hover the hand to spread the cards, hover one card to lift it.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage">
 <div class="fn-hand fn-hand--spread"><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div></div>
 </div></div>
@@ -336,7 +336,7 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
           <h3 class="oc-section-content__title mt-10" id="if">if(): conditions inside a value</h3>
           <p class="oc-section-content__desc"><code>if()</code> picks a value based on <code>style()</code>, <code>media()</code> or <code>supports()</code>, without a separate rule. Browsers without <code>if()</code> need a plain value. When the <code>if()</code> holds a <code>var()</code>, a plain value on the line above is not enough: those browsers only reject the declaration while they compute the style, and then the background is simply gone. So keep the plain value in the rule and put the <code>if()</code> inside <code>@supports</code>.</p>
           <oc-demo title="background: if(style(--fn-state: done): …; style(--fn-state: busy): …; else: …)">
-            <div class="oc-eg"><div class="sup-note sup-note--if"><b>Not in this browser yet.</b> Your browser does not support <code>if()</code>: all three cards show the grey fallback.</div><div class="oc-eg__panels" style="--eg-min: 12rem">
+            <div class="oc-eg"><div class="sup-note sup-note--if"><b>Not in this browser yet.</b> Your browser does not support <code>if()</code>: all three cards show the grey fallback.</div><div class="oc-eg__panels oc-eg__panels--min-12">
 <div class="oc-eg__panel"><code class="oc-eg__name">--fn-state: done</code><div class="oc-eg__note">if() picks the green background.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage"><div class="fn-status" style="--fn-state: done">Task 1 is done</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--fn-state: busy</code><div class="oc-eg__note">if() picks the orange background.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage"><div class="fn-status" style="--fn-state: busy">Task 2 is busy</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--fn-state: idle</code><div class="oc-eg__note">No condition matches, so else: gives grey.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage"><div class="fn-status" style="--fn-state: idle">Task 3 waits</div></div></div>

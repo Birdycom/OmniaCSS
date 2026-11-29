@@ -106,7 +106,10 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">oklch(from … / 0.5)</code><div class="oc-eg__note">Only the background is see-through; the text stays crisp.</div><div class="oc-eg__stage oc-eg__stage--plain op-stripes"><div class="op-chip op-chip--alpha">Invoice 1 is paid<small>background alpha 0.5: the text stays crisp</small></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;div class="opacity-50"&gt;whole element&lt;/div&gt;
-&lt;div style="background: oklch(from var(--oc-primary) l c h / 0.5)"&gt;background only&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="op-chip--alpha"&gt;background only&lt;/div&gt;
+
+/* op-chip--alpha (page CSS): only the background color gets an alpha */
+.op-chip--alpha { background: oklch(from var(--color-shallowblue-90) l c h / 0.5); }</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">In practice: hover, focus and disabled</h3>
           <p class="oc-section-content__desc">Left: the Edit and Delete buttons of a row stay at <code>.opacity-0</code> until you hover the row (<code>.group</code> + <code>.group-hover:opacity-100</code>). Because <code>group-hover</code> only reacts to the mouse, one extra rule shows them as soon as a button in the row gets keyboard focus: press Tab to try it. Right: thumbnails rest at <code>.opacity-60</code> and turn solid on hover or focus, and a disabled button uses <code>.opacity-50</code>.</p>

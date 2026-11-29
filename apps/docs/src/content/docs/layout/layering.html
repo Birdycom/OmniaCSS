@@ -34,18 +34,19 @@
           <oc-demo title="source order vs z-index"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
             <div class="oc-eg__panel"><code class="oc-eg__name">no z-index</code><div class="oc-eg__note">Card 3 comes last, so it covers the others.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-box ly-box--1">Card 1</div><div class="ly-box ly-box--2">Card 2</div><div class="ly-box ly-box--3">Card 3</div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.z-30 / .z-20 / .z-10</code><div class="oc-eg__note">The highest z-index paints on top, whatever the order in the HTML.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-box ly-box--1 z-30">Card 1<small>.z-30</small></div><div class="ly-box ly-box--2 z-20">Card 2<small>.z-20</small></div><div class="ly-box ly-box--3 z-10">Card 3<small>.z-10</small></div></div></div>
-          </div></div><oc-code lang="html">&lt;!-- Without z-index: the last card in the HTML paints on top --&gt;
+          </div></div><oc-code lang="html">&lt;!-- ly-box = page CSS of this demo: an absolute card; ly-box--1/2/3 give its color and place (top 1rem / 2.75rem / 4.5rem, left 6% / 29% / 52%) --&gt;
+&lt;!-- Without z-index: the last card in the HTML paints on top --&gt;
 &lt;div class="relative h-11"&gt;
-  &lt;div class="absolute" style="top: 1rem; left: 6%"&gt;Card 1&lt;/div&gt;
-  &lt;div class="absolute" style="top: 2.75rem; left: 29%"&gt;Card 2&lt;/div&gt;
-  &lt;div class="absolute" style="top: 4.5rem; left: 52%"&gt;Card 3&lt;/div&gt;
+  &lt;div class="ly-box ly-box--1"&gt;Card 1&lt;/div&gt;
+  &lt;div class="ly-box ly-box--2"&gt;Card 2&lt;/div&gt;
+  &lt;div class="ly-box ly-box--3"&gt;Card 3&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Same HTML order, now with z-index: Card 1 is on top --&gt;
 &lt;div class="relative h-11"&gt;
-  &lt;div class="absolute z-30" style="top: 1rem; left: 6%"&gt;Card 1&lt;/div&gt;
-  &lt;div class="absolute z-20" style="top: 2.75rem; left: 29%"&gt;Card 2&lt;/div&gt;
-  &lt;div class="absolute z-10" style="top: 4.5rem; left: 52%"&gt;Card 3&lt;/div&gt;
+  &lt;div class="ly-box ly-box--1 z-30"&gt;Card 1&lt;/div&gt;
+  &lt;div class="ly-box ly-box--2 z-20"&gt;Card 2&lt;/div&gt;
+  &lt;div class="ly-box ly-box--3 z-10"&gt;Card 3&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Visibility &amp; Isolation</h3>
@@ -70,13 +71,14 @@
           <oc-demo title="z-0 … z-50 (source order is reversed)">
             <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.z-0 &middot; .z-10 &middot; .z-20 &middot; .z-30 &middot; .z-40 &middot; .z-50</code><div class="oc-eg__note">z-50 is first in the HTML and z-0 last, yet every higher number paints on top.</div><div class="oc-eg__stage oc-eg__stage--plain ly-ladder"><div class="z-50 ly-at--76 bg-forestgreen-60">z-50</div><div class="z-40 ly-at--60 bg-red-70">z-40</div><div class="z-30 ly-at--45 bg-orange-95">z-30</div><div class="z-20 ly-at--30 bg-purple-60">z-20</div><div class="z-10 ly-at--15 bg-teal-70">z-10</div><div class="z-0 ly-at--0 bg-vividblue-90">z-0</div></div></div></div></div>
           <oc-code lang="html">&lt;!-- z-50 comes first in the HTML, z-0 last; the higher number still paints on top --&gt;
+&lt;!-- ly-at--* = page CSS of this demo: the place of each card (left 0 to 76%, top 0.75rem to 5.25rem) --&gt;
 &lt;div class="relative h-10"&gt;
-  &lt;div class="absolute z-50" style="left: 76%; top: 5.25rem"&gt;z-50&lt;/div&gt;
-  &lt;div class="absolute z-40" style="left: 61%; top: 4.35rem"&gt;z-40&lt;/div&gt;
-  &lt;div class="absolute z-30" style="left: 46%; top: 3.45rem"&gt;z-30&lt;/div&gt;
-  &lt;div class="absolute z-20" style="left: 30%; top: 2.55rem"&gt;z-20&lt;/div&gt;
-  &lt;div class="absolute z-10" style="left: 15%; top: 1.65rem"&gt;z-10&lt;/div&gt;
-  &lt;div class="absolute z-0"  style="left: 0;   top: 0.75rem"&gt;z-0&lt;/div&gt;
+  &lt;div class="absolute z-50 ly-at--76 bg-forestgreen-60"&gt;z-50&lt;/div&gt;
+  &lt;div class="absolute z-40 ly-at--60 bg-red-70"&gt;z-40&lt;/div&gt;
+  &lt;div class="absolute z-30 ly-at--45 bg-orange-95"&gt;z-30&lt;/div&gt;
+  &lt;div class="absolute z-20 ly-at--30 bg-purple-60"&gt;z-20&lt;/div&gt;
+  &lt;div class="absolute z-10 ly-at--15 bg-teal-70"&gt;z-10&lt;/div&gt;
+  &lt;div class="absolute z-0 ly-at--0 bg-vividblue-90"&gt;z-0&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Isolation: contain the z-index war</h3>

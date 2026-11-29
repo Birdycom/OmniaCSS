@@ -132,7 +132,7 @@
             var nameEn = color.name_en ? String(color.name_en).replace(/_/g, " ") : "RAL color";
                         return ''
               + '<article class="oc-swatch ocd-swatch">'
-              + '<div class="oc-swatch-color ocd-swatch-color" style="background: var(--color-' + key.toLowerCase() + ')"></div>'
+              + '<div class="oc-swatch-color ocd-swatch-color" style="--oc-swatch: var(--color-' + key.toLowerCase() + ')"></div>'
               + '<div class="oc-swatch-meta ocd-swatch-meta">'
               + '<strong>' + key.toUpperCase() + '</strong>'
               + '<div>' + nameEn + '</div>'
@@ -145,7 +145,7 @@
           return '<section class="oc-swatch-group ocd-swatch-group mt-6"><h3 class="oc-swatch-group-title ocd-swatch-group-title">' + group.label + ' (' + keys.length + ' colors)</h3>'
             + '<div class="oc-block-grid">'
             // the group card gets a stripe too (the colors of the group side by side), so its text starts on the line of the swatches beside it
-            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="background: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
+            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="--oc-swatch: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
             + cards 
             + '</div></section>';
         }).join("");

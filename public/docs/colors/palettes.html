@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=1a9a573d4f"><link rel="stylesheet" href="/css/oc-colors.min.css?v=e192c73976"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=4a4d6bc078"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=7046afb29a"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=9dbd25f26d"><link rel="stylesheet" href="/css/oc-colors.min.css?v=e192c73976"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -223,7 +223,7 @@
             var nameEn = color.name_en ? String(color.name_en).replace(/_/g, " ") : "RAL color";
                         return ''
               + '<article class="oc-swatch ocd-swatch">'
-              + '<div class="oc-swatch-color ocd-swatch-color" style="background: var(--color-' + key.toLowerCase() + ')"></div>'
+              + '<div class="oc-swatch-color ocd-swatch-color" style="--oc-swatch: var(--color-' + key.toLowerCase() + ')"></div>'
               + '<div class="oc-swatch-meta ocd-swatch-meta">'
               + '<strong>' + key.toUpperCase() + '</strong>'
               + '<div>' + nameEn + '</div>'
@@ -236,7 +236,7 @@
           return '<section class="oc-swatch-group ocd-swatch-group mt-6"><h3 class="oc-swatch-group-title ocd-swatch-group-title">' + group.label + ' (' + keys.length + ' colors)</h3>'
             + '<div class="oc-block-grid">'
             // the group card gets a stripe too (the colors of the group side by side), so its text starts on the line of the swatches beside it
-            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="background: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
+            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="--oc-swatch: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
             + cards 
             + '</div></section>';
         }).join("");

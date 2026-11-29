@@ -130,9 +130,11 @@
 &lt;div class="bld-bg bg-blend-difference"&gt;&lt;/div&gt;
 &lt;div class="bld-bg bg-blend-exclusion"&gt;&lt;/div&gt;
 
-&lt;!-- In a real page: tint a photo with a palette color --&gt;
-&lt;div class="bg-blend-multiply"
-     style="background-color: var(--color-orange-60); background-image: url(photo.jpg); background-size: cover"&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;!-- In a real page: tint a photo with a palette color (the photo itself in your own CSS) --&gt;
+&lt;div class="hero-photo bg-orange-60 bg-cover bg-blend-multiply"&gt;&lt;/div&gt;
+
+/* your CSS */
+.hero-photo { background-image: url(photo.jpg); }</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="blend-text">Practical: three everyday uses</h3>
           <p class="oc-section-content__desc">Left: white text with <code>.mix-blend-difference</code> over a half white, half black panel; it turns black on the white half and stays white on the black half, so it is readable on both. Middle: a yellow highlighter on top of text; with <code>.mix-blend-multiply</code> the text shows through, without it the marker hides the word. Right: a logo on a black square; <code>.mix-blend-screen</code> drops the black, so the logo sits directly on the teal background.</p>
@@ -142,8 +144,9 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-multiply</code><div class="oc-eg__note">The yellow marker multiplies with the text, so the text stays readable.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-paper isolate"><p><small>Without blending</small>Pay <span class="bld-mark">Invoice 1<span class="bld-ink"></span></span> today.</p><p><small>With multiply</small>Pay <span class="bld-mark">Invoice 1<span class="bld-ink mix-blend-multiply"></span></span> today.</p></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-screen</code><div class="oc-eg__note">Screen drops the black box of the logo on the right.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-stage isolate"><div class="bld-logo">Company 1</div><div class="bld-logo mix-blend-screen">Company 1</div></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="isolate" style="background: linear-gradient(to right, white 50%, black 50%)"&gt;
-  &lt;strong class="mix-blend-difference" style="color: white"&gt;Contrast&lt;/strong&gt;
+<oc-code lang="html">&lt;!-- bld-split = page CSS of this demo: background: linear-gradient(to right, white 50%, black 50%) --&gt;
+&lt;div class="bld-split isolate"&gt;
+  &lt;strong class="mix-blend-difference text-white-50"&gt;Contrast&lt;/strong&gt;
 &lt;/div&gt;
 
 &lt;span class="relative"&gt;Invoice 1
