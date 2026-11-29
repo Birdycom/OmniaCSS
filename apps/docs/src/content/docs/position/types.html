@@ -29,7 +29,7 @@
           <h3 class="oc-section-content__title">static and relative</h3>
           <p class="oc-section-content__desc">Both columns hold the same three boxes, and box 2 has <code>.top-4 .left-8</code> (1rem down, 2rem right) in both. On the left box 2 is <code>.static</code>, so the offsets are ignored. On the right it is <code>.relative</code>: it moves, but the dashed outline shows that its old place stays reserved, so box 3 does not move up.</p>
 
-          <oc-demo title="static ignores offsets, relative moves but keeps its space"><div class="oc-eg ps"><div class="oc-eg__panels" style="--eg-min: 17rem">
+          <oc-demo title="static ignores offsets, relative moves but keeps its space"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">.static .top-4 .left-8</code><div class="oc-eg__note">The offsets do nothing.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage ps-stage--flow">
 <div class="ps-box ps-c1 ps-w">Box 1</div>
 <div class="ps-box ps-c2 ps-w static top-4 left-8">Box 2 <small>static</small></div>
@@ -53,7 +53,7 @@
           <h3 class="oc-section-content__title">absolute</h3>
           <p class="oc-section-content__desc">An absolute box is placed against the nearest positioned parent: the grey area with <code>.relative</code>. On the left the four boxes sit in its corners. On the right the badge is taken out of the flow: the title and text of the card are laid out as if the badge were not there.</p>
 
-          <oc-demo title="absolute inside a relative parent"><div class="oc-eg ps" style="--eg-h: 12rem"><div class="oc-eg__panels" style="--eg-min: 17rem">
+          <oc-demo title="absolute inside a relative parent"><div class="oc-eg ps ps--h-12"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">.relative parent with four .absolute children</code><div class="oc-eg__note">Each corner box uses two offsets of 0.5rem.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage relative">
 <span class="ps-tag">.relative parent</span>
 <div class="ps-box ps-c1 absolute top-2 left-2">top-2<br>left-2</div>
@@ -61,7 +61,7 @@
 <div class="ps-box ps-c3 absolute bottom-2 left-2">bottom-2<br>left-2</div>
 <div class="ps-box ps-c4 absolute bottom-2 right-2">bottom-2<br>right-2</div>
 </div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.absolute .top-2 .right-2 on a badge</code><div class="oc-eg__note">The card is the <code>.relative</code> parent.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage" style="padding: 1rem">
+<div class="oc-eg__panel"><code class="oc-eg__name">.absolute .top-2 .right-2 on a badge</code><div class="oc-eg__note">The card is the <code>.relative</code> parent.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage p-1">
 <div class="ps-card relative"><span class="ps-box ps-c6 absolute top-2 right-2">New</span><strong>Product 1</strong><p>The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.</p></div>
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- Four children placed in the corners of a relative parent --&gt;
@@ -82,7 +82,7 @@
           <h3 class="oc-section-content__title">fixed</h3>
           <p class="oc-section-content__desc">A <code>.fixed</code> element sticks to the browser window, so a real one would float over this whole docs page. To keep it inside the demo, the frame below has <code>.contain-layout</code>: a parent with layout containment (or a <code>transform</code>) becomes the box that fixed children use. Scroll the mini page: the text moves, the button stays in the bottom-right corner.</p>
 
-          <oc-demo title="fixed: scroll the mini page, the button stays"><div class="oc-eg ps"><div class="oc-eg__panels" style="--eg-min: 100%"><div class="oc-eg__panel"><code class="oc-eg__name">.fixed .bottom-4 .right-4</code><div class="oc-eg__note">Scroll the mini page: the text moves, the green button stays in the corner of the frame.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad">
+          <oc-demo title="fixed: scroll the mini page, the button stays"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.fixed .bottom-4 .right-4</code><div class="oc-eg__note">Scroll the mini page: the text moves, the green button stays in the corner of the frame.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad">
 <div class="ps-frame contain-layout">
 <div class="ps-scroller" tabindex="0" aria-label="Scrollable mini page">
 <div class="ps-page">
@@ -103,7 +103,7 @@
 &lt;!-- In this demo a frame with contain-layout catches the fixed button,
      so it stays in the corner of the frame instead of the window --&gt;
 &lt;div class="contain-layout"&gt;
-  &lt;div class="overflow-auto" style="height: 15rem"&gt;
+  &lt;div class="overflow-auto h-15"&gt;
     &lt;h4&gt;Company 1 news&lt;/h4&gt;
     &lt;p&gt;Scroll down inside this frame.&lt;/p&gt;
     &lt;!-- … more news … --&gt;
@@ -114,7 +114,7 @@
           <h3 class="oc-section-content__title">sticky</h3>
           <p class="oc-section-content__desc">A <code>.sticky</code> element scrolls normally until it reaches its offset (<code>.top-0</code>), then it stays there, but only while its own parent is still in view. Scroll both boxes. On the left each group header sticks and is pushed away by the next group. On the right the menu stays next to the text while you read.</p>
 
-          <oc-demo title="sticky: scroll the boxes"><div class="oc-eg ps"><div class="oc-eg__panels" style="--eg-min: 18rem">
+          <oc-demo title="sticky: scroll the boxes"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-18">
 <div class="oc-eg__panel"><code class="oc-eg__name">.sticky .top-0 on each group header</code><div class="oc-eg__note">Scroll the list: each header stays at the top until the next group pushes it away.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad"><div class="ps-scroller ps-scroller--box" tabindex="0" aria-label="Scrollable customer list">
 <section class="ps-group"><header class="sticky top-0 ps-c1">Group 1</header><div><span>Customer 1</span><span>info@company1.example</span></div><div><span>Customer 2</span><span>info@company2.example</span></div><div><span>Customer 3</span><span>info@company3.example</span></div><div><span>Customer 4</span><span>info@company4.example</span></div><div><span>Customer 5</span><span>info@company5.example</span></div></section>
 <section class="ps-group"><header class="sticky top-0 ps-c2">Group 2</header><div><span>Customer 6</span><span>info@company6.example</span></div><div><span>Customer 7</span><span>info@company7.example</span></div><div><span>Customer 8</span><span>info@company8.example</span></div><div><span>Customer 9</span><span>info@company9.example</span></div><div><span>Customer 10</span><span>info@company10.example</span></div></section>
@@ -123,7 +123,7 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.sticky .top-4 on a side menu</code><div class="oc-eg__note">Scroll the text: the menu stays 1rem below the top of the box while you read.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad"><div class="ps-scroller ps-scroller--box" tabindex="0" aria-label="Scrollable article">
 <div class="ps-article">
 <nav class="ps-toc sticky top-4 ps-c3"><b>On this page</b><span>Order</span><span>Delivery</span><span>Invoice</span></nav>
-<div class="ps-page" style="padding: 0">
+<div class="ps-page ps-page--flush">
 <h4>Order</h4><p>Customer 1 orders Product 1 and Product 2 in the web shop of Company 1.</p><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
 <h4>Delivery</h4><p>The order is packed the next day and delivered within three days.</p><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
 <h4>Invoice</h4><p>The invoice is sent by email to info@company1.example and is due in thirty days.</p><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
@@ -132,7 +132,7 @@
 </div>
 </div></div></div>
 </div></div><oc-code lang="html">&lt;!-- Group headers: each one sticks to the top until the next group pushes it away --&gt;
-&lt;div class="overflow-auto" style="height: 17rem"&gt;
+&lt;div class="overflow-auto h-17"&gt;
   &lt;section&gt;
     &lt;header class="sticky top-0"&gt;Group 1&lt;/header&gt;
     &lt;div&gt;Customer 1 · info@company1.example&lt;/div&gt;
@@ -150,7 +150,7 @@
 &lt;/div&gt;
 
 &lt;!-- A side menu that stays 1rem below the top while you read --&gt;
-&lt;div class="overflow-auto" style="height: 17rem"&gt;
+&lt;div class="overflow-auto h-17"&gt;
   &lt;div class="flex align-items-start gap-1"&gt;
     &lt;nav class="sticky top-4"&gt;
       &lt;b&gt;On this page&lt;/b&gt; Order · Delivery · Invoice

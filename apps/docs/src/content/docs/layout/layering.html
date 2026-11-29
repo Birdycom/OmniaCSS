@@ -31,7 +31,7 @@
 
           <h3 class="oc-section-content__title">Stacking order</h3>
           <p class="oc-section-content__desc">Both stages hold the same three positioned cards in the same source order. Left, without z-index, the card that comes last in the HTML paints on top. Right, the z-index classes reverse that: Card 1 (<code>.z-30</code>) is now on top.</p>
-          <oc-demo title="source order vs z-index"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem">
+          <oc-demo title="source order vs z-index"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
             <div class="oc-eg__panel"><code class="oc-eg__name">no z-index</code><div class="oc-eg__note">Card 3 comes last, so it covers the others.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-box ly-box--1">Card 1</div><div class="ly-box ly-box--2">Card 2</div><div class="ly-box ly-box--3">Card 3</div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.z-30 / .z-20 / .z-10</code><div class="oc-eg__note">The highest z-index paints on top, whatever the order in the HTML.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-box ly-box--1 z-30">Card 1<small>.z-30</small></div><div class="ly-box ly-box--2 z-20">Card 2<small>.z-20</small></div><div class="ly-box ly-box--3 z-10">Card 3<small>.z-10</small></div></div></div>
           </div></div><oc-code lang="html">&lt;!-- Without z-index: the last card in the HTML paints on top --&gt;
@@ -68,7 +68,7 @@
           <p class="oc-section-content__desc">Six overlapping cards from <code>.z-0</code> to <code>.z-50</code>. In the HTML they are written in reverse order (z-50 first), yet each higher number still paints on top of the card before it.</p>
 
           <oc-demo title="z-0 … z-50 (source order is reversed)">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%"><div class="oc-eg__panel"><code class="oc-eg__name">.z-0 &middot; .z-10 &middot; .z-20 &middot; .z-30 &middot; .z-40 &middot; .z-50</code><div class="oc-eg__note">z-50 is first in the HTML and z-0 last, yet every higher number paints on top.</div><div class="oc-eg__stage oc-eg__stage--plain ly-ladder"><div class="z-50" style="inset-inline-start:76.0%;inset-block-start:5.25rem;background:var(--color-forestgreen-60)">z-50</div><div class="z-40" style="inset-inline-start:60.8%;inset-block-start:4.35rem;background:var(--color-red-70)">z-40</div><div class="z-30" style="inset-inline-start:45.6%;inset-block-start:3.45rem;background:var(--color-orange-95)">z-30</div><div class="z-20" style="inset-inline-start:30.4%;inset-block-start:2.55rem;background:var(--color-purple-60)">z-20</div><div class="z-10" style="inset-inline-start:15.2%;inset-block-start:1.65rem;background:var(--color-teal-70)">z-10</div><div class="z-0" style="inset-inline-start:0.0%;inset-block-start:0.75rem;background:var(--color-vividblue-90)">z-0</div></div></div></div></div>
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.z-0 &middot; .z-10 &middot; .z-20 &middot; .z-30 &middot; .z-40 &middot; .z-50</code><div class="oc-eg__note">z-50 is first in the HTML and z-0 last, yet every higher number paints on top.</div><div class="oc-eg__stage oc-eg__stage--plain ly-ladder"><div class="z-50 ly-at--76 bg-forestgreen-60">z-50</div><div class="z-40 ly-at--60 bg-red-70">z-40</div><div class="z-30 ly-at--45 bg-orange-95">z-30</div><div class="z-20 ly-at--30 bg-purple-60">z-20</div><div class="z-10 ly-at--15 bg-teal-70">z-10</div><div class="z-0 ly-at--0 bg-vividblue-90">z-0</div></div></div></div></div>
           <oc-code lang="html">&lt;!-- z-50 comes first in the HTML, z-0 last; the higher number still paints on top --&gt;
 &lt;div class="relative h-10"&gt;
   &lt;div class="absolute z-50" style="left: 76%; top: 5.25rem"&gt;z-50&lt;/div&gt;
@@ -82,7 +82,7 @@
           <h3 class="oc-section-content__title mt-8">Isolation: contain the z-index war</h3>
           <p class="oc-section-content__desc">Both cards hold a child with <code>z-50</code> and sit next to a <code>z-10</code> badge. Without isolation the left child escapes and covers the badge; with <code>.isolate</code> on the card (right) its children stay inside the card and the badge wins.</p>
 
-          <oc-demo title="isolate"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem">
+          <oc-demo title="isolate"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
             <div class="oc-eg__panel"><code class="oc-eg__name">no isolation</code><div class="oc-eg__note">The child's z-50 competes with the badge's z-10 on the page level, so the orange child covers the purple badge.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-iso-card">Card<div class="ly-iso-kid z-50">z-50 child</div></div><div class="ly-iso-badge z-10">z-10 badge</div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.isolate on the card</code><div class="oc-eg__note">The card is its own stacking context. Its z-50 only counts inside the card, and the badge stays on top.</div><div class="oc-eg__stage oc-eg__stage--plain ly-stage"><div class="ly-iso-card isolate">Card<div class="ly-iso-kid z-50">z-50 child</div></div><div class="ly-iso-badge z-10">z-10 badge</div></div></div>
           </div></div><oc-code lang="html">&lt;!-- Without isolation: the child's z-50 beats the badge's z-10 --&gt;
@@ -107,7 +107,7 @@
           <p class="oc-section-content__desc"><code>.invisible</code> hides the middle card but keeps its box, so the third card stays where it was; compare with <code>.none</code> on the <a href="/docs/layout/display">Display</a> page, which also removes the space.</p>
 
           <oc-demo title="visible, invisible">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%"><div class="oc-eg__panel"><code class="oc-eg__name">.visible &middot; .invisible</code><div class="oc-eg__note">The middle card is not drawn, but its box keeps its place.</div><div class="oc-eg__stage oc-eg__stage--plain ly-row"><span class="visible" style="background:var(--color-vividblue-90)">.visible</span><span class="invisible" style="background:var(--color-orange-95)">.invisible</span><span style="background:var(--color-forestgreen-60)">next card: the gap stays</span></div></div></div></div>
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.visible &middot; .invisible</code><div class="oc-eg__note">The middle card is not drawn, but its box keeps its place.</div><div class="oc-eg__stage oc-eg__stage--plain ly-row"><span class="visible bg-vividblue-90">.visible</span><span class="invisible bg-orange-95">.invisible</span><span class="bg-forestgreen-60">next card: the gap stays</span></div></div></div></div>
           <oc-code lang="html">&lt;div class="flex gap-1"&gt;
   &lt;span class="visible"&gt;.visible&lt;/span&gt;
   &lt;span class="invisible"&gt;.invisible&lt;/span&gt;
