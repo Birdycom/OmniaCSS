@@ -51,7 +51,8 @@
     "Utilities: .border-{token} border colors from the theme (.border-border, .border-border-strong, .border-input, .border-ring and every semantic color), and .round-theme (border-radius: var(--oc-radius)).",
     "Utilities: .grid-cols-fit-{n} and .grid-cols-fill-{n} responsive columns without media queries (repeat(auto-fit / auto-fill, minmax(min(100%, n x 0.25rem), 1fr))), plus .grid-cols-auto-1fr, .grid-cols-1fr-1fr, .grid-rows-auto-1fr and .grid-rows-1fr.",
     "Card: padding steps .oc-card--p-0.5, --p-1, --p-1.25, --p-1.5, --px-1.25 and --py-1; card grid: .oc-card-grid--min-12 to --min-20 and --gap-0.5 / --gap-0.75 / --gap-1.",
-    "Heading: .oc-heading--flush (no margin). OTP input: .oc-otp--len-4 / --len-6 / --len-8 set the number of cells. Glass: .oc-glass--round-9 (20px corners)."
+    "Heading: .oc-heading--flush (no margin). OTP input: .oc-otp--len-4 / --len-6 / --len-8 set the number of cells. Glass: .oc-glass--round-9 (20px corners).",
+    "Rating: .oc-rating--max-3 to .oc-rating--max-10 set the number of stars with a class (React, Vue and Blade pick it from max); any other number stays --oc-rating-max as data next to the score."
   ],
   "improved": [
     "Combobox: the portal list stays inside the combobox as a manual popover in the top layer where the browser has popovers, so it works inside a modal dialog, sheet or drawer; older browsers keep the list in document.body.",
@@ -73,7 +74,9 @@
     "Docs examples: the panels of an example share their rows (subgrid), so names, notes and example stages line up whether a note runs one, two or three lines; the stages fill their row and are equally high, also across rows.",
     "Alignment: the price card, the bands of accent cards in a banded grid, the copy field with a caption, the contact grid, the dashboard KPI cards, the block grid helper, the stat strip and the icon catalog keep their parts on one line and their cards equally high.",
     "Table: the header of the action column (th.oc-table-actions) is aligned to the end, like its buttons.",
-    "Docs: the Button page and the button snippet use only classes, in the preview and in every code tab; the theming example sets the button tokens in CSS (a class or :root) instead of an inline style."
+    "Docs: the Button page and the button snippet use only classes, in the preview and in every code tab; the theming example sets the button tokens in CSS (a class or :root) instead of an inline style.",
+    "Combobox: the portal list in the top layer is placed by CSS anchor positioning (under the field, at least 12rem wide, flipped to the other side or above when there is no room) without a script and without a style on the list in Chrome/Edge 131, Firefox 147 and Safari 26 and newer. Older browsers use the script; for the user nothing changes.",
+    "Popover: the compound popover (React, Vue) opens with showPopover({ source }) from the PopoverAnchor or the trigger instead of an anchor name in a style; CSS anchor positioning places it without a script in Chrome/Edge 137, Firefox 147 and Safari 26 and newer. Older browsers use the script; for the user nothing changes."
   ],
   "changed": [
     "DecimalInput rounds half away from zero on the visible digits (1,005 becomes 1,01; -1,005 becomes -1,01), and onValueChange gets the rounded number. Check code that expected the typed, unrounded value.",
@@ -83,7 +86,8 @@
     "DecimalInput integer: a decimal mark and what follows it are dropped (12,7 is 12, before 127).",
     "SaveStatus compact and split bar segments: data-tooltip with .oc-tooltip instead of a title attribute.",
     "text-contrast-{color}-{step}: no contrast-color() override any more (only .text-contrast asks the browser).",
-    "Component count: the galleries and the home count real components only. Guides are no longer counted: 189 components (184 free, 5 Pro) instead of 193 (188 free). Flavours: HTML, React, Vue and Blade (Livewire uses the Blade components)."
+    "Component count: the galleries and the home count real components only. Guides are no longer counted: 189 components (184 free, 5 Pro) instead of 193 (188 free). Flavours: HTML, React, Vue and Blade (Livewire uses the Blade components).",
+    "Barcode: no --oc-barcode-ratio and no aspect-ratio on .oc-barcode__bars any more; the viewBox of the SVG keeps the shape (same sizes)."
   ],
   "fixed": [
     "Combobox, dropdown, popover and tooltip could not be clicked inside an open modal dialog, sheet or drawer (the list in document.body was inert).",
@@ -147,6 +151,7 @@
     "Alignment: Pro charts gallery (foot and closing legend on the bottom edge, equal rows), Pro shop catalog (foot at the top, equal rows; table view keeps its own row heights), pricing block and price cards in a --subgrid grid (prices, features and buttons on one line), product and media cards in a --subgrid grid (product cards equal across rows, media card meta lines on one line).",
     "Date, time and month fields (.oc-input) are as high as a text field in Chromium; a label row (.oc-field-label-row) is as high as its info icon, so inputs side by side start on one line.",
     "A split with timelines (or .align-items-start) starts at the top. Gallery cards keep their footer on one line; a long add command ends in an ellipsis and shows in full as a tooltip.",
-    "Docs: shorter explanations and titles in the example grids and on the docs home, so cards line up across rows on wide screens; numeric columns in the paper invoice demo are right-aligned (data-numeric)."
+    "Docs: shorter explanations and titles in the example grids and on the docs home, so cards line up across rows on wide screens; numeric columns in the paper invoice demo are right-aligned (data-numeric).",
+    "Popover (Blade with a Livewire model): an open from the model now anchors to its trigger instead of the corner of the screen."
   ]
 }

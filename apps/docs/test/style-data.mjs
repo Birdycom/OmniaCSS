@@ -36,10 +36,11 @@ export const DATA_PROPS = new Set([
   // (--tone, --status, --fn-state). Decoration (--fx-c, --sz-c …) and frame sizes (--fx-rw, --eg-h …) are not data.
   "--c", "--p", "--at", "--sp-m", "--sp-g", "--step", "--gr-rot", "--vw", "--cw", "--oc-typing-chars",
   "--bg", "--mix-a", "--mix-b", "--sw", "--eg-c", "--dot", "--tone", "--status", "--fn-state",
-  // 0.18.0 component code: the scale of a rating (out of 7), the index of a node of a graph (its entry delay), the
-  // shape of one barcode (its bars over 50), the background a showcase item asks for, and the place of a floating
-  // list measured by the script (top / left / width of a combobox list in the top layer)
-  "--oc-rating-max", "--oc-graph-i", "--oc-barcode-ratio", "--oc-browser-frame-bg",
+  // 0.18.0 component code: the scale of a rating out of another number than 3 to 10 (those are .oc-rating--max-N), the
+  // index of a node of a graph (its entry delay), the background a showcase item asks for, and the place of a floating
+  // list measured by the script in browsers without CSS anchor positioning (top / left / width of a combobox list in
+  // the top layer). The shape of a barcode comes from the viewBox of its SVG (no --oc-barcode-ratio since 0.18.0).
+  "--oc-rating-max", "--oc-graph-i", "--oc-browser-frame-bg",
   "--oc-portal-top", "--oc-portal-left", "--oc-portal-width",
 ]);
 
