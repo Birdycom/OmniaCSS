@@ -15,7 +15,7 @@
           <h3 class="oc-section-content__title" id="alpha">Alpha: alpha() and the relative color syntax</h3>
           <p class="oc-section-content__desc">The relative syntax takes a color apart into its channels (<code>l c h</code> for OKLCH) and lets you rebuild it, here with a new alpha. <code>alpha(from color / 40%)</code> is the short form that only touches the alpha channel. Both work on <code>var()</code> tokens and on <code>currentColor</code>.</p>
           <oc-demo title="oklch(from var(--color-vividblue-80) l c h / a) and alpha()">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">oklch(… / 1)</code><div class="oc-eg__note">The full color, nothing shows through.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-checker"><div class="cf-a100"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">oklch(… / 0.75)</code><div class="oc-eg__note">75% opaque: the checkerboard shows through a little.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-checker"><div class="cf-a75"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">oklch(… / 0.5)</code><div class="oc-eg__note">Half see-through.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-checker"><div class="cf-a50"></div></div></div></div>
@@ -58,7 +58,7 @@
             </div>
           </div>
           <oc-demo title="text-* + bg-current-15 + border-current-40">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-* .bg-current-15 .border-current-40</code><div class="oc-eg__note">One text color class drives the tinted background and the border too.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-grid-2">
               <div class="cf-status text-vividblue-95 dark:text-vividblue-40 bg-current-15 border-1 border-solid border-current-40"><b>Info</b><span>A new version is ready to install.</span></div>
               <div class="cf-status text-green-80 dark:text-green-30 bg-current-15 border-1 border-solid border-current-40"><b>Paid</b><span>Order 1 was paid on Monday.</span></div>
@@ -79,7 +79,7 @@
           <h3 class="oc-section-content__title mt-10" id="color-mix">color-mix() and interpolation spaces</h3>
           <p class="oc-section-content__desc"><code>color-mix(in &lt;space&gt;, a p%, b)</code> blends two colors. The color space decides the path: sRGB goes through gray, OKLab stays bright, OKLCH keeps chroma and can take the long way around the hue wheel. The same <code>in &lt;space&gt;</code> works inside gradients.</p>
           <oc-demo title="blue-50 → yellow-50 in four spaces">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">in srgb</code><div class="oc-eg__note">Through a dull grey in the middle.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><span class="cf-bar cf-srgb"></span></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">in oklab</code><div class="oc-eg__note">A cleaner path, still a little grey in the middle.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><span class="cf-bar cf-oklab"></span></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">in oklch</code><div class="oc-eg__note">Through vivid green: the hue takes the short way.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><span class="cf-bar cf-oklch"></span></div></div>
@@ -104,7 +104,7 @@
           <h3 class="oc-section-content__title mt-10" id="light-dark">light-dark(): one declaration for both themes</h3>
           <p class="oc-section-content__desc"><code>light-dark(a, b)</code> picks <em>a</em> or <em>b</em> from the element's <code>color-scheme</code>. All <code>--oc-*</code> theme tokens are built this way, so components follow the site theme automatically. Below, the same CSS is shown under a forced light and dark scheme.</p>
           <oc-demo title="Same rule, color-scheme: light vs dark">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">color-scheme: light</code><div class="oc-eg__note">light-dark() picks the first value of each pair.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-scheme cf-light"><b>color-scheme: light</b><span>Background, border, text and button color all come from light-dark().</span><button type="button">Save</button></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">color-scheme: dark</code><div class="oc-eg__note">light-dark() picks the second value of each pair.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-scheme cf-dark"><b>color-scheme: dark</b><span>Background, border, text and button color all come from light-dark().</span><button type="button">Save</button></div></div></div>
 </div></div>
@@ -123,7 +123,7 @@
           <h3 class="oc-section-content__title mt-10" id="contrast-color">contrast-color(): readable text on any background</h3>
           <p class="oc-section-content__desc"><code>contrast-color(bg)</code> returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support. The named classes <code>.text-contrast-{color}-{step}</code> do not ask the browser (0.18.0): their black or white is computed per Omnia color at build time, because on mid tones (red-60, magenta-80) Firefox and WebKit picked the weaker one (4.40:1). <code>.text-contrast</code> on a background of your own still uses <code>contrast-color()</code>.</p>
           <oc-demo title="color: contrast-color(var(--bg))">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">color: contrast-color(var(--bg))</code><div class="oc-eg__note">For each background the browser picks black or white text, whichever reads better.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-grid">
               <div class="cf-contrast" style="--bg: var(--color-yellow-50)">Order 1<small>yellow-50</small></div>
               <div class="cf-contrast" style="--bg: var(--color-vividblue-95)">Order 1<small>vividblue-95</small></div>
@@ -154,7 +154,7 @@
           <h3 class="oc-section-content__title mt-10" id="text-contrast">text-contrast-*: the same as a class <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">Put <code>text-contrast-yellow-50</code> next to <code>bg-yellow-50</code> and the text is black or white, whichever reads best on that color. There is one for every Omnia color and step (<code>text-contrast-red</code>, <code>text-contrast-red-2</code> … <code>text-contrast-red-95</code>); RAL and HTML colors are left out to keep the stylesheet small. The class carries its own fallback: black or white, computed at build time with the WCAG formula, so older browsers show the same result. For any other background, set <code>--oc-contrast-bg</code> and use <code>text-contrast</code>; without that variable it reads the page background (<code>--oc-background</code>), and older browsers use <code>--oc-contrast-fallback</code> or the normal text color.</p>
           <oc-demo title="bg-yellow-50 text-contrast-yellow-50">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">bg-{color} text-contrast-{color}</code><div class="oc-eg__note">The same eight backgrounds as above, now with classes only.</div><div class="oc-eg__stage oc-eg__stage--plain cl-in"><div class="cf-grid">
               <div class="cf-tile bg-yellow-50 text-contrast-yellow-50">Order 1<small>text-contrast-yellow-50</small></div>
               <div class="cf-tile bg-vividblue-95 text-contrast-vividblue-95">Order 1<small>text-contrast-vividblue-95</small></div>

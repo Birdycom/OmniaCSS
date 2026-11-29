@@ -130,12 +130,12 @@
           <p class="oc-section-content__desc">The same card placed in a narrow and a wide container. The viewport width never matters, only the width of the nearest container.</p>
           <oc-demo title="Same component, two containers">
             <div class="oc-eg"><div class="oc-eg__panels">
-<div class="oc-eg__panel"><code class="oc-eg__name">.cq-md:flex</code><div class="oc-eg__note">The same card in a 15rem and in a 32rem container. Only the wide container puts the icon next to the text (from 28rem); the viewport width does not matter.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--pair"><div class="cqd-box cq-inline" style="inline-size:15rem;max-inline-size:100%">
+<div class="oc-eg__panel"><code class="oc-eg__name">.cq-md:flex</code><div class="oc-eg__note">The same card in a 15rem and in a 32rem container. Only the wide container puts the icon next to the text (from 28rem); the viewport width does not matter.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--pair"><div class="cqd-box cq-inline max-inline-full cqd-box--15">
                 <div class="grid gap-1 cq-md:flex cq-md:flex-row">
                   <div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">&#9670;</div>
                   <div><strong>Narrow</strong><p class="m-0 oc-demo-hint">15rem: stacked.</p></div>
                 </div>
-              </div><div class="cqd-box cq-inline" style="inline-size:32rem;max-inline-size:100%">
+              </div><div class="cqd-box cq-inline max-inline-full cqd-box--32">
                 <div class="grid gap-1 cq-md:flex cq-md:flex-row">
                   <div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">&#9670;</div>
                   <div><strong>Wide</strong><p class="m-0 oc-demo-hint">Up to 32rem: side by side from 28rem (<code>.cq-md:flex</code>). On a phone this box is narrower, so it stacks too.</p></div>
@@ -143,14 +143,14 @@
               </div></div></div>
             </div></div>
           <oc-code lang="html">&lt;!-- The same card in two containers --&gt;
-&lt;div class="cq-inline" style="inline-size: 15rem"&gt;
+&lt;div class="cq-inline inline-size-60"&gt;
   &lt;div class="grid gap-1 cq-md:flex cq-md:flex-row"&gt;
     &lt;div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true"&gt;&amp;#9670;&lt;/div&gt;
     &lt;div&gt;&lt;strong&gt;Narrow&lt;/strong&gt; &lt;p&gt;15rem: stacked.&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;div class="cq-inline" style="inline-size: 32rem"&gt;
+&lt;div class="cq-inline inline-size-lg"&gt;
   &lt;div class="grid gap-1 cq-md:flex cq-md:flex-row"&gt;
     &lt;div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true"&gt;&amp;#9670;&lt;/div&gt;
     &lt;div&gt;&lt;strong&gt;Wide&lt;/strong&gt; &lt;p&gt;Side by side from 28rem.&lt;/p&gt;&lt;/div&gt;
@@ -202,7 +202,7 @@
           <h4 class="oc-section-content__title mt-6">Style queries</h4>
           <p class="oc-section-content__desc"><code>@container style(--tone: warn)</code> queries the computed value of a custom property on a parent, so a component can change look from a single data attribute or token set by its parent, without extra classes. The custom property does not need any <code>container-type</code>. <strong>Gotcha:</strong> only custom properties are supported cross-browser (Chrome, Edge, Safari 18+ and current Firefox); older browsers ignore the query, so the base style must still look acceptable. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries#container_style_queries" target="_blank" rel="noopener">MDN: style queries</a>.</p>
           <oc-demo title="@container style(--tone: ...)">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 12rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-12">
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: info</code><div class="oc-eg__note">The parent sets --tone: info, so the query paints the box blue.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: info"><div class="cqd-tone">Info message</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: warn</code><div class="oc-eg__note">The parent sets --tone: warn, so the query paints the box orange.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: warn"><div class="cqd-tone">Warning</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: ok</code><div class="oc-eg__note">The parent sets --tone: ok, so the query paints the box green.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: ok"><div class="cqd-tone">All good</div></div></div></div>
@@ -220,7 +220,7 @@
           <h4 class="oc-section-content__title mt-6" id="style-variant">The style-[…]: variant <span class="oc-badge-version">v0.18.0</span></h4>
           <p class="oc-section-content__desc">The same query as a variant, so you need no CSS of your own: <code>style-[--tone:warn]:bg-orange-50</code> writes <code>@container style(--tone: warn)</code> around the utility. Write the colon without spaces; an underscore becomes a space (<code>style-[--size:very_large]:</code>). Add <code>/name</code> to ask one named container (<code>style-[--tone:warn]/card:</code>). Without a value (<code>style-[--featured]:</code>) the query asks whether the property is set at all. Here the text color comes from <code>text-contrast-*</code>, so it stays readable on every tone.</p>
           <oc-demo title="style-[--tone:info]:bg-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:ok]:bg-green-60">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 12rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-12">
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: info</code><div class="oc-eg__note">The parent sets --tone: info; style-[--tone:info]: applies.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: info"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 sent</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: warn</code><div class="oc-eg__note">Same classes, the parent sets --tone: warn.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: warn"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 due soon</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: ok</code><div class="oc-eg__note">Same classes, the parent sets --tone: ok.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: ok"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 paid</div></div></div></div>
@@ -251,7 +251,7 @@
             </div>
 </div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="overflow-auto" style="height: 12rem"&gt;
+          <oc-code lang="html">&lt;div class="overflow-auto h-12"&gt;
   &lt;div class="cq-scroll-state sticky top-0"&gt;
     &lt;div class="bar"&gt;Sticky bar: scroll down&lt;/div&gt;
   &lt;/div&gt;
@@ -288,15 +288,15 @@
           </div>
 
           <p class="oc-section-content__desc">Two of these have a visible effect: <code>.contain-paint</code> clips what sticks out, and <code>.contain-size</code> makes the box ignore its content for its size. <code>.contain-layout</code>, <code>.contain-style</code>, <code>.contain-content</code> and <code>.contain-strict</code> only let the browser skip work, so they look the same as <code>.contain-none</code>; <code>.contain-inline-size</code> is <code>.contain-size</code> for the width only.</p>
-          <oc-demo title="contain-paint, contain-size"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+          <oc-demo title="contain-paint, contain-size"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">no contain</code><div class="oc-eg__note">The badge is placed half outside the box and is drawn there.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cbox "><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.contain-paint</code><div class="oc-eg__note">Nothing inside is painted outside the box: the badge is cut off.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cbox contain-paint"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.contain-size</code><div class="oc-eg__note">The size ignores the content: without a height it collapses.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad" style="padding-block-end: 3.5rem"><div class="cqd-cbox contain-size"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
-</div></div><oc-code lang="html">&lt;div class="relative" style="height: 6rem"&gt;
+<div class="oc-eg__panel"><code class="oc-eg__name">.contain-size</code><div class="oc-eg__note">The size ignores the content: without a height it collapses.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad cqd-cpad--3.5"><div class="cqd-cbox contain-size"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
+</div></div><oc-code lang="html">&lt;div class="relative h-6"&gt;
   &lt;span class="absolute" style="top: -0.9rem; right: -0.9rem"&gt;New&lt;/span&gt;
   Product 1 …
 &lt;/div&gt;
-&lt;div class="relative contain-paint" style="height: 6rem"&gt;…the same…&lt;/div&gt;
+&lt;div class="relative contain-paint h-6"&gt;…the same…&lt;/div&gt;
 &lt;div class="relative contain-size"&gt;…the same, no height…&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="content-visibility">Content visibility</h3>
@@ -320,7 +320,7 @@
           </div>
 
           <p class="oc-section-content__desc"><code>.content-auto</code> looks like <code>.content-visible</code>: the browser only skips the content while it is off screen, which you notice as speed on a long page, not on screen. The <code>.contain-intrinsic-*</code> classes give such a skipped box a stand-in height (200, 500 or 1000px) so the scroll bar does not jump.</p>
-          <oc-demo title="content-visible, content-hidden"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+          <oc-demo title="content-visible, content-hidden"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.content-visible</code><div class="oc-eg__note">The default: the content is laid out and painted.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cv content-visible"><b>Product 1</b>A long product description that the browser has to lay out and paint.</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.content-hidden</code><div class="oc-eg__note">Only the empty box is drawn; unlike .none its state is kept.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cv content-hidden"><b>Product 1</b>A long product description that the browser has to lay out and paint.</div></div></div>
 </div></div><oc-code lang="html">&lt;div class="content-visible"&gt;&lt;b&gt;Product 1&lt;/b&gt; A long product description …&lt;/div&gt;

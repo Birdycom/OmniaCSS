@@ -57,6 +57,23 @@ export const STYLE_FREE = [
   "apps/docs/src/content/docs/borders/outline-style.html",
   "apps/docs/src/content/docs/borders/outline-width.html",
   "apps/docs/src/content/docs/borders/sides-images.html",
+  "apps/docs/src/content/docs/code-syntax-theme.html",
+  "apps/docs/src/content/docs/colors/examples.html",
+  "apps/docs/src/content/docs/colors/index.html",
+  "apps/docs/src/content/docs/columns/index.html",
+  "apps/docs/src/content/docs/configuration.html",
+  "apps/docs/src/content/docs/creative/index.html",
+  "apps/docs/src/content/docs/effects/animation-properties.html",
+  "apps/docs/src/content/docs/effects/animations.html",
+  "apps/docs/src/content/docs/effects/index.html",
+  "apps/docs/src/content/docs/effects/shadows.html",
+  "apps/docs/src/content/docs/effects/transforms.html",
+  "apps/docs/src/content/docs/effects/transitions.html",
+  "apps/docs/src/content/docs/experimental-css/index.html",
+  "apps/docs/src/content/docs/flex-grid/basis.html",
+  "apps/docs/src/content/docs/flex-grid/direction.html",
+  "apps/docs/src/content/docs/flex-grid/display.html",
+  "apps/docs/src/content/docs/flex-grid/gap.html",
 ];
 
 test("the shared rule is loaded: data custom properties may stay, layout may not", () => {
