@@ -1,0 +1,51 @@
+// File: apps/docs/test/no-style-attr.test.mjs
+// Map: list of docs pages and partials that are free of style attributes -> fail on any style attribute in them, in
+// the preview and in every code tab (literal or escaped: &lt;div style="…"&gt;)
+// 0.18.0: layout and look come from OmniaCSS utilities or docs / component modifier classes, never from style="…".
+// Allowed: a style attribute whose declarations are all data custom properties, and e-mail markup. The rule is the one
+// of OmniaUI: style-data.mjs here is a copy of ../omniaUI/packages/ui/test/style-data.mjs (scripts/sync-omniaui.mjs
+// refreshes it). Add a page here once it is cleaned up.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { isDataStyle, forbiddenStyles, DATA_PROPS } from "./style-data.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+export const STYLE_FREE = [
+  "apps/docs/src/content/404.html",
+  "apps/docs/src/content/docs/ai.html",
+  "apps/docs/src/content/docs/code-syntax.html",
+  "apps/docs/src/content/docs/css-catalog.html",
+  "apps/docs/src/content/docs/editor.html",
+  "apps/docs/src/content/docs/index.html",
+  "apps/docs/src/content/docs/layout-module.html",
+  "apps/docs/src/content/docs/migrate.html",
+  "apps/docs/src/content/docs/scroll-snap/index.html",
+  "apps/docs/src/content/docs/typography/font-usage.html",
+  "apps/docs/src/content/docs/view-transitions/index.html",
+  "apps/docs/src/content/legal/cookies.html",
+  "apps/docs/src/content/legal/privacy.html",
+  "apps/docs/src/content/legal/terms.html",
+  "apps/docs/src/content/pages/colors.html",
+  "apps/docs/src/content/pages/sizing.html",
+  "apps/docs/src/content/pages/spacing.html",
+  "apps/docs/src/content/release-notes.html",
+  "apps/docs/src/content/story.html",
+];
+
+test("the shared rule is loaded: data custom properties may stay, layout may not", () => {
+  assert.equal(isDataStyle('<i style="--oc-bar: 40%">', 3), true);
+  assert.equal(isDataStyle('<i style="gap: 1rem">', 3), false);
+  assert.ok(DATA_PROPS.has("--x") && !DATA_PROPS.has("--oc-card-gap"));
+});
+
+for (const file of STYLE_FREE) {
+  test(`no style attribute in ${file}`, () => {
+    assert.ok(fs.existsSync(path.join(root, file)), `${file} is missing; update STYLE_FREE`);
+    const hits = forbiddenStyles(file, fs.readFileSync(path.join(root, file), "utf8"));
+    assert.deepEqual(hits, [], `style attributes found (use OmniaCSS utilities or a modifier class; only data custom properties may stay):\n${hits.join("\n")}`);
+  });
+}

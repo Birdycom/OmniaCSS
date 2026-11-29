@@ -4333,6 +4333,23 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-section--flush { margin: 0; }
 .oc-scrollbar--primary { --oc-scrollbar-thumb: var(--oc-primary); --oc-scrollbar-thumb-hover: var(--oc-primary); --oc-scrollbar-track: var(--oc-muted); --oc-scrollbar-size: 10px; }
 
+/* 0.18.0 modifiers, round 3. */
+/* Card whose single grid column is at most 11rem wide (a narrow control in a row of cards). */
+.oc-card--cols-11 { grid-template-columns: minmax(0, 11rem); }
+/* Table caption under the table (doubled: it wins from .oc-table caption). */
+.oc-caption--bottom.oc-caption--bottom { caption-side: bottom; }
+/* Accordion capped at 32rem. */
+.oc-accordion--cap-32 { inline-size: min(100%, 32rem); }
+/* Checklist with 1rem of room above it (under a title or a progress bar). */
+.oc-checklist--mt-1 { margin-top: 1rem; }
+/* Badge in a chart series color (a legend chip), 1 to 6; pair it with a text color utility. */
+.oc-badge--chart-1 { background: var(--oc-chart-1); }
+.oc-badge--chart-2 { background: var(--oc-chart-2); }
+.oc-badge--chart-3 { background: var(--oc-chart-3); }
+.oc-badge--chart-4 { background: var(--oc-chart-4); }
+.oc-badge--chart-5 { background: var(--oc-chart-5); }
+.oc-badge--chart-6 { background: var(--oc-chart-6); }
+
 /* File: packages/ui/src/showcase.css */
 /* Map: accent presets -> text/eyebrow/buttons -> backdrop -> sections -> code window/browser frame ->
         icon tile -> product card -> pills -> stat strip -> spotlight -> steps -> marquee -> timeline ->
@@ -5044,12 +5061,35 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-card-grid--tracks-auto-1fr { --oc-card-tracks: auto 1fr; }
 .oc-card-grid--tracks-auto-1fr-auto-auto { --oc-card-tracks: auto 1fr auto auto; }
 .oc-card-grid--tracks-auto-auto-1fr-auto { --oc-card-tracks: auto auto 1fr auto; }
-/* Browser frame capped at 24rem. */
-.oc-browser-frame--cap-24 { inline-size: min(100%, 24rem); }
 /* Site footer with an about column and four link columns (four columns on a tablet). */
 .oc-site-footer--cols-5 { --oc-footer-cols: 1.5fr repeat(4, 1fr); --oc-footer-cols-md: 4; }
 /* Backdrop in green, orange and sky blue with a faint grid. */
 .oc-backdrop--vivid { --oc-backdrop-1: var(--color-green-40); --oc-backdrop-2: var(--color-orange-60); --oc-backdrop-3: var(--color-skycyan-60); --oc-backdrop-grid: oklch(from var(--oc-foreground) l c h / 0.08); }
+
+/* 0.18.0 modifiers, round 3: helpers for example scenes, on any element. */
+/* Backdrops behind glass and headers in an example: dusk (blue, violet, orange) and a pale sky (cyan to violet). */
+.oc-demo-bg--dusk { background: linear-gradient(135deg, var(--color-duskblue-60), var(--color-violet-60) 55%, var(--color-orange-60)); }
+.oc-demo-bg--sky { background: linear-gradient(135deg, var(--color-skycyan-20), var(--color-violet-20)); }
+/* A photo over 58% of its scene (the rest shows the backdrop). */
+.oc-demo-photo--w-58 { inline-size: 58%; }
+/* A wide preview (56rem) that zooms out to fit its column, down to 60%. */
+.oc-demo-zoom--56 { zoom: max(0.6, min(1, 100cqi / 56rem)); }
+/* Small print of 0.8rem in a stand-in document. */
+.oc-demo-text--0\.8 { font-size: 0.8rem; }
+/* Fly-in and hover settings of an example grid: a longer step and stagger, a higher rise and more blur, a higher
+   lift and a slower hover. */
+.oc-fly--step-45 { --oc-fly-step: 45px; }
+.oc-fly--stagger-90 { --oc-fly-stagger: 90ms; }
+.oc-fly--rise-110 { --oc-fly-rise: 110px; }
+.oc-fly--blur-8 { --oc-fly-blur: 8px; }
+.oc-hover--lift-10 { --oc-hover-lift: 10px; }
+.oc-hover--duration-0\.7 { --oc-hover-duration: 0.7s; }
+
+/* 0.18.0 modifiers, round 3b. */
+/* Example grid of at most two columns that become one below 13rem each (two cards side by side, else stacked). */
+.oc-demo-grid--halves-13 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, calc(50% - 0.5rem))), 1fr)); }
+/* A dashed outline in the line color around a sample (shows the box of an element). */
+.oc-demo-outline--dashed { outline: 1px dashed var(--oc-border); }
 
 /* ===================================================================
    DOCS UI — the pieces the OmniaCSS documentation site is built from, offered as components.
@@ -5339,6 +5379,10 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-demo__preview > :is(.oc-timeline, .oc-fact-list, .oc-project-card) { inline-size: 100%; }
 /* A single price card keeps a card width; in a grid it fills its column. */
 .oc-demo__preview > .oc-price-card { inline-size: min(100%, 24rem); }
+
+/* 0.18.0 modifiers, round 3. */
+/* A column of a demo preview of at least 15rem (after .oc-demo__preview > *, which sets 0). */
+.oc-demo-cell--min-15 { min-inline-size: 15rem; }
 
 /* File: packages/ui/src/components-extra.css */
 /* Map: spinner · kbd · slider · toggle + toggle-group · item · aspect-ratio · hover-card · menu extras (sub-menu, check/radio items, shortcut) ·
@@ -6371,6 +6415,16 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-scroll-area--max-11 { max-block-size: 11rem; }
 .oc-scroll-area--py-0\.5 { padding-block: 0.5rem; }
 .oc-scroll-area--px-0\.75 { padding-inline: 0.75rem; }
+
+/* 0.18.0 modifiers, round 3. */
+/* Aspect box of 5:2 (a banner) and placeholder tones with white text on top (examples without a picture). */
+.oc-aspect--5-2 { --oc-aspect: 5 / 2; }
+.oc-aspect--teal { background: var(--color-teal-70); }
+.oc-aspect--chocolate { background: var(--color-chocolate-80); }
+.oc-aspect--slateblue { background: var(--color-slateblue-70); }
+.oc-aspect--forestgreen { background: var(--color-forestgreen-60); }
+.oc-aspect--crimson { background: var(--color-crimson-70); }
+.oc-aspect--royalblue { background: var(--color-royalblue-70); }
 
 /* parts/app-0160-apps.css */
 /* File: packages/ui/src/parts/app-0160-apps.css
@@ -8460,6 +8514,11 @@ details.oc-collapsible--plain .oc-collapsible-content { padding: 0.25rem 0.5rem 
   dialog.oc-sheet--glass .oc-sheet-content { transition: none; }
 }
 
+/* 0.18.0 modifiers, round 3b. */
+/* A sheet of 18rem that leaves 3.25rem of its frame free (a sheet shown inside a preview); doubled so it also wins
+   from dialog.oc-sheet--glass. */
+.oc-sheet--inset-18.oc-sheet--inset-18 { inline-size: min(18rem, calc(100% - 3.25rem)); }
+
 /* parts/app-sidebar-dark.css */
 /* File: packages/ui/src/parts/app-sidebar-dark.css | Map: dark sidebar -> active item accent
    .oc-sidebar--dark: a sidebar that stays dark in the light theme too (classic CMS admin look).
@@ -10055,6 +10114,10 @@ button.oc-block-type-picker-item {
   .oc-chart-line__dot, .oc-chart-line__tip { transition: none; }
 }
 
+/* 0.18.0 modifiers, round 3. */
+/* An axis column of 3rem, on the chart or on a grid of charts (doubled: it stands alone, also without .oc-chart-line). */
+.oc-chart-line--axis-3.oc-chart-line--axis-3 { --oc-chart-line-axis-width: 3rem; }
+
 /* parts/data-dl-glossary.css */
 /* File: packages/ui/src/parts/data-dl-glossary.css | Map: glossary rows (term bold, explanation normal, same top line) */
 /* Glossary: the definition list (.oc-dl) as term + explanation instead of label + value. The term is bold in the
@@ -10271,6 +10334,9 @@ button.oc-block-type-picker-item {
 /* 0.18.0 modifiers (no style attribute needed): a graph capped at 30rem, centered in its column. */
 .oc-graph--cap-30 { inline-size: min(100%, 30rem); }
 .oc-graph--center { margin-inline: auto; }
+/* 0.18.0 modifiers, round 3 (no style attribute needed): after the base rules, so they win. */
+/* Graph capped at 26rem. */
+.oc-graph--cap-26 { inline-size: min(100%, 26rem); }
 
 /* parts/data-meter-row.css */
 /* File: packages/ui/src/parts/data-meter-row.css | Map: row grid -> label and value -> bar and fill (or a fill element) -> levels -> reset line -> sub-line -> list (compact, dense) */
@@ -10582,6 +10648,9 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
 
 /* 0.18.0 modifiers (no style attribute needed): a slate-blue ribbon with white text. */
 .oc-ribbon--slateblue { --oc-ribbon-bg: var(--color-slateblue-70); --oc-ribbon-fg: var(--color-white-50); }
+/* 0.18.0 modifiers, round 3 (no style attribute needed): after the base rules, so they win. */
+/* Ribbon in the accent gradient of its section (.oc-accent--*), the primary color without one. */
+.oc-ribbon--accent { --oc-ribbon-bg: linear-gradient(90deg,var(--oc-accent-from,var(--oc-primary)),var(--oc-accent-to,var(--oc-primary))); }
 
 /* parts/data-spec-list.css */
 /* File: packages/ui/src/parts/data-spec-list.css | Map: list (container) -> groups in columns -> group title -> rows (term / value) -> stack modifier */
@@ -13574,6 +13643,12 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
   .oc-browser-frame--tilt { transform: none; }
 }
 
+/* 0.18.0 modifiers, round 3: after the base rule, so they win. */
+/* Browser frame capped at 24rem (moved here from showcase.css, where .oc-browser-frame came later and won). */
+.oc-browser-frame--cap-24 { inline-size: min(100%, 24rem); }
+/* Browser frame capped at 34rem. */
+.oc-browser-frame--cap-34 { inline-size: min(100%, 34rem); }
+
 /* parts/media-card.css */
 /* File: packages/ui/src/parts/media-card.css | Map: card grid -> body row (avatar | text | menu) -> title (stretched link)
    -> meta -> menu button -> compact modifier -> hover
@@ -14342,6 +14417,10 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 .oc-glass--radius-20.oc-glass--radius-20 { border-radius: 20px; }
 .oc-glass--radius-22.oc-glass--radius-22 { border-radius: 22px; }
 
+/* 0.18.0 modifiers, round 3. */
+/* A larger icon (2rem) in a glass bar item (doubled: it wins from .oc-glass-bar__item > :is(svg, iconify-icon)). */
+.oc-glass-icon--2.oc-glass-icon--2 { font-size: 2rem; }
+
 /* parts/media-glass-options.css */
 /* File: packages/ui/src/parts/media-glass-options.css
    Map: amount (--clear: more see-through, also with the lens; --frost: more frosted, the lens only bends the edge) -> drag (data-oc-glass-drag) -> light content on a colourful backdrop -> stage (moving colour blobs to show it off; --landscape: sky, sun, hills)
@@ -14425,6 +14504,10 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
     linear-gradient(light-dark(var(--color-deepskyblue-60), var(--color-midnightblue-60)), light-dark(var(--color-lightskyblue-20), var(--color-darkslateblue-50)) 75%);
   animation: none;
 }
+
+/* 0.18.0 modifiers, round 3. */
+/* Stage with the large radius (a stage that holds a sheet or a dialog); doubled so it also wins after --landscape. */
+.oc-glass-stage--rounded.oc-glass-stage--rounded { border-radius: var(--oc-radius-lg, 0.75rem); }
 
 /* parts/media-glass.css */
 /* File: packages/ui/src/parts/media-glass.css
@@ -14692,6 +14775,9 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 .oc-lazy-bar--5 { --oc-lazy-bar: 5rem; }
 .oc-lazy-bar--8 { --oc-lazy-bar: 8rem; }
 .oc-lazy--ratio-auto { --oc-lazy-ratio: auto; }
+/* 0.18.0 modifiers, round 3 (no style attribute needed): after the base rules, so they win. */
+/* Portrait placeholder (2:3). */
+.oc-lazy--portrait { --oc-lazy-ratio: 2 / 3; }
 
 /* parts/media-lightbox.css */
 /* File: packages/ui/src/parts/media-lightbox.css | Map: thumbnails -> dialog + backdrop -> bar -> track + slides
@@ -14927,6 +15013,11 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
   .oc-live-frame:is(.oc-live-frame--phone, .oc-live-frame--tv, .oc-live-frame--laptop) { border-color: CanvasText; }
   .oc-live-frame--laptop::after { background: CanvasText; }
 }
+
+/* 0.18.0 modifiers, round 3. */
+/* Frames side by side that share the row by their own width (a 16:10 screen 1.6, a 3:4 tablet 0.75), from zero. */
+.oc-live-frame--grow-1\.6 { flex: 1.6 1 0; }
+.oc-live-frame--grow-0\.75 { flex: 0.75 1 0; }
 
 /* parts/media-logo.css */
 /* File: packages/ui/src/parts/media-logo.css
@@ -16376,6 +16467,11 @@ span.oc-breadcrumb-ellipsis:hover { background: transparent; color: var(--oc-mut
 /* The column is sticky itself, so the table of contents in it is not. */
 .oc-doc-layout__aside .oc-toc { position: static; max-block-size: none; overflow: visible; }
 
+/* 0.18.0 modifiers, round 3. */
+/* A narrower aside (10rem) and a smaller gap (1.5rem by 2rem), on the layout or on a box around it (doubled: stands alone). */
+.oc-doc-layout--aside-10.oc-doc-layout--aside-10 { --oc-doc-aside: 10rem; }
+.oc-doc-layout--gap-1\.5-2.oc-doc-layout--gap-1\.5-2 { --oc-doc-gap: 1.5rem 2rem; }
+
 /* parts/site-fact-list.css */
 /* File: packages/ui/src/parts/site-fact-list.css
    Map: plain -> compact -> stacked -> accent values -> narrow screens
@@ -17330,6 +17426,10 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
   .oc-paper--sheet, .oc-paper-lift > .oc-paper--sheet { box-shadow: none; }
   .oc-paper-lift { filter: none; }
 }
+
+/* 0.18.0 modifiers, round 3. */
+/* A sheet of at least 12rem high (a sample of the pattern). */
+.oc-paper--min-12 { min-block-size: 12rem; }
 
 /* parts/site-price-card.css */
 /* File: packages/ui/src/parts/site-price-card.css
