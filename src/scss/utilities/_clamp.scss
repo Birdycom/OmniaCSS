@@ -96,7 +96,7 @@ $fluid-width-max: 65ch !default;
 }
 
 $fluid-w-vw: (25, 40, 50, 60, 75, 90, 100) !default;
-$fluid-w-ch: (45, 50, 55, 65, 70, 75, 80) !default;
+$fluid-w-ch: (30, 40, 45, 50, 55, 65, 70, 75, 80) !default;
 
 @each $v in $fluid-w-vw {
   .w-#{$v}vw {
@@ -107,5 +107,12 @@ $fluid-w-ch: (45, 50, 55, 65, 70, 75, 80) !default;
 @each $v in $fluid-w-ch {
   .w-#{$v}ch {
     width: #{$v}ch;
+  }
+}
+
+/* 0.18.0: a readable line length as a cap (.max-w-45ch), next to .max-w-prose (65ch) */
+@each $v in $fluid-w-ch {
+  .max-w-#{$v}ch {
+    max-width: #{$v}ch;
   }
 }

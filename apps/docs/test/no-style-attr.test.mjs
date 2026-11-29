@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDataStyle, forbiddenStyles, DATA_PROPS } from "./style-data.mjs";
+import { isDataStyle, forbiddenStyles, DATA_PROPS, TOKEN_EXAMPLES } from "./style-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -40,6 +40,12 @@ test("the shared rule is loaded: data custom properties may stay, layout may not
   assert.equal(isDataStyle('<i style="--oc-bar: 40%">', 3), true);
   assert.equal(isDataStyle('<i style="gap: 1rem">', 3), false);
   assert.ok(DATA_PROPS.has("--x") && !DATA_PROPS.has("--oc-card-gap"));
+});
+
+test("token examples of the docs: the listed count matches the code tabs, and nothing else in those files is exempt", () => {
+  const own = TOKEN_EXAMPLES.filter((x) => x.file.startsWith("apps/docs/"));
+  assert.ok(own.length > 0, "the docs have token examples");
+  for (const x of own) assert.doesNotThrow(() => forbiddenStyles(x.file, fs.readFileSync(path.join(root, x.file), "utf8")), x.file);
 });
 
 for (const file of STYLE_FREE) {

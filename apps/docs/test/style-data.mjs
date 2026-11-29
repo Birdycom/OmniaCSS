@@ -24,7 +24,46 @@ export const DATA_PROPS = new Set([
   "--oc-swatch", "--oc-color-field-bg", "--oc-color-field-fg", "--oc-color-field-dot", "--oc-module", "--oc-status-dot-color", "--oc-block-type-color", "--oc-step-color",
   // the picture an element shows (content, not look)
   "--oc-authduo-photo", "--oc-authsplit-photo", "--oc-profile-banner", "--oc-lazy-preview",
+  // the color of a chart series or of a status (a legend item, a badge for a status of your own)
+  "--oc-chart-color", "--oc-badge-status",
+  // set by the scripts while the element is used: the mouse position, the time left of a countdown, the active cell
+  "--oc-spot-x", "--oc-spot-y", "--oc-context-x", "--oc-context-y", "--oc-countdown-left", "--oc-otp-active",
+  // CSS docs: the value a demo element shows or stands for. A palette swatch (--c: its color, its number), a tone
+  // percentage (--p), the position of a marker (--at), the spacing a marker measures (--sp-m, --sp-g), the step of a
+  // type scale (--step), the angle of a gradient sample (--gr-rot), the widths of a screen and its container (--vw,
+  // --cw), the number of typed characters (--oc-typing-chars), the colors a demo is about (--bg of a contrast sample,
+  // --mix-a / --mix-b of a mix, --sw / --eg-c of a swatch, --dot of a state) and a state read by a style query
+  // (--tone, --status, --fn-state). Decoration (--fx-c, --sz-c …) and frame sizes (--fx-rw, --eg-h …) are not data.
+  "--c", "--p", "--at", "--sp-m", "--sp-g", "--step", "--gr-rot", "--vw", "--cw", "--oc-typing-chars",
+  "--bg", "--mix-a", "--mix-b", "--sw", "--eg-c", "--dot", "--tone", "--status", "--fn-state",
 ]);
+
+/** Sizes a component takes as a prop and hands to its CSS as a custom property. Allowed only when the value comes in
+ *  from that prop (an expression: {{ $cardMin }}, cardMin, `${min}rem`), never as a fixed value in the markup:
+ *  style="--oc-card-min: 15rem" is a modifier class (.oc-card-grid--min-15). */
+export const PROP_SIZES = new Set([
+  "--oc-card-min", "--oc-card-gap", "--oc-logo-w", "--oc-logo-h", "--oc-shot-min", "--oc-terminal-log-height",
+  "--oc-block-shell-height", "--oc-block-sb-height", "--oc-rich-text-min-height", "--oc-scrim-size",
+  "--oc-popover-offset", "--oc-chart-line-axis-width", "--oc-data-table-truncate",
+]);
+
+/** Code examples that teach design tokens: in exactly this file, only inside its code tabs (<oc-code>), a style
+ *  attribute whose names are all in `props` may stay (setting the tokens on a parent IS the lesson), exactly `count`
+ *  times. The live demo next to it uses classes; any other style attribute follows the normal rule. */
+export const TOKEN_EXAMPLES = [
+  { file: "apps/site/src/content/ui/components/theming.html", props: ["--oc-primary", "--oc-ring", "--oc-radius"], count: 4 },
+  { file: "apps/site/src/content/ui/components/mode-badge.html", props: ["--oc-mode-test", "--oc-mode-live", "--oc-mode-ink"], count: 5 },
+  // CSS docs: the settings of a utility (shadow color, conic fill, wave color, glass, gradient stops, mask ring, fluid
+  // caps) and the custom properties of the variables page
+  { file: "apps/docs/src/content/docs/effects/shadows.html", props: ["--oc-shadow-color", "--oc-conic-fill", "--oc-3d-c1", "--oc-3d-c2", "--oc-3d-c3", "--oc-3d-c4", "--oc-3d-c5"], count: 4 },
+  { file: "apps/docs/src/content/docs/creative/index.html", props: ["--oc-conic-fill", "--oc-wave-color"], count: 2 },
+  { file: "apps/docs/src/content/docs/effects/animations.html", props: ["--oc-wave-color"], count: 1 },
+  { file: "apps/docs/src/content/docs/effects/filters.html", props: ["--oc-glass-tint", "--oc-glass-alpha", "--oc-glass-backdrop"], count: 2 },
+  { file: "apps/docs/src/content/docs/gradients/index.html", props: ["--oc-gradient-from", "--oc-gradient-to"], count: 1 },
+  { file: "apps/docs/src/content/docs/layout/extras.html", props: ["--oc-mask-ring"], count: 2 },
+  { file: "apps/docs/src/content/docs/variables/index.html", props: ["--va-accent", "--oc-fan"], count: 3 },
+  { file: "apps/docs/src/content/docs/fluid.html", props: ["--w-cap-a", "--w-cap-b"], count: 1 },
+];
 
 /** Markup that keeps its inline styles: HTML for e-mail (mail programs ignore classes and style sheets). Exactly these
  *  fragments, in exactly this file, as many times as listed; everything else on the page follows the normal rule. */
@@ -75,38 +114,59 @@ function attrValue(src, at) {
   return null;
 }
 
-/** Keys of a JS object literal "{ '--x': 3, ... }" (null when it is not a plain literal with quoted keys). */
-function objectKeys(body) {
+/** Declarations of a JS object literal "{ '--x': 3, ... }": [[name, dynamic]] (null when it is not a plain literal
+ *  with quoted keys). dynamic: the value is an expression (a prop, a variable), not a plain string or number. */
+function objectDecls(body) {
   // a TypeScript cast after the literal ({ "--oc-bar": "40%" } as CSSProperties) changes nothing at run time
   const t = body.trim().replace(/\s+as\s+(?:React\.)?CSSProperties$/, "");
   if (!t.startsWith("{") || !t.endsWith("}")) return null;
-  const keys = [];
+  const out = [];
   for (const part of splitTop(t.slice(1, -1), ",")) {
-    const m = part.match(/^(["'])(--[\w-]+)\1\s*:/);
+    const m = part.match(/^(["'])(--[\w-]+)\1\s*:\s*([\s\S]*)$/);
     if (!m) return null;
-    keys.push(m[2]);
+    out.push([m[2], !/^(?:"[^"]*"|'[^']*'|-?\d+(?:\.\d+)?)$/.test(m[3].trim())]);
   }
-  return keys;
+  return out;
 }
 
-/** The property names of one style attribute, or null when they cannot be read (a variable, a spread …). */
-export function styleKeys(src, at) {
+/** The declarations of one style attribute as [[name, dynamic]], or null when they cannot be read (a variable, a
+ *  spread …). dynamic: the whole value comes from an expression ({{ $x }} in Blade, a variable in JSX or Vue). */
+export function styleDecls(src, at) {
   const v = attrValue(src, at);
   if (!v) return null;
   if (v.kind === "css") {
     // Blade / Vue interpolation in a value is fine ({{ $x }}), the names must be plain
-    const parts = splitTop(v.body.replace(/\{\{[\s\S]*?\}\}/g, "0"), ";");
-    const keys = parts.map((p) => (p.match(/^([\w-]+)\s*:/) || [])[1]);
-    return keys.length && keys.every(Boolean) ? keys : null;
+    const parts = splitTop(v.body.replace(/\{\{[\s\S]*?\}\}/g, "\u0000"), ";");
+    const decls = parts.map((p) => { const m = p.match(/^([\w-]+)\s*:([\s\S]*)$/); return m && [m[1], /^\s*\u0000\s*$/.test(m[2])]; });
+    return decls.length && decls.every(Boolean) ? decls : null;
   }
   // JSX: style={{ … }} ; Vue: :style="{ … }"
-  return objectKeys(v.kind === "jsx" ? v.body : v.body.replaceAll("&quot;", '"'));
+  return objectDecls(v.kind === "jsx" ? v.body : v.body.replaceAll("&quot;", '"'));
 }
 
-/** Is this style attribute allowed: every declaration a data custom property? */
+/** The property names of one style attribute, or null when they cannot be read (a variable, a spread …). */
+export function styleKeys(src, at) {
+  const d = styleDecls(src, at);
+  return d && d.map(([k]) => k);
+}
+
+/** Is this style attribute allowed: every declaration a data custom property, or a size that comes in from a prop? */
 export function isDataStyle(src, at) {
+  const decls = styleDecls(src, at);
+  return !!decls && decls.every(([k, dynamic]) => DATA_PROPS.has(k) || (dynamic && PROP_SIZES.has(k)));
+}
+
+/** Character ranges of the code tabs of a page: <oc-code …>…</oc-code>. */
+export function codeRanges(src) {
+  return [...src.matchAll(/<oc-code\b[^>]*>[\s\S]*?<\/oc-code>/g)].map((m) => [m.index, m.index + m[0].length]);
+}
+
+/** The TOKEN_EXAMPLES entry that allows the style attribute at `at` of this file (in a code tab, only its tokens), or null. */
+export function tokenExample(file, src, at, ranges = codeRanges(src)) {
+  const e = TOKEN_EXAMPLES.find((x) => x.file === file);
+  if (!e || !ranges.some(([a, b]) => at > a && at < b)) return null;
   const keys = styleKeys(src, at);
-  return !!keys && keys.every((k) => DATA_PROPS.has(k));
+  return keys && keys.every((k) => e.props.includes(k)) ? e : null;
 }
 
 /** Character ranges of the e-mail markup of a file (empty for other files). Throws when the count is off. */
@@ -126,15 +186,20 @@ export function emailRanges(file, src) {
   return ranges;
 }
 
-/** Every style attribute of a page that is not allowed: "file:line text". */
+/** Every style attribute of a page that is not allowed: "file:line text". Throws when a token example count is off. */
 export function forbiddenStyles(file, src) {
   const mail = emailRanges(file, src);
+  const code = codeRanges(src);
+  const tokens = TOKEN_EXAMPLES.find((x) => x.file === file);
+  let taught = 0;
   const out = [];
   for (const m of src.matchAll(STYLE_ATTR)) {
     if (mail.some(([a, b]) => m.index > a && m.index < b)) continue;
     if (isDataStyle(src, m.index)) continue;
+    if (tokens && tokenExample(file, src, m.index, code)) { taught++; continue; }
     const line = src.slice(0, m.index).split("\n").length;
     out.push(`${file}:${line} ${src.split("\n")[line - 1].trim().slice(0, 100)}`);
   }
+  if (tokens && taught !== tokens.count) throw new Error(`${file}: ${taught} token examples instead of ${tokens.count}; update TOKEN_EXAMPLES`);
   return out;
 }
