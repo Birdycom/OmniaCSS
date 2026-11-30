@@ -872,7 +872,8 @@ p, li { color: var(--text-soft); line-height: 1.55; }
    1.35) and every name and note fits in it, so those rows are equally high in every row group. The stage rows are 1fr:
    every stage in the group is as tall as the tallest one, also across rows, so all panels end on the same line.
    A note that needs a third line at the narrowest panel width gets --note-3 on the panels (or a shorter note); a long
-   name --name-2. --rows: every row as tall as its own tallest panel, for a group where one panel is much taller.
+   name --name-2 (--note-4 for four lines). Every multi-column group follows this rule, also one with a much taller
+   panel: its stages all grow to that height, so every row ends on the same line.
    One column (the container is narrower than two panels and the gap): every panel takes its own height, equal heights
    would only add empty space there. .oc-eg is the query container; the widths follow --eg-min of each modifier. */
 .oc-eg { container: oc-eg / inline-size; }
@@ -889,7 +890,7 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__panels--note-3 { --eg-note-lines: 3; }
 .oc-eg__panels--note-4 { --eg-note-lines: 4; }
 .oc-eg__panels--name-2 { --eg-name-lines: 2; }
-.oc-eg__panels--rows, .oc-eg__panels--min-full { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; }
+.oc-eg__panels--min-full { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; }
 /* The reservation sits on the name and the note themselves: a track minimum alone is not enough, because the padding of
    the panel (a subgrid) adds to its first row. The track minimum keeps a row group without any note as high. */
 .oc-eg__panels > .oc-eg__panel > .oc-eg__name { min-block-size: calc(var(--eg-name-lines, 1) * 1lh); }

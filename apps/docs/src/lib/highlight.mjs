@@ -231,7 +231,8 @@ function highlightBlade(code) {
     if (tok.startsWith("{{--") || tok.startsWith("<!--")) out += span("hl-comment", tok);
     else if (tok.startsWith("{!!")) out += span("hl-keyword", "{!!") + highlightPhp(tok.slice(3, -3)) + span("hl-keyword", "!!}");
     else if (tok.startsWith("{{")) out += span("hl-keyword", "{{") + highlightPhp(tok.slice(2, -2)) + span("hl-keyword", "}}");
-    else if (tok.startsWith("@php")) out += span("hl-keyword", "@php") + highlightPhp(tok.slice(4, -7)) + span("hl-keyword", "@endphp");
+    // Only a real @php … @endphp block; inline @php($x = 1) is a normal directive with arguments (handled below)
+    else if (tok.startsWith("@php") && tok.endsWith("@endphp")) out += span("hl-keyword", "@php") + highlightPhp(tok.slice(4, -7)) + span("hl-keyword", "@endphp");
     else if (tok.startsWith("@")) {
       out += span("hl-keyword", tok);
       // Arguments of a directive: @if ($a), @foreach ($items as $item), @props([...])

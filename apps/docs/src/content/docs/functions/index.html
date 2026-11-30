@@ -40,7 +40,7 @@
           <h3 class="oc-section-content__title mt-10" id="progress">From clamp() to progress()</h3>
           <p class="oc-section-content__desc"><code>clamp(min, value, max)</code> limits a value. <code>progress(value, start, end)</code> goes one step further: it tells you <strong>how far</strong> a value is between two points, as a number from 0 to 1. Use that number for anything: width, opacity, a color mix, a counter. Below, the width of a dashed box (<code>100cqi</code>), between 10rem and the full width of its stage, gives that number; four panels use it for a bar, a font size, a color and spacing. Drag the striped bottom-right corner of each box. <code>progress()</code> works in current Chrome, Edge and Firefox; where it is missing, every value sits at its middle (the <code>--p: 0.5</code> fallback).</p>
           <oc-demo title="progress(): one number from 0 to 1 drives width, size, color and spacing">
-            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-30">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-30">
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → inline-size, color, counter</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box. At its narrowest the bar is empty, at its widest it is full; the color and the number follow.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
 <div class="fn-drag oc-eg__drag"><div class="fn-drag__in">
 <div class="fn-track"><div class="fn-progress"></div></div>
@@ -122,6 +122,41 @@
 
 /* On a whole page the viewport works too: */
 h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code></oc-demo>
+
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/progress.html">Progress</a> gives you a bar ready-made, with its value and a success, warning or danger tone; <a href="/ui/components/meter-row.html">Meter row</a> adds a label, the value and a level that follows the percentage.</p>
+          <oc-demo title="In OmniaUI: Progress">
+<div class="oc-eg">
+  <div class="oc-eg__panels oc-eg__panels--min-15">
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">.oc-progress-bar--success</code>
+      <div class="oc-eg__note">Done, or healthy: a finished backup.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"><div class="oc-progress-bar oc-progress-bar--success w-full"></div></div></div>
+    </div>
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">.oc-progress-bar--warning</code>
+      <div class="oc-eg__note">Getting full: time to clean up soon.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"><div class="oc-progress-bar oc-progress-bar--warning w-perc-4/5"></div></div></div>
+    </div>
+    <div class="oc-eg__panel">
+      <code class="oc-eg__name">.oc-progress-bar--danger</code>
+      <div class="oc-eg__note">Almost no room left: act now.</div>
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Quota"><div class="oc-progress-bar oc-progress-bar--danger" style="--oc-progress-value: 95%"></div></div></div>
+    </div>
+  </div>
+</div>
+<oc-code lang="html">&lt;div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"&gt;&lt;div class="oc-progress-bar oc-progress-bar--success w-full"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"&gt;&lt;div class="oc-progress-bar oc-progress-bar--warning w-perc-4/5"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="oc-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Quota"&gt;&lt;div class="oc-progress-bar oc-progress-bar--danger" style="--oc-progress-value: 95%"&gt;&lt;/div&gt;&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">&lt;Progress value={100} variant="success" aria-label="Backup" /&gt;
+&lt;Progress value={80} variant="warning" aria-label="Storage" /&gt;
+&lt;Progress value={95} variant="danger" aria-label="Quota" /&gt;</oc-code>
+<oc-code lang="vue">&lt;OcProgress :value="100" variant="success" label="Backup" /&gt;
+&lt;OcProgress :value="80" variant="warning" label="Storage" /&gt;
+&lt;OcProgress :value="95" variant="danger" label="Quota" /&gt;</oc-code>
+<oc-code lang="blade">&lt;x-oc::progress :value="100" variant="success" label="Backup" /&gt;
+&lt;x-oc::progress :value="80" variant="warning" label="Storage" /&gt;
+&lt;x-oc::progress :value="95" variant="danger" label="Quota" /&gt;</oc-code>
+          </oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="stepped">Stepped values: round(), mod(), rem()</h3>
           <p class="oc-section-content__desc"><code>round(strategy, value, step)</code> snaps to a multiple of <em>step</em> (<code>nearest</code>, <code>up</code>, <code>down</code>, <code>to-zero</code>). The bar below only grows in whole 3rem steps, whatever the container width.</p>
@@ -336,6 +371,70 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 }
 /* other types: attr(data-size type(&lt;length&gt;)), attr(data-color type(&lt;color&gt;)), attr(data-n type(&lt;integer&gt;)) */</oc-code></oc-demo>
 
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/chart.html">Chart tokens</a> give you bars, a legend and a pie in the five chart colors, for light and dark.</p>
+          <oc-demo title="In OmniaUI: Chart tokens">
+<div class="inline-size-full">
+  <ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target">
+    <li style="--oc-bar:40%"></li>
+    <li style="--oc-bar:65%"></li>
+    <li style="--oc-bar:50%"></li>
+    <li style="--oc-bar:85%"></li>
+  </ul>
+  <ul class="oc-chart-legend oc-chart-legend--mt-0.75">
+    <li><span class="oc-chart-swatch"></span>Q1</li>
+    <li><span class="oc-chart-swatch"></span>Q2</li>
+    <li><span class="oc-chart-swatch"></span>Q3</li>
+    <li><span class="oc-chart-swatch"></span>Q4</li>
+  </ul>
+</div>
+<oc-code lang="html">&lt;div class="inline-size-full"&gt;
+  &lt;ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target"&gt;
+    &lt;li style="--oc-bar:40%"&gt;&lt;/li&gt;
+    &lt;li style="--oc-bar:65%"&gt;&lt;/li&gt;
+    &lt;li style="--oc-bar:50%"&gt;&lt;/li&gt;
+    &lt;li style="--oc-bar:85%"&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ul class="oc-chart-legend oc-chart-legend--mt-0.75"&gt;
+    &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q1&lt;/li&gt;
+    &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q2&lt;/li&gt;
+    &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q3&lt;/li&gt;
+    &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q4&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import type { CSSProperties } from "react";
+
+export function Example() {
+  return (
+    &lt;div&gt;
+      &lt;ul className="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target"&gt;
+        &lt;li style={{ "--oc-bar": "40%" } as CSSProperties} /&gt;&lt;li style={{ "--oc-bar": "65%" } as CSSProperties} /&gt;&lt;li style={{ "--oc-bar": "50%" } as CSSProperties} /&gt;&lt;li style={{ "--oc-bar": "85%" } as CSSProperties} /&gt;
+      &lt;/ul&gt;
+      &lt;ul className="oc-chart-legend oc-chart-legend--mt-0.75"&gt;
+        &lt;li&gt;&lt;span className="oc-chart-swatch" /&gt;Q1&lt;/li&gt;&lt;li&gt;&lt;span className="oc-chart-swatch" /&gt;Q2&lt;/li&gt;&lt;li&gt;&lt;span className="oc-chart-swatch" /&gt;Q3&lt;/li&gt;&lt;li&gt;&lt;span className="oc-chart-swatch" /&gt;Q4&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;template&gt;
+  &lt;div&gt;
+    &lt;ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target"&gt;
+      &lt;li style="--oc-bar:40%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:65%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:50%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:85%"&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;ul class="oc-chart-legend oc-chart-legend--mt-0.75"&gt;
+      &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q1&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q2&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q3&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q4&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div&gt;
+  &lt;ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target"&gt;
+    &lt;li style="--oc-bar:40%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:65%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:50%"&gt;&lt;/li&gt;&lt;li style="--oc-bar:85%"&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ul class="oc-chart-legend oc-chart-legend--mt-0.75"&gt;
+    &lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q1&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q2&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q3&lt;/li&gt;&lt;li&gt;&lt;span class="oc-chart-swatch"&gt;&lt;/span&gt;Q4&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
+
           <h3 class="oc-section-content__title mt-10" id="if">if(): conditions inside a value</h3>
           <p class="oc-section-content__desc"><code>if()</code> picks a value based on <code>style()</code>, <code>media()</code> or <code>supports()</code>, without a separate rule. Browsers without <code>if()</code> need a plain value. When the <code>if()</code> holds a <code>var()</code>, a plain value on the line above is not enough: those browsers only reject the declaration while they compute the style, and then the background is simply gone. So keep the plain value in the rule and put the <code>if()</code> inside <code>@supports</code>.</p>
           <oc-demo title="background: if(style(--fn-state: done): …; style(--fn-state: busy): …; else: …)">
@@ -369,6 +468,57 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 }
 .card { padding: if(media(width &gt;= 40rem): 2rem; else: 1rem); }
 .grid { display: if(supports(display: grid-lanes): grid-lanes; else: grid); }</oc-code></oc-demo>
+
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/status-dot.html">Status dot</a> gives every state its own color (working, waiting, done, error, idle); <a href="/ui/components/severity-card.html">Severity card</a> does the same for a whole card.</p>
+          <oc-demo title="In OmniaUI: Status dot">
+<div class="grid gap-0.5 inline-size-cap-88">
+  <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Working · Reading src/styles/theme.css and three other files</span><span class="oc-status__meta">2:14</span></p>
+  <p class="oc-status"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Waiting for your answer</span></p>
+  <p class="oc-status"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Done · 3 files changed</span><span class="oc-status__meta">12 min</span></p>
+  <p class="oc-status"><span class="oc-status-dot oc-status-dot--error" aria-hidden="true"></span><span class="oc-status__text">Stopped: the build failed</span></p>
+  <p class="oc-status"><span class="oc-status-dot oc-status-dot--idle" aria-hidden="true"></span><span class="oc-status__text">Idle</span></p>
+</div>
+<oc-code lang="html">&lt;div class="grid gap-0.5 inline-size-cap-88"&gt;
+  &lt;p class="oc-status"&gt;&lt;span class="oc-status-dot oc-status-dot--working" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-status__text"&gt;Working · Reading src/styles/theme.css and three other files&lt;/span&gt;&lt;span class="oc-status__meta"&gt;2:14&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="oc-status"&gt;&lt;span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-status__text"&gt;Waiting for your answer&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="oc-status"&gt;&lt;span class="oc-status-dot oc-status-dot--done" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-status__text"&gt;Done · 3 files changed&lt;/span&gt;&lt;span class="oc-status__meta"&gt;12 min&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="oc-status"&gt;&lt;span class="oc-status-dot oc-status-dot--error" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-status__text"&gt;Stopped: the build failed&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="oc-status"&gt;&lt;span class="oc-status-dot oc-status-dot--idle" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="oc-status__text"&gt;Idle&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { Status } from "@birdycom/omniaui-react";
+
+export function Example() {
+  return (
+    &lt;div className="grid gap-0.5 inline-size-cap-88"&gt;
+      &lt;Status tone="working" meta="2:14"&gt;Working · Reading src/styles/theme.css and three other files&lt;/Status&gt;
+      &lt;Status tone="waiting"&gt;Waiting for your answer&lt;/Status&gt;
+      &lt;Status tone="done" meta="12 min"&gt;Done · 3 files changed&lt;/Status&gt;
+      &lt;Status tone="error"&gt;Stopped: the build failed&lt;/Status&gt;
+      &lt;Status tone="idle"&gt;Idle&lt;/Status&gt;
+    &lt;/div&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { OcStatus } from "@birdycom/omniaui-vue";
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="grid gap-0.5 inline-size-cap-88"&gt;
+    &lt;OcStatus tone="working" meta="2:14"&gt;Working · Reading src/styles/theme.css and three other files&lt;/OcStatus&gt;
+    &lt;OcStatus tone="waiting"&gt;Waiting for your answer&lt;/OcStatus&gt;
+    &lt;OcStatus tone="done" meta="12 min"&gt;Done · 3 files changed&lt;/OcStatus&gt;
+    &lt;OcStatus tone="error"&gt;Stopped: the build failed&lt;/OcStatus&gt;
+    &lt;OcStatus tone="idle"&gt;Idle&lt;/OcStatus&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">&lt;div class="grid gap-0.5 inline-size-cap-88"&gt;
+    &lt;x-oc::status tone="working" meta="2:14"&gt;Working · Reading src/styles/theme.css and three other files&lt;/x-oc::status&gt;
+    &lt;x-oc::status tone="waiting"&gt;Waiting for your answer&lt;/x-oc::status&gt;
+    &lt;x-oc::status tone="done" meta="12 min"&gt;Done · 3 files changed&lt;/x-oc::status&gt;
+    &lt;x-oc::status tone="error"&gt;Stopped: the build failed&lt;/x-oc::status&gt;
+    &lt;x-oc::status tone="idle"&gt;Idle&lt;/x-oc::status&gt;
+&lt;/div&gt;</oc-code>
+          </oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="calc-size">calc-size() and interpolate-size: animate to auto</h3>
           <p class="oc-section-content__desc"><code>interpolate-size: allow-keywords</code> (utility <code>.interpolate-size-keywords</code>) lets <code>height: auto</code> animate. <code>calc-size(auto, size + 1rem)</code> calculates with intrinsic sizes. Open the accordion: no JavaScript, no max-height trick.</p>
@@ -423,6 +573,89 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 
 /* Only for one property: */
 .panel { block-size: calc-size(auto, size + 2rem); }</oc-code></oc-demo>
+
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/accordion.html">Accordion</a> is this pattern ready-made: native <code>details</code>, one item open at a time, and the same slide with <code>interpolate-size</code>.</p>
+          <oc-demo title="In OmniaUI: Accordion">
+<div class="oc-accordion">
+  <details class="oc-accordion-item" name="faq" open>
+    <summary class="oc-accordion-trigger">Is it accessible?</summary>
+    <div class="oc-accordion-content"><p>Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.</p></div>
+  </details>
+  <details class="oc-accordion-item" name="faq">
+    <summary class="oc-accordion-trigger">Does it need JavaScript?</summary>
+    <div class="oc-accordion-content"><p>No. Items with the same <code>name</code> open one at a time.</p></div>
+  </details>
+  <details class="oc-accordion-item" name="faq">
+    <summary class="oc-accordion-trigger">Is it animated?</summary>
+    <div class="oc-accordion-content"><p>Yes. <code>::details-content</code> with <code>interpolate-size</code> animates the height; older browsers open without animation.</p></div>
+  </details>
+</div>
+<oc-code lang="html">&lt;div class="oc-accordion"&gt;
+  &lt;details class="oc-accordion-item" name="faq" open&gt;
+    &lt;summary class="oc-accordion-trigger"&gt;Is it accessible?&lt;/summary&gt;
+    &lt;div class="oc-accordion-content"&gt;&lt;p&gt;Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="oc-accordion-item" name="faq"&gt;
+    &lt;summary class="oc-accordion-trigger"&gt;Does it need JavaScript?&lt;/summary&gt;
+    &lt;div class="oc-accordion-content"&gt;&lt;p&gt;No. Items with the same &lt;code&gt;name&lt;/code&gt; open one at a time.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="oc-accordion-item" name="faq"&gt;
+    &lt;summary class="oc-accordion-trigger"&gt;Is it animated?&lt;/summary&gt;
+    &lt;div class="oc-accordion-content"&gt;&lt;p&gt;Yes. &lt;code&gt;::details-content&lt;/code&gt; with &lt;code&gt;interpolate-size&lt;/code&gt; animates the height; older browsers open without animation.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</oc-code>
+<oc-code lang="tsx">import { Accordion, AccordionItem } from "@birdycom/omniaui-react";
+
+export function Example() {
+  // items with the same name open one at a time (native exclusive &lt;details&gt;)
+  return (
+    &lt;Accordion&gt;
+      &lt;AccordionItem name="faq" title="Is it accessible?" open&gt;
+        &lt;p&gt;Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.&lt;/p&gt;
+      &lt;/AccordionItem&gt;
+      &lt;AccordionItem name="faq" title="Does it need JavaScript?"&gt;
+        &lt;p&gt;No. Items with the same &lt;code&gt;name&lt;/code&gt; open one at a time.&lt;/p&gt;
+      &lt;/AccordionItem&gt;
+      &lt;AccordionItem name="faq" title="Is it animated?"&gt;
+        &lt;p&gt;Yes. &lt;code&gt;::details-content&lt;/code&gt; with &lt;code&gt;interpolate-size&lt;/code&gt; animates the height; older browsers open without animation.&lt;/p&gt;
+      &lt;/AccordionItem&gt;
+    &lt;/Accordion&gt;
+  );
+}</oc-code>
+<oc-code lang="vue">&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import { OcAccordion, OcAccordionItem } from "@birdycom/omniaui-vue";
+
+const first = ref(true);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- OcAccordion gives its items one group name: one open at a time --&gt;
+  &lt;OcAccordion name="faq"&gt;
+    &lt;OcAccordionItem v-model:open="first" title="Is it accessible?"&gt;
+      &lt;p&gt;Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.&lt;/p&gt;
+    &lt;/OcAccordionItem&gt;
+    &lt;OcAccordionItem title="Does it need JavaScript?"&gt;
+      &lt;p&gt;No. Items with the same &lt;code&gt;name&lt;/code&gt; open one at a time.&lt;/p&gt;
+    &lt;/OcAccordionItem&gt;
+    &lt;OcAccordionItem title="Is it animated?"&gt;
+      &lt;p&gt;Yes. &lt;code&gt;::details-content&lt;/code&gt; with &lt;code&gt;interpolate-size&lt;/code&gt; animates the height; older browsers open without animation.&lt;/p&gt;
+    &lt;/OcAccordionItem&gt;
+  &lt;/OcAccordion&gt;
+&lt;/template&gt;</oc-code>
+<oc-code lang="blade">{{-- items with the same name open one at a time (native exclusive &lt;details&gt;) --}}
+&lt;x-oc::accordion&gt;
+    &lt;x-oc::accordion.item name="faq" title="Is it accessible?" open&gt;
+        &lt;p&gt;Yes. It uses the native details and summary elements, so focus, Enter and Space work out of the box.&lt;/p&gt;
+    &lt;/x-oc::accordion.item&gt;
+    &lt;x-oc::accordion.item name="faq" title="Does it need JavaScript?"&gt;
+        &lt;p&gt;No. Items with the same &lt;code&gt;name&lt;/code&gt; open one at a time.&lt;/p&gt;
+    &lt;/x-oc::accordion.item&gt;
+    &lt;x-oc::accordion.item name="faq" title="Is it animated?"&gt;
+        &lt;p&gt;Yes. &lt;code&gt;::details-content&lt;/code&gt; with &lt;code&gt;interpolate-size&lt;/code&gt; animates the height; older browsers open without animation.&lt;/p&gt;
+    &lt;/x-oc::accordion.item&gt;
+&lt;/x-oc::accordion&gt;</oc-code>
+          </oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="random">random(): a different value per element</h3>
           <p class="oc-section-content__desc">Every piece of confetti gets its own position and angle. Browsers without <code>random()</code> keep the line above it: a pseudo-random spread from <code>sin()</code> of the sibling index.</p>
