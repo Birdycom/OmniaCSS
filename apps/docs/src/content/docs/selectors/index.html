@@ -54,24 +54,28 @@
               <div class="se-panel d-none peer-target/p3:block"><strong>Reviews.</strong> Customer 1: "Easy to set up." The back button of the browser goes to the previous tab.</div>
             </div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="tabs"&gt;
-  &lt;!-- the link targets a marker fixed at the top of the window: the browser has nothing to scroll --&gt;
-  &lt;span id="p1" class="peer/p1 fixed top-0"&gt;&lt;/span&gt;
-  &lt;span id="p2" class="peer/p2 fixed top-0"&gt;&lt;/span&gt;
-  &lt;span id="p3" class="peer/p3 fixed top-0"&gt;&lt;/span&gt;
-  &lt;nav&gt;&lt;a href="#p1"&gt;Overview&lt;/a&gt; &lt;a href="#p2"&gt;Details&lt;/a&gt; &lt;a href="#p3"&gt;Reviews&lt;/a&gt;&lt;/nav&gt;
-  &lt;div class="d-none peer-target/p1:block"&gt;Overview …&lt;/div&gt;
-  &lt;div class="d-none peer-target/p2:block"&gt;Details …&lt;/div&gt;
-  &lt;div class="d-none peer-target/p3:block"&gt;Reviews …&lt;/div&gt;
+          <oc-code lang="html">&lt;span id="se-p1" class="fixed top-0" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span id="se-p2" class="fixed top-0" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span id="se-p3" class="fixed top-0" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;nav aria-label="Demo tabs"&gt;
+  &lt;a href="#se-p1"&gt;Overview&lt;/a&gt;
+  &lt;a href="#se-p2"&gt;Details&lt;/a&gt;
+  &lt;a href="#se-p3"&gt;Reviews&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class="d-none peer-target/p1:block"&gt;
+  &lt;strong&gt;Overview.&lt;/strong&gt;
+  Product 1 is a light chair for a small office. The address now ends in
+  &lt;code&gt;#se-p1&lt;/code&gt;
+  .
 &lt;/div&gt;
-&lt;style&gt;
-  /* first panel and first tab when nothing is targeted yet; the active tab */
-  .tabs:not(:has(:target)) &gt; div:first-of-type { display: block; }
-  .tabs:not(:has(:target)) a[href="#p1"],
-  .tabs:has(#p1:target) a[href="#p1"],
-  .tabs:has(#p2:target) a[href="#p2"],
-  .tabs:has(#p3:target) a[href="#p3"] { background: var(--color-vividblue-90); color: var(--color-white-50); }
-&lt;/style&gt;</oc-code></oc-demo>
+&lt;div class="d-none peer-target/p2:block"&gt;
+  &lt;strong&gt;Details.&lt;/strong&gt;
+  Width 48 cm, height 82 cm, weight 4 kg. Share the address and this tab opens.
+&lt;/div&gt;
+&lt;div class="d-none peer-target/p3:block"&gt;
+  &lt;strong&gt;Reviews.&lt;/strong&gt;
+  Customer 1: "Easy to set up." The back button of the browser goes to the previous tab.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="focus-visible">:focus-visible — a focus ring for keyboard users only</h3>
           <p class="oc-section-content__desc"><code>:focus</code> also matches after a mouse click; <code>:focus-visible</code> only when the browser decides a ring helps (keyboard, programmatic focus). Click both buttons, then press Tab.</p>
@@ -97,9 +101,9 @@
               <small class="d-none peer-user-valid:block text-green-60">Looks good.</small>
             </form></div></div>
             </div></div>
-          <oc-code lang="html">&lt;form class="has-[:user-invalid]:border-red-60 has-[:user-valid]:border-green-50"&gt;
-  &lt;input type="email" required
-         class="peer border-2 border-solid border-mistblue-20 user-invalid:border-red-60 user-valid:border-green-50"&gt;
+          <oc-code lang="html">&lt;form class="has-[:user-invalid]:border-red-60 has-[:user-valid]:border-green-50" novalidate&gt;
+  &lt;label for="se-mail"&gt;E-mail (type something, then click outside the field)&lt;/label&gt;
+  &lt;input id="se-mail" type="email" required placeholder="info@company1.example" class="border-2 border-solid border-mistblue-20 user-invalid:border-red-60 user-valid:border-green-50 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"&gt;
   &lt;small class="d-none peer-user-invalid:block text-red-60"&gt;Please enter a valid e-mail address.&lt;/small&gt;
   &lt;small class="d-none peer-user-valid:block text-green-60"&gt;Looks good.&lt;/small&gt;
 &lt;/form&gt;</oc-code></oc-demo>
@@ -144,12 +148,16 @@
 &lt;!-- or in a bundle: import "@birdycom/omniacss/media-states"; --&gt;
 
 &lt;div class="group has-playing:border-green-50"&gt;
-  &lt;span class="eq"&gt;&lt;i class="animate-paused group-has-playing:animate-running"&gt;&lt;/i&gt; …&lt;/span&gt;
+  &lt;i class="animate-paused group-has-playing:animate-running"&gt;&lt;/i&gt;
+  &lt;i class="animate-paused group-has-playing:animate-running"&gt;&lt;/i&gt;
+  &lt;i class="animate-paused group-has-playing:animate-running"&gt;&lt;/i&gt;
+  &lt;i class="animate-paused group-has-playing:animate-running"&gt;&lt;/i&gt;
   &lt;b&gt;Episode 1&lt;/b&gt;
+  &lt;span&gt;Company 1 podcast&lt;/span&gt;
   &lt;span class="d-none group-has-paused:inline"&gt;Paused&lt;/span&gt;
-  &lt;span class="d-none group-has-playing:inline"&gt;Playing&lt;/span&gt;
-  &lt;audio controls src="episode-1.mp3"&gt;&lt;/audio&gt;
-  &lt;p class="d-none group-has-muted:block"&gt;Muted&lt;/p&gt;
+  &lt;span class="d-none group-has-playing:inline text-green-60"&gt;Playing&lt;/span&gt;
+  &lt;audio controls="" preload="metadata" src="/media/oc-demo-chime.wav"&gt;&lt;/audio&gt;
+  &lt;p class="d-none group-has-muted:block"&gt;Muted: the speaker button turns the sound back on.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;!-- what paused:d-none becomes: two rules, so Chrome keeps the second --&gt;
@@ -163,8 +171,8 @@
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">state-[on]:border-green-50 · group-state-[on]:d-none · group-state-[on]:inline</code><div class="oc-eg__note">The script only adds or removes the state "on"; the border and the text come from the classes.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage se-stage--center"><se-toggle class="se-toggle group state-[on]:border-green-50 state-[on]:bg-green-mix-10">Notifications <span class="group-state-[on]:d-none">off</span><span class="d-none group-state-[on]:inline text-green-60">on</span></se-toggle></div></div>
             </div></div>
-          <oc-code lang="html">&lt;se-toggle class="group state-[on]:border-green-50"&gt;
-  Notifications &lt;span class="group-state-[on]:d-none"&gt;off&lt;/span&gt;&lt;span class="d-none group-state-[on]:inline"&gt;on&lt;/span&gt;
+          <oc-code lang="html">&lt;se-toggle class="group state-[on]:border-green-50 state-[on]:bg-green-mix-10"&gt;
+  Notifications &lt;span class="group-state-[on]:d-none"&gt;off&lt;/span&gt;&lt;span class="d-none group-state-[on]:inline text-green-60"&gt;on&lt;/span&gt;
 &lt;/se-toggle&gt;
 &lt;script&gt;
   customElements.define("se-toggle", class extends HTMLElement {
@@ -205,8 +213,14 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">&lt;dialog open&gt; (not modal)</code><div class="oc-eg__note">An open dialog in the page: <code>modal:</code> does not apply, the border stays grey.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage se-stage--center"><dialog open class="se-dlg se-dlg--inline modal:border-vividblue-80"><p>Order 1 was saved.</p></dialog></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">command="show-modal"</code><div class="oc-eg__note">A modal: blue border, dimmed page. Close it with Esc.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage se-stage--center"><button type="button" class="se-btn" commandfor="se-dialog" command="show-modal">Open as modal</button><dialog id="se-dialog" class="se-dlg modal:border-vividblue-80 backdrop:bg-black-mix-40"><p>Order 1 was saved.</p><form method="dialog"><button class="se-btn">Close</button></form></dialog></div></div>
             </div></div>
-          <oc-code lang="html">&lt;button commandfor="order-dialog" command="show-modal"&gt;Open as modal&lt;/button&gt;
-&lt;dialog id="order-dialog" class="border-2 modal:border-vividblue-80 backdrop:bg-black-mix-40"&gt;…&lt;/dialog&gt;
+          <oc-code lang="html">&lt;dialog open class="modal:border-vividblue-80"&gt;
+  &lt;p&gt;Order 1 was saved.&lt;/p&gt;
+&lt;/dialog&gt;
+&lt;button type="button" commandfor="se-dialog" command="show-modal"&gt;Open as modal&lt;/button&gt;
+&lt;dialog id="se-dialog" class="modal:border-vividblue-80 backdrop:bg-black-mix-40"&gt;
+  &lt;p&gt;Order 1 was saved.&lt;/p&gt;
+  &lt;form method="dialog"&gt;&lt;button&gt;Close&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;
 
 &lt;!-- a video with its own look full screen and in picture-in-picture --&gt;
 &lt;video class="rounded-lg fullscreen:rounded-none pip:opacity-50" controls src="…"&gt;&lt;/video&gt;</oc-code></oc-demo>
@@ -228,7 +242,7 @@
             </div>
           </div>
           <oc-demo title="first-letter:, selection:, marker:, file:">
-            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14 oc-eg__panels--h-13.5">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14 oc-eg__panels--h-13.5 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">first-letter:float-left · selection:bg-magenta-50</code><div class="oc-eg__note">Selected text turns magenta; the first letter is a drop cap.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage"><p class="se-drop first-letter:float-left first-letter:font-3 first-letter:font-extrabold first-letter:text-vividblue-80 selection:bg-magenta-50 selection:text-white-50">Select some of this text: the selection is magenta. The first letter is a drop cap in vivid blue, floated so the next lines wrap around it — all with variants on one paragraph.</p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">marker:text-magenta-50</code><div class="oc-eg__note">Only the bullets turn magenta; the text keeps its own color.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage"><ul class="list-disc marker:text-magenta-50"><li>marker:text-magenta-50</li><li>colors only the bullets</li></ul></div></div>
 <div class="oc-eg__panel col-span-full"><code class="oc-eg__name">file:bg-vividblue-80 file:text-white-50</code><div class="oc-eg__note">Styles the button inside a file field, not the file name next to it. The words in the field come from your browser language.</div><div class="oc-eg__stage oc-eg__stage--plain se-stage"><input type="file" class="se-file file:bg-vividblue-80 file:text-white-50" aria-label="Choose a file"></div></div>

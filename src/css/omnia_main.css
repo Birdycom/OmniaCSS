@@ -444331,6 +444331,15 @@ select {
   filter: sepia(1);
 }
 
+/* 0.18.0: remove a filter on hover or keyboard focus (of the element itself, or of its .group parent): a blurred amount
+   or a grey picture that shows on request. Fade it with .transition-filter + .duration-*. */
+.hover\:filter-none:hover,
+.focus-visible\:filter-none:focus-visible,
+.group:hover .group-hover\:filter-none,
+.group:focus-visible .group-focus-visible\:filter-none {
+  filter: none;
+}
+
 /* Backdrop filter utilities */
 .backdrop-filter-none {
   backdrop-filter: none;
@@ -444501,7 +444510,11 @@ select {
   transition-property: clip-path;
 }
 
-:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip) {
+.transition-filter {
+  transition-property: filter, backdrop-filter;
+}
+
+:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip, .transition-filter) {
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -445096,6 +445109,10 @@ select {
 }
 
 .group:hover .group-hover\:rotate-180 {
+  rotate: 180deg;
+}
+
+.group:focus-visible .group-focus-visible\:rotate-180 {
   rotate: 180deg;
 }
 
@@ -452967,6 +452984,14 @@ select {
   mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--oc-mask-ring, 0.75rem)), black calc(100% - var(--oc-mask-ring, 0.75rem) + 0.05rem));
 }
 
+.mask-ring-sm {
+  --oc-mask-ring: 0.3rem;
+}
+
+.mask-ring-lg {
+  --oc-mask-ring: 1.5rem;
+}
+
 .mask-conic {
   mask-image: conic-gradient(black var(--oc-mask-from, 0%), transparent var(--oc-mask-to, 100%));
 }
@@ -454450,139 +454475,181 @@ select {
   --oc-shadow-color: transparent;
 }
 
-.drop-shadow-red {
+.shadow-color-current {
+  --oc-shadow-color: currentcolor;
+}
+
+.shadow-color-transparent {
+  --oc-shadow-color: transparent;
+}
+
+.drop-shadow-red,
+.shadow-color-red {
   --oc-shadow-color: var(--color-red-50);
 }
 
-.drop-shadow-pink {
+.drop-shadow-pink,
+.shadow-color-pink {
   --oc-shadow-color: var(--color-pink-50);
 }
 
-.drop-shadow-orange {
+.drop-shadow-orange,
+.shadow-color-orange {
   --oc-shadow-color: var(--color-orange-50);
 }
 
-.drop-shadow-yellow {
+.drop-shadow-yellow,
+.shadow-color-yellow {
   --oc-shadow-color: var(--color-yellow-50);
 }
 
-.drop-shadow-violet {
+.drop-shadow-violet,
+.shadow-color-violet {
   --oc-shadow-color: var(--color-violet-50);
 }
 
-.drop-shadow-magenta {
+.drop-shadow-magenta,
+.shadow-color-magenta {
   --oc-shadow-color: var(--color-magenta-50);
 }
 
-.drop-shadow-purple {
+.drop-shadow-purple,
+.shadow-color-purple {
   --oc-shadow-color: var(--color-purple-50);
 }
 
-.drop-shadow-indigo {
+.drop-shadow-indigo,
+.shadow-color-indigo {
   --oc-shadow-color: var(--color-indigo-50);
 }
 
-.drop-shadow-lime {
+.drop-shadow-lime,
+.shadow-color-lime {
   --oc-shadow-color: var(--color-lime-50);
 }
 
-.drop-shadow-green {
+.drop-shadow-green,
+.shadow-color-green {
   --oc-shadow-color: var(--color-green-50);
 }
 
-.drop-shadow-teal {
+.drop-shadow-teal,
+.shadow-color-teal {
   --oc-shadow-color: var(--color-teal-50);
 }
 
-.drop-shadow-cyan {
+.drop-shadow-cyan,
+.shadow-color-cyan {
   --oc-shadow-color: var(--color-cyan-50);
 }
 
-.drop-shadow-turquoise {
+.drop-shadow-turquoise,
+.shadow-color-turquoise {
   --oc-shadow-color: var(--color-turquoise-50);
 }
 
-.drop-shadow-blue {
+.drop-shadow-blue,
+.shadow-color-blue {
   --oc-shadow-color: var(--color-blue-50);
 }
 
-.drop-shadow-shallowblue {
+.drop-shadow-shallowblue,
+.shadow-color-shallowblue {
   --oc-shadow-color: var(--color-shallowblue-50);
 }
 
-.drop-shadow-duskblue {
+.drop-shadow-duskblue,
+.shadow-color-duskblue {
   --oc-shadow-color: var(--color-duskblue-50);
 }
 
-.drop-shadow-twilightblue {
+.drop-shadow-twilightblue,
+.shadow-color-twilightblue {
   --oc-shadow-color: var(--color-twilightblue-50);
 }
 
-.drop-shadow-stormblue {
+.drop-shadow-stormblue,
+.shadow-color-stormblue {
   --oc-shadow-color: var(--color-stormblue-50);
 }
 
-.drop-shadow-frostblue {
+.drop-shadow-frostblue,
+.shadow-color-frostblue {
   --oc-shadow-color: var(--color-frostblue-50);
 }
 
-.drop-shadow-mistblue {
+.drop-shadow-mistblue,
+.shadow-color-mistblue {
   --oc-shadow-color: var(--color-mistblue-50);
 }
 
-.drop-shadow-vividblue {
+.drop-shadow-vividblue,
+.shadow-color-vividblue {
   --oc-shadow-color: var(--color-vividblue-50);
 }
 
-.drop-shadow-skycyan {
+.drop-shadow-skycyan,
+.shadow-color-skycyan {
   --oc-shadow-color: var(--color-skycyan-50);
 }
 
-.drop-shadow-wheat {
+.drop-shadow-wheat,
+.shadow-color-wheat {
   --oc-shadow-color: var(--color-wheat-50);
 }
 
-.drop-shadow-peru {
+.drop-shadow-peru,
+.shadow-color-peru {
   --oc-shadow-color: var(--color-peru-50);
 }
 
-.drop-shadow-brown {
+.drop-shadow-brown,
+.shadow-color-brown {
   --oc-shadow-color: var(--color-brown-50);
 }
 
-.drop-shadow-white {
+.drop-shadow-white,
+.shadow-color-white {
   --oc-shadow-color: var(--color-white-50);
 }
 
-.drop-shadow-snow {
+.drop-shadow-snow,
+.shadow-color-snow {
   --oc-shadow-color: var(--color-snow-50);
 }
 
-.drop-shadow-azure {
+.drop-shadow-azure,
+.shadow-color-azure {
   --oc-shadow-color: var(--color-azure-50);
 }
 
-.drop-shadow-beige {
+.drop-shadow-beige,
+.shadow-color-beige {
   --oc-shadow-color: var(--color-beige-50);
 }
 
-.drop-shadow-ivory {
+.drop-shadow-ivory,
+.shadow-color-ivory {
   --oc-shadow-color: var(--color-ivory-50);
 }
 
-.drop-shadow-linen {
+.drop-shadow-linen,
+.shadow-color-linen {
   --oc-shadow-color: var(--color-linen-50);
 }
 
-.drop-shadow-silver {
+.drop-shadow-silver,
+.shadow-color-silver {
   --oc-shadow-color: var(--color-silver-50);
 }
 
-.drop-shadow-gray {
+.drop-shadow-gray,
+.shadow-color-gray {
   --oc-shadow-color: var(--color-gray-50);
 }
 
-.drop-shadow-black {
+.drop-shadow-black,
+.shadow-color-black {
   --oc-shadow-color: var(--color-black-50);
 }
 

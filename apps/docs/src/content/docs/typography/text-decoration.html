@@ -49,7 +49,7 @@
           <oc-code lang="html">&lt;p class="underline"&gt;Company 1&lt;/p&gt;
 &lt;p class="overline"&gt;Company 1&lt;/p&gt;
 &lt;p class="line-through"&gt;€ 49.00&lt;/p&gt;
-&lt;a class="no-underline" href="…"&gt;Plain link&lt;/a&gt;</oc-code></oc-demo>
+&lt;p&gt;&lt;a class="no-underline" tabindex="0"&gt;Plain link&lt;/a&gt;&lt;/p&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="skip-ink">Skip ink: why a line can look broken</h3>
           <p class="oc-section-content__desc">By default the browser leaves a small gap in an underline wherever a letter hangs below the line, such as g, j, p, q and y. That keeps links easy to read, but a wavy or thick line then looks broken. Compare the three tiles: the first skips, the second sets <code class="ty-lbl">text-decoration-skip-ink: none</code>, the third moves the line below the letters with <code class="ty-lbl">.underline-under</code>.</p>
@@ -125,13 +125,17 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.underline .decoration-wavy .decoration-red</code><div class="oc-eg__note">A red wavy line marks a spelling mistake.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="td-s td-noskip">Please <span class="underline decoration-wavy decoration-red decoration-1">recieve</span> the order.</p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.no-underline .hover:underline .focus-visible:underline</code><div class="oc-eg__note">No line until you hover the link or Tab to it.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="td-s"><a class="no-underline hover:underline focus-visible:underline decoration-2 decoration-vividblue underline-offset-6 td-link" tabindex="0">Contact Company 1</a></p></div></div>
 </div></div>
-          <oc-code lang="html">&lt;p class="decoration-skip-ink-none"&gt;
-  Please &lt;span class="underline decoration-wavy decoration-red decoration-1"&gt;recieve&lt;/span&gt; the order.
+          <oc-code lang="html">&lt;style&gt;
+  .td-noskip { text-decoration-skip-ink: none; }
+&lt;/style&gt;
+&lt;p class="td-noskip"&gt;
+  Please
+  &lt;span class="underline decoration-wavy decoration-red decoration-1"&gt;recieve&lt;/span&gt;
+  the order.
 &lt;/p&gt;
-
-&lt;a class="no-underline hover:underline focus-visible:underline decoration-2 decoration-vividblue underline-offset-6" href="/contact"&gt;
-  Contact Company 1
-&lt;/a&gt;</oc-code></oc-demo>
+&lt;p&gt;
+  &lt;a class="no-underline hover:underline focus-visible:underline decoration-2 decoration-vividblue underline-offset-6" tabindex="0"&gt;Contact Company 1&lt;/a&gt;
+&lt;/p&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc">All current browsers support these properties. <code class="ty-lbl">text-decoration-skip-spaces</code> and <code class="ty-lbl">text-decoration-inset</code> are newer; browsers without them simply draw the normal line.</p>

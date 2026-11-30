@@ -61,19 +61,19 @@ export const PROP_SIZES = new Set([
 /** Code examples that teach design tokens: in exactly this file, only inside its code tabs (<oc-code>), a style
  *  attribute whose names are all in `props` may stay (setting the tokens on a parent IS the lesson), exactly `count`
  *  times. The live demo next to it uses classes; any other style attribute follows the normal rule. */
+// 0.18.0: the CSS docs no longer need this list for shadows, creative, animations, filters, gradients, layout/extras and
+// fluid: a color class sets the shadow color (.shadow-color-{color}), .mask-ring-sm / -lg set the ring, and the other
+// tokens are set in a class of the sample's own <style> block (the same class the live demo uses). What stays, and why:
 export const TOKEN_EXAMPLES = [
+  // Theming: the React, Vue and Blade tabs hand brand tokens to one component through its style prop (Blade even from a
+  // variable, {{ $brand }}); that per-instance prop is the documented theming API of the wrappers, a class cannot do it.
   { file: "apps/site/src/content/ui/components/theming.html", props: ["--oc-primary", "--oc-ring", "--oc-radius"], count: 4 },
+  // Mode badge: the same in five tabs (HTML, React, Vue, Blade, and the plain sample): the two mode colors handed to one
+  // wrapper per app or tenant, which is how a project of your own sets them.
   { file: "apps/site/src/content/ui/components/mode-badge.html", props: ["--oc-mode-test", "--oc-mode-live", "--oc-mode-ink"], count: 5 },
-  // CSS docs: the settings of a utility (shadow color, conic fill, wave color, glass, gradient stops, mask ring, fluid
-  // caps) and the custom properties of the variables page
-  { file: "apps/docs/src/content/docs/effects/shadows.html", props: ["--oc-shadow-color", "--oc-conic-fill", "--oc-3d-c1", "--oc-3d-c2", "--oc-3d-c3", "--oc-3d-c4", "--oc-3d-c5"], count: 4 },
-  { file: "apps/docs/src/content/docs/creative/index.html", props: ["--oc-conic-fill", "--oc-wave-color"], count: 2 },
-  { file: "apps/docs/src/content/docs/effects/animations.html", props: ["--oc-wave-color"], count: 1 },
-  { file: "apps/docs/src/content/docs/effects/filters.html", props: ["--oc-glass-tint", "--oc-glass-alpha", "--oc-glass-backdrop"], count: 2 },
-  { file: "apps/docs/src/content/docs/gradients/index.html", props: ["--oc-gradient-from", "--oc-gradient-to"], count: 1 },
-  { file: "apps/docs/src/content/docs/layout/extras.html", props: ["--oc-mask-ring"], count: 2 },
+  // Variables page: the lesson IS a custom property set on one element ("--va-accent set inline", "--oc-fan inline"),
+  // to show scope and inheritance; the live demo next to it uses classes.
   { file: "apps/docs/src/content/docs/variables/index.html", props: ["--va-accent", "--oc-fan"], count: 3 },
-  { file: "apps/docs/src/content/docs/fluid.html", props: ["--w-cap-a", "--w-cap-b"], count: 1 },
 ];
 
 /** Markup that keeps its inline styles: HTML for e-mail (mail programs ignore classes and style sheets). Exactly these

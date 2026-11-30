@@ -54,7 +54,7 @@
           <p class="oc-section-content__desc"><strong>What it does:</strong> <code>mix-blend-mode</code> blends an element with whatever is painted <em>behind</em> it (siblings and the parent's background), like layer modes in an image editor. <strong>When to use:</strong> duotone images, text knocked out of a photo, glows (<code>screen</code>), shadows (<code>multiply</code>), highlight effects (<code>difference</code>). <strong>Gotchas:</strong> blending reaches every ancestor layer up to the nearest stacking context, so wrap the group in <code>.isolate</code> to keep it contained; the result depends on both layers, so always check light and dark themes; and blending can hurt text contrast. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode" target="_blank" rel="noopener">MDN: mix-blend-mode</a>.</p>
           <p class="oc-section-content__desc">In every picture the same flat magenta circle lies on top of a flat landscape, a strip of six colors and a grey ramp. Only the blend mode of the circle changes. Look at where the circle crosses the white and the black end of the ramp: that is where the modes differ most.</p>
           <oc-demo title="All mix-blend modes side by side">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--note-3">
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-normal</code><div class="oc-eg__note">No blending: the top layer covers the one below.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-pic"><div class="bld-dot mix-blend-normal"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-multiply</code><div class="oc-eg__note">Multiplies the colors: the result is always darker.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-pic"><div class="bld-dot mix-blend-multiply"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-screen</code><div class="oc-eg__note">The opposite of multiply: the result is always lighter.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-pic"><div class="bld-dot mix-blend-screen"></div></div></div></div>
@@ -101,7 +101,7 @@
           <p class="oc-section-content__desc"><strong>What it does:</strong> <code>background-blend-mode</code> blends the background layers of a <em>single</em> element with each other and with its <code>background-color</code>, no extra markup needed. <strong>When to use:</strong> tinting an image with a brand color (<code>multiply</code>, <code>overlay</code>), duotone hero backgrounds, textured patterns. <strong>Gotchas:</strong> it never looks at the content behind the element, that is what <code>mix-blend-mode</code> is for; and it needs at least two layers (color + image). See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-blend-mode" target="_blank" rel="noopener">MDN: background-blend-mode</a>.</p>
           <p class="oc-section-content__desc">Each card is one element: an <span class="bld-swatch"></span>orange <code>background-color</code> with an image layer on top (six colors above, a grey ramp below). With <code>.bg-blend-normal</code> the image hides the orange completely; every other mode mixes the orange into it. <code>.bg-blend-multiply</code> is the classic way to tint a photo.</p>
           <oc-demo title="All bg-blend modes side by side">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--note-3">
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-blend-normal</code><div class="oc-eg__note">No blending: the top layer covers the one below.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-bg bg-blend-normal"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-blend-multiply</code><div class="oc-eg__note">Multiplies the colors: the result is always darker.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-bg bg-blend-multiply"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.bg-blend-screen</code><div class="oc-eg__note">The opposite of multiply: the result is always lighter.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-bg bg-blend-screen"></div></div></div>
@@ -145,14 +145,14 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.mix-blend-screen</code><div class="oc-eg__note">Screen drops the black box of the logo on the right.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="bld-stage isolate"><div class="bld-logo">Company 1</div><div class="bld-logo mix-blend-screen">Company 1</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- bld-split = page CSS of this demo: background: linear-gradient(to right, white 50%, black 50%) --&gt;
-&lt;div class="bld-split isolate"&gt;
-  &lt;strong class="mix-blend-difference text-white-50"&gt;Contrast&lt;/strong&gt;
+&lt;div class="isolate"&gt;&lt;strong class="mix-blend-difference"&gt;Contrast&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="isolate"&gt;
+  &lt;p&gt;&lt;small&gt;Without blending&lt;/small&gt;Pay &lt;span&gt;Invoice 1&lt;/span&gt; today.&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;With multiply&lt;/small&gt;Pay &lt;span&gt;Invoice 1&lt;span class="mix-blend-multiply"&gt;&lt;/span&gt;&lt;/span&gt; today.&lt;/p&gt;
 &lt;/div&gt;
-
-&lt;span class="relative"&gt;Invoice 1
-  &lt;span class="absolute mix-blend-multiply inset-0 bg-yellow-60"&gt;&lt;/span&gt;
-&lt;/span&gt;
-
-&lt;img class="mix-blend-screen" src="logo-on-black.png" alt="Company 1"&gt;</oc-code></oc-demo>
+&lt;div class="isolate"&gt;
+  &lt;div&gt;Company 1&lt;/div&gt;
+  &lt;div class="mix-blend-screen"&gt;Company 1&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
         </div>
       </section>

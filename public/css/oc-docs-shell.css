@@ -852,7 +852,7 @@ p, li { color: var(--text-soft); line-height: 1.55; }
   --eg-c5: var(--color-crimson-70);
   --eg-c6: var(--color-royalblue-70);
   --eg-bg: color-mix(in oklch, var(--oc-muted) 60%, var(--oc-card));
-  --eg-line: color-mix(in oklch, var(--oc-foreground) 24%, transparent);
+  --eg-line: color-mix(in oklch, var(--oc-foreground) 10%, transparent);
   --eg-hatch: repeating-linear-gradient(135deg, var(--eg-line) 0 1.5px, transparent 1.5px 8px);
   display: grid;
   gap: 0.875rem;
@@ -867,18 +867,59 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__swatch--solid { background: var(--eg-c, var(--eg-c1)); border-color: transparent; }
 /* Every panel spans three rows of the panels grid (name, note, stage) and takes them over with subgrid, so the
    names, notes and stages of the panels in one row always start on the same line, whether a note runs one, two or
-   three lines. The stage rows are 1fr: every stage in the group is as tall as the tallest one, also across rows,
-   so all panels end on the same line. A note keeps room for two lines, which keeps the panels of different rows
-   equally high as well; only a note of three lines or more makes its own row taller.
-   --rows: every row as tall as its own tallest panel, for a group where one panel is much taller than the rest.
-   On a phone (one column) panels always take their own height: equal heights would only add empty space there. */
-.oc-eg__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr)); grid-auto-rows: auto auto 1fr; gap: 1rem; min-inline-size: 0; }
-.oc-eg__panels--rows { grid-auto-rows: auto; }
-@media (max-width: 40rem) { .oc-eg__panels { grid-auto-rows: auto; } }
+   three lines. Pure CSS, also across rows (0.18.0, no script): the name row and the note row have a fixed minimum of
+   whole lines (--eg-name-lines, default 1; --eg-note-lines, default 2; 1 line = 0.8rem x 1.45, of a link name 1rem x
+   1.35) and every name and note fits in it, so those rows are equally high in every row group. The stage rows are 1fr:
+   every stage in the group is as tall as the tallest one, also across rows, so all panels end on the same line.
+   A note that needs a third line at the narrowest panel width gets --note-3 on the panels (or a shorter note); a long
+   name --name-2. --rows: every row as tall as its own tallest panel, for a group where one panel is much taller.
+   One column (the container is narrower than two panels and the gap): every panel takes its own height, equal heights
+   would only add empty space there. .oc-eg is the query container; the widths follow --eg-min of each modifier. */
+.oc-eg { container: oc-eg / inline-size; }
+.oc-eg__panels {
+  --eg-line-h: calc(0.8rem * 1.45);
+  --eg-name-h: var(--eg-line-h);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr));
+  grid-auto-rows: minmax(calc(var(--eg-name-lines, 1) * var(--eg-name-h)), auto) minmax(calc(var(--eg-note-lines, 2) * var(--eg-line-h)), auto) 1fr;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+.oc-eg__panels:has(> .oc-eg__panel > .oc-eg__name--link) { --eg-name-h: 1.35rem; }
+.oc-eg__panels--note-3 { --eg-note-lines: 3; }
+.oc-eg__panels--note-4 { --eg-note-lines: 4; }
+.oc-eg__panels--name-2 { --eg-name-lines: 2; }
+.oc-eg__panels--rows, .oc-eg__panels--min-full { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; }
+/* The reservation sits on the name and the note themselves: a track minimum alone is not enough, because the padding of
+   the panel (a subgrid) adds to its first row. The track minimum keeps a row group without any note as high. */
+.oc-eg__panels > .oc-eg__panel > .oc-eg__name { min-block-size: calc(var(--eg-name-lines, 1) * 1lh); }
+.oc-eg__panels > .oc-eg__panel > .oc-eg__note { min-block-size: calc(var(--eg-note-lines, 2) * 1lh); }
+@container oc-eg (width < 31rem) { .oc-eg__panels:not([class*="oc-eg__panels--min-"]) { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 20rem) { .oc-eg__panels--min-9\.5 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 21rem) { .oc-eg__panels--min-10 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 23rem) { .oc-eg__panels--min-11 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 25rem) { .oc-eg__panels--min-12 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 27rem) { .oc-eg__panels--min-13 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 29rem) { .oc-eg__panels--min-14 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 31rem) { .oc-eg__panels--min-15 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 33rem) { .oc-eg__panels--min-16 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 35rem) { .oc-eg__panels--min-17 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 37rem) { .oc-eg__panels--min-18 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 39rem) { .oc-eg__panels--min-19 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 41rem) { .oc-eg__panels--min-20 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 43rem) { .oc-eg__panels--min-21 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 45rem) { .oc-eg__panels--min-22 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 61rem) { .oc-eg__panels--min-30 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 73rem) { .oc-eg__panels--min-36 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 81rem) { .oc-eg__panels--min-40 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
 .oc-eg__panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-inline-size: 0; padding: 0.875rem; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
-.oc-eg__name { justify-self: start; max-inline-size: 100%; font-size: 0.8rem; font-weight: 600; }
+.oc-eg__name { justify-self: start; max-inline-size: 100%; font-size: 0.8rem; font-weight: 600; line-height: 1.45; }
+/* --link: the name is a link to a page (the panels of a section overview). The whole title is underlined; on hover
+   and keyboard focus the line gets thicker. Only the decoration changes, so nothing moves and the panel keeps its height. */
+.oc-eg__name--link { font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--oc-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-thickness 0.2s ease; }
+.oc-eg__name--link:hover, .oc-eg__name--link:focus-visible { text-decoration-thickness: 3px; }
+@media (prefers-reduced-motion: reduce) { .oc-eg__name--link { transition: none; } }
 .oc-eg__note { font-size: 0.8rem; line-height: 1.45; color: var(--oc-muted-foreground); }
-@media (min-width: 40.001rem) { .oc-eg__panels:not(.oc-eg__panels--rows) .oc-eg__note { min-block-size: 2lh; } }
 /* The stage fills its row, so the stages of a row (and of the whole group) end on the same line. A sheet of paper
    (or its lift wrapper) inside the stage grows with it. */
 .oc-eg__stage { box-sizing: border-box; align-self: stretch; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
@@ -911,6 +952,25 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__panels--min-17 { --eg-min: 17rem; }
 .oc-eg__panels--min-18 { --eg-min: 18rem; }
 .oc-eg__panels--min-20 { --eg-min: 20rem; }
+/* 0.18.0 A box the reader drags (resize: horizontal / vertical / both): .oc-eg__drag draws a clear grip of three
+   diagonal stripes in the bottom-right corner, where the browser keeps its resize handle. It lies under that handle
+   (pointer-events: none), so dragging works as before in every browser; the stripes are the accent color, visible on a
+   light and a dark page. A box that scrolls its content keeps the grip in its last visible corner (sticky would need a
+   wrapper, so the box itself should not scroll vertically). */
+.oc-eg__drag { position: relative; }
+.oc-eg__drag::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: 2px;
+  z-index: 1;
+  inline-size: 14px;
+  block-size: 14px;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, var(--eg-grip, light-dark(var(--color-vividblue-90), var(--color-vividblue-40))) 2px 4px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.oc-eg__drag:dir(rtl)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
 /* Gallery tones (components, blocks and starter-kit galleries): the accent of a card or chip. Doubled class: the
    gallery's own .gx-card / .gx-chip rule comes later in the page and sets the default tone. */
 .gx-tone--vividblue.gx-tone--vividblue { --c: var(--color-vividblue-60); --ci: light-dark(var(--color-vividblue-60), var(--color-vividblue-20)); }
@@ -1016,6 +1076,14 @@ main.oc-docs-content { position: relative; }
 .fx-rw--28.fx-rw--28 { --fx-rw: 28rem; }
 .fx-rw--30.fx-rw--30 { --fx-rw: 30rem; }
 .fx-rw--34.fx-rw--34 { --fx-rw: 34rem; }
+/* 0.18.0 Drag boxes (flex basis, grow and shrink) keep their room: a reader can drag them down to 25rem (--fx-rmin), and
+   the box is always as tall as it is at that width (--fx-rh-*, its tallest state), so nothing under it moves while
+   dragging. Wider, only the text wraps less: at most a few lines of room stay free at the bottom. */
+.fx-rmin--25.fx-rmin--25 { --fx-rmin: 25rem; }
+.fx-rh--26.fx-rh--26 { min-block-size: 26rem; }
+.fx-rh--30.fx-rh--30 { min-block-size: 30rem; }
+.fx-rh--36\.75.fx-rh--36\.75 { min-block-size: 36.75rem; }
+.fx-rh--50.fx-rh--50 { min-block-size: 50rem; }
 .sz-min--6.sz-min--6 { --sz-min: 6rem; }
 .sz-min--7.sz-min--7 { --sz-min: 7rem; }
 .sz-min--10.sz-min--10 { --sz-min: 10rem; }
@@ -1026,7 +1094,6 @@ main.oc-docs-content { position: relative; }
 .ps--h-14.ps--h-14 { --eg-h: 14rem; }
 
 /* Live demos of a utility setting (the code tab next to it shows the custom property itself: that is the lesson). */
-.sh-card--orange-60.sh-card--orange-60 { --oc-shadow-color: var(--color-orange-60); }
 .conic-fill--black-30.conic-fill--black-30 { --oc-conic-fill: var(--color-black-30); }
 .conic-fill--shallowblue-80.conic-fill--shallowblue-80 { --oc-conic-fill: var(--color-shallowblue-80); }
 .wave-color--magenta-50.wave-color--magenta-50 { --oc-wave-color: var(--color-magenta-50); }
@@ -1035,8 +1102,6 @@ main.oc-docs-content { position: relative; }
 .flt-pane--blur-4.flt-pane--blur-4 { --oc-glass-backdrop: blur(4px); }
 .text-3d--teal.text-3d--teal { --oc-3d-c1: var(--color-teal-50); --oc-3d-c2: var(--color-teal-60); --oc-3d-c3: var(--color-teal-70); --oc-3d-c4: var(--color-blue-60); --oc-3d-c5: var(--color-indigo-60); }
 .gr-headline--brand.gr-headline--brand { --oc-gradient-from: light-dark(var(--color-blue-60), var(--color-vividblue-40)); --oc-gradient-to: light-dark(var(--color-purple-60), var(--color-magenta-40)); }
-.mask-ring--0\.3.mask-ring--0\.3 { --oc-mask-ring: 0.3rem; }
-.mask-ring--1\.5.mask-ring--1\.5 { --oc-mask-ring: 1.5rem; }
 .va-card--blue.va-card--blue { --va-accent: var(--color-vividblue-90); }
 .va-card--magenta.va-card--magenta { --va-accent: var(--color-magenta-90); }
 .va-hand--fan-12.va-hand--fan-12 { --oc-fan: 12deg; }

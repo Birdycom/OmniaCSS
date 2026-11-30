@@ -42,12 +42,12 @@
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- static: top and left are ignored --&gt;
 &lt;div&gt;Box 1&lt;/div&gt;
-&lt;div class="static top-4 left-8"&gt;Box 2&lt;/div&gt;
+&lt;div class="static top-4 left-8"&gt;Box 2 &lt;small&gt;static&lt;/small&gt;&lt;/div&gt;
 &lt;div&gt;Box 3&lt;/div&gt;
 
 &lt;!-- relative: Box 2 moves 1rem down and 2rem right; its old space stays empty --&gt;
 &lt;div&gt;Box 1&lt;/div&gt;
-&lt;div class="relative top-4 left-8"&gt;Box 2&lt;/div&gt;
+&lt;div class="relative top-4 left-8"&gt;Box 2 &lt;small&gt;relative&lt;/small&gt;&lt;/div&gt;
 &lt;div&gt;Box 3&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title">absolute</h3>
@@ -65,19 +65,20 @@
 <div class="ps-card relative"><span class="ps-box ps-c6 absolute top-2 right-2">New</span><strong>Product 1</strong><p>The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.</p></div>
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- Four children placed in the corners of a relative parent --&gt;
+&lt;span&gt;.relative parent&lt;/span&gt;
 &lt;div class="relative h-12"&gt;
-  &lt;div class="absolute top-2 left-2"&gt;top-2 left-2&lt;/div&gt;
-  &lt;div class="absolute top-2 right-2"&gt;top-2 right-2&lt;/div&gt;
-  &lt;div class="absolute bottom-2 left-2"&gt;bottom-2 left-2&lt;/div&gt;
-  &lt;div class="absolute bottom-2 right-2"&gt;bottom-2 right-2&lt;/div&gt;
+  &lt;div class="absolute top-2 left-2"&gt;top-2&lt;br&gt;left-2&lt;/div&gt;
+  &lt;div class="absolute top-2 right-2"&gt;top-2&lt;br&gt;right-2&lt;/div&gt;
+  &lt;div class="absolute bottom-2 left-2"&gt;bottom-2&lt;br&gt;left-2&lt;/div&gt;
+  &lt;div class="absolute bottom-2 right-2"&gt;bottom-2&lt;br&gt;right-2&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- A badge in the corner of a card --&gt;
-&lt;article class="relative"&gt;
+&lt;div class="relative"&gt;
   &lt;span class="absolute top-2 right-2"&gt;New&lt;/span&gt;
   &lt;strong&gt;Product 1&lt;/strong&gt;
-  &lt;p&gt;The badge sits in the top-right corner of this card. …&lt;/p&gt;
-&lt;/article&gt;</oc-code></oc-demo>
+  &lt;p&gt;The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.&lt;/p&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title">fixed</h3>
           <p class="oc-section-content__desc">A <code>.fixed</code> element sticks to the browser window, so a real one would float over this whole docs page. To keep it inside the demo, the frame below has <code>.contain-layout</code>: a parent with layout containment (or a <code>transform</code>) becomes the box that fixed children use. Scroll the mini page: the text moves, the button stays in the bottom-right corner.</p>
@@ -106,7 +107,11 @@
   &lt;div class="overflow-auto h-15"&gt;
     &lt;h4&gt;Company 1 news&lt;/h4&gt;
     &lt;p&gt;Scroll down inside this frame.&lt;/p&gt;
-    &lt;!-- … more news … --&gt;
+    &lt;h4&gt;Product 1 is back in stock&lt;/h4&gt;
+    &lt;h4&gt;New prices for Product 2&lt;/h4&gt;
+    &lt;h4&gt;Customer 1 tells their story&lt;/h4&gt;
+    &lt;h4&gt;Opening hours&lt;/h4&gt;
+    &lt;p&gt;End of the page. The button never moved.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="fixed bottom-4 right-4"&gt;.fixed .bottom-4 .right-4&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
@@ -135,30 +140,42 @@
 &lt;div class="overflow-auto h-17"&gt;
   &lt;section&gt;
     &lt;header class="sticky top-0"&gt;Group 1&lt;/header&gt;
-    &lt;div&gt;Customer 1 · info@company1.example&lt;/div&gt;
-    &lt;!-- … Customer 2 to 5 … --&gt;
+    &lt;div&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;span&gt;info@company1.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 2&lt;/span&gt;&lt;span&gt;info@company2.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 3&lt;/span&gt;&lt;span&gt;info@company3.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 4&lt;/span&gt;&lt;span&gt;info@company4.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 5&lt;/span&gt;&lt;span&gt;info@company5.example&lt;/span&gt;&lt;/div&gt;
   &lt;/section&gt;
   &lt;section&gt;
     &lt;header class="sticky top-0"&gt;Group 2&lt;/header&gt;
-    &lt;div&gt;Customer 6 · info@company6.example&lt;/div&gt;
-    &lt;!-- … --&gt;
+    &lt;div&gt;&lt;span&gt;Customer 6&lt;/span&gt;&lt;span&gt;info@company6.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 7&lt;/span&gt;&lt;span&gt;info@company7.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 8&lt;/span&gt;&lt;span&gt;info@company8.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 9&lt;/span&gt;&lt;span&gt;info@company9.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 10&lt;/span&gt;&lt;span&gt;info@company10.example&lt;/span&gt;&lt;/div&gt;
   &lt;/section&gt;
   &lt;section&gt;
     &lt;header class="sticky top-0"&gt;Group 3&lt;/header&gt;
-    &lt;!-- … --&gt;
+    &lt;div&gt;&lt;span&gt;Customer 11&lt;/span&gt;&lt;span&gt;info@company11.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 12&lt;/span&gt;&lt;span&gt;info@company12.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 13&lt;/span&gt;&lt;span&gt;info@company13.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 14&lt;/span&gt;&lt;span&gt;info@company14.example&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;Customer 15&lt;/span&gt;&lt;span&gt;info@company15.example&lt;/span&gt;&lt;/div&gt;
   &lt;/section&gt;
 &lt;/div&gt;
 
 &lt;!-- A side menu that stays 1rem below the top while you read --&gt;
 &lt;div class="overflow-auto h-17"&gt;
   &lt;div class="flex align-items-start gap-1"&gt;
-    &lt;nav class="sticky top-4"&gt;
-      &lt;b&gt;On this page&lt;/b&gt; Order · Delivery · Invoice
-    &lt;/nav&gt;
+    &lt;nav class="sticky top-4"&gt;&lt;b&gt;On this page&lt;/b&gt;&lt;span&gt;Order&lt;/span&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;span&gt;Invoice&lt;/span&gt;&lt;/nav&gt;
     &lt;div&gt;
-      &lt;h4&gt;Order&lt;/h4&gt; &lt;p&gt;Customer 1 orders Product 1 …&lt;/p&gt;
-      &lt;h4&gt;Delivery&lt;/h4&gt; &lt;p&gt;…&lt;/p&gt;
-      &lt;h4&gt;Invoice&lt;/h4&gt; &lt;p&gt;…&lt;/p&gt;
+      &lt;h4&gt;Order&lt;/h4&gt;
+      &lt;p&gt;Customer 1 orders Product 1 and Product 2 in the web shop of Company 1.&lt;/p&gt;
+      &lt;h4&gt;Delivery&lt;/h4&gt;
+      &lt;p&gt;The order is packed the next day and delivered within three days.&lt;/p&gt;
+      &lt;h4&gt;Invoice&lt;/h4&gt;
+      &lt;p&gt;The invoice is sent by email to info@company1.example and is due in thirty days.&lt;/p&gt;
+      &lt;p&gt;End of the text.&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>

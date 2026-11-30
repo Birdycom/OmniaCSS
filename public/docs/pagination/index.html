@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -218,48 +218,136 @@
 39
 40
 41
-42</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- page CSS for the size of the links (not an OmniaCSS class):
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- page CSS for the size of the links (not an OmniaCSS class):
   .pg a { display: inline-grid; place-items: center; min-inline-size: 2.4rem; block-size: 2.4rem; padding-inline: 0.6rem; }
   .pg-joined { gap: 0; } .pg-joined li + li a { margin-inline-start: -1px; }   (+ round outer corners)
   .pg-under a { border-block-end: 3px solid transparent; } --&gt;</span>
 
 <span class="hl-comment">&lt;!-- 1. rounded squares: every link has the same classes, the server puts aria-current on the current one --&gt;</span>
-<span class="hl-tag">&lt;nav</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;ul</span> <span class="hl-attr">class</span>=<span class="hl-string">"pg flex gap-1 list-none p-0 m-0"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=1"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>«<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=1"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=2"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=3"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=4"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>4<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=3"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>»<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination rounded"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;ul</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>«<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>4<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-2 hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-vividblue-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>»<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- 2. pills --&gt;</span>
-<span class="hl-tag">&lt;ul</span> <span class="hl-attr">class</span>=<span class="hl-string">"pg flex gap-1 list-none p-0 m-0"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=1"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-full hover:bg-mistblue-20 aria-[current=page]:bg-magenta-90 aria-[current=page]:text-white-50"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=2"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=3"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>…<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=12"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>12<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination pills"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;ul</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-full hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-magenta-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-full hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-magenta-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-full hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-magenta-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>…<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"round-full hover:bg-mistblue-20 transition-colors duration-200 aria-[current=page]:bg-magenta-90 aria-[current=page]:text-white-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>12<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- 3. joined borders, on page 1: Previous is disabled (no href) --&gt;</span>
-<span class="hl-tag">&lt;ul</span> <span class="hl-attr">class</span>=<span class="hl-string">"pg pg-joined flex list-none p-0 m-0"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">aria-disabled</span>=<span class="hl-string">"true"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none"</span><span class="hl-tag">&gt;</span>Previous<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=1"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=2"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=3"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=2"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>Next<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination bordered"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;ul</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">aria-disabled</span>=<span class="hl-string">"true"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>Previous<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"border-1 border-solid border-mistblue-30 hover:bg-mistblue-20 aria-[current=page]:bg-vividblue-90 aria-[current=page]:border-vividblue-90 aria-[current=page]:text-white-50 aria-disabled:opacity-40 aria-disabled:pointer-events-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>Next<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- 4. underline --&gt;</span>
-<span class="hl-tag">&lt;ul</span> <span class="hl-attr">class</span>=<span class="hl-string">"pg pg-under flex gap-1 list-none p-0 m-0"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=1"</span> <span class="hl-attr">class</span>=<span class="hl-string">"hover:border-mistblue-30 aria-[current=page]:border-vividblue-90"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=2"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=3"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-string">"?page=4"</span> <span class="hl-attr">class</span>=<span class="hl-string">"(same classes)"</span><span class="hl-tag">&gt;</span>4<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Pagination underline"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;ul</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"hover:border-mistblue-30 aria-[current=page]:border-vividblue-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">aria-current</span>=<span class="hl-string">"page"</span> <span class="hl-attr">class</span>=<span class="hl-string">"hover:border-mistblue-30 aria-[current=page]:border-vividblue-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"hover:border-mistblue-30 aria-[current=page]:border-vividblue-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">class</span>=<span class="hl-string">"hover:border-mistblue-30 aria-[current=page]:border-vividblue-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-vividblue-80"</span><span class="hl-tag">&gt;</span>4<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/li</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/ul</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/nav</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-10" id="breadcrumbs">Breadcrumbs</h3>
           <p class="oc-section-content__desc">The separators are generated with <code>::after</code>, so screen readers only read the links; the last item is the current page.</p>
@@ -332,7 +420,23 @@
 17
 18
 19
-20</pre><pre class="code-preview"><code><span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36</pre><pre class="code-preview"><code><span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
   .pg-gen { display: flex; scroll-marker-group: after; }
   .pg-gen::scroll-marker-group { display: flex; justify-content: center; gap: 0.3rem; }
   .pg-gen &gt; article { flex: none; inline-size: 100%; }
@@ -346,11 +450,27 @@
   }
 <span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;b</span><span class="hl-tag">&gt;</span>Not in this browser yet.<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span>
+  Your browser does not draw scroll markers: the numbers are missing, but you can still scroll or swipe from page to page.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"pg-gen overflow-x-auto snap-x scroll-smooth scrollbar-none"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"1"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 1<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Click the numbers below …<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"2"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 2<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The active number follows scrolling and swiping, too.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"3"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 3<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Use the arrow keys when a number has focus.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"4"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 4<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Browsers without support show a swipeable row.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"1"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 1<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Click the numbers below: they are ::scroll-marker pseudo-elements.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"2"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 2<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The active number follows scrolling and swiping, too.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"3"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 3<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Use the arrow keys when a number has focus.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;article</span> <span class="hl-attr">class</span>=<span class="hl-string">"snap-start"</span> <span class="hl-attr">data-page</span>=<span class="hl-string">"4"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Page 4<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Browsers without support show a swipeable row.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/article</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-10" id="print">Print pagination: @page and page breaks</h3>

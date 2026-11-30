@@ -52,14 +52,38 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.outline-inset</code><div class="oc-eg__note">The box looks pressed in.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="bd-sample outline-inset outline-4 outline-offset-2 outline-seagreen-50"><b>inset</b><small>box sinks in</small></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.outline-outset</code><div class="oc-eg__note">The box looks raised.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="bd-sample outline-outset outline-4 outline-offset-2 outline-seagreen-50"><b>outset</b><small>box pops out</small></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="outline-4 outline-solid outline-offset-2 outline-seagreen-50"&gt;solid&lt;/div&gt;
-&lt;div class="outline-4 outline-dashed outline-offset-2 outline-seagreen-50"&gt;dashed&lt;/div&gt;
-&lt;div class="outline-4 outline-dotted outline-offset-2 outline-seagreen-50"&gt;dotted&lt;/div&gt;
-&lt;div class="outline-4 outline-double outline-offset-2 outline-seagreen-50"&gt;double&lt;/div&gt;
-&lt;div class="outline-4 outline-groove outline-offset-2 outline-seagreen-50"&gt;groove&lt;/div&gt;
-&lt;div class="outline-4 outline-ridge outline-offset-2 outline-seagreen-50"&gt;ridge&lt;/div&gt;
-&lt;div class="outline-4 outline-inset outline-offset-2 outline-seagreen-50"&gt;inset&lt;/div&gt;
-&lt;div class="outline-4 outline-outset outline-offset-2 outline-seagreen-50"&gt;outset&lt;/div&gt;</oc-code></oc-demo>
+<oc-code lang="html">&lt;div class="outline-solid outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;solid&lt;/b&gt;
+  &lt;small&gt;one line&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-dashed outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;dashed&lt;/b&gt;
+  &lt;small&gt;short dashes&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-dotted outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;dotted&lt;/b&gt;
+  &lt;small&gt;round dots&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-double outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;double&lt;/b&gt;
+  &lt;small&gt;two lines&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-groove outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;groove&lt;/b&gt;
+  &lt;small&gt;carved in&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-ridge outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;ridge&lt;/b&gt;
+  &lt;small&gt;raised edge&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-inset outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;inset&lt;/b&gt;
+  &lt;small&gt;box sinks in&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class="outline-outset outline-4 outline-offset-2 outline-seagreen-50"&gt;
+  &lt;b&gt;outset&lt;/b&gt;
+  &lt;small&gt;box pops out&lt;/small&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
 <h3 class="oc-section-content__title mt-8">Outline vs border: no layout shift</h3>
 <p class="oc-section-content__desc">Hover the first tile in each box, or Tab to it. Left: <code>.hover:border-8</code> adds a 16px <strong>border</strong>; the tile has no fixed width, so it grows by 32px and its neighbours jump to the right. Right: <code>.hover:outline-8</code> draws a 16px <strong>outline</strong> around the tile and nothing moves. That is why focus rings and hover frames use outlines.</p>
@@ -69,6 +93,17 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:border-8</code><div class="oc-eg__note">Hover the first box: a 16px border makes it bigger and pushes its neighbours away.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="bd-row"><div class="bd-tilex bd-grow border-solid border-seagreen-50 hover:border-8 focus-visible:border-8" tabindex="0">Hover me</div><div class="bd-tilex bd-tilex--muted">Next</div><div class="bd-tilex bd-tilex--muted">Next</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:outline-8</code><div class="oc-eg__note">Hover the first box: a 16px outline is drawn outside, nothing moves.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="bd-row"><div class="bd-tilex bd-ring outline-solid outline-seagreen-50 hover:outline-8 focus-visible:outline-8" tabindex="0">Hover me</div><div class="bd-tilex bd-tilex--muted">Next</div><div class="bd-tilex bd-tilex--muted">Next</div></div></div></div>
 </div></div>
+<oc-code lang="html">&lt;style&gt;
+  .bd-tilex { flex: 0 0 auto; display: grid; place-items: center; min-block-size: 4.5rem; padding: 0.5rem 1.1rem; border-radius: 10px; font-weight: 700; color: var(--oc-foreground); background: var(--oc-muted); border-color: var(--color-seagreen-50); outline-color: var(--color-seagreen-50); transition: border-width 0.2s, outline-width 0.2s; cursor: pointer; }
+  .bd-ring { background: color-mix(in oklch, var(--color-seagreen-50) 14%, var(--oc-card)); }
+  .bd-ring { outline-style: solid; outline-width: 0px; }
+&lt;/style&gt;
+&lt;div class="bd-tilex border-solid border-seagreen-50 hover:border-8 focus-visible:border-8" tabindex="0"&gt;Hover me&lt;/div&gt;
+&lt;div class="bd-tilex"&gt;Next&lt;/div&gt;
+&lt;div class="bd-tilex"&gt;Next&lt;/div&gt;
+&lt;div class="bd-tilex bd-ring outline-solid outline-seagreen-50 hover:outline-8 focus-visible:outline-8" tabindex="0"&gt;Hover me&lt;/div&gt;
+&lt;div class="bd-tilex"&gt;Next&lt;/div&gt;
+&lt;div class="bd-tilex"&gt;Next&lt;/div&gt;</oc-code>
 <oc-code lang="css">&lt;!-- Border: the box grows on hover and pushes the next boxes away --&gt;
 &lt;div class="flex gap-1"&gt;
   &lt;div class="border-solid border-seagreen-50 hover:border-8 focus-visible:border-8" tabindex="0"&gt;Hover me&lt;/div&gt;

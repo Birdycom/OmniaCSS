@@ -208,8 +208,25 @@ body.oc-page {
   color: var(--oc-text);
 }
 
-/* 0.18.0: the group card has a stripe (the colors of the group) like the swatches beside it, so its text starts on their
-   line; the grid makes it as high as the others. */
+/* 0.18.0: the group card starts with a row of real samples of the family (flat chips, each its own RAL color as data:
+   style="--oc-swatch: var(--color-ral1003)"), as high as the color band of the swatches beside it, so its text starts
+   on their line; the grid makes the card as high as the others. */
+.ocd-ral-group-chips {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  height: 54px;
+  padding: 6px;
+  border-bottom: 1px solid light-dark(oklch(from var(--color-shallowblue-90) l c h / 0.2), oklch(from var(--color-white-2) l c h / 0.2));
+}
+
+.ocd-ral-group-chip {
+  border-radius: 4px;
+  background: var(--oc-swatch, transparent);
+  box-shadow: inset 0 0 0 1px oklch(from var(--oc-foreground) l c h / 0.12);
+}
+
 .ocd-ral-group-card {
   background: light-dark(oklch(from var(--color-vividblue-95) l c h / 0.06), oklch(from var(--color-vividblue-70) l c h / 0.12));
   border: 1px solid light-dark(var(--color-vividblue-95), var(--color-vividblue-70));
@@ -310,7 +327,9 @@ body.oc-page {
   padding-right: 6px;
 }
 
+/* The color comes in as data: style="--oc-swatch: var(--color-red-70)" (no inline background). */
 .oc-palette-swatch {
+  background: var(--oc-swatch, transparent);
   border-radius: 8px;
   min-height: 34px;
   border: 1px solid light-dark(oklch(from var(--color-shallowblue-90) l c h / 0.15), oklch(from var(--color-white-2) l c h / 0.15));

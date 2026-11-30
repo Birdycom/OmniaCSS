@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Transitions","description":"Animate the change between two states with .transition-{property}, .duration-{ms}, .ease-{curve} and .delay-{ms}, and respect reduced motion. Live demos.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    @property --tr-p { syntax: \"<integer>\"; inherits: false; initial-value: 0; }\n    /* Five cards, one property each */\n    .tr-card { display: grid; align-content: center; gap: 6px; min-block-size: 8rem; padding: 18px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); font: inherit; text-align: start; cursor: pointer; }\n    .tr-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tr-card code { justify-self: start; font-size: 0.8rem; }\n    .tr-card span { font-size: 0.85rem; }\n    /* Races: every dot travels the same distance; a button runs the race for mouse, touch and keyboard users. */\n    .tr-track { container-type: inline-size; block-size: 28px; border-radius: 999px; }\n    /* Finish line: a straight stripe where the dot stops (the lane itself takes the card color from .fx-track > *). */\n    .fx-track > .tr-track { background: linear-gradient(to left, transparent 13px, var(--oc-muted-foreground) 0 16px, transparent 0), var(--oc-card); box-shadow: inset 0 0 0 1px var(--oc-border); }\n    .tr-dot { display: block; block-size: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--tr-c, light-dark(var(--color-vividblue-90), var(--color-vividblue-70))); }\n    .tr-race:is(:hover, :has(.fx-run:checked)) .tr-dot { translate: calc(100cqi - 100%) 0; }\n    .tr-race .oc-eg__panel:nth-child(8n+1) { --tr-c: light-dark(var(--color-teal-70), var(--color-teal-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+2) { --tr-c: var(--color-orange-60); }\n    .tr-race .oc-eg__panel:nth-child(8n+3) { --tr-c: light-dark(var(--color-indigo-60), var(--color-mediumpurple-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+4) { --tr-c: var(--color-red-70); }\n    .tr-race .oc-eg__panel:nth-child(8n+5) { --tr-c: light-dark(var(--color-forestgreen-60), var(--color-forestgreen-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+6) { --tr-c: light-dark(var(--color-vividblue-90), var(--color-vividblue-70)); }\n    .tr-race .oc-eg__panel:nth-child(8n+7) { --tr-c: light-dark(var(--color-purple-60), var(--color-purple-2)); }\n    .tr-race .oc-eg__panel:nth-child(8n+8) { --tr-c: light-dark(var(--color-chocolate-80), var(--color-chocolate-20)); }\n    /* Stagger: a row of chips */\n    .tr-chips { display: flex; flex-wrap: wrap; gap: 10px; min-block-size: 3.5rem; inline-size: 100%; }\n    .tr-chip { padding: 8px 14px; border: 2px dashed var(--oc-border-strong); border-radius: 999px; background: transparent; color: var(--oc-muted-foreground); font-weight: 600; font-size: 0.9rem; opacity: 0.6; translate: 0 0.4rem; transition-property: opacity, translate, background-color, border-color, color; transition-duration: 400ms; }\n    /* Before Show the chips wait as dashed outlines; Show or hover fills them in one after the other. */\n    .tr-run:has(.fx-run:checked) .tr-chip, .tr-chips:hover .tr-chip { border-color: var(--color-teal-70); background: var(--color-teal-70); color: var(--color-white-50); opacity: 1; translate: 0 0; }\n    /* Combined examples */\n    .tr-rings figure { display: grid; justify-items: center; gap: 10px; margin: 0; font-size: 0.85rem; color: var(--oc-foreground); }\n    .tr-gear { display: inline-block; inline-size: 0.95em; aspect-ratio: 1; border: 3px dotted currentColor; border-radius: 50%; }\n    .oc-btn:focus-visible .tr-gear { rotate: 180deg; }\n    .tr-tile { display: grid; gap: 4px; padding: 16px 20px; border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    .tr-tile:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tr-tile small { color: var(--oc-muted-foreground); }\n    /* @property: the ring fills and the number counts, because --tr-p is a registered integer. */\n    .tr-rings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; inline-size: 100%; }\n    .tr-ring { --tr-c: light-dark(var(--color-teal-70), var(--color-teal-10)); position: relative; display: grid; place-items: center; inline-size: 9rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--tr-c) calc(var(--tr-p) * 1%), var(--oc-border-strong) 0); transition: --tr-p 1.2s ease-out; cursor: pointer; }\n    .tr-ring::before { content: \"\"; position: absolute; inset: 16px; border-radius: 50%; background: var(--oc-card); }\n    .tr-ring::after { position: relative; counter-reset: tr-p var(--tr-p); content: counter(tr-p) \"%\"; font-size: 1.6rem; font-weight: 800; color: var(--oc-foreground); }\n    .tr-ring:is(:hover, :focus-visible) { --tr-p: 75; }\n    .tr-ring:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tr-ring--b { --tr-c: var(--color-orange-95); }\n    .tr-ring--b:is(:hover, :focus-visible) { --tr-p: 40; }\n  .tr-card span:first-child { font-weight: 700; }\n.fx-in { display: grid; place-items: center; padding: 16px; }\n.fx-track { display: grid; align-content: center; padding: 14px; }\n.fx-hint { color: var(--oc-muted-foreground); }\n.fx-track > * { background: var(--oc-card); }\n/* Docs buttons without script: a checkbox inside a label that looks like a button; the label text follows its state. */\n.fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }\n.fx-toggle:has(:focus-visible) { outline: 2px solid var(--oc-ring); outline-offset: 2px; }\n</style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Transitions","description":"Animate the change between two states with .transition-{property}, .duration-{ms}, .ease-{curve} and .delay-{ms}, and respect reduced motion. Live demos.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    @property --tr-p { syntax: \"<integer>\"; inherits: false; initial-value: 0; }\n    /* Five cards, one property each */\n    .tr-card { display: grid; align-content: center; gap: 6px; min-block-size: 8rem; padding: 18px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); font: inherit; text-align: start; cursor: pointer; }\n    .tr-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tr-card code { justify-self: start; font-size: 0.8rem; }\n    .tr-card span { font-size: 0.85rem; }\n    /* Races: every dot travels the same distance; a button runs the race for mouse, touch and keyboard users.\n       Hovering a lane (only with a mouse) also starts it; the button row and the texts do not. */\n    .tr-track { container-type: inline-size; block-size: 28px; border-radius: 999px; }\n    /* Finish line: where the front of the dot stops, at 85% of the run. The lane goes on behind it, so a dot that\n       shoots past the line (overshoot, spring) stays inside the lane. The lane takes the card color from .fx-track > *. */\n    .fx-track > .tr-track { background: linear-gradient(to right, transparent calc((100% - 28px) * 0.85 + 28px), var(--oc-muted-foreground) 0 calc((100% - 28px) * 0.85 + 31px), transparent 0), var(--oc-card); box-shadow: inset 0 0 0 1px var(--oc-border); }\n    .tr-dot { display: block; block-size: 28px; aspect-ratio: 1; border-radius: 50%; background: var(--tr-c, light-dark(var(--color-vividblue-90), var(--color-vividblue-70))); }\n    .tr-race:has(.fx-run:checked) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; }\n    @media (hover: hover) { .tr-race:has(.fx-track:hover) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; } }\n    /* Touch screens have no hover: only the button runs the race there, so the hint goes. */\n    @media (hover: none) { .fx-hint { display: none; } }\n    .tr-race .oc-eg__panel:nth-child(8n+1) { --tr-c: light-dark(var(--color-teal-70), var(--color-teal-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+2) { --tr-c: var(--color-orange-60); }\n    .tr-race .oc-eg__panel:nth-child(8n+3) { --tr-c: light-dark(var(--color-indigo-60), var(--color-mediumpurple-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+4) { --tr-c: var(--color-red-70); }\n    .tr-race .oc-eg__panel:nth-child(8n+5) { --tr-c: light-dark(var(--color-forestgreen-60), var(--color-forestgreen-10)); }\n    .tr-race .oc-eg__panel:nth-child(8n+6) { --tr-c: light-dark(var(--color-vividblue-90), var(--color-vividblue-70)); }\n    .tr-race .oc-eg__panel:nth-child(8n+7) { --tr-c: light-dark(var(--color-purple-60), var(--color-purple-2)); }\n    .tr-race .oc-eg__panel:nth-child(8n+8) { --tr-c: light-dark(var(--color-chocolate-80), var(--color-chocolate-20)); }\n    /* Stagger: a row of chips */\n    /* Chips at their own height, centred in the row: every label on the same line. */\n    .tr-chips { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 10px; min-block-size: 3.5rem; inline-size: 100%; }\n    .tr-chip { padding: 8px 14px; border: 2px dashed var(--oc-border-strong); border-radius: 999px; background: transparent; color: var(--oc-muted-foreground); font-weight: 600; font-size: 0.9rem; line-height: 1.2; opacity: 0.6; translate: 0 0.4rem; }\n    /* Before Show the chips wait as dashed outlines; Show (or hovering the row with a mouse) fills them in one after the other. */\n    .tr-run:has(.fx-run:checked) .tr-chip { border-color: var(--color-teal-70); background: var(--color-teal-70); color: var(--color-white-50); opacity: 1; translate: 0 0; }\n    @media (hover: hover) { .tr-chips:hover .tr-chip { border-color: var(--color-teal-70); background: var(--color-teal-70); color: var(--color-white-50); opacity: 1; translate: 0 0; } }\n    /* Combined examples */\n    .tr-rings figure { display: grid; justify-items: center; gap: 10px; margin: 0; font-size: 0.85rem; color: var(--oc-foreground); }\n    .tr-tile { display: grid; gap: 4px; padding: 16px 20px; border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    .tr-tile:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tr-tile small { color: var(--oc-muted-foreground); }\n    /* @property: the ring fills and the number counts, because --tr-p is a registered integer. */\n    .tr-rings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; inline-size: 100%; }\n    .tr-ring { --tr-c: light-dark(var(--color-teal-70), var(--color-teal-10)); position: relative; display: grid; place-items: center; inline-size: 9rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--tr-c) calc(var(--tr-p) * 1%), var(--oc-border-strong) 0); transition: --tr-p 1.2s ease-out; cursor: pointer; }\n    .tr-ring::before { content: \"\"; position: absolute; inset: 16px; border-radius: 50%; background: var(--oc-card); }\n    .tr-ring::after { position: relative; counter-reset: tr-p var(--tr-p); content: counter(tr-p) \"%\"; font-size: 1.6rem; font-weight: 800; color: var(--oc-foreground); }\n    .tr-ring:is(:hover, :focus-visible) { --tr-p: 75; }\n    .tr-ring:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tr-ring--b { --tr-c: var(--color-orange-95); }\n    .tr-ring--b:is(:hover, :focus-visible) { --tr-p: 40; }\n  .tr-card span:first-child { font-weight: 700; }\n.fx-in { display: grid; place-items: center; padding: 16px; }\n.fx-track { display: grid; align-content: center; padding: 14px; }\n.fx-hint { color: var(--oc-muted-foreground); }\n.fx-track > * { background: var(--oc-card); }\n/* Docs buttons without script: a checkbox inside a label that looks like a button; the label text follows its state. */\n.fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }\n.fx-toggle:has(:focus-visible) { outline: 2px solid var(--oc-ring); outline-offset: 2px; }\n</style>"]}-->
 <section class="oc-docs-section" id="transitions">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Transitions</h2>
@@ -12,7 +12,7 @@
         <div class="oc-section-content">
           <p class="oc-section-content__desc"><strong>What it does:</strong> a transition animates a property from its old to its new value when it changes, instead of switching instantly. You choose <em>which</em> property (<code>.transition-*</code>), <em>how long</em> (<code>.duration-*</code>), <em>how it accelerates</em> (<code>.ease-*</code>) and <em>when it starts</em> (<code>.delay-*</code>). <strong>When to use:</strong> hover, focus and state changes: color, opacity, shadow, transform. <strong>Gotchas:</strong> the <code>.transition-*</code> classes only set the property, so always add a <code>.duration-*</code> (without one the duration is 0 and nothing animates); put the transition classes on the base state, not only on <code>:hover</code>, or the way back is instant; <code>transition-all</code> is convenient but animates everything (including layout properties); <code>display</code> and <code>height: auto</code> do not animate without <code>transition-behavior: allow-discrete</code> / <code>interpolate-size</code>. <strong>Reduced motion:</strong> OmniaCSS shortens every transition to 0.01ms when the visitor asks for reduced motion, so the demos below then jump straight to their end state. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/transition" target="_blank" rel="noopener">MDN: transition</a>.</p>
 
-          <h3 class="oc-section-content__title" id="transition-property">Transition property</h3>
+          <h3 class="oc-section-content__title" id="transition-property">Transition property <span class="oc-badge-version">v0.18.0</span></h3>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
               <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
@@ -22,6 +22,7 @@
                 <tr><td><code>.transition-opacity</code></td><td>transition-property: opacity</td></tr>
                 <tr><td><code>.transition-shadow</code></td><td>transition-property: box-shadow</td></tr>
                 <tr><td><code>.transition-transform</code></td><td>transition-property: transform, translate, scale, rotate</td></tr>
+                <tr><td><code>.transition-filter</code></td><td>transition-property: filter, backdrop-filter (a blur or grayscale that fades away: see <a href="filters.html#blur-demo">Filters</a>)</td></tr>
                 <tr><td><code>.transition-clip</code></td><td>transition-property: clip-path (a circle that grows: see <a href="../shapes/#clip-reveal">Shapes</a>)</td></tr>
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.transition-none</code></td><td>transition-property: none</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.transition-discrete</code> · <code>.transition-normal</code></td><td>transition-behavior: allow-discrete / normal</td></tr>
@@ -66,7 +67,7 @@
               </tbody>
             </table>
           </div>
-          <p class="oc-section-content__desc">Press Run (or hover the lanes): all eight dots start together. Short durations (100 to 150ms) suit small feedback such as a button, 200 to 300ms suits panels and menus, longer durations only large movements.</p>
+          <p class="oc-section-content__desc">Press Run (or hover a lane with a mouse): all eight dots start together and stop at the dark line, the finish. The lane goes on behind it, so a curve that shoots past the finish stays inside the lane. Short durations (100 to 150ms) suit small feedback such as a button, 200 to 300ms suits panels and menus, longer durations only large movements.</p>
           <oc-demo title="Duration race">
 <div class="oc-eg tr-race" id="tr-race-duration"><div class="oc-eg__legend"><span class="oc-eg__key"><label class="oc-btn oc-btn--sm fx-toggle"><input type="checkbox" class="sr-only fx-run"><span class="fx-off">Run</span><span class="fx-on">Reset</span></label><span class="fx-hint">or hover the lanes</span></span></div><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.duration-75</code><div class="oc-eg__note">The dot takes 75 ms to cross.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform ease-in-out duration-75"></span></div></div></div>
@@ -78,20 +79,27 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.duration-700</code><div class="oc-eg__note">The dot takes 700 ms to cross.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform ease-in-out duration-700"></span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.duration-1000</code><div class="oc-eg__note">The dot takes 1000 ms to cross.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform ease-in-out duration-1000"></span></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- .tr-track, .tr-dot: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-75"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-100"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-150"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-200"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-300"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-500"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-700"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-1000"&gt;&lt;/span&gt;&lt;/div&gt;
+<oc-code lang="html">&lt;!-- .tr-race, .fx-track, .tr-track, .tr-dot: the lanes and dots from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="tr-race"&gt;
+  &lt;label class="oc-btn oc-btn--sm fx-toggle"&gt;&lt;input type="checkbox" class="sr-only fx-run"&gt;&lt;span class="fx-off"&gt;Run&lt;/span&gt;&lt;span class="fx-on"&gt;Reset&lt;/span&gt;&lt;/label&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-75"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-100"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-150"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-200"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-300"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-500"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-700"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform ease-in-out duration-1000"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 
 &lt;style&gt;
   .tr-track { container-type: inline-size; }
-  /* The new value: on hover (or with Run) the dot moves to the end; the classes decide how it gets there */
-  .race:hover .tr-dot { translate: calc(100cqi - 100%) 0; }
+  /* Run is a checkbox in a label: the label shows Run or Reset */
+  .fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }
+  /* The new value: with Run (or a mouse over a lane) every dot moves to the finish line at 85% of its lane, so an
+     overshoot stays inside the lane; the classes decide how it gets there */
+  .tr-race:has(.fx-run:checked) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; }
+  @media (hover: hover) { .tr-race:has(.fx-track:hover) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; } }
 &lt;/style&gt;</oc-code></oc-demo>
         </div>
       </section>
@@ -132,20 +140,27 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.ease-bounce</code><div class="oc-eg__note">Hits the end and bounces back twice.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform duration-1000 ease-bounce"></span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.ease-steps-4</code><div class="oc-eg__note">Jumps in four steps instead of gliding.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform duration-1000 ease-steps-4"></span></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- .tr-track, .tr-dot: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-linear"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-in"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-out"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-in-out"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-overshoot"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-spring"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-bounce"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-steps-4"&gt;&lt;/span&gt;&lt;/div&gt;
+<oc-code lang="html">&lt;!-- .tr-race, .fx-track, .tr-track, .tr-dot: the lanes and dots from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="tr-race"&gt;
+  &lt;label class="oc-btn oc-btn--sm fx-toggle"&gt;&lt;input type="checkbox" class="sr-only fx-run"&gt;&lt;span class="fx-off"&gt;Run&lt;/span&gt;&lt;span class="fx-on"&gt;Reset&lt;/span&gt;&lt;/label&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-linear"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-in"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-out"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-in-out"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-overshoot"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-spring"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-bounce"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-1000 ease-steps-4"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 
 &lt;style&gt;
   .tr-track { container-type: inline-size; }
-  /* The new value: on hover (or with Run) the dot moves to the end; the classes decide how it gets there */
-  .race:hover .tr-dot { translate: calc(100cqi - 100%) 0; }
+  /* Run is a checkbox in a label: the label shows Run or Reset */
+  .fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }
+  /* The new value: with Run (or a mouse over a lane) every dot moves to the finish line at 85% of its lane, so an
+     overshoot stays inside the lane; the classes decide how it gets there */
+  .tr-race:has(.fx-run:checked) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; }
+  @media (hover: hover) { .tr-race:has(.fx-track:hover) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; } }
 &lt;/style&gt;</oc-code></oc-demo>
         </div>
       </section>
@@ -176,40 +191,59 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.delay-300</code><div class="oc-eg__note">Waits 300 ms, then takes 500 ms to cross.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform duration-500 ease-out delay-300"></span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.delay-500</code><div class="oc-eg__note">Waits 500 ms, then takes 500 ms to cross.</div><div class="oc-eg__stage oc-eg__stage--plain fx-track"><div class="tr-track"><span class="tr-dot transition-transform duration-500 ease-out delay-500"></span></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- .tr-track, .tr-dot: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-0"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-75"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-100"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-150"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-200"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-300"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-500"&gt;&lt;/span&gt;&lt;/div&gt;
+<oc-code lang="html">&lt;!-- .tr-race, .fx-track, .tr-track, .tr-dot: the lanes and dots from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="tr-race"&gt;
+  &lt;label class="oc-btn oc-btn--sm fx-toggle"&gt;&lt;input type="checkbox" class="sr-only fx-run"&gt;&lt;span class="fx-off"&gt;Run&lt;/span&gt;&lt;span class="fx-on"&gt;Reset&lt;/span&gt;&lt;/label&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-0"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-75"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-100"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-150"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-200"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-300"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="fx-track"&gt;&lt;div class="tr-track"&gt;&lt;span class="tr-dot transition-transform duration-500 ease-out delay-500"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 
 &lt;style&gt;
   .tr-track { container-type: inline-size; }
-  /* The new value: on hover (or with Run) the dot moves to the end; the classes decide how it gets there */
-  .race:hover .tr-dot { translate: calc(100cqi - 100%) 0; }
+  /* Run is a checkbox in a label: the label shows Run or Reset */
+  .fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }
+  /* The new value: with Run (or a mouse over a lane) every dot moves to the finish line at 85% of its lane, so an
+     overshoot stays inside the lane; the classes decide how it gets there */
+  .tr-race:has(.fx-run:checked) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; }
+  @media (hover: hover) { .tr-race:has(.fx-track:hover) .tr-dot { translate: calc((100cqi - 100%) * 0.85) 0; } }
 &lt;/style&gt;</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In practice: filter chips that appear one after the other. Each chip has <code>.delay-stagger</code>, which waits 60ms longer for every next sibling, so you do not need a delay class per chip. Press Show or hover the row.</p>
+          <p class="oc-section-content__desc">In practice: filter chips that appear one after the other. Each chip has <code>.delay-stagger</code>, which waits 60ms longer for every next sibling, so you do not need a delay class per chip. Press Show (or hover the row with a mouse).</p>
           <oc-demo title="delay-stagger: chips appear one by one">
 <div class="oc-eg tr-run" id="tr-stagger"><div class="oc-eg__legend"><span class="oc-eg__key"><label class="oc-btn oc-btn--sm fx-toggle"><input type="checkbox" class="sr-only fx-run"><span class="fx-off">Show</span><span class="fx-on">Hide</span></label><span class="fx-hint">or hover the row</span></span></div><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.delay-stagger</code><div class="oc-eg__note">Each chip waits a little longer than the one before it.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="tr-chips">
-                <span class="tr-chip delay-stagger">Customer 1</span>
-                <span class="tr-chip delay-stagger">Paid</span>
-                <span class="tr-chip delay-stagger">This month</span>
-                <span class="tr-chip delay-stagger">Over € 500</span>
-                <span class="tr-chip delay-stagger">Product 1</span>
-                <span class="tr-chip delay-stagger">Company 1</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">Customer 1</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">Paid</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">This month</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">Over € 500</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">Product 1</span>
+                <span class="tr-chip transition-all duration-500 ease-out delay-stagger">Company 1</span>
               </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;span class="chip delay-stagger"&gt;Customer 1&lt;/span&gt;
-&lt;span class="chip delay-stagger"&gt;Paid&lt;/span&gt;   &lt;!-- waits 60ms --&gt;
-&lt;span class="chip delay-stagger"&gt;This month&lt;/span&gt;   &lt;!-- waits 120ms --&gt;
+<oc-code lang="html">&lt;!-- .tr-run, .tr-chips, .tr-chip: the row and the chip look from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="tr-run"&gt;
+  &lt;label class="oc-btn oc-btn--sm fx-toggle"&gt;&lt;input type="checkbox" class="sr-only fx-run"&gt;&lt;span class="fx-off"&gt;Show&lt;/span&gt;&lt;span class="fx-on"&gt;Hide&lt;/span&gt;&lt;/label&gt;
+  &lt;div class="tr-chips"&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;Customer 1&lt;/span&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;Paid&lt;/span&gt;   &lt;!-- waits 60ms --&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;This month&lt;/span&gt;   &lt;!-- waits 120ms --&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;Over € 500&lt;/span&gt;   &lt;!-- waits 180ms --&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;Product 1&lt;/span&gt;   &lt;!-- waits 240ms --&gt;
+    &lt;span class="tr-chip transition-all duration-500 ease-out delay-stagger"&gt;Company 1&lt;/span&gt;   &lt;!-- waits 300ms --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
 &lt;style&gt;
-  .chip { opacity: 0; translate: 0 0.75rem; transition: opacity 400ms, translate 400ms; }
-  .is-open .chip { opacity: 1; translate: 0 0; }
+  .fx-toggle:has(:checked) .fx-off, .fx-toggle:not(:has(:checked)) .fx-on { display: none; }
+  /* The new value: Show (or a mouse over the row) fills the chips; .delay-stagger starts each one 60ms after the one before */
+  .tr-chip { opacity: 0.6; translate: 0 0.4rem; }
+  .tr-run:has(.fx-run:checked) .tr-chip { background: var(--color-teal-70); color: var(--color-white-50); opacity: 1; translate: 0 0; }
+  @media (hover: hover) { .tr-chips:hover .tr-chip { background: var(--color-teal-70); color: var(--color-white-50); opacity: 1; translate: 0 0; } }
 &lt;/style&gt;</oc-code></oc-demo>
         </div>
       </section>
@@ -220,23 +254,23 @@
           <p class="oc-section-header__desc">Real interface patterns built from utility classes. Hover them, or Tab to them with the keyboard.</p>
         </div>
         <div class="oc-section-content">
-          <p class="oc-section-content__desc">A button that lifts, a settings button whose gear turns (<code>.group</code> on the button, <code>.group-hover:rotate-180</code> on the gear, plus one rule for keyboard focus), and a card with a spring.</p>
+          <h3 class="oc-section-content__title" id="combined-patterns">Button lift, icon turn, card spring <span class="oc-badge-version">v0.18.0</span></h3>
+          <p class="oc-section-content__desc">A button that lifts, a button whose arrow turns from down to up (<code>.group</code> on the button, <code>.group-hover:rotate-180</code> and <code>.group-focus-visible:rotate-180</code> on the arrow), and a card with a spring.</p>
           <oc-demo title="Button lift, icon turn, card spring">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2 oc-eg__panels--note-3">
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:-translate-y-1 .hover:shadow-lg</code><div class="oc-eg__note">Hover the button or Tab to it: it lifts and its shadow grows.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><button type="button" class="oc-btn transition-all duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 hover:shadow-lg focus-visible:shadow-lg">Save invoice</button></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.group-hover:rotate-180 .ease-spring</code><div class="oc-eg__note">Hover the button: the gear turns half a round with a spring.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><button type="button" class="oc-btn oc-btn--outline group">Settings <span class="tr-gear transition-transform duration-500 ease-spring group-hover:rotate-180" aria-hidden="true"></span></button></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.group-hover:rotate-180 .ease-spring</code><div class="oc-eg__note">Hover the button or Tab to it: the arrow turns from down to up with a spring.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><button type="button" class="oc-btn oc-btn--outline group">Options <svg class="transition-transform duration-700 ease-spring group-hover:rotate-180 group-focus-visible:rotate-180" viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true"><path d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z"/></svg></button></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:scale-110 .ease-spring</code><div class="oc-eg__note">Hover the card or Tab to it: it grows with a little overshoot.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><a class="tr-tile transition-transform duration-500 ease-spring hover:scale-110 focus-visible:scale-110" tabindex="0"><strong>Customer 1</strong><small>12 orders</small></a></div></div>
 </div></div>
-<oc-code lang="html">&lt;button class="oc-btn transition-all duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 hover:shadow-lg focus-visible:shadow-lg"&gt;Save invoice&lt;/button&gt;
+<oc-code lang="html">&lt;button type="button" class="oc-btn transition-all duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 hover:shadow-lg focus-visible:shadow-lg"&gt;Save invoice&lt;/button&gt;
 
-&lt;button class="oc-btn group"&gt;Settings
-  &lt;span class="gear transition-transform duration-500 ease-spring group-hover:rotate-180"&gt;&lt;/span&gt;
+&lt;!-- the arrow: the Omnia webicon mdi:chevron-down as inline SVG --&gt;
+&lt;button type="button" class="oc-btn oc-btn--outline group"&gt;Options
+  &lt;svg class="transition-transform duration-700 ease-spring group-hover:rotate-180 group-focus-visible:rotate-180" viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor" data-webicon="mdi:chevron-down" aria-hidden="true"&gt;&lt;path d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6z"/&gt;&lt;/svg&gt;
 &lt;/button&gt;
-&lt;style&gt; .oc-btn:focus-visible .gear { rotate: 180deg; } &lt;/style&gt;
 
-&lt;a class="tile transition-transform duration-500 ease-spring hover:scale-110 focus-visible:scale-110" tabindex="0"&gt;
-  &lt;strong&gt;Customer 1&lt;/strong&gt; &lt;small&gt;12 orders&lt;/small&gt;
-&lt;/a&gt;</oc-code></oc-demo>
+&lt;!-- .tr-tile: the card look from page CSS (decoration only) --&gt;
+&lt;a class="tr-tile transition-transform duration-500 ease-spring hover:scale-110 focus-visible:scale-110" tabindex="0"&gt;&lt;strong&gt;Customer 1&lt;/strong&gt;&lt;small&gt;12 orders&lt;/small&gt;&lt;/a&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Animate a custom property</h3>
           <p class="oc-section-content__desc">A gradient cannot transition, but <code>@property</code> turns a custom property into a typed, animatable value. Hover or focus a ring: <code>--tr-p</code> goes from 0 to its target, so the ring fills and the number counts up with it.</p>
@@ -245,11 +279,21 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">@property --tr-p + transition</code><div class="oc-eg__note">Hover the ring or Tab to it: it fills to 75% and the number counts up.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in tr-rings"><figure><div class="tr-ring" tabindex="0" role="img" aria-label="Progress, 75 percent on hover or focus"></div><figcaption>Fills to 75%</figcaption></figure></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">@property --tr-p + transition</code><div class="oc-eg__note">The same ring in orange: it fills to 40%.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in tr-rings"><figure><div class="tr-ring tr-ring--b" tabindex="0" role="img" aria-label="Progress, 40 percent on hover or focus"></div><figcaption>Fills to 40%</figcaption></figure></div></div>
 </div></div>
-<oc-code lang="html">@property --p { syntax: "&lt;integer&gt;"; inherits: false; initial-value: 0; }
-.ring { background: conic-gradient(light-dark(var(--color-teal-70), var(--color-teal-10)) calc(var(--p) * 1%), var(--oc-border-strong) 0);
-        transition: --p 1.2s ease-out; }
-.ring::after { counter-reset: p var(--p); content: counter(p) "%"; }
-.ring:is(:hover, :focus-visible) { --p: 75; }</oc-code></oc-demo>
+<oc-code lang="html">&lt;style&gt;
+  .tr-ring { --tr-c: light-dark(var(--color-teal-70), var(--color-teal-10)); position: relative; display: grid; place-items: center; inline-size: 9rem; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--tr-c) calc(var(--tr-p) * 1%), var(--oc-border-strong) 0); transition: --tr-p 1.2s ease-out; cursor: pointer; }
+  .tr-ring::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--oc-card); }
+  .tr-ring::after { position: relative; counter-reset: tr-p var(--tr-p); content: counter(tr-p) "%"; font-size: 1.6rem; font-weight: 800; color: var(--oc-foreground); }
+  .tr-ring:is(:hover, :focus-visible) { --tr-p: 75; }
+  .tr-ring:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }
+&lt;/style&gt;
+&lt;figure&gt;
+  &lt;div class="tr-ring" tabindex="0" role="img" aria-label="Progress, 75 percent on hover or focus"&gt;&lt;/div&gt;
+  &lt;figcaption&gt;Fills to 75%&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure&gt;
+  &lt;div class="tr-ring" tabindex="0" role="img" aria-label="Progress, 40 percent on hover or focus"&gt;&lt;/div&gt;
+  &lt;figcaption&gt;Fills to 40%&lt;/figcaption&gt;
+&lt;/figure&gt;</oc-code></oc-demo>
 
         </div>
       </section>

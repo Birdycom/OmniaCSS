@@ -10,7 +10,9 @@
 .transition-shadow { transition-property: box-shadow; }
 .transition-transform { transition-property: transform, translate, scale, rotate; }
 .transition-clip { transition-property: clip-path; }
-:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip) {
+// 0.18.0: filters fade too (a blur or grayscale that goes away on hover: pair with hover:filter-none / group-hover:filter-none)
+.transition-filter { transition-property: filter, backdrop-filter; }
+:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip, .transition-filter) {
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -205,3 +207,5 @@
 }
 .group:hover .group-hover\:translate-x-full { translate: 100% 0; }
 .group:hover .group-hover\:rotate-180 { rotate: 180deg; }
+// 0.18.0: the same turn when the parent (.group) gets keyboard focus
+.group:focus-visible .group-focus-visible\:rotate-180 { rotate: 180deg; }

@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Transforms","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Every sample: a flat field, a dashed ghost at the original place, and the transformed box inside the ghost. */\n    @media (max-width: 640px) {  .tf-box, button.tf-box { font-size: 0.72rem; } }\n    .tf-stage--start .tf-ghost { inline-size: 38cqi; }\n    .tf-stage { container-type: inline-size; display: grid; place-items: center; aspect-ratio: 1; max-block-size: 16rem; inline-size: 100%; overflow: clip; }\n    /* Capped: with a strong perspective a larger box would shoot far out of its tile on a wide screen. */\n    .tf-stage--big .tf-ghost { inline-size: min(64cqi, 7.5rem); }\n    .tf-stage--start { place-items: center start; padding-inline-start: 12%; }\n    .tf-ghost { position: relative; inline-size: min(46cqi, 6rem); aspect-ratio: 1; border-radius: 10px; }\n    /* The dashed outline is drawn on top, so the original place stays visible even under a grown box. */\n    .tf-ghost::after { content: \"\"; position: absolute; z-index: 1; inset: 0; border: 2px dashed var(--oc-foreground); border-radius: 10px; opacity: 0.55; pointer-events: none; }\n    /* A moved box only partly covers its old place: draw the outline under it, so the label stays clear. */\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"]) { isolation: isolate; }\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"])::after { z-index: -1; }\n    .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }\n    button.tf-box { border: 0; font: inherit; font-weight: 700; cursor: pointer; }\n    .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    /* The origin point: a ring that stays put while the box turns around it. */\n    .tf-origin .tf-box::after { content: \"\"; position: absolute; inline-size: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--color-orange-60); border: 2px solid var(--color-white-50); translate: -50% -50%; }\n    .tf-origin .origin-center::after { inset: 50% auto auto 50%; }\n    .tf-origin .origin-top::after { inset: 0 auto auto 50%; }\n    .tf-origin .origin-top-right::after { inset: 0 auto auto 100%; }\n    .tf-origin .origin-right::after { inset: 50% auto auto 100%; }\n    .tf-origin .origin-bottom-right::after { inset: 100% auto auto 100%; }\n    .tf-origin .origin-bottom::after { inset: 100% auto auto 50%; }\n    .tf-origin .origin-bottom-left::after { inset: 100% auto auto 0; }\n    .tf-origin .origin-left::after { inset: 50% auto auto 0; }\n    .tf-origin .origin-top-left::after { inset: 0 auto auto 0; }\n    .tf-origin .tf-ghost { inline-size: 40cqi; }\n    /* Keyboard focus gets the same move as hover (OmniaCSS has focus-visible: variants for scale, rotate and translate-y only). */\n    .tf-box.hover\\:skew-x-12:focus-visible { --oc-skew-x: 12deg; transform: skewX(12deg); }\n    .tf-box.hover\\:translate-x-8:focus-visible { translate: 2rem 0; }\n    .tf-box.hover\\:-translate-y-4:focus-visible { translate: 0 -1rem; }\n    /* Real use: a card that grows a little, a button whose arrow slides */\n    .tf-use { display: grid; gap: 6px; align-content: start; padding: 18px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    a.tf-use:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tf-use small { color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .tf-use > strong { font-size: 1rem; }\n    .tf-arrow { display: inline-block; transition: translate 0.3s; }\n    .oc-btn:is(:hover, :focus-visible) .tf-arrow { translate: 0.25rem 0; }\n    .tf-chev { display: inline-block; transition: rotate 0.3s; }\n    details[open] .tf-chev { rotate: 180deg; }\n    .tf-use summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; list-style: none; }\n    .tf-use summary::-webkit-details-marker { display: none; }\n    .tf-use summary:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; border-radius: 4px; }\n    /* 3D flip card with a flat color per face */\n    .tf3d-scene { inline-size: min(100%, 20rem); block-size: 12rem; border-radius: 14px; cursor: pointer; }\n    .tf3d-scene:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tf3d-card { position: relative; inline-size: 100%; block-size: 100%; transition: rotate 0.7s; }\n    .tf3d-scene:is(:hover, :focus-visible) .tf3d-card { rotate: y 180deg; }\n    .tf3d-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 16px; border-radius: 14px; text-align: center; color: var(--color-white-50); }\n    .tf3d-face strong { font-size: 1.3rem; }\n    .tf3d-front { background: var(--color-indigo-60); }\n    .tf3d-back { rotate: y 180deg; background: var(--color-teal-70); }\n    .tf3d-wrap { display: grid; justify-items: center; padding: 28px 16px; }\n    @media (prefers-reduced-motion: reduce) { .tf3d-card, .tf-arrow, .tf-chev { transition: none; } }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n</style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Transforms","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Every sample: a flat field, a dashed ghost at the original place, and the transformed box inside the ghost. */\n    @media (max-width: 640px) {  .tf-box, button.tf-box { font-size: 0.72rem; } }\n    .tf-stage--start .tf-ghost { inline-size: 38cqi; }\n    .tf-stage { container-type: inline-size; display: grid; place-items: center; aspect-ratio: 1; max-block-size: 16rem; inline-size: 100%; overflow: clip; }\n    /* Capped: with a strong perspective a larger box would shoot far out of its tile on a wide screen. */\n    .tf-stage--big .tf-ghost { inline-size: min(64cqi, 7.5rem); }\n    .tf-stage--start { place-items: center start; padding-inline-start: 12%; }\n    .tf-ghost { position: relative; inline-size: min(46cqi, 6rem); aspect-ratio: 1; border-radius: 10px; }\n    /* The dashed outline is drawn on top, so the original place stays visible even under a grown box. */\n    .tf-ghost::after { content: \"\"; position: absolute; z-index: 1; inset: 0; border: 2px dashed var(--oc-foreground); border-radius: 10px; opacity: 0.55; pointer-events: none; }\n    /* A moved box only partly covers its old place: draw the outline under it, so the label stays clear. */\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"]) { isolation: isolate; }\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"])::after { z-index: -1; }\n    .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }\n    button.tf-box { border: 0; font: inherit; font-weight: 700; cursor: pointer; }\n    .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    /* The origin point: a ring that stays put while the box turns around it. */\n    .tf-origin .tf-box::after { content: \"\"; position: absolute; inline-size: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--color-orange-60); border: 2px solid var(--color-white-50); translate: -50% -50%; }\n    .tf-origin .origin-center::after { inset: 50% auto auto 50%; }\n    .tf-origin .origin-top::after { inset: 0 auto auto 50%; }\n    .tf-origin .origin-top-right::after { inset: 0 auto auto 100%; }\n    .tf-origin .origin-right::after { inset: 50% auto auto 100%; }\n    .tf-origin .origin-bottom-right::after { inset: 100% auto auto 100%; }\n    .tf-origin .origin-bottom::after { inset: 100% auto auto 50%; }\n    .tf-origin .origin-bottom-left::after { inset: 100% auto auto 0; }\n    .tf-origin .origin-left::after { inset: 50% auto auto 0; }\n    .tf-origin .origin-top-left::after { inset: 0 auto auto 0; }\n    .tf-origin .tf-ghost { inline-size: 40cqi; }\n    /* Keyboard focus gets the same move as hover (OmniaCSS has focus-visible: variants for scale, rotate and translate-y only). */\n    .tf-box.hover\\:skew-x-12:focus-visible { --oc-skew-x: 12deg; transform: skewX(12deg); }\n    .tf-box.hover\\:translate-x-8:focus-visible { translate: 2rem 0; }\n    .tf-box.hover\\:-translate-y-4:focus-visible { translate: 0 -1rem; }\n    /* Real use: a card that grows a little, a button whose arrow slides */\n    .tf-use { display: grid; gap: 6px; align-content: start; min-inline-size: 0; padding: 12px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    a.tf-use:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tf-use small { color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .tf-use > strong { font-size: 1rem; }\n    .tf-arrow { display: inline-block; transition: translate 0.3s; }\n    .oc-btn:is(:hover, :focus-visible) .tf-arrow { translate: 0.25rem 0; }\n    .tf-chev { display: inline-block; transition: rotate 0.3s; }\n    details[open] .tf-chev { rotate: 180deg; }\n    .tf-use summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; list-style: none; }\n    .tf-use summary::-webkit-details-marker { display: none; }\n    .tf-use summary:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; border-radius: 4px; }\n    /* 3D flip card with a flat color per face */\n    .tf3d-scene { inline-size: min(100%, 20rem); block-size: 12rem; border-radius: 14px; cursor: pointer; }\n    .tf3d-scene:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tf3d-card { position: relative; inline-size: 100%; block-size: 100%; transition: rotate 0.7s; }\n    .tf3d-scene:is(:hover, :focus-visible) .tf3d-card { rotate: y 180deg; }\n    .tf3d-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 16px; border-radius: 14px; text-align: center; color: var(--color-white-50); }\n    .tf3d-face strong { font-size: 1.3rem; }\n    .tf3d-front { background: var(--color-indigo-60); }\n    .tf3d-back { rotate: y 180deg; background: var(--color-teal-70); }\n    .tf3d-wrap { display: grid; justify-items: center; padding: 28px 16px; }\n    @media (prefers-reduced-motion: reduce) { .tf3d-card, .tf-arrow, .tf-chev { transition: none; } }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n</style>"]}-->
 <section class="oc-docs-section" id="scale-rotate">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Scale &amp; Rotate</h2>
@@ -23,6 +23,7 @@
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.hover:scale-{95,100,105,110,125,150}</code> · <code>.hover:rotate-{0,1,2,3,6,12,45,90,180}</code></td><td>applied on :hover; combine with .transition-transform</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.focus-visible:scale-{95…125}</code> · <code>.focus-visible:rotate-{0…180}</code></td><td>the same on keyboard focus</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.group-hover:scale-{105,110,125}</code> · <code>.group-hover:rotate-180</code></td><td>applied when a parent with <code>.group</code> is hovered</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.group-focus-visible:rotate-180</code></td><td>rotate: 180deg when a parent with <code>.group</code> has keyboard focus (v0.18.0)</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -45,16 +46,20 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-150</code><div class="oc-eg__note">Scaled to 150% of its size.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-150">150</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-0"&gt;0&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-50"&gt;50&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-75"&gt;75&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-90"&gt;90&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-95"&gt;95&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-100"&gt;100&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-105"&gt;105&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-110"&gt;110&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-125"&gt;125&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-150"&gt;150&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;style&gt;
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  @media (max-width: 640px) { .tf-box { font-size: 0.72rem; } }
+&lt;/style&gt;
+&lt;div class="tf-box scale-0"&gt;0&lt;/div&gt;
+&lt;div class="tf-box scale-50"&gt;50&lt;/div&gt;
+&lt;div class="tf-box scale-75"&gt;75&lt;/div&gt;
+&lt;div class="tf-box scale-90"&gt;90&lt;/div&gt;
+&lt;div class="tf-box scale-95"&gt;95&lt;/div&gt;
+&lt;div class="tf-box scale-100"&gt;100&lt;/div&gt;
+&lt;div class="tf-box scale-105"&gt;105&lt;/div&gt;
+&lt;div class="tf-box scale-110"&gt;110&lt;/div&gt;
+&lt;div class="tf-box scale-125"&gt;125&lt;/div&gt;
+&lt;div class="tf-box scale-150"&gt;150&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Rotation turns the box around its center. The number stays readable so you can follow the turn: at <code>.rotate-180</code> it is upside down. The last box combines two classes.</p>
           <oc-demo title="Rotate">
@@ -66,6 +71,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-75 .rotate-45</code><div class="oc-eg__note">Shrunk to 75% and turned 45 degrees.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-75 rotate-45">both</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-0"&gt;0°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45"&gt;45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-90"&gt;90°&lt;/div&gt;&lt;/div&gt;
@@ -86,6 +97,14 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.origin-bottom-right</code><div class="oc-eg__note">Turns 45 degrees around its bottom-right corner.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45 origin-bottom-right"></div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top-left"&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top"&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top-right"&gt;&lt;/div&gt;&lt;/div&gt;
@@ -148,13 +167,21 @@
           </div>
           <p class="oc-section-content__desc">The box leaves its dashed outline; the outline is where the layout still thinks the box is. <code>.translate-x-full</code> moves it by its own width.</p>
           <oc-demo title="Translate">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-4</code><div class="oc-eg__note">Moves 1rem to the right.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-4">x 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-y-4</code><div class="oc-eg__note">Moves 1rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box translate-y-4">y 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-8 .translate-y-2</code><div class="oc-eg__note">Moves 2rem right and 0.5rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-8 translate-y-2">x + y</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-full</code><div class="oc-eg__note">Moves right by its own full width.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-full">100%</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-x-4"&gt;x 1rem&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-y-4"&gt;y 1rem&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-x-8 translate-y-2"&gt;x + y&lt;/div&gt;&lt;/div&gt;
@@ -167,6 +194,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.skew-y-12</code><div class="oc-eg__note">Slants 12 degrees along the y axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box skew-y-12">y 12°</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-x-6"&gt;x 6°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-x-12"&gt;x 12°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-y-6"&gt;y 6°&lt;/div&gt;&lt;/div&gt;
@@ -179,9 +212,17 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:-translate-y-1</code><div class="oc-eg__note">Hover the card or Tab to it: it lifts 0.25rem.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5" tabindex="0"><strong>Customer 1</strong><small>lifts 0.25rem</small></a></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box, .tf-use: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;button type="button" class="tf-box transition-transform duration-300 ease-out hover:translate-x-8"&gt;hover&lt;/button&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;button type="button" class="tf-box transition-transform duration-300 ease-out hover:-translate-y-4"&gt;hover&lt;/button&gt;&lt;/div&gt;
-&lt;a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1" href="/customers/1"&gt;&lt;strong&gt;Customer 1&lt;/strong&gt;&lt;small&gt;lifts 0.25rem&lt;/small&gt;&lt;/a&gt;</oc-code></oc-demo>
+&lt;a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5" tabindex="0"&gt;&lt;strong&gt;Customer 1&lt;/strong&gt;&lt;small&gt;lifts 0.25rem&lt;/small&gt;&lt;/a&gt;</oc-code></oc-demo>
         </div>
       </section>
 
@@ -222,6 +263,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-none</code><div class="oc-eg__note">No perspective: the turned box just looks narrower.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--big"><div class="tf-ghost perspective-none"><div class="tf-box rotate-y-60">none</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost perspective-100"&gt;&lt;div class="tf-box rotate-y-60"&gt;100&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-250"&gt;&lt;div class="tf-box rotate-y-60"&gt;250&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-y-60"&gt;500&lt;/div&gt;&lt;/div&gt;
@@ -236,6 +283,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-z-45</code><div class="oc-eg__note">Turns 45 degrees flat, like .rotate-45.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost perspective-500"><div class="tf-box rotate-z-45">z 45°</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-x-45"&gt;x 45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-y-45"&gt;y 45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-z-45"&gt;z 45°&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
@@ -251,10 +304,10 @@
                 </div>
               </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="scene perspective-1000" tabindex="0"&gt;
-  &lt;div class="card transform-3d"&gt;   &lt;!-- rotate: y 180deg on :hover / :focus-visible --&gt;
-    &lt;div class="face backface-hidden"&gt;Product 1&lt;/div&gt;
-    &lt;div class="face backface-hidden rotate-prop-y-180"&gt;€ 49&lt;/div&gt;
+<oc-code lang="html">&lt;div class="perspective-1000" tabindex="0" aria-label="Product 1 card, focus to see the back"&gt;
+  &lt;div class="transform-3d"&gt;
+    &lt;div class="backface-hidden"&gt;&lt;strong&gt;Product 1&lt;/strong&gt;&lt;span&gt;Hover or focus to flip&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="backface-hidden"&gt;&lt;strong&gt;€ 49&lt;/strong&gt;&lt;span&gt;In stock · ships in 2 days&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
         </div>

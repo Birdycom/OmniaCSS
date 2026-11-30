@@ -185,9 +185,21 @@
             </div></div></div>
             </div></div>
           <oc-code lang="html">&lt;div class="float-left shape-circle clip-circle m-1 w-12 h-12 bg-teal-70"&gt;&lt;/div&gt;
-&lt;p&gt;A floated circle with shape-outside lets the text follow its curve. Look at where each
-  line starts: close to the circle at its middle, and further to the left near its top and
-  bottom. (… enough text to run past the bottom of the circle …)&lt;/p&gt;</oc-code></oc-demo>
+&lt;div&gt;
+  A floated circle with
+  &lt;code&gt;shape-outside&lt;/code&gt;
+  lets the text follow its curve. Look at where each line starts: close to the circle at its middle, and further to the left near its top and bottom. Without
+  &lt;code&gt;.shape-circle&lt;/code&gt;
+  the text would stop at a straight edge, as if the circle were still a square. The class
+  &lt;code&gt;.clip-circle&lt;/code&gt;
+  makes the box look round, and
+  &lt;code&gt;.shape-circle&lt;/code&gt;
+  makes the text treat it as round, so you need both. The margin of 1rem around the float (
+  &lt;code&gt;.m-1&lt;/code&gt;
+  ) becomes the gap between the circle and the words, because
+  &lt;code&gt;circle(50%)&lt;/code&gt;
+  is measured on the margin box. Once the text passes the bottom of the circle, the lines use the full width of the column again, like the last lines of this paragraph.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h4 class="oc-section-content__title mt-6">Shape margin: 0 / 0.25rem / 0.5rem / 1rem</h4>
           <p class="oc-section-content__desc"><code>.shape-m-*</code> pushes the wrapping text away from the shape without changing the element itself. Compare the four cards: the text touches the circle, then keeps a thin, a small and a wide gap. One catch: the shape margin cannot reach past the float's margin box, so give the float a margin at least as big (here <code>.mr-1.5</code>), otherwise the words touch the shape at its widest point anyway.</p>
@@ -200,11 +212,25 @@
             </div></div>
           <oc-code lang="html">&lt;!-- shape-border-box + round-full: the round border edge is the shape.
      mr-1.5 and mb-1 leave room for the shape margin (it cannot reach past the margin box). --&gt;
-&lt;div class="float-left shape-border-box shape-m-0 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
-&lt;div class="float-left shape-border-box shape-m-1 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
-&lt;div class="float-left shape-border-box shape-m-2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
-&lt;div class="float-left shape-border-box shape-m-4 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
-&lt;p&gt;The circle is the same size in all four cards…&lt;/p&gt;</oc-code></oc-demo>
+&lt;div&gt;
+  &lt;div class="float-left shape-border-box shape-m-0 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;div class="float-left shape-border-box shape-m-1 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;div class="float-left shape-border-box shape-m-2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;div class="float-left shape-border-box shape-m-4 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"&gt;&lt;/div&gt;
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h4 class="oc-section-content__title mt-6">Other shapes: ellipse, polygon, inset and gradient</h4>
           <p class="oc-section-content__desc">Use the classes for the common shapes and an inline <code>shape-outside</code> for anything custom. A polygon makes text follow a diagonal edge (a triangle floated left makes lines longer as you go down); <code>inset(… round …)</code> follows rounded corners; and a gradient or image makes text wrap around every pixel whose alpha is above <code>shape-image-threshold</code>.</p>
@@ -215,19 +241,27 @@
               <div class="oc-eg__panel"><code class="oc-eg__name">.shape-border-box + .round-12</code><div class="oc-eg__note">Round corners: only the lines at the corners move in.</div><div class="oc-eg__stage oc-eg__stage--plain shp-text"><div class="float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 shp-ring shp-ring--4 bg-indigo-60"></div>Here the text follows a box with large round corners. Next to the straight middle part, all lines start at the same place. Only the lines next to the top and bottom corners move in a little, along the curve. Below the shape the lines use the full width again.</div></div>
               <div class="oc-eg__panel"><code class="oc-eg__name">shape-outside: radial-gradient()</code><div class="oc-eg__note">The shape comes from a gradient: text avoids every part that is not transparent.</div><div class="oc-eg__stage oc-eg__stage--plain shp-text"><div class="float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"></div>The shape comes from a gradient. Text wraps around every part of it that is not transparent, here a circle. The same works with a picture that has a transparent background, so the words can follow a real outline. Below the shape the lines use the full width again.</div></div>
             </div></div>
-          <oc-code lang="html">&lt;!-- shape-ellipse is measured on the margin box: the margin becomes the gap --&gt;
-&lt;div class="float-left shape-ellipse clip-ellipse m-0.8 w-12 h-8 bg-vividblue-90"&gt;&lt;/div&gt;
+          <oc-code lang="html">&lt;!-- shape-ellipse is measured on the margin box: the margin becomes the gap.
+     dx-shape--triangle / dx-shape--disc (page CSS): shape-outside: polygon(...) / radial-gradient(closest-side, black 98%, transparent 100%) --&gt;
+&lt;div&gt;
+  &lt;div class="float-left shape-ellipse clip-ellipse m-0.8 w-12 h-8 bg-vividblue-90"&gt;&lt;/div&gt;
+  The text follows the curve of a wide oval. Each line starts a little after the edge of the shape, so the left edge of the text copies the outline. The lines are short near the middle of the oval and longer near its top and bottom. Below the shape the lines use the full width again.
+&lt;/div&gt;
 
-&lt;!-- your own polygon; border-box keeps it on the visible triangle, mr-1 leaves room for shape-m-4 --&gt;
-&lt;div class="float-left shape-m-4 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"&gt;&lt;/div&gt;
+&lt;div&gt;
+  &lt;div class="float-left shape-m-4 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"&gt;&lt;/div&gt;
+  A triangle floated left makes the lines shorter as you go down, because the shape gets wider at the bottom. The text keeps the same distance from the slanted edge all the way down. Below the shape the lines use the full width again, so you can see where the triangle ends.
+&lt;/div&gt;
 
-&lt;!-- the border radius is part of the border box, so the text follows the round corners --&gt;
-&lt;div class="float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"&gt;&lt;/div&gt;
+&lt;div&gt;
+  &lt;div class="float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"&gt;&lt;/div&gt;
+  Here the text follows a box with large round corners. Next to the straight middle part, all lines start at the same place. Only the lines next to the top and bottom corners move in a little, along the curve. Below the shape the lines use the full width again.
+&lt;/div&gt;
 
-&lt;!-- an image or gradient: text avoids every pixel that is not transparent
-     dx-shape--disc (page CSS): shape-outside: radial-gradient(closest-side, black 98%, transparent 100%) --&gt;
-&lt;div class="float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"&gt;&lt;/div&gt;
-&lt;p&gt;The text that wraps around the shape…&lt;/p&gt;</oc-code></oc-demo>
+&lt;div&gt;
+  &lt;div class="float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"&gt;&lt;/div&gt;
+  The shape comes from a gradient. Text wraps around every part of it that is not transparent, here a circle. The same works with a picture that has a transparent background, so the words can follow a real outline. Below the shape the lines use the full width again.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h4 class="oc-section-content__title mt-6">Float right and the reference boxes</h4>
           <p class="oc-section-content__desc"><code>.float-right</code> works mirrored. The reference-box classes (<code>.shape-margin-box</code>, <code>.shape-border-box</code>, <code>.shape-padding-box</code>, <code>.shape-content-box</code>) pick which edge of a box with a border radius the text follows.</p>
@@ -238,8 +272,20 @@
               <div>Float right works the same way, mirrored. The shape here is a plain box with the class <code>.round-full</code> and the class <code>.shape-border-box</code>, so the text follows the round border edge and the right ends of these lines bend around the circle. No clip-path is needed, because the border radius already makes the box round. <code>.shape-m-4</code> keeps 1rem of room, and the margin on the left of the float (<code>.ml-1.5</code>) must be at least that big, because the shape margin cannot reach past the margin box. This is handy for a photo or a logo at the side of an article. The lines under the shape run across the full width again.</div>
             </div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="float-right shape-border-box shape-m-4 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"&gt;&lt;/div&gt;
-&lt;p class="text-justify"&gt;Float right works the same way, mirrored. (… enough text to run past the bottom of the circle …)&lt;/p&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;div class="text-justify"&gt;
+  &lt;div class="float-right shape-border-box shape-m-4 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"&gt;&lt;/div&gt;
+  &lt;div&gt;
+    Float right works the same way, mirrored. The shape here is a plain box with the class
+    &lt;code&gt;.round-full&lt;/code&gt;
+    and the class
+    &lt;code&gt;.shape-border-box&lt;/code&gt;
+    , so the text follows the round border edge and the right ends of these lines bend around the circle. No clip-path is needed, because the border radius already makes the box round.
+    &lt;code&gt;.shape-m-4&lt;/code&gt;
+    keeps 1rem of room, and the margin on the left of the float (
+    &lt;code&gt;.ml-1.5&lt;/code&gt;
+    ) must be at least that big, because the shape margin cannot reach past the margin box. This is handy for a photo or a logo at the side of an article. The lines under the shape run across the full width again.
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="clip-animate">Animate a clip-path: reveal on hover</h3>
           <p class="oc-section-content__desc"><code>clip-path</code> is animatable between shapes with the same number of points, so a plain transition gives you reveals and morphs. Hover or focus the cards: the left one slides open from <code>inset(0 72% 0 0)</code>, the middle one grows a circle, the right one grows a polygon. The label sits under the clipped part, so it is never cut. No JavaScript.</p>
@@ -262,15 +308,15 @@
 
 &lt;div class="card" tabindex="0"&gt;
   &lt;div class="reveal reveal-inset bg-vividblue-90"&gt;&lt;/div&gt;
-  &lt;div&gt;Product 1 Now in stock&lt;/div&gt;   &lt;!-- the label stays outside the clipped part --&gt;
+  &lt;div&gt;Product 1 &lt;span&gt;Now in stock&lt;/span&gt;&lt;/div&gt;   &lt;!-- the label stays outside the clipped part --&gt;
 &lt;/div&gt;
 &lt;div class="card" tabindex="0"&gt;
   &lt;div class="reveal reveal-circle bg-teal-70"&gt;&lt;/div&gt;
-  &lt;div&gt;Product 2 New colors&lt;/div&gt;
+  &lt;div&gt;Product 2 &lt;span&gt;New colors&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="card" tabindex="0"&gt;
   &lt;div class="reveal reveal-poly bg-royalblue-70"&gt;&lt;/div&gt;
-  &lt;div&gt;Product 3 Last few left&lt;/div&gt;
+  &lt;div&gt;Product 3 &lt;span&gt;Last few left&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="clip-reveal">Circle reveal with classes</h3>
@@ -283,11 +329,11 @@
           <oc-code lang="html">&lt;!-- .shp-box: size and color of the card (page CSS); the OmniaCSS classes carry the effect --&gt;
 &lt;div class="group" tabindex="0"&gt;
   &lt;div class="shp-box shp-c2 clip-circle-0 group-hover:clip-circle-cover group-focus-within:clip-circle-cover transition-clip duration-700 ease-in-out"&gt;&lt;/div&gt;
-  &lt;div&gt;Product 1 Grows from nothing&lt;/div&gt;
+  &lt;div&gt;Product 1 &lt;span&gt;Grows from nothing&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="group" tabindex="0"&gt;
   &lt;div class="shp-box shp-c4 clip-circle group-hover:clip-circle-cover group-focus-within:clip-circle-cover transition-clip duration-700 ease-in-out"&gt;&lt;/div&gt;
-  &lt;div&gt;Product 2 Grows from a circle&lt;/div&gt;
+  &lt;div&gt;Product 2 &lt;span&gt;Grows from a circle&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>

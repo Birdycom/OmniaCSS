@@ -48,9 +48,13 @@
             <div class="oc-eg__panel"><code class="oc-eg__name">.inline-block</code><div class="oc-eg__note">Boxes in the line of text: padding, width and height work.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field">Text before <span class="inline-block dp-box">Box 1</span> <span class="inline-block dp-box dp-box--b">Box 2</span> text after the boxes.</div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.inline</code><div class="oc-eg__note">Boxes flow like words; width and height are ignored.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field">Text before <span class="inline dp-box">Box 1</span> <span class="inline dp-box dp-box--b">Box 2 with longer text</span> text after the boxes.</div></div>
           </div></div><oc-code lang="html">&lt;!-- The same text three times; only the class on the two boxes changes --&gt;
-&lt;p&gt;Text before &lt;span class="block"&gt;Box 1&lt;/span&gt;&lt;span class="block"&gt;Box 2&lt;/span&gt; text after the boxes.&lt;/p&gt;
-&lt;p&gt;Text before &lt;span class="inline-block"&gt;Box 1&lt;/span&gt; &lt;span class="inline-block"&gt;Box 2&lt;/span&gt; text after the boxes.&lt;/p&gt;
-&lt;p&gt;Text before &lt;span class="inline"&gt;Box 1&lt;/span&gt; &lt;span class="inline"&gt;Box 2 with longer text&lt;/span&gt; text after the boxes.&lt;/p&gt;
+&lt;style&gt;
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+  .dp-box.block + .dp-box.block { margin-block-start: 6px; }
+&lt;/style&gt;
+&lt;p&gt;Text before &lt;span class="block dp-box"&gt;Box 1&lt;/span&gt;&lt;span class="block dp-box"&gt;Box 2&lt;/span&gt; text after the boxes.&lt;/p&gt;
+&lt;p&gt;Text before &lt;span class="inline-block dp-box"&gt;Box 1&lt;/span&gt; &lt;span class="inline-block dp-box"&gt;Box 2&lt;/span&gt; text after the boxes.&lt;/p&gt;
+&lt;p&gt;Text before &lt;span class="inline dp-box"&gt;Box 1&lt;/span&gt; &lt;span class="inline dp-box"&gt;Box 2 with longer text&lt;/span&gt; text after the boxes.&lt;/p&gt;
 
 &lt;!-- Box look in this demo (page CSS): padding: 10px 14px; border-radius: 6px; a flat color with white text --&gt;</oc-code></oc-demo>
 
@@ -59,42 +63,35 @@
           <oc-demo title="none, invisible"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
             <div class="oc-eg__panel"><code class="oc-eg__name">.none</code><div class="oc-eg__note">Removed from the layout (and from screen readers).</div><div class="oc-eg__stage oc-eg__stage--plain dp-field dp-row"><div class="dp-box">Card 1</div><div class="none dp-box dp-box--b">Card 2</div><div class="dp-box dp-box--c">Card 3</div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.invisible</code><div class="oc-eg__note">Not visible, but it still takes its place.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field dp-row"><div class="dp-box">Card 1</div><div class="invisible dp-box dp-box--b">Card 2</div><div class="dp-box dp-box--c">Card 3</div></div></div>
-          </div></div><oc-code lang="html">&lt;!-- .none: Card 2 is removed, Card 3 moves up --&gt;
-&lt;div class="flex gap-1"&gt;
-  &lt;div&gt;Card 1&lt;/div&gt;
-  &lt;div class="none"&gt;Card 2&lt;/div&gt;
-  &lt;div&gt;Card 3&lt;/div&gt;
-&lt;/div&gt;
+          </div></div><oc-code lang="html">&lt;style&gt;
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+&lt;/style&gt;
+&lt;!-- .none: Card 2 is removed, Card 3 moves up --&gt;
+&lt;div class="dp-box"&gt;Card 1&lt;/div&gt;
+&lt;div class="none dp-box"&gt;Card 2&lt;/div&gt;
+&lt;div class="dp-box"&gt;Card 3&lt;/div&gt;
 
 &lt;!-- .invisible: Card 2 is not drawn, but its place stays empty --&gt;
-&lt;div class="flex gap-1"&gt;
-  &lt;div&gt;Card 1&lt;/div&gt;
-  &lt;div class="invisible"&gt;Card 2&lt;/div&gt;
-  &lt;div&gt;Card 3&lt;/div&gt;
-&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="dp-box"&gt;Card 1&lt;/div&gt;
+&lt;div class="invisible dp-box"&gt;Card 2&lt;/div&gt;
+&lt;div class="dp-box"&gt;Card 3&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">contents</h3>
           <p class="oc-section-content__desc">Both rows are flex rows. The dashed wrapper around <em>A</em> and <em>B</em> is normally one flex item (left). With <code>.contents</code> the wrapper box disappears and A and B become flex items next to C (right).</p>
           <oc-demo title="contents"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
             <div class="oc-eg__panel"><code class="oc-eg__name">no class on the wrapper</code><div class="oc-eg__note">The wrapper is one item; A and B stack inside it.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field dp-row"><div class="dp-wrap"><div class="dp-box">A</div><div class="dp-box dp-box--b">B</div></div><div class="dp-box dp-box--c">C</div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.contents</code><div class="oc-eg__note">The wrapper has no box any more: no border, and A, B and C sit side by side.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field dp-row"><div class="contents dp-wrap"><div class="dp-box">A</div><div class="dp-box dp-box--b">B</div></div><div class="dp-box dp-box--c">C</div></div></div>
-          </div></div><oc-code lang="html">&lt;!-- No class: the wrapper is one flex item, A and B stack inside it --&gt;
-&lt;div class="flex gap-1"&gt;
-  &lt;div&gt;
-    &lt;div&gt;A&lt;/div&gt;
-    &lt;div&gt;B&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div&gt;C&lt;/div&gt;
+          </div></div><oc-code lang="html">&lt;style&gt;
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+&lt;/style&gt;
+&lt;div class="dp-box"&gt;A&lt;/div&gt;
+&lt;div class="dp-box"&gt;B&lt;/div&gt;
+&lt;div class="dp-box"&gt;C&lt;/div&gt;
+&lt;div class="contents"&gt;
+  &lt;div class="dp-box"&gt;A&lt;/div&gt;
+  &lt;div class="dp-box"&gt;B&lt;/div&gt;
 &lt;/div&gt;
-
-&lt;!-- .contents: the wrapper box disappears, A, B and C are three flex items --&gt;
-&lt;div class="flex gap-1"&gt;
-  &lt;div class="contents"&gt;
-    &lt;div&gt;A&lt;/div&gt;
-    &lt;div&gt;B&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div&gt;C&lt;/div&gt;
-&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="dp-box"&gt;C&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">list-item</h3>
           <p class="oc-section-content__desc"><code>.list-item</code> gives any element a list marker, like an <code>&lt;li&gt;</code>. Combine it with a marker class such as <code>.list-disc</code> or <code>.list-decimal</code>.</p>
@@ -123,14 +120,14 @@
           <oc-demo title="d- classes"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
             <div class="oc-eg__panel"><code class="oc-eg__name">.d-none .md:d-flex / .md:d-none</code><div class="oc-eg__note">Make the window narrower than 50rem to see the switch.</div><div class="oc-eg__stage oc-eg__stage--plain dp-field"><div class="d-none md:d-flex flex-wrap gap-2"><div class="dp-box">Card 1</div><div class="dp-box dp-box--b">Card 2</div><div class="dp-box dp-box--c">Card 3</div></div><div class="d-block md:d-none dp-box">Small screen: the cards are hidden</div></div></div>
           </div></div><oc-code lang="html">&lt;!-- Hidden on a phone, a flex row from 50rem --&gt;
-&lt;div class="d-none md:d-flex gap-1"&gt;
+&lt;div class="d-none md:d-flex flex-wrap gap-2"&gt;
   &lt;div&gt;Card 1&lt;/div&gt;
   &lt;div&gt;Card 2&lt;/div&gt;
   &lt;div&gt;Card 3&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Shown on a phone only --&gt;
-&lt;p class="d-block md:d-none"&gt;Small screen: the cards are hidden&lt;/p&gt;</oc-code></oc-demo>
+&lt;div class="d-block md:d-none"&gt;Small screen: the cards are hidden&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Why flow-root</h3>
           <p class="oc-section-content__desc">A floated child takes no height, so a parent with a border collapses around it (left). <code>.flow-root</code> makes the parent contain its floats (right) without clearfix hacks.</p>

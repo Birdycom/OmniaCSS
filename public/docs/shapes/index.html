@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -348,10 +348,34 @@
           </div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
-4</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-circle clip-circle m-1 w-12 h-12 bg-teal-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>A floated circle with shape-outside lets the text follow its curve. Look at where each
-  line starts: close to the circle at its middle, and further to the left near its top and
-  bottom. (… enough text to run past the bottom of the circle …)<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-circle clip-circle m-1 w-12 h-12 bg-teal-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  A floated circle with
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>shape-outside<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  lets the text follow its curve. Look at where each line starts: close to the circle at its middle, and further to the left near its top and bottom. Without
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.shape-circle<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  the text would stop at a straight edge, as if the circle were still a square. The class
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.clip-circle<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  makes the box look round, and
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.shape-circle<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  makes the text treat it as round, so you need both. The margin of 1rem around the float (
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.m-1<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  ) becomes the gap between the circle and the words, because
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>circle(50%)<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  is measured on the margin box. Once the text passes the bottom of the circle, the lines use the full width of the column again, like the last lines of this paragraph.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h4 class="oc-section-content__title mt-6">Shape margin: 0 / 0.25rem / 0.5rem / 1rem</h4>
           <p class="oc-section-content__desc"><code>.shape-m-*</code> pushes the wrapping text away from the shape without changing the element itself. Compare the four cards: the text touches the circle, then keeps a thin, a small and a wide gap. One catch: the shape margin cannot reach past the float's margin box, so give the float a margin at least as big (here <code>.mr-1.5</code>), otherwise the words touch the shape at its widest point anyway.</p>
@@ -368,13 +392,41 @@
 4
 5
 6
-7</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- shape-border-box + round-full: the round border edge is the shape.
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- shape-border-box + round-full: the round border edge is the shape.
      mr-1.5 and mb-1 leave room for the shape margin (it cannot reach past the margin box). --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-0 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-1 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-4 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The circle is the same size in all four cards…<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-0 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-1 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-4 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h4 class="oc-section-content__title mt-6">Other shapes: ellipse, polygon, inset and gradient</h4>
           <p class="oc-section-content__desc">Use the classes for the common shapes and an inline <code>shape-outside</code> for anything custom. A polygon makes text follow a diagonal edge (a triangle floated left makes lines longer as you go down); <code>inset(… round …)</code> follows rounded corners; and a gradient or image makes text wrap around every pixel whose alpha is above <code>shape-image-threshold</code>.</p>
@@ -397,19 +449,35 @@
 10
 11
 12
-13</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- shape-ellipse is measured on the margin box: the margin becomes the gap --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-ellipse clip-ellipse m-0.8 w-12 h-8 bg-vividblue-90"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- shape-ellipse is measured on the margin box: the margin becomes the gap.
+     dx-shape--triangle / dx-shape--disc (page CSS): shape-outside: polygon(...) / radial-gradient(closest-side, black 98%, transparent 100%) --&gt;</span>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-ellipse clip-ellipse m-0.8 w-12 h-8 bg-vividblue-90"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The text follows the curve of a wide oval. Each line starts a little after the edge of the shape, so the left edge of the text copies the outline. The lines are short near the middle of the oval and longer near its top and bottom. Below the shape the lines use the full width again.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-comment">&lt;!-- your own polygon; border-box keeps it on the visible triangle, mr-1 leaves room for shape-m-4 --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-m-4 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-m-4 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  A triangle floated left makes the lines shorter as you go down, because the shape gets wider at the bottom. The text keeps the same distance from the slanted edge all the way down. Below the shape the lines use the full width again, so you can see where the triangle ends.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-comment">&lt;!-- the border radius is part of the border box, so the text follows the round corners --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  Here the text follows a box with large round corners. Next to the straight middle part, all lines start at the same place. Only the lines next to the top and bottom corners move in a little, along the curve. Below the shape the lines use the full width again.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-comment">&lt;!-- an image or gradient: text avoids every pixel that is not transparent
-     dx-shape--disc (page CSS): shape-outside: radial-gradient(closest-side, black 98%, transparent 100%) --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The text that wraps around the shape…<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  The shape comes from a gradient. Text wraps around every part of it that is not transparent, here a circle. The same works with a picture that has a transparent background, so the words can follow a real outline. Below the shape the lines use the full width again.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h4 class="oc-section-content__title mt-6">Float right and the reference boxes</h4>
           <p class="oc-section-content__desc"><code>.float-right</code> works mirrored. The reference-box classes (<code>.shape-margin-box</code>, <code>.shape-border-box</code>, <code>.shape-padding-box</code>, <code>.shape-content-box</code>) pick which edge of a box with a border radius the text follows.</p>
@@ -421,8 +489,32 @@
             </div></div></div>
             </div></div>
           </div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
-2</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-right shape-border-box shape-m-4 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"text-justify"</span><span class="hl-tag">&gt;</span>Float right works the same way, mirrored. (… enough text to run past the bottom of the circle …)<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"text-justify"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"float-right shape-border-box shape-m-4 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+    Float right works the same way, mirrored. The shape here is a plain box with the class
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.round-full<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    and the class
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.shape-border-box<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    , so the text follows the round border edge and the right ends of these lines bend around the circle. No clip-path is needed, because the border radius already makes the box round.
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.shape-m-4<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    keeps 1rem of room, and the margin on the left of the float (
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>.ml-1.5<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    ) must be at least that big, because the shape margin cannot reach past the margin box. This is handy for a photo or a logo at the side of an article. The lines under the shape run across the full width again.
+  <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-10" id="clip-animate">Animate a clip-path: reveal on hover</h3>
           <p class="oc-section-content__desc"><code>clip-path</code> is animatable between shapes with the same number of points, so a plain transition gives you reveals and morphs. Hover or focus the cards: the left one slides open from <code>inset(0 72% 0 0)</code>, the middle one grows a circle, the right one grows a polygon. The label sits under the clipped part, so it is never cut. No JavaScript.</p>
@@ -467,15 +559,15 @@
 
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"card"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"reveal reveal-inset bg-vividblue-90"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 1 Now in stock<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>   <span class="hl-comment">&lt;!-- the label stays outside the clipped part --&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 1 <span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>Now in stock<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>   <span class="hl-comment">&lt;!-- the label stays outside the clipped part --&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"card"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"reveal reveal-circle bg-teal-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 2 New colors<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 2 <span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>New colors<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"card"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"reveal reveal-poly bg-royalblue-70"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 3 Last few left<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 3 <span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>Last few left<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-10" id="clip-reveal">Circle reveal with classes</h3>
@@ -496,11 +588,11 @@
 9</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .shp-box: size and color of the card (page CSS); the OmniaCSS classes carry the effect --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"group"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"shp-box shp-c2 clip-circle-0 group-hover:clip-circle-cover group-focus-within:clip-circle-cover transition-clip duration-700 ease-in-out"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 1 Grows from nothing<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 1 <span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>Grows from nothing<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"group"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"shp-box shp-c4 clip-circle group-hover:clip-circle-cover group-focus-within:clip-circle-cover transition-clip duration-700 ease-in-out"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 2 Grows from a circle<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Product 2 <span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>Grows from a circle<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           

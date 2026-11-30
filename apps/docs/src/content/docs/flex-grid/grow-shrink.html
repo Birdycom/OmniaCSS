@@ -42,15 +42,15 @@
 &lt;!-- .flex-grow on Item 2 --&gt;
 &lt;div class="flex gap-0.5"&gt;
   &lt;div&gt;Item 1&lt;/div&gt;
-  &lt;div class="flex-grow"&gt;Item 2&lt;/div&gt;
+  &lt;div class="flex-grow"&gt;Item 2&lt;small&gt;.flex-grow&lt;/small&gt;&lt;/div&gt;
   &lt;div&gt;Item 3&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- .flex-grow on all three --&gt;
 &lt;div class="flex gap-0.5"&gt;
-  &lt;div class="flex-grow"&gt;Item 1&lt;/div&gt;
-  &lt;div class="flex-grow"&gt;Item 2&lt;/div&gt;
-  &lt;div class="flex-grow"&gt;Item 3&lt;/div&gt;
+  &lt;div class="flex-grow"&gt;Item 1&lt;small&gt;.flex-grow&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="flex-grow"&gt;Item 2&lt;small&gt;.flex-grow&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="flex-grow"&gt;Item 3&lt;small&gt;.flex-grow&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Real use: a search field that fills the toolbar</h3>
@@ -58,7 +58,7 @@
           <p class="oc-section-content__desc">Put <code>.flex-grow</code> on the one element that should absorb the free space, here the search field next to two buttons.</p>
 
           <oc-demo title="search field that fills the row"><div class="oc-eg fx">
-<div class="fx-resize resize-x overflow-auto">
+<div class="fx-resize resize-x overflow-auto oc-eg__drag fx-rmin--25 fx-rh--26">
 <div class="fx-hint"><span>Drag the bottom-right corner to make the toolbar narrower or wider.</span></div>
 <div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">No grow</code><div class="oc-eg__note">The search field keeps its own width (8rem here).</div><div class="oc-eg__stage oc-eg__stage--plain fx-stage flex gap-0.5 align-items-center"><input class="fx-input" type="search" aria-label="Search" placeholder="Search"><button type="button" class="oc-btn oc-btn--secondary">Filter</button><button type="button" class="oc-btn oc-btn--default">New</button></div></div>
@@ -77,6 +77,16 @@
   &lt;input class="flex-grow min-w-0" type="search" placeholder="Search customers"&gt;
   &lt;button class="oc-btn oc-btn--secondary"&gt;Filter&lt;/button&gt;
   &lt;button class="oc-btn oc-btn--default"&gt;New&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="resize-x overflow-auto"&gt;
+  &lt;span&gt;Drag the bottom-right corner to make the toolbar narrower or wider.&lt;/span&gt;
+  &lt;input type="search" aria-label="Search" placeholder="Search"&gt;
+  &lt;button type="button" class="oc-btn oc-btn--secondary"&gt;Filter&lt;/button&gt;
+  &lt;button type="button" class="oc-btn oc-btn--default"&gt;New&lt;/button&gt;
+  &lt;input class="flex-grow min-w-0" type="search" aria-label="Search" placeholder="Search"&gt;
+  &lt;button type="button" class="oc-btn oc-btn--secondary"&gt;Filter&lt;/button&gt;
+  &lt;button type="button" class="oc-btn oc-btn--default"&gt;New&lt;/button&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Shrink in action</h3>
@@ -84,7 +94,7 @@
           <p class="oc-section-content__desc">Shrinking only happens when the items do not fit. Three items ask for 12rem each in a box of about 30rem.</p>
 
           <oc-demo title="flex-shrink"><div class="oc-eg fx">
-<div class="fx-resize resize-x overflow-auto fx-rw--30">
+<div class="fx-resize resize-x overflow-auto fx-rw--30 oc-eg__drag fx-rmin--25 fx-rh--36.75">
 <div class="fx-hint"><span>Each item asks for 12rem, but the box is narrower. Drag the corner to make it wider or narrower.</span></div>
 <ul class="fx-legend"><li>On a narrow screen the boxes show only their number: 1, 2 and 3 are Item 1, Item 2 and Item 3, each with <code>.basis-12</code>.</li></ul>
 <div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-full">
@@ -93,7 +103,27 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex-shrink-0 on all three</code><div class="oc-eg__note">Nobody shrinks, so the row overflows. Scroll it sideways.</div><div class="oc-eg__stage fx-stage flex gap-0.5 fx-scroll"><div class="fx-box basis-12 flex-shrink-0"><span class="fx-long">Item </span>1<small class="fx-long">.flex-shrink-0</small></div><div class="fx-box basis-12 flex-shrink-0"><span class="fx-long">Item </span>2<small class="fx-long">.flex-shrink-0</small></div><div class="fx-box basis-12 flex-shrink-0"><span class="fx-long">Item </span>3<small class="fx-long">.flex-shrink-0</small></div></div></div>
 </div>
 </div>
-</div><oc-code lang="html">&lt;!-- .flex-shrink (default): all three shrink --&gt;
+</div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;span&gt;Each item asks for 12rem, but the box is narrower. Drag the corner to make it wider or narrower.&lt;/span&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      On a narrow screen the boxes show only their number: 1, 2 and 3 are Item 1, Item 2 and Item 3, each with
+      &lt;code&gt;.basis-12&lt;/code&gt;
+      .
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="basis-12"&gt;&lt;span&gt;Item &lt;/span&gt;1&lt;small&gt;.basis-12&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12"&gt;&lt;span&gt;Item &lt;/span&gt;2&lt;small&gt;.basis-12&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12"&gt;&lt;span&gt;Item &lt;/span&gt;3&lt;small&gt;.basis-12&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12 flex-shrink-0"&gt;&lt;span&gt;Item &lt;/span&gt;1&lt;small&gt;.flex-shrink-0&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12"&gt;&lt;span&gt;Item &lt;/span&gt;2&lt;small&gt;.basis-12&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12"&gt;&lt;span&gt;Item &lt;/span&gt;3&lt;small&gt;.basis-12&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12 flex-shrink-0"&gt;&lt;span&gt;Item &lt;/span&gt;1&lt;small&gt;.flex-shrink-0&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12 flex-shrink-0"&gt;&lt;span&gt;Item &lt;/span&gt;2&lt;small&gt;.flex-shrink-0&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-12 flex-shrink-0"&gt;&lt;span&gt;Item &lt;/span&gt;3&lt;small&gt;.flex-shrink-0&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- .flex-shrink (default): all three shrink --&gt;
 &lt;div class="flex gap-0.5"&gt;
   &lt;div class="basis-12"&gt;Item 1&lt;/div&gt;
   &lt;div class="basis-12"&gt;Item 2&lt;/div&gt;
@@ -119,33 +149,28 @@
           <p class="oc-section-content__desc">The most common flexbox surprise: a flex item never gets narrower than its content. <code>.min-w-0</code> allows it, and then <code>.truncate</code> can do its work.</p>
 
           <oc-demo title="long title that truncates"><div class="oc-eg fx">
-<div class="fx-resize resize-x overflow-auto fx-rw--34">
+<div class="fx-resize resize-x overflow-auto fx-rw--34 oc-eg__drag fx-rmin--25 fx-rh--30">
 <div class="fx-hint"><span>Drag the corner: in the second row the title gets an ellipsis, the date stays inside the card.</span></div>
 <div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex-1 without .min-w-0</code><div class="oc-eg__note">The text block refuses to get narrower than its text, so the date is pushed out of the card.</div><div class="oc-eg__stage oc-eg__stage--plain fx-stage"><div class="fx-line"><div class="fx-dot flex-shrink-0">P1</div><div class="flex-1"><div class="fx-title truncate">Invoice 2026-0142 for Company 1: spring collection with express delivery</div><div class="fx-muted truncate">Customer 1, info@company1.example</div></div><span class="fx-date flex-shrink-0">3 March</span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex-1 .min-w-0</code><div class="oc-eg__note">The text block may shrink, <code>.truncate</code> cuts the title with an ellipsis.</div><div class="oc-eg__stage oc-eg__stage--plain fx-stage"><div class="fx-line"><div class="fx-dot flex-shrink-0">P1</div><div class="flex-1 min-w-0"><div class="fx-title truncate">Invoice 2026-0142 for Company 1: spring collection with express delivery</div><div class="fx-muted truncate">Customer 1, info@company1.example</div></div><span class="fx-date flex-shrink-0">3 March</span></div></div></div>
 </div>
 </div>
-</div><oc-code lang="html">&lt;!-- Without .min-w-0: the date is pushed out of the card --&gt;
-&lt;div class="flex align-items-center gap-0.7"&gt;
-  &lt;div class="avatar flex-shrink-0"&gt;P1&lt;/div&gt;
+</div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;span&gt;Drag the corner: in the second row the title gets an ellipsis, the date stays inside the card.&lt;/span&gt;
+  &lt;div class="flex-shrink-0"&gt;P1&lt;/div&gt;
   &lt;div class="flex-1"&gt;
     &lt;div class="truncate"&gt;Invoice 2026-0142 for Company 1: spring collection with express delivery&lt;/div&gt;
     &lt;div class="truncate"&gt;Customer 1, info@company1.example&lt;/div&gt;
   &lt;/div&gt;
   &lt;span class="flex-shrink-0"&gt;3 March&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- With .min-w-0: the title gets an ellipsis --&gt;
-&lt;div class="flex align-items-center gap-0.7"&gt;
-  &lt;div class="avatar flex-shrink-0"&gt;P1&lt;/div&gt;
+  &lt;div class="flex-shrink-0"&gt;P1&lt;/div&gt;
   &lt;div class="flex-1 min-w-0"&gt;
     &lt;div class="truncate"&gt;Invoice 2026-0142 for Company 1: spring collection with express delivery&lt;/div&gt;
     &lt;div class="truncate"&gt;Customer 1, info@company1.example&lt;/div&gt;
   &lt;/div&gt;
   &lt;span class="flex-shrink-0"&gt;3 March&lt;/span&gt;
-&lt;/div&gt;
-&lt;!-- .avatar is your own style (round badge) --&gt;</oc-code></oc-demo>
+&lt;/div&gt;</oc-code></oc-demo>
         </div>
       </section>
 
@@ -173,7 +198,7 @@
           <p class="oc-section-content__desc">Three items with different text lengths, the same shorthand class on all three.</p>
 
           <oc-demo title="flex shorthand with different content"><div class="oc-eg fx">
-<div class="fx-resize resize-x overflow-auto">
+<div class="fx-resize resize-x overflow-auto oc-eg__drag fx-rmin--25 fx-rh--50">
 <div class="fx-hint"><span>Drag the corner narrower: <code>.flex-initial</code> items shrink and wrap their text, <code>.flex-none</code> items keep their width and overflow.</span></div>
 <div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex-1</code><div class="oc-eg__note">Equal widths, whatever the content.</div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box flex-1">Short</div><div class="fx-box flex-1">A much longer label</div><div class="fx-box flex-1">Mid size</div></div></div>
@@ -182,22 +207,23 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex-none</code><div class="oc-eg__note">Content width, never grows and never shrinks.</div><div class="oc-eg__stage fx-stage flex gap-0.5 fx-scroll"><div class="fx-box flex-none">Short</div><div class="fx-box flex-none">A much longer label</div><div class="fx-box flex-none">Mid size</div></div></div>
 </div>
 </div>
-</div><oc-code lang="html">&lt;div class="flex gap-0.5"&gt;
+</div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;span&gt;
+    Drag the corner narrower:
+    &lt;code&gt;.flex-initial&lt;/code&gt;
+    items shrink and wrap their text,
+    &lt;code&gt;.flex-none&lt;/code&gt;
+    items keep their width and overflow.
+  &lt;/span&gt;
   &lt;div class="flex-1"&gt;Short&lt;/div&gt;
   &lt;div class="flex-1"&gt;A much longer label&lt;/div&gt;
   &lt;div class="flex-1"&gt;Mid size&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;
   &lt;div class="flex-auto"&gt;Short&lt;/div&gt;
   &lt;div class="flex-auto"&gt;A much longer label&lt;/div&gt;
   &lt;div class="flex-auto"&gt;Mid size&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;
   &lt;div class="flex-initial"&gt;Short&lt;/div&gt;
   &lt;div class="flex-initial"&gt;A much longer label&lt;/div&gt;
   &lt;div class="flex-initial"&gt;Mid size&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;
   &lt;div class="flex-none"&gt;Short&lt;/div&gt;
   &lt;div class="flex-none"&gt;A much longer label&lt;/div&gt;
   &lt;div class="flex-none"&gt;Mid size&lt;/div&gt;

@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -82,7 +82,7 @@
     .tf-box.hover\:translate-x-8:focus-visible { translate: 2rem 0; }
     .tf-box.hover\:-translate-y-4:focus-visible { translate: 0 -1rem; }
     /* Real use: a card that grows a little, a button whose arrow slides */
-    .tf-use { display: grid; gap: 6px; align-content: start; padding: 18px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }
+    .tf-use { display: grid; gap: 6px; align-content: start; min-inline-size: 0; padding: 12px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }
     a.tf-use:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
     .tf-use small { color: var(--oc-muted-foreground); font-size: 0.85rem; }
     .tf-use > strong { font-size: 1rem; }
@@ -163,6 +163,7 @@
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.hover:scale-{95,100,105,110,125,150}</code> · <code>.hover:rotate-{0,1,2,3,6,12,45,90,180}</code></td><td>applied on :hover; combine with .transition-transform</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.focus-visible:scale-{95…125}</code> · <code>.focus-visible:rotate-{0…180}</code></td><td>the same on keyboard focus</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.group-hover:scale-{105,110,125}</code> · <code>.group-hover:rotate-180</code></td><td>applied when a parent with <code>.group</code> is hovered</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.group-focus-visible:rotate-180</code></td><td>rotate: 180deg when a parent with <code>.group</code> has keyboard focus (v0.18.0)</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -194,17 +195,25 @@
 8
 9
 10
-11</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-0"</span><span class="hl-tag">&gt;</span>0<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-50"</span><span class="hl-tag">&gt;</span>50<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-75"</span><span class="hl-tag">&gt;</span>75<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-90"</span><span class="hl-tag">&gt;</span>90<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-95"</span><span class="hl-tag">&gt;</span>95<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-100"</span><span class="hl-tag">&gt;</span>100<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-105"</span><span class="hl-tag">&gt;</span>105<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-110"</span><span class="hl-tag">&gt;</span>110<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-125"</span><span class="hl-tag">&gt;</span>125<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-150"</span><span class="hl-tag">&gt;</span>150<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+11
+12
+13
+14
+15</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  @media (max-width: 640px) { .tf-box { font-size: 0.72rem; } }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-0"</span><span class="hl-tag">&gt;</span>0<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-50"</span><span class="hl-tag">&gt;</span>50<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-75"</span><span class="hl-tag">&gt;</span>75<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-90"</span><span class="hl-tag">&gt;</span>90<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-95"</span><span class="hl-tag">&gt;</span>95<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-100"</span><span class="hl-tag">&gt;</span>100<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-105"</span><span class="hl-tag">&gt;</span>105<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-110"</span><span class="hl-tag">&gt;</span>110<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-125"</span><span class="hl-tag">&gt;</span>125<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box scale-150"</span><span class="hl-tag">&gt;</span>150<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <p class="oc-section-content__desc">Rotation turns the box around its center. The number stays readable so you can follow the turn: at <code>.rotate-180</code> it is upside down. The last box combines two classes.</p>
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">Rotate</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-2" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-2" value="code-1"><span>HTML</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-2-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-2-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-2-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
@@ -220,7 +229,19 @@
 3
 4
 5
-6</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+6
+7
+8
+9
+10
+11
+12</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-0"</span><span class="hl-tag">&gt;</span>0°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-45"</span><span class="hl-tag">&gt;</span>45°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-90"</span><span class="hl-tag">&gt;</span>90°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -249,7 +270,23 @@
 7
 8
 9
-10</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-45 origin-top-left"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-45 origin-top"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-45 origin-top-right"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -318,7 +355,7 @@
           </div>
           <p class="oc-section-content__desc">The box leaves its dashed outline; the outline is where the layout still thinks the box is. <code>.translate-x-full</code> moves it by its own width.</p>
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">Translate</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-6" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-6" value="code-1"><span>HTML</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-6-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-6-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-6-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-4</code><div class="oc-eg__note">Moves 1rem to the right.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-4">x 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-y-4</code><div class="oc-eg__note">Moves 1rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box translate-y-4">y 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-8 .translate-y-2</code><div class="oc-eg__note">Moves 2rem right and 0.5rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-8 translate-y-2">x + y</div></div></div></div>
@@ -328,7 +365,23 @@
 2
 3
 4
-5</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box translate-x-4"</span><span class="hl-tag">&gt;</span>x 1rem<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box translate-y-4"</span><span class="hl-tag">&gt;</span>y 1rem<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box translate-x-8 translate-y-2"</span><span class="hl-tag">&gt;</span>x + y<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -344,7 +397,19 @@
 2
 3
 4
-5</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+5
+6
+7
+8
+9
+10
+11</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box skew-x-6"</span><span class="hl-tag">&gt;</span>x 6°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box skew-x-12"</span><span class="hl-tag">&gt;</span>x 12°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box skew-y-6"</span><span class="hl-tag">&gt;</span>y 6°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -359,10 +424,26 @@
 </div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
-4</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box, .tf-use: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box, .tf-use: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;button</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box transition-transform duration-300 ease-out hover:translate-x-8"</span><span class="hl-tag">&gt;</span>hover<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;button</span> <span class="hl-attr">type</span>=<span class="hl-string">"button"</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box transition-transform duration-300 ease-out hover:-translate-y-4"</span><span class="hl-tag">&gt;</span>hover<span class="hl-tag">&lt;/button</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1"</span> <span class="hl-attr">href</span>=<span class="hl-string">"/customers/1"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;strong</span><span class="hl-tag">&gt;</span>Customer 1<span class="hl-tag">&lt;/strong</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;small</span><span class="hl-tag">&gt;</span>lifts 0.25rem<span class="hl-tag">&lt;/small</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;strong</span><span class="hl-tag">&gt;</span>Customer 1<span class="hl-tag">&lt;/strong</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;small</span><span class="hl-tag">&gt;</span>lifts 0.25rem<span class="hl-tag">&lt;/small</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
         </div>
       </section>
 
@@ -407,7 +488,19 @@
 3
 4
 5
-6</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+6
+7
+8
+9
+10
+11
+12</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-100"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-y-60"</span><span class="hl-tag">&gt;</span>100<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-250"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-y-60"</span><span class="hl-tag">&gt;</span>250<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-500"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-y-60"</span><span class="hl-tag">&gt;</span>500<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -424,7 +517,19 @@
 </div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
 3
-4</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+4
+5
+6
+7
+8
+9
+10</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-500"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-x-45"</span><span class="hl-tag">&gt;</span>x 45°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-500"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-y-45"</span><span class="hl-tag">&gt;</span>y 45°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-ghost perspective-500"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"tf-box rotate-z-45"</span><span class="hl-tag">&gt;</span>z 45°<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
@@ -445,10 +550,10 @@
 3
 4
 5
-6</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"scene perspective-1000"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"card transform-3d"</span><span class="hl-tag">&gt;</span>   <span class="hl-comment">&lt;!-- rotate: y 180deg on :hover / :focus-visible --&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"face backface-hidden"</span><span class="hl-tag">&gt;</span>Product 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"face backface-hidden rotate-prop-y-180"</span><span class="hl-tag">&gt;</span>€ 49<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+6</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"perspective-1000"</span> <span class="hl-attr">tabindex</span>=<span class="hl-string">"0"</span> <span class="hl-attr">aria-label</span>=<span class="hl-string">"Product 1 card, focus to see the back"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"transform-3d"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"backface-hidden"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;strong</span><span class="hl-tag">&gt;</span>Product 1<span class="hl-tag">&lt;/strong</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>Hover or focus to flip<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"backface-hidden"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;strong</span><span class="hl-tag">&gt;</span>€ 49<span class="hl-tag">&lt;/strong</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span><span class="hl-tag">&gt;</span>In stock · ships in 2 days<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
         </div>

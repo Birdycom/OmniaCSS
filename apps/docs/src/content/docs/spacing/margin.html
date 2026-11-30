@@ -38,7 +38,16 @@
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--mar sp-hatch-mar" aria-hidden="true"></span>margin (outside the element)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>the element</span></div>
               <div class="oc-eg__panels"><div class="oc-eg__panel"><code class="oc-eg__name">.m-3</code><div class="oc-eg__note">The orange band between the element and the dashed container is its 3rem margin, on every side.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-hatch-mar"><div class="sp-mel m-3 sp-mel--min-8">element</div><span class="sp-mark sp-mark--t" style="--sp-m:3rem"><span>margin 3rem</span></span><span class="sp-mark sp-mark--b" style="--sp-m:3rem"><span>margin 3rem</span></span><span class="sp-mark sp-mark--l" style="--sp-m:3rem"><span>3rem</span></span><span class="sp-mark sp-mark--r" style="--sp-m:3rem"><span>3rem</span></span></div></div></div></div>
             </div>
-          <oc-code lang="html">&lt;div class="m-3"&gt;element&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="sp-mel m-3"&gt;element&lt;/div&gt;
+&lt;span&gt;margin 3rem&lt;/span&gt;
+&lt;span&gt;margin 3rem&lt;/span&gt;
+&lt;span&gt;3rem&lt;/span&gt;
+&lt;span&gt;3rem&lt;/span&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc"><strong>What it does:</strong> margin sets the space <em>outside</em> an element's border. It pushes neighbours away and never gets the element's background. <strong>When to use:</strong> spacing between siblings, centering a block with <code>.mh-auto</code>, nudging a single element. For spacing between many children, <code>gap</code> on a flex or grid parent is usually cleaner. <strong>Gotchas:</strong> vertical margins of adjacent blocks <em>collapse</em> (the larger one wins instead of adding up), margins of a first/last child can leak through a parent without padding or border, and <code>auto</code> only centers when the element has a width. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/margin" target="_blank" rel="noopener">MDN: margin</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing" target="_blank" rel="noopener">margin collapsing</a>.</p>
 
@@ -54,10 +63,15 @@
                 <div class="oc-eg__panel"><code class="oc-eg__name">.m-3</code><div class="oc-eg__note">3rem · 48px. Large: the element shrinks a lot.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage sp-tight"><div class="sp-track sp-track--grid sp-hatch-mar"><div class="sp-mel m-3">element</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="m-0"&gt;element&lt;/div&gt;
-&lt;div class="m-1"&gt;element&lt;/div&gt;
-&lt;div class="m-2"&gt;element&lt;/div&gt;
-&lt;div class="m-3"&gt;element&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="sp-mel m-0"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel m-1"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel m-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel m-3"&gt;element&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="margin-sides">One axis, one side</h3>
           <p class="oc-section-content__desc"><code>.mh-*</code> adds margin left and right, <code>.mv-*</code> top and bottom, and <code>.mt-*</code>, <code>.mr-*</code>, <code>.mb-*</code>, <code>.ml-*</code> one side. The orange band shows on which side the element is pushed away.</p>
@@ -73,12 +87,17 @@
                 <div class="oc-eg__panel"><code class="oc-eg__name">.mv-2</code><div class="oc-eg__note">2rem · 32px. Top and bottom (vertical).</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-track--grid sp-hatch-mar"><div class="sp-mel mv-2">element</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="mt-2"&gt;element&lt;/div&gt;
-&lt;div class="mr-2"&gt;element&lt;/div&gt;
-&lt;div class="mb-2"&gt;element&lt;/div&gt;
-&lt;div class="ml-2"&gt;element&lt;/div&gt;
-&lt;div class="mh-2"&gt;element&lt;/div&gt;
-&lt;div class="mv-2"&gt;element&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="sp-mel mt-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel mr-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel mb-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel ml-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel mh-2"&gt;element&lt;/div&gt;
+&lt;div class="sp-mel mv-2"&gt;element&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="margin-auto">Auto margins: center and push</h3>
           <p class="oc-section-content__desc"><code>auto</code> takes all the free space. Two equal auto margins center an element; one auto margin pushes it to the other side. The orange area is exactly the auto margin. A block needs a width smaller than its container, otherwise there is nothing to share.</p>
@@ -91,16 +110,15 @@
               <div class="oc-eg__panel"><code class="oc-eg__name">.m-auto</code><div class="oc-eg__note">Inside a grid or flex parent, auto margins also work up and down: the element sits in the middle.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-track--grid sp-hatch-mar"><div class="sp-mel m-auto">centered both ways</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="mh-auto inline-size-64"&gt;centered&lt;/div&gt;
-
-&lt;nav class="flex"&gt;
-  &lt;a&gt;Company 1&lt;/a&gt;
-  &lt;a class="ml-auto"&gt;Sign in&lt;/a&gt;
-&lt;/nav&gt;
-
-&lt;div class="grid min-block-size-40"&gt;
-  &lt;div class="m-auto"&gt;centered both ways&lt;/div&gt;
-&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="sp-mel mh-auto inline-size-64"&gt;centered&lt;/div&gt;
+&lt;div class="sp-mel"&gt;Company 1&lt;/div&gt;
+&lt;div class="sp-mel ml-auto"&gt;Sign in&lt;/div&gt;
+&lt;div class="sp-mel m-auto"&gt;centered both ways&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="margin-stack">Space between stacked items</h3>
           <p class="oc-section-content__desc">A margin on each item spaces a list, but the last item keeps its margin too. <code>gap</code> on the parent puts space <em>only between</em> the items, which is usually what you want. Gap has its own utilities on the <a href="../flex-grid/gap.html">Gap page</a>.</p>
@@ -112,18 +130,20 @@
                 <div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-col .gap-1</code><div class="oc-eg__note">On the parent: 1rem between the items only. Nothing at the edges.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-track--gap sp-hatch-gap gap-1 align-self-start"><div class="sp-mel sp-mel--sm">Item 1</div><div class="sp-mel sp-mel--sm">Item 2</div><div class="sp-mel sp-mel--sm">Item 3</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;!-- margin on each item --&gt;
-&lt;div&gt;
-  &lt;div class="mb-1"&gt;Item 1&lt;/div&gt;
-  &lt;div class="mb-1"&gt;Item 2&lt;/div&gt;
-  &lt;div class="mb-1"&gt;Item 3&lt;/div&gt;
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="align-self-start"&gt;
+  &lt;div class="sp-mel mb-1"&gt;Item 1&lt;/div&gt;
+  &lt;div class="sp-mel mb-1"&gt;Item 2&lt;/div&gt;
+  &lt;div class="sp-mel mb-1"&gt;Item 3&lt;/div&gt;
 &lt;/div&gt;
-
-&lt;!-- gap on the parent --&gt;
-&lt;div class="flex flex-col gap-1"&gt;
-  &lt;div&gt;Item 1&lt;/div&gt;
-  &lt;div&gt;Item 2&lt;/div&gt;
-  &lt;div&gt;Item 3&lt;/div&gt;
+&lt;div class="gap-1 align-self-start"&gt;
+  &lt;div class="sp-mel"&gt;Item 1&lt;/div&gt;
+  &lt;div class="sp-mel"&gt;Item 2&lt;/div&gt;
+  &lt;div class="sp-mel"&gt;Item 3&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="margin-collapse">Gotcha: vertical margins collapse</h3>
@@ -136,14 +156,19 @@
                 <div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-col parent</code><div class="oc-eg__note">No collapsing: 2rem + 1rem = 3rem.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-hatch-mar flex flex-col align-self-start"><div class="sp-mel sp-mel--sm mb-2" data-gap="3rem" style="--sp-g: 3rem">first · mb-2</div><div class="sp-mel sp-mel--sm mt-1">second · mt-1</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div&gt;
-  &lt;div class="mb-2"&gt;first&lt;/div&gt;
-  &lt;div class="mt-1"&gt;second&lt;/div&gt;  &lt;!-- gap = max(2rem, 1rem) = 2rem --&gt;
+          <oc-code lang="html">&lt;style&gt;
+  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
+  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
+&lt;/style&gt;
+&lt;div class="align-self-start"&gt;
+  &lt;div class="sp-mel mb-2" data-gap="2rem" style="--sp-g: 2rem"&gt;first · mb-2&lt;/div&gt;
+  &lt;div class="sp-mel mt-1"&gt;second · mt-1&lt;/div&gt;
 &lt;/div&gt;
 
-&lt;div class="flex flex-col"&gt;
-  &lt;div class="mb-2"&gt;first&lt;/div&gt;
-  &lt;div class="mt-1"&gt;second&lt;/div&gt;  &lt;!-- gap = 2rem + 1rem = 3rem --&gt;
+&lt;div class="flex flex-col align-self-start"&gt;
+  &lt;div class="sp-mel mb-2" data-gap="3rem" style="--sp-g: 3rem"&gt;first · mb-2&lt;/div&gt;
+  &lt;div class="sp-mel mt-1"&gt;second · mt-1&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
         </div>

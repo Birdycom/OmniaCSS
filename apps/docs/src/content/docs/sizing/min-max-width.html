@@ -46,12 +46,21 @@
 <div class="sz-row sz-row--stack"><div><code>.max-w-full</code></div><div class="sz-track sz-track--clip"><span class="sz-bar w-full max-w-full">100% of the box</span></div></div>
 </div>
 </div></div></div></div><oc-code lang="html">&lt;!-- Each bar: as wide as the parent, but never wider than its max-w-* --&gt;
-&lt;div class="w-full max-w-xs"&gt;20rem (320px)&lt;/div&gt;
-&lt;div class="w-full max-w-sm"&gt;24rem (384px)&lt;/div&gt;
-&lt;div class="w-full max-w-md"&gt;28rem (448px)&lt;/div&gt;
-&lt;div class="w-full max-w-lg"&gt;32rem (512px)&lt;/div&gt;
-&lt;div class="w-full max-w-xl"&gt;36rem (576px)&lt;/div&gt;
-&lt;div class="w-full max-w-full"&gt;100% of the box&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="resize-x overflow-auto"&gt;
+  &lt;p&gt;Drag the bottom-right corner&lt;/p&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-xs&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-xs"&gt;20rem (320px)&lt;/span&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-sm&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-sm"&gt;24rem (384px)&lt;/span&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-md&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-md"&gt;28rem (448px)&lt;/span&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-lg&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-lg"&gt;32rem (512px)&lt;/span&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-xl&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-xl"&gt;36rem (576px)&lt;/span&gt;
+  &lt;div&gt;&lt;code&gt;.max-w-full&lt;/code&gt;&lt;/div&gt;
+  &lt;span class="w-full max-w-full"&gt;100% of the box&lt;/span&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc"><code>.max-w-prose</code> is measured in characters (<code>65ch</code>), so it follows the font size. It keeps lines of text at a comfortable reading length. Drag the box narrower and the text simply wraps sooner.</p>
 
@@ -60,11 +69,14 @@
 <p class="sz-hint">Drag the bottom-right corner</p>
 <p class="max-w-prose m-0 dx-be--dashed p-inline-1 pv-0.7 font-0.9 bg-muted dx-lh--1.6">Company 1 sends Customer 1 an invoice at the end of every month. The invoice lists each product, the price and the total. Lines of about 65 characters are easy to read, so this paragraph stops at <code>.max-w-prose</code> (the dashed edge) even when there is more room on the right.</p>
 </div>
-</div></div></div></div><oc-code lang="html">&lt;p class="max-w-prose"&gt;
-  Company 1 sends Customer 1 an invoice at the end of every month. The invoice lists each
-  product, the price and the total. Lines of about 65 characters are easy to read, so this
-  paragraph stops at .max-w-prose (the dashed edge) even when there is more room on the right.
-&lt;/p&gt;</oc-code></oc-demo>
+</div></div></div></div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;p&gt;Drag the bottom-right corner&lt;/p&gt;
+  &lt;p class="max-w-prose m-0 p-inline-1 pv-0.7 font-0.9 bg-muted"&gt;
+    Company 1 sends Customer 1 an invoice at the end of every month. The invoice lists each product, the price and the total. Lines of about 65 characters are easy to read, so this paragraph stops at
+    &lt;code&gt;.max-w-prose&lt;/code&gt;
+    (the dashed edge) even when there is more room on the right.
+  &lt;/p&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Min-Width Utilities</h3>
 
@@ -99,11 +111,27 @@
 <div class="sz-row"><div><code>.w-4 .min-w-48</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-48">Invoice for Customer 1</span><span class="sz-val">12rem = 192px</span></div></div>
 <div class="sz-row"><div><code>.w-4 .min-w-full</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-full">Invoice for Customer 1</span></div></div>
 </div></div></div></div><oc-code lang="html">&lt;!-- All five ask for .w-4 (4rem); the min-w-* class wins --&gt;
-&lt;div class="w-4"&gt;Invoice for Customer 1&lt;/div&gt;               &lt;!-- 4rem = 64px, text cut off --&gt;
-&lt;div class="w-4 min-w-24"&gt;Invoice for Customer 1&lt;/div&gt;      &lt;!-- 6rem = 96px --&gt;
-&lt;div class="w-4 min-w-max"&gt;Invoice for Customer 1&lt;/div&gt;     &lt;!-- as wide as the text --&gt;
-&lt;div class="w-4 min-w-48"&gt;Invoice for Customer 1&lt;/div&gt;      &lt;!-- 12rem = 192px --&gt;
-&lt;div class="w-4 min-w-full"&gt;Invoice for Customer 1&lt;/div&gt;    &lt;!-- 100% of the parent --&gt;</oc-code></oc-demo>
+&lt;span&gt;&lt;/span&gt;
+&lt;span style="--at:0"&gt;0&lt;/span&gt;
+&lt;span style="--at:4"&gt;4rem&lt;/span&gt;
+&lt;span style="--at:8"&gt;8rem&lt;/span&gt;
+&lt;span style="--at:12"&gt;12rem&lt;/span&gt;
+&lt;span style="--at:16"&gt;16rem&lt;/span&gt;
+&lt;span style="--at:20"&gt;20rem&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;span&gt;4rem = 64px, text cut off&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-24&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-24"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;span&gt;6rem = 96px&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-max&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-max"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;span&gt;As wide as the text&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-48&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-48"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;span&gt;12rem = 192px&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-full&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-full"&gt;Invoice for Customer 1&lt;/span&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">The most useful min-width is <code>.min-w-0</code>. A flex item will not shrink below its content by default, so a long file name pushes the button out of the box. With <code>.min-w-0</code> the name may shrink and <code>.truncate</code> adds the dots. The button has <code>.min-w-24</code> and never gets narrower than 6rem. The box starts narrow, so the second row already overflows; drag it wider and narrower and compare the two rows.</p>
 
@@ -115,16 +143,18 @@
 <span class="sz-head">Without: the name pushes the button out</span>
 <div class="flex sz-file"><span class="sz-file__icon"></span><span class="sz-file__name flex-1">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span><span class="sz-btn min-w-24">Download</span></div>
 </div>
-</div></div></div></div><oc-code lang="html">&lt;!-- With .min-w-0 .truncate: the name gets an ellipsis, the button stays --&gt;
-&lt;div class="flex"&gt;
-  &lt;span class="min-w-0 flex-1 truncate"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
-  &lt;button class="min-w-24"&gt;Download&lt;/button&gt;
-&lt;/div&gt;
-
-&lt;!-- Without: the name pushes the button out of the row --&gt;
-&lt;div class="flex"&gt;
-  &lt;span class="flex-1"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
-  &lt;button class="min-w-24"&gt;Download&lt;/button&gt;
+</div></div></div></div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;p&gt;Drag the bottom-right corner wider and narrower&lt;/p&gt;
+  &lt;span&gt;With .min-w-0 .truncate&lt;/span&gt;
+  &lt;div class="flex"&gt;
+    &lt;span class="min-w-0 flex-1 truncate"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
+    &lt;span class="min-w-24"&gt;Download&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span&gt;Without: the name pushes the button out&lt;/span&gt;
+  &lt;div class="flex"&gt;
+    &lt;span class="flex-1"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
+    &lt;span class="min-w-24"&gt;Download&lt;/span&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
         </div>
       </section>

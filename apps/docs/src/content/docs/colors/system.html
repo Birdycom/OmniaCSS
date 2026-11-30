@@ -102,6 +102,25 @@ $DEFAULT-COLOR-TYPE-VALUE: oklch !default;</oc-code>
           + '</div>';
       }
 
+      // The first card of a RAL family: a row of six real samples spread over the family (flat chips, as high as the
+      // color band of the swatches beside it), then the family, the number of colors and the range of codes.
+      function groupCard(group, keys) {
+        var step = keys.length / 6;
+        var picks = [];
+        for (var i = 0; i < 6 && i < keys.length; i++) {
+          var k = keys[Math.min(keys.length - 1, Math.floor(i * step))];
+          if (picks.indexOf(k) === -1) picks.push(k);
+        }
+        var chips = picks.map(function (k) { return '<span class="ocd-ral-group-chip" style="--oc-swatch: var(--color-' + k.toLowerCase() + ')"></span>'; }).join("");
+        var first = keys[0].toUpperCase().replace(/^RAL/, "RAL "), last = keys[keys.length - 1].toUpperCase().replace(/^RAL/, "RAL ");
+        return '<article class="oc-swatch ocd-swatch ocd-ral-group-card">'
+          + '<div class="ocd-ral-group-chips" aria-hidden="true">' + chips + '</div>'
+          + '<div class="oc-swatch-meta ocd-swatch-meta"><strong>' + group.label + '</strong>'
+          + '<div>' + keys.length + ' colors</div>'
+          + '<div>' + first + ' to ' + last + '</div>'
+          + '</div></article>';
+      }
+
       function renderRalGrouped(targetId, ralData) {
         var target = document.getElementById(targetId);
         if (!target || !ralData) return;
@@ -124,9 +143,8 @@ $DEFAULT-COLOR-TYPE-VALUE: oklch !default;</oc-code>
 
           return '<section class="oc-swatch-group ocd-swatch-group mt-6"><h3 class="oc-swatch-group-title ocd-swatch-group-title">' + group.label + ' (' + keys.length + ' colors)</h3>'
             + '<div class="oc-block-grid">'
-            // the group card gets a stripe too (the colors of the group side by side), so its text starts on the line of the swatches beside it
-            + '<article class="oc-swatch ocd-swatch ocd-ral-group-card"><div class="oc-swatch-color ocd-swatch-color" style="--oc-swatch: linear-gradient(90deg, ' + keys.filter(function (k, i) { return i % Math.max(1, Math.floor(keys.length / 6)) === 0; }).slice(0, 6).map(function (k) { return 'var(--color-' + k.toLowerCase() + ')'; }).join(', ') + ')"></div><div class="oc-swatch-meta"><strong>' + group.label + '</strong><div>Group members: ' + keys.length + '</div></div></article>'
-            + cards 
+            + groupCard(group, keys)
+            + cards
             + '</div></section>';
         }).join("");
         target.innerHTML = html;

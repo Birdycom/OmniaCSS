@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -60,20 +60,23 @@
     @property --p { syntax: "<number>"; inherits: true; initial-value: 0.5; }
     .fn-room { container-type: inline-size; }
     .fn-drag { --fn-room: 100cqi; box-sizing: border-box; container-type: inline-size; resize: horizontal; overflow: hidden; inline-size: max(50%, 12rem); min-inline-size: 10rem; max-inline-size: 100%; outline: 2px dashed var(--color-vividblue-90); outline-offset: -2px; border-radius: 12px; background: var(--oc-card); }
-    .fn-drag__in { --p: 0.5; --p: clamp(0, progress(100cqi, 10rem, var(--fn-room)), 1); display: grid; gap: 0.6rem; padding: 1.25rem; }
-    .fn-read { font-family: var(--oc-font-mono, ui-monospace, monospace); font-size: 0.8rem; color: var(--oc-muted-foreground); }
+    .fn-drag__in { --p: 0.5; --p: clamp(0, progress(100cqi, 10rem, var(--fn-room)), 1); display: grid; gap: 0.6rem; padding: 1rem; }
+    /* Fixed room for the tallest state of each panel: while you drag, the box keeps its height, so the panels next to it and the rest of the page never jump; only what the lesson changes moves. */
+    .fn-drag__in:has(> .fn-fluid) { grid-template-rows: minmax(5.75rem, auto) auto; }
+    .fn-drag__in:has(> .fn-space) { grid-template-rows: minmax(10rem, auto) auto; align-items: start; }
+    .fn-read { font-family: var(--oc-font-mono, ui-monospace, monospace); font-size: 0.75rem; white-space: nowrap; color: var(--oc-muted-foreground); }
     .fn-read::after { counter-reset: fnr calc(var(--p) * 100); content: "progress = " counter(fnr) "%"; }
     .fn-progress { counter-reset: fnp calc(var(--p) * 100); display: grid; align-items: center; block-size: 100%; inline-size: calc(var(--p) * 100%); min-inline-size: 3.5rem; box-sizing: border-box; padding-inline: 0.75rem; border-radius: inherit; background: color-mix(in oklch, var(--color-blue-60), var(--color-magenta-90) calc(var(--p) * 100%)); color: var(--color-white-50); font-weight: 700; font-size: 1rem; }
     .fn-progress::after { content: counter(fnp) "%"; }
-    .fn-fluid { font-size: calc(1rem + var(--p) * 1.5rem); font-weight: 700; line-height: 1.15; color: var(--oc-foreground); }
+    .fn-fluid { align-self: start; font-size: calc(1rem + var(--p) * 1.5rem); font-weight: 700; line-height: 1.15; color: var(--oc-foreground); }
     .fn-fluid-px::after { counter-reset: fnf calc(16 + var(--p) * 24); content: "font-size: " counter(fnf) "px"; }
-    .fn-shift { display: grid; gap: 0.2rem; padding: 1rem 1.25rem; border-radius: 10px; background: color-mix(in oklch, var(--color-teal-70), var(--color-indigo-60) calc(var(--p) * 100%)); color: var(--color-white-50); font-weight: 700; }
+    .fn-shift { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; white-space: nowrap; border-radius: 10px; background: color-mix(in oklch, var(--color-teal-70), var(--color-indigo-60) calc(var(--p) * 100%)); color: var(--color-white-50); font-weight: 700; }
     .fn-shift span { font-size: 0.85rem; font-weight: 500; }
-    .fn-space { display: grid; gap: calc(0.25rem + var(--p) * 0.75rem); padding: calc(0.5rem + var(--p) * 2rem); border-radius: calc(4px + var(--p) * 20px); background: var(--color-slateblue-70); color: var(--color-white-50); }
-    .fn-space b { padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 600; }
-    .fn-space-px::after { counter-reset: fns calc(8 + var(--p) * 32); content: "padding: " counter(fns) "px"; }
+    .fn-space { display: grid; gap: calc(0.25rem + var(--p) * 0.75rem); padding: calc(0.5rem + var(--p) * 1.5rem); border-radius: calc(4px + var(--p) * 20px); background: var(--color-slateblue-70); color: var(--color-white-50); }
+    .fn-space b { white-space: nowrap; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 600; }
+    .fn-space-px::after { counter-reset: fns calc(8 + var(--p) * 24); content: "padding: " counter(fns) "px"; }
     .fn-steps { block-size: 3rem; background: repeating-linear-gradient(90deg, var(--oc-muted) 0 calc(3rem - 2px), var(--oc-border-strong) 0 3rem); border-radius: 6px; }
-    .fn-snap { block-size: 100%; inline-size: 100%; inline-size: round(down, 100%, 3rem); border-radius: 6px; background: var(--color-vividblue-90); transition: inline-size 0.2s; }
+    .fn-snap { block-size: 100%; inline-size: 100%; inline-size: round(down, 100%, 3rem); border-radius: 6px; background: var(--color-vividblue-90); }
     .fn-scale { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-around; gap: 1rem 1.5rem; inline-size: 100%; }
     .fn-scale span { font-size: calc(1rem * pow(1.25, var(--step))); font-weight: 700; line-height: 1; color: var(--oc-foreground); }
     .fn-scale small { display: block; margin-block-start: 0.4rem; font-size: 0.85rem; font-weight: 400; color: var(--oc-muted-foreground); }
@@ -188,28 +191,28 @@
           </div>
 
           <h3 class="oc-section-content__title mt-10" id="progress">From clamp() to progress()</h3>
-          <p class="oc-section-content__desc"><code>clamp(min, value, max)</code> limits a value. <code>progress(value, start, end)</code> goes one step further: it tells you <strong>how far</strong> a value is between two points, as a number from 0 to 1. Use that number for anything: width, opacity, a color mix, a counter. Below, the width of a dashed box (<code>100cqi</code>), between 10rem and the full width of its stage, gives that number; four panels use it for a bar, a font size, a color and spacing. Drag the bottom-right corner of each box. <code>progress()</code> works in current Chrome, Edge and Firefox; where it is missing, every value sits at its middle (the <code>--p: 0.5</code> fallback).</p>
+          <p class="oc-section-content__desc"><code>clamp(min, value, max)</code> limits a value. <code>progress(value, start, end)</code> goes one step further: it tells you <strong>how far</strong> a value is between two points, as a number from 0 to 1. Use that number for anything: width, opacity, a color mix, a counter. Below, the width of a dashed box (<code>100cqi</code>), between 10rem and the full width of its stage, gives that number; four panels use it for a bar, a font size, a color and spacing. Drag the striped bottom-right corner of each box. <code>progress()</code> works in current Chrome, Edge and Firefox; where it is missing, every value sits at its middle (the <code>--p: 0.5</code> fallback).</p>
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">progress(): one number from 0 to 1 drives width, size, color and spacing</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-1" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-1" value="code-1"><span>HTML</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-1" value="code-2"><span>CSS</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-1-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-1-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-1-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
             <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--rows oc-eg__panels--min-30">
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → inline-size, color, counter</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box. At its narrowest the bar is empty, at its widest it is full; the color and the number follow.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
-<div class="fn-drag"><div class="fn-drag__in">
+<div class="fn-drag oc-eg__drag"><div class="fn-drag__in">
 <div class="fn-track"><div class="fn-progress"></div></div>
 </div></div>
 </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → font-size</code><div class="oc-eg__note">Drag the corner: the heading grows from 16px to 40px with the box, without breakpoints.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
-<div class="fn-drag"><div class="fn-drag__in">
+<div class="fn-drag oc-eg__drag"><div class="fn-drag__in">
 <div class="fn-fluid">Company 1 news</div>
 <div class="fn-read fn-fluid-px"></div>
 </div></div>
 </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → color-mix()</code><div class="oc-eg__note">Drag the corner: the card shifts from teal to indigo as the box gets wider.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
-<div class="fn-drag"><div class="fn-drag__in">
+<div class="fn-drag oc-eg__drag"><div class="fn-drag__in">
 <div class="fn-shift">Customer 1<span>Plan: yearly</span></div>
 <div class="fn-read"></div>
 </div></div>
 </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">progress() → padding, gap, radius</code><div class="oc-eg__note">Drag the corner: a wide card gets more room around its content, a narrow one stays compact.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start fn-room">
-<div class="fn-drag"><div class="fn-drag__in">
+<div class="fn-drag oc-eg__drag"><div class="fn-drag__in">
 <div class="fn-space"><b>Product 1</b><b>Product 2</b></div>
 <div class="fn-read fn-space-px"></div>
 </div></div>
@@ -280,7 +283,10 @@
 38
 39
 40
-41</pre><pre class="code-preview"><code><span class="hl-comment">/* --room holds the widest the box can get, as a fixed length */</span>
+41
+42
+43
+44</pre><pre class="code-preview"><code><span class="hl-comment">/* --room holds the widest the box can get, as a fixed length */</span>
 <span class="hl-keyword">@property</span> <span class="hl-variable">--room</span> { <span class="hl-prop">syntax</span>: <span class="hl-string">"&lt;length&gt;"</span>; <span class="hl-prop">inherits</span>: true; <span class="hl-prop">initial-value</span>: <span class="hl-number">0px</span>; }
 <span class="cls">.room</span> { <span class="hl-prop">container-type</span>: inline-size; }
 <span class="cls">.drag</span> {
@@ -295,6 +301,9 @@
   <span class="hl-variable">--p</span>: <span class="hl-number">0.5</span>;                                                  <span class="hl-comment">/* fallback */</span>
   <span class="hl-variable">--p</span>: clamp(<span class="hl-number">0</span>, progress(<span class="hl-number">100</span>cqi, <span class="hl-number">10rem</span>, var(<span class="hl-variable">--room</span>)), <span class="hl-number">1</span>);   <span class="hl-comment">/* 0 at 10rem, 1 at full width */</span>
 }
+<span class="hl-comment">/* Room for the tallest state, so nothing around the box jumps while you drag */</span>
+<span class="cls">.drag-in:has</span>(&gt; <span class="cls">.fluid</span>) { <span class="hl-prop">grid-template-rows</span>: minmax(<span class="hl-number">5.75rem</span>, auto) auto; }
+<span class="cls">.drag-in:has</span>(&gt; <span class="cls">.space</span>) { <span class="hl-prop">grid-template-rows</span>: minmax(<span class="hl-number">10rem</span>, auto) auto; <span class="hl-prop">align-items</span>: start; }
 
 <span class="hl-comment">/* 1. A bar that fills, changes color and prints its own percentage */</span>
 <span class="cls">.track</span> { <span class="hl-prop">block-size</span>: <span class="hl-number">3rem</span>; <span class="hl-prop">border-radius</span>: <span class="hl-number">999px</span>; <span class="hl-prop">background</span>: var(<span class="hl-variable">--oc-muted</span>); <span class="hl-prop">overflow</span>: hidden; }
@@ -314,7 +323,7 @@
 
 <span class="hl-comment">/* 4. Spacing that grows with the room */</span>
 <span class="cls">.space</span> {
-  <span class="hl-prop">padding</span>: calc(<span class="hl-number">0.5rem</span> + var(<span class="hl-variable">--p</span>) * <span class="hl-number">2rem</span>);
+  <span class="hl-prop">padding</span>: calc(<span class="hl-number">0.5rem</span> + var(<span class="hl-variable">--p</span>) * <span class="hl-number">1.5rem</span>);
   <span class="hl-prop">gap</span>: calc(<span class="hl-number">0.25rem</span> + var(<span class="hl-variable">--p</span>) * <span class="hl-number">0.75rem</span>);
   <span class="hl-prop">border-radius</span>: calc(<span class="hl-number">4px</span> + var(<span class="hl-variable">--p</span>) * <span class="hl-number">20px</span>);
 }
@@ -327,7 +336,7 @@ h<span class="hl-number">1</span> { <span class="hl-prop">font-size</span>: calc
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">inline-size: round(down, 100%, 3rem)</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-2" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-2" value="code-1"><span>HTML</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-2" value="code-2"><span>CSS</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-2-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-2-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-2-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">round(down, 100%, 3rem)</code><div class="oc-eg__note">Drag the bottom-right corner: the bar only grows in whole steps of one 3rem column.</div><div class="oc-eg__stage oc-eg__stage--plain fn-stage fn-stage--start">
-<div class="fn-resize">
+<div class="fn-resize oc-eg__drag">
               <div class="fn-steps"><div class="fn-snap"></div></div>
             </div>
 </div></div>
@@ -352,7 +361,7 @@ h<span class="hl-number">1</span> { <span class="hl-prop">font-size</span>: calc
 9
 10</pre><pre class="code-preview"><code><span class="cls">.fn-resize</span> { <span class="hl-prop">container-type</span>: inline-size; <span class="hl-prop">resize</span>: horizontal; <span class="hl-prop">overflow</span>: hidden; }
 <span class="cls">.fn-steps</span>  { <span class="hl-prop">block-size</span>: <span class="hl-number">3rem</span>; <span class="hl-prop">background</span>: repeating-linear-gradient(<span class="hl-number">90deg</span>, var(<span class="hl-variable">--oc-muted</span>) <span class="hl-number">0</span> calc(<span class="hl-number">3rem</span> - <span class="hl-number">2px</span>), var(<span class="hl-variable">--oc-border-strong</span>) <span class="hl-number">0</span> <span class="hl-number">3rem</span>); }
-<span class="cls">.fn-snap</span>   { <span class="hl-prop">block-size</span>: <span class="hl-number">100%</span>; <span class="hl-prop">inline-size</span>: round(down, <span class="hl-number">100%</span>, <span class="hl-number">3rem</span>); <span class="hl-prop">transition</span>: inline-size <span class="hl-number">0.2s</span>; }
+<span class="cls">.fn-snap</span>   { <span class="hl-prop">block-size</span>: <span class="hl-number">100%</span>; <span class="hl-prop">inline-size</span>: round(down, <span class="hl-number">100%</span>, <span class="hl-number">3rem</span>); }   <span class="hl-comment">/* no transition: only the steps show */</span>
 
 <span class="hl-comment">/* More examples */</span>
 <span class="cls">.grid-auto</span> { <span class="hl-prop">grid-template-columns</span>: repeat(round(down, <span class="hl-number">100</span>cqi, <span class="hl-number">16rem</span>) / <span class="hl-number">16rem</span>, <span class="hl-number">1fr</span>); }
@@ -625,7 +634,19 @@ h<span class="hl-number">1</span> { <span class="hl-prop">font-size</span>: calc
           
           </div><div class="oc-demo__code" data-code="1"><div class="oc-code-block" data-lang="html"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
-3</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-status"</span> <span class="hl-attr">style</span>=<span class="hl-string">"--fn-state: done"</span><span class="hl-tag">&gt;</span>Task 1 is done<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+3
+4
+5
+6
+7
+8
+9</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;b</span><span class="hl-tag">&gt;</span>Not in this browser yet.<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span>
+  Your browser does not support
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>if()<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  : all three cards show the grey fallback.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-status"</span> <span class="hl-attr">style</span>=<span class="hl-string">"--fn-state: done"</span><span class="hl-tag">&gt;</span>Task 1 is done<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-status"</span> <span class="hl-attr">style</span>=<span class="hl-string">"--fn-state: busy"</span><span class="hl-tag">&gt;</span>Task 2 is busy<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-status"</span> <span class="hl-attr">style</span>=<span class="hl-string">"--fn-state: idle"</span><span class="hl-tag">&gt;</span>Task 3 waits<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="2"><div class="oc-code-block" data-lang="css"><pre class="oc-code-block__gutter" aria-hidden="true">1
 2
@@ -684,15 +705,51 @@ h<span class="hl-number">1</span> { <span class="hl-prop">font-size</span>: calc
 9
 10
 11
-12</pre><pre class="code-preview"><code><span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-acc interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;b</span><span class="hl-tag">&gt;</span>Not in this browser yet.<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span>
+  Your browser does not support
+  <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>interpolate-size<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+  : the answers open and close at once, without the slide.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;summary</span><span class="hl-tag">&gt;</span>How does this open smoothly?<span class="hl-tag">&lt;/summary</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The ::details-content pseudo-element animates its block-size from 0 to auto …<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>
+    The
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>::details-content<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    pseudo-element animates its block-size from 0 to auto, because the parent allows keyword interpolation.
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>content-visibility<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    switches with
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>allow-discrete<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    at the end.
+  <span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/details</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-acc interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;summary</span><span class="hl-tag">&gt;</span>Does it work without JavaScript?<span class="hl-tag">&lt;/summary</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Yes. The browser opens and closes the element; the transition is plain CSS on ::details-content.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>
+    Yes. The browser opens and closes the element; the transition is plain CSS on
+    <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>::details-content<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+    .
+  <span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/details</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"fn-acc interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;details</span> <span class="hl-attr">class</span>=<span class="hl-string">"interpolate-size-keywords"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;summary</span><span class="hl-tag">&gt;</span>What happens in older browsers?<span class="hl-tag">&lt;/summary</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>The panel opens at once, without the slide. The content is the same, so nothing breaks.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/details</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="2"><div class="oc-code-block" data-lang="css"><pre class="oc-code-block__gutter" aria-hidden="true">1

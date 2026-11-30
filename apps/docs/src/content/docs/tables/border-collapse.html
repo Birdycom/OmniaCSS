@@ -25,37 +25,88 @@
           <p class="oc-section-content__desc">Three copies of the same order table, each cell with a thick 3px border. Count the lines between two cells: one in the first table, two in the others.</p>
 
           <oc-demo title="border-collapse values">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.border-collapse</code><div class="oc-eg__note">Neighbouring cells share one line. This is the classic data table.</div><div class="oc-eg__stage oc-eg__stage--plain tb-in"><div class="tb-scroll"><table class="tb-data tb-bc border-collapse"><thead><tr><th>Product</th><th class="tb-num">Price</th></tr></thead><tbody><tr><td>Product 1</td><td class="tb-num">€24.00</td></tr><tr><td>Product 2</td><td class="tb-num">€8.50</td></tr><tr><td>Product 3</td><td class="tb-num">€96.00</td></tr></tbody></table></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.border-separate</code><div class="oc-eg__note">Every cell has its own border: two lines with a gap.</div><div class="oc-eg__stage oc-eg__stage--plain tb-in"><div class="tb-scroll"><table class="tb-data tb-bc border-separate border-spacing-1"><thead><tr><th>Product</th><th class="tb-num">Price</th></tr></thead><tbody><tr><td>Product 1</td><td class="tb-num">€24.00</td></tr><tr><td>Product 2</td><td class="tb-num">€8.50</td></tr><tr><td>Product 3</td><td class="tb-num">€96.00</td></tr></tbody></table></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.border-separate + .round-4 on the cells</code><div class="oc-eg__note">Plus rounded cells. border-radius on cells only works in separate mode.</div><div class="oc-eg__stage oc-eg__stage--plain tb-in"><div class="tb-scroll"><table class="tb-data tb-bc border-separate border-spacing-1"><thead><tr><th class="round-4">Product</th><th class="tb-num round-4">Price</th></tr></thead><tbody><tr><td class="round-4">Product 1</td><td class="tb-num round-4">€24.00</td></tr><tr><td class="round-4">Product 2</td><td class="tb-num round-4">€8.50</td></tr><tr><td class="round-4">Product 3</td><td class="tb-num round-4">€96.00</td></tr></tbody></table></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- One shared line between cells --&gt;
-&lt;table class="border-collapse"&gt;
+<oc-code lang="html">&lt;style&gt;
+  .tb-data { inline-size: 100%; font-size: 0.875rem; color: var(--oc-foreground); }
+  .tb-data th, .tb-data td { padding: 0.5rem 0.75rem; text-align: start; border: 1px solid var(--oc-border-strong); background: var(--oc-card); }
+  .tb-data thead th { background: var(--oc-muted); font-weight: 600; }
+  .tb-data tfoot td { background: var(--oc-muted); font-weight: 600; }
+  .tb-bc th, .tb-bc td { border: 3px solid var(--color-vividblue-80); }
+&lt;/style&gt;
+
+&lt;!-- One shared line between cells --&gt;
+&lt;table class="tb-data tb-bc border-collapse"&gt;
   &lt;thead&gt;
-    &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Product&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
   &lt;/thead&gt;
   &lt;tbody&gt;
-    &lt;tr&gt;&lt;td&gt;Product 1&lt;/td&gt;&lt;td&gt;€24.00&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Product 2&lt;/td&gt;&lt;td&gt;€8.50&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Product 3&lt;/td&gt;&lt;td&gt;€96.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 1&lt;/td&gt;
+      &lt;td&gt;€24.00&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 2&lt;/td&gt;
+      &lt;td&gt;€8.50&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 3&lt;/td&gt;
+      &lt;td&gt;€96.00&lt;/td&gt;
+    &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
 
 &lt;!-- Every cell has its own border, with a 4px gap --&gt;
-&lt;table class="border-separate border-spacing-1"&gt;
-  …the same rows…
+&lt;table class="tb-data tb-bc border-separate border-spacing-1"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Product&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 1&lt;/td&gt;
+      &lt;td&gt;€24.00&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 2&lt;/td&gt;
+      &lt;td&gt;€8.50&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Product 3&lt;/td&gt;
+      &lt;td&gt;€96.00&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
 &lt;/table&gt;
 
 &lt;!-- Separate cells can be rounded: .round-4 on every th and td --&gt;
-&lt;table class="border-separate border-spacing-1"&gt;
+&lt;table class="tb-data tb-bc border-separate border-spacing-1"&gt;
   &lt;thead&gt;
-    &lt;tr&gt;&lt;th class="round-4"&gt;Product&lt;/th&gt;&lt;th class="round-4"&gt;Price&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th class="round-4"&gt;Product&lt;/th&gt;
+      &lt;th class="round-4"&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
   &lt;/thead&gt;
   &lt;tbody&gt;
-    &lt;tr&gt;&lt;td class="round-4"&gt;Product 1&lt;/td&gt;&lt;td class="round-4"&gt;€24.00&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td class="round-4"&gt;Product 2&lt;/td&gt;&lt;td class="round-4"&gt;€8.50&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td class="round-4"&gt;Product 3&lt;/td&gt;&lt;td class="round-4"&gt;€96.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="round-4"&gt;Product 1&lt;/td&gt;
+      &lt;td class="round-4"&gt;€24.00&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="round-4"&gt;Product 2&lt;/td&gt;
+      &lt;td class="round-4"&gt;€8.50&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="round-4"&gt;Product 3&lt;/td&gt;
+      &lt;td class="round-4"&gt;€96.00&lt;/td&gt;
+    &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
 

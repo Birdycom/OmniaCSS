@@ -58,18 +58,16 @@
           <oc-code lang="html">&lt;!-- .peer on the button, peer-hover: / peer-focus-visible: on the tooltip that follows it --&gt;
 &lt;div class="relative flex gap-4"&gt;
   &lt;span class="anchor-scope-all"&gt;
-    &lt;button class="anchor-tooltip peer" aria-describedby="tip-save"&gt;Save&lt;/button&gt;
-    &lt;span id="tip-save" role="tooltip"
-          class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200
-                 peer-hover:opacity-100 peer-focus-visible:opacity-100"&gt;Save the draft&lt;/span&gt;
+    &lt;button type="button" class="oc-btn anchor-tooltip" aria-describedby="ap-tip-1"&gt;Save&lt;/button&gt;
+    &lt;span id="ap-tip-1" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100"&gt;Save the draft&lt;/span&gt;
   &lt;/span&gt;
   &lt;span class="anchor-scope-all"&gt;
-    &lt;button class="anchor-tooltip peer" aria-describedby="tip-share"&gt;Share&lt;/button&gt;
-    &lt;span id="tip-share" role="tooltip" class="(same classes)"&gt;Copy a link&lt;/span&gt;
+    &lt;button type="button" class="oc-btn oc-btn--outline anchor-tooltip" aria-describedby="ap-tip-2"&gt;Share&lt;/button&gt;
+    &lt;span id="ap-tip-2" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100"&gt;Copy a link&lt;/span&gt;
   &lt;/span&gt;
   &lt;span class="anchor-scope-all"&gt;
-    &lt;button class="anchor-tooltip peer" aria-describedby="tip-delete"&gt;Delete&lt;/button&gt;
-    &lt;span id="tip-delete" role="tooltip" class="(same classes)"&gt;Move to the bin&lt;/span&gt;
+    &lt;button type="button" class="oc-btn oc-btn--outline anchor-tooltip" aria-describedby="ap-tip-3"&gt;Delete&lt;/button&gt;
+    &lt;span id="ap-tip-3" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100"&gt;Move to the bin&lt;/span&gt;
   &lt;/span&gt;
   &lt;!-- without anchor-scope-all every tooltip would sit above the last button (Delete) --&gt;
 &lt;/div&gt;</oc-code></oc-demo>
@@ -118,7 +116,7 @@
             </div></div>
             </div></div>
           <oc-code lang="html">&lt;div class="relative anchor-scope-all"&gt;
-  &lt;div class="anchor-oc"&gt;.anchor-oc&lt;/div&gt;
+  &lt;div class="anchor-oc"&gt;.anchor-oc&lt;small&gt;the anchor&lt;/small&gt;&lt;/div&gt;
   &lt;span class="absolute anchored-oc anchor-area-top-left"&gt;top-left&lt;/span&gt;
   &lt;span class="absolute anchored-oc anchor-area-top"&gt;top&lt;/span&gt;
   &lt;span class="absolute anchored-oc anchor-area-top-right"&gt;top-right&lt;/span&gt;
@@ -133,7 +131,7 @@
           <p class="oc-section-content__desc">When the nine cells of <code>position-area</code> are not precise enough, use <code>anchor()</code> inside <code>top</code>, <code>left</code>, <code>inset-*</code> and friends: <code>top: anchor(bottom)</code> means "my top edge sits at the anchor's bottom edge". <strong>When:</strong> arrows, offsets, centering on an edge, lining up two specific edges. <strong>Gotcha:</strong> <code>anchor()</code> only works on absolutely or fixed positioned elements and only inside inset properties; use <code>anchor-size()</code> for sizes. Where anchor positioning is missing the declaration is invalid and the element keeps its static position. More: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/anchor" target="_blank" rel="noopener">MDN: anchor()</a>.</p>
           <p class="oc-section-content__desc">Three common jobs for <code>anchor()</code>: a count badge on the corner of a button, a note centred under a field, and a label that lines up with the top edge of its anchor.</p>
           <oc-demo title="anchor() in practice: corner badge, centred note, edge label">
-            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">top: anchor(top); left: anchor(right)</code><div class="oc-eg__note">The badge centre sits on the top-right corner of the button.</div><div class="oc-eg__stage oc-eg__stage--plain ap-stage ap-center anchor-scope-all oc-eg__stage--h-11">
                   <button type="button" class="oc-btn oc-btn--outline anchor-oc">Inbox</button>
                   <span class="absolute anchored-oc ap-badge ap-pos--corner">3</span>
@@ -148,15 +146,17 @@
             </div></div>
             </div></div>
           <oc-code lang="html">&lt;!-- corner badge: centre of the badge on the top-right corner --&gt;
-&lt;button class="anchor-oc"&gt;Inbox&lt;/button&gt;
+&lt;button type="button" class="oc-btn oc-btn--outline anchor-oc"&gt;Inbox&lt;/button&gt;
 &lt;span class="absolute anchored-oc ap-pos--corner"&gt;3&lt;/span&gt;
 
 &lt;!-- note: top edge on the anchor's bottom edge, centred
      ap-pos--below (page CSS): top: anchor(bottom); left: anchor(center); translate: -50% 0; margin-top: 10px --&gt;
+&lt;input class="oc-input anchor-oc" value="Customer 1" aria-label="Name"&gt;
 &lt;span class="absolute anchored-oc ap-pos--below"&gt;Name is required&lt;/span&gt;
 
 &lt;!-- label: right edge on the anchor's left edge, top edges aligned
      ap-pos--before (page CSS): top: anchor(top); right: anchor(left); margin-right: 10px --&gt;
+&lt;div class="anchor-oc"&gt;Card&lt;/div&gt;
 &lt;span class="absolute anchored-oc ap-pos--before"&gt;Step 1&lt;/span&gt;
 
 &lt;!-- each pair sits in its own .relative.anchor-scope-all wrapper --&gt;</oc-code></oc-demo>
@@ -186,7 +186,7 @@
 
           <p class="oc-section-content__desc">The bordered box is the containing block. All three tooltips carry <code>.anchor-try-flip-block</code>. The first one has room and stays where it asked to be; the second would stick out of the box, so the browser flips it to the other side. In the third box you decide: drag its bottom-right corner up and watch the tooltip jump above the button as soon as it no longer fits below. (Once flipped, the browser keeps the new side while it still fits, so it does not jump back and forth.)</p>
           <oc-demo title="anchor-try-flip-block: the tooltip flips when there is no room">
-            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-14 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.anchor-area-top + .anchor-try-flip-block</code><div class="oc-eg__note">Asks for top, gets top: there is room above the button.</div><div class="oc-eg__stage oc-eg__stage--plain ap-stage ap-center anchor-scope-all oc-eg__stage--h-11">
                   <button type="button" class="oc-btn anchor-tooltip">Room above</button>
                   <span class="absolute anchored-tooltip anchor-area-top anchor-try-flip-block ap-tip">Tooltip on top</span>
@@ -196,7 +196,7 @@
                   <span class="absolute anchored-tooltip anchor-area-top anchor-try-flip-block ap-tip ap-tip--teal">Flipped below</span>
             </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.anchor-area-bottom + .anchor-try-flip-block</code><div class="oc-eg__note">Drag the dashed box smaller: without room below, it flips above.</div><div class="oc-eg__stage oc-eg__stage--plain ap-stage align-start oc-eg__stage--h-11">
-                  <div class="relative anchor-scope-all resize-y overflow-hidden ap-resize">
+                  <div class="relative anchor-scope-all resize-y overflow-hidden ap-resize oc-eg__drag">
                     <button type="button" class="oc-btn anchor-tooltip absolute ap-tooltip--demo">Button</button>
                     <span class="absolute anchored-tooltip anchor-area-bottom anchor-try-flip-block ap-tip ap-tip--red">Asked for bottom</span>
                   </div>
@@ -204,19 +204,19 @@
             </div></div>
           <oc-code lang="html">&lt;!-- 1. room above: stays on top --&gt;
 &lt;div class="relative anchor-scope-all grid place-items-center h-11"&gt;
-  &lt;button class="anchor-tooltip"&gt;Room above&lt;/button&gt;
+  &lt;button type="button" class="oc-btn anchor-tooltip"&gt;Room above&lt;/button&gt;
   &lt;span class="absolute anchored-tooltip anchor-area-top anchor-try-flip-block"&gt;Tooltip on top&lt;/span&gt;
 &lt;/div&gt;
 
 &lt;!-- 2. no room above the button inside the box: the browser flips it below --&gt;
 &lt;div class="relative anchor-scope-all h-11"&gt;
-  &lt;button class="anchor-tooltip m-0.8"&gt;Button at the top&lt;/button&gt;
+  &lt;button type="button" class="oc-btn anchor-tooltip m-0.7"&gt;Button at the top&lt;/button&gt;
   &lt;span class="absolute anchored-tooltip anchor-area-top anchor-try-flip-block"&gt;Flipped below&lt;/span&gt;
 &lt;/div&gt;
 
 &lt;!-- 3. a box you can resize: drag it shorter and the tooltip flips above --&gt;
 &lt;div class="relative anchor-scope-all resize-y overflow-hidden h-10 min-h-24"&gt;
-  &lt;button class="anchor-tooltip absolute ap-tooltip--demo"&gt;Button&lt;/button&gt;
+  &lt;button type="button" class="oc-btn anchor-tooltip absolute ap-tooltip--demo"&gt;Button&lt;/button&gt;
   &lt;span class="absolute anchored-tooltip anchor-area-bottom anchor-try-flip-block"&gt;Asked for bottom&lt;/span&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
@@ -232,9 +232,12 @@
               <div id="oc-anchor-pop-named" popover class="anchored-tooltip anchor-area-bottom-span-right ap-pop"><strong>Company 1</strong><span>info@company1.example</span><span>Placed with .anchor-tooltip on the button and .anchored-tooltip on the popover.</span></div>
             </div></div>
             </div></div>
-          <oc-code lang="html">&lt;button class="anchor-tooltip" popovertarget="card"&gt;Show contact card&lt;/button&gt;
-&lt;div id="card" popover class="anchored-tooltip anchor-area-bottom-span-right m-0.5 inset-auto"&gt;
-  &lt;strong&gt;Company 1&lt;/strong&gt; …
+          <oc-code lang="html">&lt;button type="button" class="oc-btn anchor-tooltip" popovertarget="oc-anchor-pop-named"&gt;Show contact card&lt;/button&gt;
+&lt;div class="absolute anchored-tooltip anchor-area-bottom-span-right" aria-hidden="true"&gt;The popover opens here&lt;/div&gt;
+&lt;div id="oc-anchor-pop-named" popover="" class="anchored-tooltip anchor-area-bottom-span-right"&gt;
+  &lt;strong&gt;Company 1&lt;/strong&gt;
+  &lt;span&gt;info@company1.example&lt;/span&gt;
+  &lt;span&gt;Placed with .anchor-tooltip on the button and .anchored-tooltip on the popover.&lt;/span&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Here the button has no anchor name at all. Because it opens the popover with <code>popovertarget</code>, it becomes the implicit anchor, and <code>.anchored-auto</code> follows it. Click it: the popover appears in the dashed spot on the right.</p>
@@ -246,9 +249,14 @@
               <div id="oc-anchor-pop-implicit" popover class="anchored-auto anchor-area-right anchor-try-flip-inline ap-pop ap-pop--side"><strong>Product 1</strong><span>In stock: 24 pieces</span><span>Placed with .anchored-auto: the button that opened it is the anchor.</span></div>
             </div></div>
             </div></div>
-          <oc-code lang="html">&lt;button popovertarget="details"&gt;Show details&lt;/button&gt;
+          <oc-code lang="html">&lt;button type="button" class="oc-btn" popovertarget="oc-anchor-pop-implicit"&gt;Show details&lt;/button&gt;
 &lt;!-- position-anchor: auto = the button that opened the popover --&gt;
-&lt;div id="details" popover class="anchored-auto anchor-area-right anchor-try-flip-inline m-0.5 inset-auto"&gt;…&lt;/div&gt;</oc-code></oc-demo>
+&lt;div aria-hidden="true"&gt;The popover opens here&lt;/div&gt;
+&lt;div id="oc-anchor-pop-implicit" popover="" class="anchored-auto anchor-area-right anchor-try-flip-inline"&gt;
+  &lt;strong&gt;Product 1&lt;/strong&gt;
+  &lt;span&gt;In stock: 24 pieces&lt;/span&gt;
+  &lt;span&gt;Placed with .anchored-auto: the button that opened it is the anchor.&lt;/span&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="anchor-size">Anchor size</h3>
           <p class="oc-section-content__desc">Size the positioned element after its anchor, e.g. a dropdown menu as wide as its button. <strong>When:</strong> select-like menus, comboboxes, autocomplete lists. <strong>Gotcha:</strong> <code>anchor-size()</code> works in sizing properties (<code>width</code>, <code>min-width</code>, <code>max-block-size</code>, margins and insets); if the menu content can be wider, use <code>.min-w-anchor</code> instead of <code>.w-anchor</code>. More: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-size" target="_blank" rel="noopener">MDN: anchor-size()</a>.</p>
@@ -269,19 +277,27 @@
             </div></div>
             </div></div>
           <oc-code lang="html">&lt;!-- each button + menu pair sits in its own .relative.anchor-scope-all wrapper --&gt;
-&lt;button class="anchor-menu w-7"&gt;Account&lt;/button&gt;
+&lt;button type="button" class="oc-btn anchor-menu inline-size-28"&gt;Account&lt;/button&gt;
 &lt;div class="absolute anchored-menu anchor-area-bottom-span-right w-anchor"&gt;
-  &lt;div&gt;Profile&lt;/div&gt;&lt;div&gt;Settings&lt;/div&gt;&lt;div&gt;Sign out&lt;/div&gt;
+  &lt;div&gt;Profile&lt;/div&gt;
+  &lt;div&gt;Settings&lt;/div&gt;
+  &lt;div&gt;Sign out&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- the same menu under a full-width button is just as wide --&gt;
-&lt;button class="anchor-menu w-full"&gt;Account&lt;/button&gt;
-&lt;div class="absolute anchored-menu anchor-area-bottom-span-right w-anchor"&gt;…&lt;/div&gt;
+&lt;button type="button" class="oc-btn anchor-menu inline-size-full"&gt;Account&lt;/button&gt;
+&lt;div class="absolute anchored-menu anchor-area-bottom-span-right w-anchor"&gt;
+  &lt;div&gt;Profile&lt;/div&gt;
+  &lt;div&gt;Settings&lt;/div&gt;
+  &lt;div&gt;Sign out&lt;/div&gt;
+&lt;/div&gt;
 
 &lt;!-- at least as wide as the button, wider when the content needs it --&gt;
-&lt;button class="anchor-menu w-6"&gt;Sort&lt;/button&gt;
+&lt;button type="button" class="oc-btn anchor-menu inline-size-24"&gt;Sort&lt;/button&gt;
 &lt;div class="absolute anchored-menu anchor-area-bottom-span-right min-w-anchor"&gt;
-  &lt;div&gt;Newest first&lt;/div&gt;&lt;div&gt;Price, low to high&lt;/div&gt;&lt;div&gt;Name&lt;/div&gt;
+  &lt;div&gt;Newest first&lt;/div&gt;
+  &lt;div&gt;Price, low to high&lt;/div&gt;
+  &lt;div&gt;Name&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">

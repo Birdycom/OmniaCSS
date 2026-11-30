@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -94,6 +94,8 @@
     .ar-scope-slot small { color: var(--oc-muted-foreground); font-size: 0.85rem; }
     .ar-fn-wrap2 { box-sizing: border-box; container-type: inline-size; resize: horizontal; overflow: hidden; inline-size: 60%; min-inline-size: 12rem; max-inline-size: 100%; padding: 1.25rem; border: 2px dashed var(--color-vividblue-90); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
     .ar-fn-wrap2 .ar-fn-text { color: var(--oc-foreground); }
+    /* Room for the tallest state (two lines at the largest size): the box keeps its height while you drag, only the type changes. */
+    .ar-fn-wrap2 .ar-fn-text { display: grid; align-content: center; min-block-size: 3.5rem; }
   </style>
 </head>
 <body>
@@ -403,11 +405,11 @@
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 class="oc-section-content__title mt-10" id="function">@function: your own CSS functions</h3>
-          <p class="oc-section-content__desc">A custom function takes arguments and returns a <code>result</code>. Write the plain declaration first: browsers without <code>@function</code> drop the second line and keep the fallback. Drag the corner of the box to resize it.</p>
+          <p class="oc-section-content__desc">A custom function takes arguments and returns a <code>result</code>. Write the plain declaration first: browsers without <code>@function</code> drop the second line and keep the fallback. Drag the striped corner of the box to resize it.</p>
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">--ar-fluid(min, max) — fluid type from the container width</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-6" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-6" value="code-1"><span>HTML</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-6" value="code-2"><span>CSS</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-6-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-6-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-6-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">font-size: --ar-fluid(1rem, 2.75rem)</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the heading follows the width of the box.</div><div class="oc-eg__stage oc-eg__stage--plain ar-stage">
-<div class="ar-fn-wrap2">
+<div class="ar-fn-wrap2 oc-eg__drag">
               <div class="ar-fn-text">Product 1 for Customer 1</div>
             </div>
 </div></div>

@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaCSS Docs - Fluid values (clamp, min, max)", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n\n    /* The live value the docs script writes into each note. */\n    .fl-row output, .oc-eg__legend [data-fl-vw] { font-family: var(--oc-font-mono, monospace); font-weight: 700; color: var(--oc-foreground); }\n    .fl-bar { box-sizing: border-box; max-inline-size: 100%; min-block-size: 3rem; display: grid; align-items: center; padding: 0.5rem 1rem; border-radius: 8px; color: var(--color-white-50); font-weight: 600; }\n    .fl-plain { box-sizing: border-box; min-block-size: 3rem; display: grid; align-items: center; padding: 0.5rem 1rem; border-radius: 8px; color: var(--color-white-50); font-weight: 600; }\n    .fl-sample { margin: 0; color: var(--oc-foreground); line-height: 1.2; font-weight: 700; }\n    .fl-drag { box-sizing: border-box; container-type: inline-size; inline-size: 60%; min-inline-size: 14rem; max-inline-size: 100%; overflow: hidden; resize: horizontal; border: 2px dashed var(--color-vividblue-90); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); }\n    .fl-card { padding: clamp(0.75rem, 4cqi, 2.5rem); }\n    .fl-card h4 { margin: 0 0 0.5rem; font-size: clamp(1.25rem, 7cqi, 3rem); line-height: 1.15; }\n    .fl-card div { font-size: 1rem; }\n    .fl-meter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; margin-block-start: 1rem; }\n    .fl-meter span { min-inline-size: 0; padding: 0.45rem 0.2rem; border-radius: 8px; text-align: center; font-size: clamp(0.72rem, 4cqi, 0.85rem); background: var(--oc-muted); color: var(--oc-foreground); }\n    .fl-meter span.is-on { background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 700; }\n  </style>"]}-->
+<!--oc-page {"title": "OmniaCSS Docs - Fluid values (clamp, min, max)", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n\n    /* The live value the docs script writes into each note. */\n    .fl-row output, .oc-eg__legend [data-fl-vw] { font-family: var(--oc-font-mono, monospace); font-weight: 700; color: var(--oc-foreground); }\n    .fl-bar { box-sizing: border-box; max-inline-size: 100%; min-block-size: 3rem; display: grid; align-items: center; padding: 0.5rem 1rem; border-radius: 8px; color: var(--color-white-50); font-weight: 600; }\n    .fl-plain { box-sizing: border-box; min-block-size: 3rem; display: grid; align-items: center; padding: 0.5rem 1rem; border-radius: 8px; color: var(--color-white-50); font-weight: 600; }\n    .fl-sample { margin: 0; color: var(--oc-foreground); line-height: 1.2; font-weight: 700; }\n    .fl-drag { box-sizing: border-box; container-type: inline-size; inline-size: 60%; min-inline-size: 14rem; max-inline-size: 100%; overflow: hidden; resize: horizontal; border: 2px dashed var(--color-vividblue-90); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); }\n    .fl-card { padding: clamp(0.75rem, 4cqi, 2.5rem); }\n    .fl-card h4 { margin: 0 0 0.5rem; font-size: clamp(1.25rem, 7cqi, 3rem); line-height: 1.15; }\n    .fl-card div { font-size: 1rem; }\n    .fl-meter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; margin-block-start: 1rem; }\n    .fl-meter span { min-inline-size: 0; padding: 0.45rem 0.2rem; border-radius: 8px; text-align: center; font-size: clamp(0.72rem, 4cqi, 0.85rem); background: var(--oc-muted); color: var(--oc-foreground); }\n    .fl-meter span.is-on { background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 700; }\n  \n    /* Room for the tallest state (the heading on two lines at its largest size): the box keeps its height while you drag. */\n    .fl-drag { min-block-size: 13.75rem; }\n  </style>"]}-->
 <section class="oc-hero" id="overview">
         <h1 class="oc-hero-title">Fluid values (clamp, min, max)</h1>
         <p class="oc-hero-text">
@@ -43,7 +43,7 @@
           <h2 class="oc-section-header__title">min() and max() <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span></h2>
           
         <p class="oc-section-header__desc">
-          Use <code>min()</code> / <code>max()</code> on <strong>width</strong> for the same effect as width + min-width/max-width. Same idea for <strong>padding</strong> and <strong>margin</strong>. Override fluid-cap/floor with CSS variables: <code>style="--w-cap-a: 40vw; --w-cap-b: 50ch"</code>. For fixed widths use generated classes like <code>w-50vw</code>, <code>w-65ch</code> (see <code>_clamp.scss</code>).
+          Use <code>min()</code> / <code>max()</code> on <strong>width</strong> for the same effect as width + min-width/max-width. Same idea for <strong>padding</strong> and <strong>margin</strong>. Override fluid-cap/floor with CSS variables in a class of your own: <code>.my-cap { --w-cap-a: 40vw; --w-cap-b: 50ch; }</code>. For fixed widths use generated classes like <code>w-50vw</code>, <code>w-65ch</code> (see <code>_clamp.scss</code>).
         </p>
         </div>
         <div class="oc-section-content">
@@ -77,12 +77,17 @@
 </div></div>
           <oc-code lang="html">&lt;p class="text-min"&gt;Order 1 for Customer 1 ships today.&lt;/p&gt;                     &lt;!-- font-size: max(1rem, 1.2vw) --&gt;
 &lt;div class="w-fluid-cap bg-teal-70"&gt;65ch on wide screens, 90vw on phones&lt;/div&gt;     &lt;!-- width: min(90vw, 65ch) --&gt;
-&lt;div class="w-fluid-cap bg-slateblue-70" style="--w-cap-a: 40vw; --w-cap-b: 50ch"&gt;Custom: at most 40vw or 50ch&lt;/div&gt;
+&lt;div class="w-fluid-cap bg-slateblue-70 fl-bar--cap"&gt;Custom: at most 40vw or 50ch&lt;/div&gt;     &lt;!-- width: min(40vw, 50ch) --&gt;
 &lt;div class="w-fluid-floor bg-chocolate-80"&gt;Never narrower than 20rem&lt;/div&gt;        &lt;!-- width: max(20rem, 50vw) --&gt;
 &lt;div class="p-min bg-purple-60"&gt;Padding shrinks on small screens&lt;/div&gt;            &lt;!-- padding: min(1rem, 5vw) --&gt;
 &lt;div class="p-max bg-forestgreen-60"&gt;Padding grows on large screens&lt;/div&gt;         &lt;!-- padding: max(0.5rem, 2vw) --&gt;
 &lt;div class="w-65ch bg-crimson-70"&gt;Fixed at 65 characters&lt;/div&gt;                     &lt;!-- also w-50vw … --&gt;
-&lt;!-- .m-min and .m-max do the same as .p-min and .p-max, for margin --&gt;</oc-code></oc-demo>
+&lt;!-- .m-min and .m-max do the same as .p-min and .p-max, for margin --&gt;
+
+&lt;style&gt;
+  /* your own caps for .w-fluid-cap: set its two tokens in a class of your own */
+  .fl-bar--cap { --w-cap-a: 40vw; --w-cap-b: 50ch; }
+&lt;/style&gt;</oc-code></oc-demo>
       </div></section>
 
       <section class="oc-docs-section" id="fluid-font-size">
@@ -122,7 +127,7 @@
         <p class="oc-section-content__desc">The classes above follow the window. To see <code>clamp()</code> react without resizing the window, use container units: inside a container, <code>cqi</code> is 1% of the container width. Drag the right edge of the box and watch the heading and the padding grow until they hit their maximum.</p>
         <oc-demo title="Drag the box: clamp() with container units (cqi)">
           <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-40">
-<div class="oc-eg__panel"><code class="oc-eg__name">clamp() + cqi</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the heading and the padding grow with the box until they reach their maximum.</div><div class="oc-eg__stage oc-eg__stage--plain p-0.8"><div class="fl-drag" data-fl-drag>
+<div class="oc-eg__panel"><code class="oc-eg__name">clamp() + cqi</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the heading and the padding grow with the box until they reach their maximum.</div><div class="oc-eg__stage oc-eg__stage--plain p-0.8"><div class="fl-drag oc-eg__drag" data-fl-drag>
               <div class="fl-card">
                 <h4>Product 1 for Customer 1</h4>
                 <div>Box: <b data-fl-box>…</b> · heading: <b data-fl-h>…</b> · padding: <b data-fl-p>…</b></div>
@@ -133,6 +138,10 @@
           <oc-code lang="html">&lt;div class="box"&gt;
   &lt;div class="card"&gt;
     &lt;h4&gt;Product 1 for Customer 1&lt;/h4&gt;
+    &lt;div&gt;Box: &lt;b data-fl-box=""&gt;…&lt;/b&gt; · heading: &lt;b data-fl-h=""&gt;…&lt;/b&gt; · padding: &lt;b data-fl-p=""&gt;…&lt;/b&gt;&lt;/div&gt;
+    &lt;span data-fl-s="min"&gt;minimum&lt;/span&gt;
+    &lt;span data-fl-s="mid"&gt;scaling&lt;/span&gt;
+    &lt;span data-fl-s="max"&gt;maximum&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;!-- The box size, the values and the minimum / scaling / maximum meter are written by a small docs script --&gt;</oc-code>

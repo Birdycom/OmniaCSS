@@ -81,10 +81,20 @@
               <a class="sh-product shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0"><div></div><strong>Product 3</strong><span>€ 69 · 2 left</span></a>
             </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;a class="card shadow-sm hover:shadow-xl focus-visible:shadow-xl
-          hover:-translate-y-1 focus-visible:-translate-y-1
-          transition-all duration-300" href="/product-1"&gt;
-  Product 1
+<oc-code lang="html">&lt;a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0"&gt;
+  &lt;div&gt;&lt;/div&gt;
+  &lt;strong&gt;Product 1&lt;/strong&gt;
+  &lt;span&gt;€ 49 · in stock&lt;/span&gt;
+&lt;/a&gt;
+&lt;a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0"&gt;
+  &lt;div&gt;&lt;/div&gt;
+  &lt;strong&gt;Product 2&lt;/strong&gt;
+  &lt;span&gt;€ 59 · in stock&lt;/span&gt;
+&lt;/a&gt;
+&lt;a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0"&gt;
+  &lt;div&gt;&lt;/div&gt;
+  &lt;strong&gt;Product 3&lt;/strong&gt;
+  &lt;span&gt;€ 69 · 2 left&lt;/span&gt;
 &lt;/a&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Which size where: the higher an element floats above the page, the larger its shadow. A panel, an open menu, a toast and a dialog.</p>
@@ -101,12 +111,13 @@
 &lt;div class="sh-toast shadow-xl"&gt;Invoice 1 was sent&lt;/div&gt;
 &lt;div class="sh-dialog shadow-2xl"&gt;&lt;strong&gt;Delete Customer 1?&lt;/strong&gt;&lt;span&gt;This cannot be undone.&lt;/span&gt;&lt;div&gt;&lt;button type="button" class="oc-btn oc-btn--secondary oc-btn--sm"&gt;Cancel&lt;/button&gt;&lt;button type="button" class="oc-btn oc-btn--sm"&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
 
-          <h3 class="oc-section-content__title mt-8" id="colored-shadows">Colored shadows &amp; glow</h3>
+          <h3 class="oc-section-content__title mt-8" id="colored-shadows">Colored shadows &amp; glow <span class="oc-badge-version">v0.18.0</span></h3>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
               <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
               <tbody>
                 <tr><td><code>.shadow-blue</code> · <code>.shadow-cyan</code> · <code>.shadow-purple</code> · <code>.shadow-green</code> · <code>.shadow-red</code> · <code>.shadow-black</code></td><td>--oc-shadow-color: vividblue-80 / skycyan-80 / purple-20 / green-40 / red-40 / black-50. Tints every .shadow-* / .drop-shadow-* / .text-shadow-*</td></tr>
+                <tr><td><code>.shadow-color-{color}</code> · <code>.shadow-color-current</code> · <code>.shadow-color-transparent</code></td><td>--oc-shadow-color: var(--color-{color}-50) for every Omnia palette color (red, orange, teal, vividblue …), currentcolor or transparent. Tints every shadow, like the classes above</td></tr>
                 <tr><td><code>.shadow-glow</code></td><td>box-shadow: 0 0 0 1px (shadow color / 0.35), 0 0 32px -4px (shadow color / 0.6); default color vividblue-80</td></tr>
                 <tr><td><code>.shadow-neon</code></td><td>box-shadow: 0 0 0.6rem c, 0 0 2.5rem c, 0 0 5rem (c / 0.5), c = shadow color, default skycyan-50</td></tr>
                 <tr><td><code>.border-conic-spin</code></td><td>a conic gradient turning round a transparent border (registered <code>--oc-conic-angle</code>, 4s per turn) and a blurred copy behind it as the glow. Variables: --oc-conic-colors, --oc-conic-width (3px), --oc-conic-blur (1.5rem), --oc-conic-opacity (0.75), --oc-conic-speed (4s), --oc-conic-fill (card color). Stops with prefers-reduced-motion</td></tr>
@@ -115,7 +126,7 @@
               </tbody>
             </table>
           </div>
-          <p class="oc-section-content__desc">Every <code>.shadow-{size}</code> takes the color of a <code>.shadow-{color}</code> class, or of any palette token you put in <code>--oc-shadow-color</code> (the last card). Each card uses <code>.shadow-xl</code> so the color has room to show.</p>
+          <p class="oc-section-content__desc">Every <code>.shadow-{size}</code> takes the color of a <code>.shadow-{color}</code> class, or of any palette color with <code>.shadow-color-{color}</code> (the last card; it sets <code>--oc-shadow-color</code> to shade 50 of that color, for box, text and drop shadows alike). Each card uses <code>.shadow-xl</code> so the color has room to show.</p>
           <oc-demo title="Shadow color: .shadow-xl with a color class">
 <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-blue</code><div class="oc-eg__note">.shadow-xl in blue.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl shadow-blue"><span>Card</span></div></div></div>
@@ -125,7 +136,7 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-red</code><div class="oc-eg__note">.shadow-xl in red.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl shadow-red"><span>Card</span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-black</code><div class="oc-eg__note">.shadow-xl in black.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl shadow-black"><span>Card</span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-xl</code><div class="oc-eg__note">The default shadow color: black.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl"><span>default (black)</span></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">--oc-shadow-color</code><div class="oc-eg__note">Any palette color through the variable: here orange-60.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl sh-card--orange-60"><span>orange-60</span></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.shadow-color-orange</code><div class="oc-eg__note">Any palette color with .shadow-color-{color}: here orange.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in"><div class="sh-card shadow-xl shadow-color-orange"><span>orange</span></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .sh-card: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
 &lt;div class="sh-card shadow-xl shadow-blue"&gt;&lt;span&gt;Card&lt;/span&gt;&lt;/div&gt;
@@ -135,40 +146,37 @@
 &lt;div class="sh-card shadow-xl shadow-red"&gt;&lt;span&gt;Card&lt;/span&gt;&lt;/div&gt;
 &lt;div class="sh-card shadow-xl shadow-black"&gt;&lt;span&gt;Card&lt;/span&gt;&lt;/div&gt;
 &lt;div class="sh-card shadow-xl"&gt;&lt;span&gt;default (black)&lt;/span&gt;&lt;/div&gt;
-&lt;div class="sh-card shadow-xl" style="--oc-shadow-color: var(--color-orange-60);"&gt;&lt;span&gt;orange-60&lt;/span&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="sh-card shadow-xl shadow-color-orange"&gt;&lt;span&gt;orange&lt;/span&gt;&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">A glow reads best on a dark surface. The first button glows all the time; the other two glow when you hover them or focus them with Tab. <code>hover:shadow-glow</code> exists; for keyboard focus add one rule of your own, as in the code.</p>
           <oc-demo title="shadow-glow and hover:shadow-glow">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-glow</code><div class="oc-eg__note">Glows all the time.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark"><button type="button" class="oc-btn shadow-glow">Always glowing</button></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:shadow-glow</code><div class="oc-eg__note">Hover the button or Tab to it: the glow fades in.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark"><button type="button" class="oc-btn sh-glow transition-shadow duration-300 hover:shadow-glow">Hover or focus me</button></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.hover:shadow-glow .shadow-green</code><div class="oc-eg__note">The same in green, through --oc-shadow-color.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark"><button type="button" class="oc-btn sh-glow transition-shadow duration-300 hover:shadow-glow shadow-green" >Green glow</button></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.hover:shadow-glow .shadow-green</code><div class="oc-eg__note">The same in green, through --oc-shadow-color.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark"><button type="button" class="oc-btn sh-glow transition-shadow duration-300 hover:shadow-glow shadow-green">Green glow</button></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- always glowing --&gt;
-&lt;button class="oc-btn shadow-glow"&gt;Always glowing&lt;/button&gt;
-
-&lt;!-- the glow fades in on hover --&gt;
-&lt;button class="oc-btn transition-shadow duration-300 hover:shadow-glow"&gt;Hover or focus me&lt;/button&gt;
-
-&lt;!-- the same in green: shadow-green sets --oc-shadow-color --&gt;
-&lt;button class="oc-btn transition-shadow duration-300 hover:shadow-glow shadow-green" style="--oc-shadow-color: var(--color-green-40)"&gt;Green glow&lt;/button&gt;
-
-&lt;style&gt;
-  /* same glow for keyboard users */
-  .oc-btn:focus-visible { box-shadow: 0 0 0 1px oklch(from var(--color-vividblue-80) l c h / 0.35),
-                                      0 0 32px -4px oklch(from var(--color-vividblue-80) l c h / 0.6); }
-&lt;/style&gt;</oc-code></oc-demo>
+<oc-code lang="html">&lt;style&gt;
+  .sh-glow:focus-visible { box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h / 0.35), 0 0 32px -4px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h / 0.6); outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
+&lt;button type="button" class="oc-btn shadow-glow"&gt;Always glowing&lt;/button&gt;
+&lt;button type="button" class="oc-btn sh-glow transition-shadow duration-300 hover:shadow-glow"&gt;Hover or focus me&lt;/button&gt;
+&lt;button type="button" class="oc-btn sh-glow transition-shadow duration-300 hover:shadow-glow shadow-green"&gt;Green glow&lt;/button&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc"><code>.shadow-neon</code> is a stronger glow: three layers of light in the shadow color (default sky cyan; <code>.drop-shadow-{color}</code> or <code>--oc-shadow-color</code> changes it). <code>.border-conic-spin</code> runs a conic gradient round the border and glows behind it; tune it with <code>--oc-conic-colors</code>, <code>--oc-conic-speed</code> and <code>--oc-conic-fill</code>.</p>
           <oc-demo title="shadow-neon and border-conic-spin">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.shadow-neon</code><div class="oc-eg__note">Glows like a neon tube, all the time.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark overflow-hidden"><button type="button" class="oc-btn shadow-neon">Always neon</button></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">hover:shadow-neon .drop-shadow-magenta</code><div class="oc-eg__note">Hover the button or Tab to it: a magenta neon glow fades in.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark overflow-hidden"><button type="button" class="oc-btn transition-shadow duration-300 hover:shadow-neon focus-visible:shadow-neon drop-shadow-magenta">Hover or focus me</button></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.border-conic-spin</code><div class="oc-eg__note">Runs by itself: the colors travel round the border and glow behind it.</div><div class="oc-eg__stage oc-eg__stage--plain sh-in sh-field--dark overflow-hidden"><div class="border-conic-spin round-8 grid place-items-center w-10 h-5 font-bold conic-fill--shallowblue-80">Company 1</div></div></div>
 </div></div>
 <oc-code lang="html">&lt;button type="button" class="oc-btn shadow-neon"&gt;Always neon&lt;/button&gt;
 &lt;button type="button" class="oc-btn transition-shadow duration-300 hover:shadow-neon focus-visible:shadow-neon drop-shadow-magenta"&gt;Hover or focus me&lt;/button&gt;
-&lt;div class="border-conic-spin round-8 grid place-items-center w-10 h-5 font-bold" style="--oc-conic-fill: var(--color-shallowblue-80)"&gt;Company 1&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="border-conic-spin round-8 grid place-items-center w-10 h-5 font-bold conic-fill--shallowblue-80"&gt;Company 1&lt;/div&gt;
+
+&lt;style&gt;
+  /* the face of the ring: set the token in a class of your own */
+  .conic-fill--shallowblue-80 { --oc-conic-fill: var(--color-shallowblue-80); }
+&lt;/style&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="inner-shadow">Inner shadow</h3>
           <p class="oc-section-content__desc"><code>.shadow-inner</code> draws the shadow inside the box, so the surface looks pressed in: an input well, or the selected option of a segmented control.</p>
@@ -223,7 +231,13 @@
 <oc-code lang="html">&lt;!-- .sh-big: the size of the words (page CSS) --&gt;
 &lt;strong class="text-shadow-neon"&gt;Neon&lt;/strong&gt;
 &lt;strong class="text-shadow-3d text-yellow-50"&gt;Retro&lt;/strong&gt;
-&lt;strong class="text-shadow-3d text-white-50" style="--oc-3d-c1: var(--color-teal-50); --oc-3d-c2: var(--color-teal-60); --oc-3d-c3: var(--color-teal-70); --oc-3d-c4: var(--color-blue-60); --oc-3d-c5: var(--color-indigo-60)"&gt;Retro&lt;/strong&gt;
-&lt;strong class="text-shadow-3d hover:text-shadow-3d-2 transition-all duration-300 text-yellow-50"&gt;Retro&lt;/strong&gt;</oc-code></oc-demo>
+&lt;strong class="text-shadow-3d text-white-50 text-3d--teal"&gt;Retro&lt;/strong&gt;
+&lt;strong class="text-shadow-3d hover:text-shadow-3d-2 transition-all duration-300 text-yellow-50"&gt;Retro&lt;/strong&gt;
+
+&lt;style&gt;
+  /* your own layer colors: set the five tokens in a class of your own */
+  .text-3d--teal { --oc-3d-c1: var(--color-teal-50); --oc-3d-c2: var(--color-teal-60); --oc-3d-c3: var(--color-teal-70);
+                   --oc-3d-c4: var(--color-blue-60); --oc-3d-c5: var(--color-indigo-60); }
+&lt;/style&gt;</oc-code></oc-demo>
         </div>
       </section>

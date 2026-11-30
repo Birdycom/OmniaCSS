@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -157,10 +157,18 @@
 3
 4
 5
-6</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- The same text three times; only the class on the two boxes changes --&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"block"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"block"</span><span class="hl-tag">&gt;</span>Box 2<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline-block"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline-block"</span><span class="hl-tag">&gt;</span>Box 2<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline"</span><span class="hl-tag">&gt;</span>Box 2 with longer text<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+6
+7
+8
+9
+10</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- The same text three times; only the class on the two boxes changes --&gt;</span>
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+  .dp-box.block + .dp-box.block { margin-block-start: 6px; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"block dp-box"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"block dp-box"</span><span class="hl-tag">&gt;</span>Box 2<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline-block dp-box"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline-block dp-box"</span><span class="hl-tag">&gt;</span>Box 2<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;p</span><span class="hl-tag">&gt;</span>Text before <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline dp-box"</span><span class="hl-tag">&gt;</span>Box 1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-string">"inline dp-box"</span><span class="hl-tag">&gt;</span>Box 2 with longer text<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span> text after the boxes.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- Box look in this demo (page CSS): padding: 10px 14px; border-radius: 6px; a flat color with white text --&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
@@ -180,20 +188,18 @@
 9
 10
 11
-12
-13</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- .none: Card 2 is removed, Card 3 moves up --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"flex gap-1"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"none"</span><span class="hl-tag">&gt;</span>Card 2<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 3<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+12</pre><pre class="code-preview"><code><span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
+<span class="hl-comment">&lt;!-- .none: Card 2 is removed, Card 3 moves up --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>Card 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"none dp-box"</span><span class="hl-tag">&gt;</span>Card 2<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>Card 3<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- .invisible: Card 2 is not drawn, but its place stays empty --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"flex gap-1"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"invisible"</span><span class="hl-tag">&gt;</span>Card 2<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 3<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>Card 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"invisible dp-box"</span><span class="hl-tag">&gt;</span>Card 2<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>Card 3<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 id="contents" class="oc-section-content__title mt-8">contents</h3>
           <p class="oc-section-content__desc">Both rows are flex rows. The dashed wrapper around <em>A</em> and <em>B</em> is normally one flex item (left). With <code>.contents</code> the wrapper box disappears and A and B become flex items next to C (right).</p>
@@ -210,29 +216,17 @@
 8
 9
 10
-11
-12
-13
-14
-15
-16
-17</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- No class: the wrapper is one flex item, A and B stack inside it --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"flex gap-1"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>A<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>B<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>C<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+11</pre><pre class="code-preview"><code><span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  .dp-box { padding: 10px 14px; border-radius: 6px; background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; line-height: 1.3; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>A<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>B<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>C<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"contents"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>A<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>B<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-
-<span class="hl-comment">&lt;!-- .contents: the wrapper box disappears, A, B and C are three flex items --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"flex gap-1"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"contents"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>A<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>B<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>C<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
-<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"dp-box"</span><span class="hl-tag">&gt;</span>C<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 id="list-item" class="oc-section-content__title mt-8">list-item</h3>
           <p class="oc-section-content__desc"><code>.list-item</code> gives any element a list marker, like an <code>&lt;li&gt;</code>. Combine it with a marker class such as <code>.list-disc</code> or <code>.list-decimal</code>.</p>
@@ -283,14 +277,14 @@
 7
 8
 9</pre><pre class="code-preview"><code><span class="hl-comment">&lt;!-- Hidden on a phone, a flex row from 50rem --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"d-none md:d-flex gap-1"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"d-none md:d-flex flex-wrap gap-2"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 2<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Card 3<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
 <span class="hl-comment">&lt;!-- Shown on a phone only --&gt;</span>
-<span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"d-block md:d-none"</span><span class="hl-tag">&gt;</span>Small screen: the cards are hidden<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"d-block md:d-none"</span><span class="hl-tag">&gt;</span>Small screen: the cards are hidden<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h3 id="why-flow-root" class="oc-section-content__title mt-8">Why flow-root</h3>
           <p class="oc-section-content__desc">A floated child takes no height, so a parent with a border collapses around it (left). <code>.flow-root</code> makes the parent contain its floats (right) without clearfix hacks.</p>

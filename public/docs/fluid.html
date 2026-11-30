@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=5df393d6d0"><link rel="stylesheet" href="/css/oc-components.css?v=af82fa0bad"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=96bbdd31b3"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=372420a4e0"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=ac543147a8"><link rel="stylesheet" href="/css/oc-components.css?v=2c21cfbbc9"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=c9dd3935eb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=cd08dd4a44"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=ab4b87c0bf">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -62,6 +62,9 @@
     .fl-meter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; margin-block-start: 1rem; }
     .fl-meter span { min-inline-size: 0; padding: 0.45rem 0.2rem; border-radius: 8px; text-align: center; font-size: clamp(0.72rem, 4cqi, 0.85rem); background: var(--oc-muted); color: var(--oc-foreground); }
     .fl-meter span.is-on { background: var(--color-vividblue-90); color: var(--color-white-50); font-weight: 700; }
+  
+    /* Room for the tallest state (the heading on two lines at its largest size): the box keeps its height while you drag. */
+    .fl-drag { min-block-size: 13.75rem; }
   </style>
 </head>
 <body>
@@ -140,7 +143,7 @@
           <h2 id="min-and-max-v0-2-0" class="oc-section-header__title">min() and max() <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span></h2>
           
         <p class="oc-section-header__desc">
-          Use <code>min()</code> / <code>max()</code> on <strong>width</strong> for the same effect as width + min-width/max-width. Same idea for <strong>padding</strong> and <strong>margin</strong>. Override fluid-cap/floor with CSS variables: <code>style="--w-cap-a: 40vw; --w-cap-b: 50ch"</code>. For fixed widths use generated classes like <code>w-50vw</code>, <code>w-65ch</code> (see <code>_clamp.scss</code>).
+          Use <code>min()</code> / <code>max()</code> on <strong>width</strong> for the same effect as width + min-width/max-width. Same idea for <strong>padding</strong> and <strong>margin</strong>. Override fluid-cap/floor with CSS variables in a class of your own: <code>.my-cap { --w-cap-a: 40vw; --w-cap-b: 50ch; }</code>. For fixed widths use generated classes like <code>w-50vw</code>, <code>w-65ch</code> (see <code>_clamp.scss</code>).
         </p>
         </div>
         <div class="oc-section-content">
@@ -179,14 +182,24 @@
 5
 6
 7
-8</pre><pre class="code-preview"><code><span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"text-min"</span><span class="hl-tag">&gt;</span>Order 1 for Customer 1 ships today.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>                     <span class="hl-comment">&lt;!-- font-size: max(1rem, 1.2vw) --&gt;</span>
+8
+9
+10
+11
+12
+13</pre><pre class="code-preview"><code><span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"text-min"</span><span class="hl-tag">&gt;</span>Order 1 for Customer 1 ships today.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>                     <span class="hl-comment">&lt;!-- font-size: max(1rem, 1.2vw) --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"w-fluid-cap bg-teal-70"</span><span class="hl-tag">&gt;</span>65ch on wide screens, 90vw on phones<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>     <span class="hl-comment">&lt;!-- width: min(90vw, 65ch) --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"w-fluid-cap bg-slateblue-70"</span> <span class="hl-attr">style</span>=<span class="hl-string">"--w-cap-a: 40vw; --w-cap-b: 50ch"</span><span class="hl-tag">&gt;</span>Custom: at most 40vw or 50ch<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"w-fluid-cap bg-slateblue-70 fl-bar--cap"</span><span class="hl-tag">&gt;</span>Custom: at most 40vw or 50ch<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>     <span class="hl-comment">&lt;!-- width: min(40vw, 50ch) --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"w-fluid-floor bg-chocolate-80"</span><span class="hl-tag">&gt;</span>Never narrower than 20rem<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>        <span class="hl-comment">&lt;!-- width: max(20rem, 50vw) --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"p-min bg-purple-60"</span><span class="hl-tag">&gt;</span>Padding shrinks on small screens<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>            <span class="hl-comment">&lt;!-- padding: min(1rem, 5vw) --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"p-max bg-forestgreen-60"</span><span class="hl-tag">&gt;</span>Padding grows on large screens<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>         <span class="hl-comment">&lt;!-- padding: max(0.5rem, 2vw) --&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"w-65ch bg-crimson-70"</span><span class="hl-tag">&gt;</span>Fixed at 65 characters<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>                     <span class="hl-comment">&lt;!-- also w-50vw … --&gt;</span>
-<span class="hl-comment">&lt;!-- .m-min and .m-max do the same as .p-min and .p-max, for margin --&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
+<span class="hl-comment">&lt;!-- .m-min and .m-max do the same as .p-min and .p-max, for margin --&gt;</span>
+
+<span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
+  /* your own caps for .w-fluid-cap: set its two tokens in a class of your own */
+  .fl-bar--cap { --w-cap-a: 40vw; --w-cap-b: 50ch; }
+<span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
       </div></section>
 
       <section class="oc-docs-section" id="fluid-font-size">
@@ -228,7 +241,7 @@
         <p class="oc-section-content__desc">The classes above follow the window. To see <code>clamp()</code> react without resizing the window, use container units: inside a container, <code>cqi</code> is 1% of the container width. Drag the right edge of the box and watch the heading and the padding grow until they hit their maximum.</p>
         <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">Drag the box: clamp() with container units (cqi)</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-3" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-3" value="code-1"><span>HTML</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-3" value="code-2"><span>CSS</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-3-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-3-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-3-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
           <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-40">
-<div class="oc-eg__panel"><code class="oc-eg__name">clamp() + cqi</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the heading and the padding grow with the box until they reach their maximum.</div><div class="oc-eg__stage oc-eg__stage--plain p-0.8"><div class="fl-drag" data-fl-drag="">
+<div class="oc-eg__panel"><code class="oc-eg__name">clamp() + cqi</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the heading and the padding grow with the box until they reach their maximum.</div><div class="oc-eg__stage oc-eg__stage--plain p-0.8"><div class="fl-drag oc-eg__drag" data-fl-drag="">
               <div class="fl-card">
                 <h4>Product 1 for Customer 1</h4>
                 <div>Box: <b data-fl-box="">…</b> · heading: <b data-fl-h="">…</b> · padding: <b data-fl-p="">…</b></div>
@@ -242,9 +255,17 @@
 3
 4
 5
-6</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"box"</span><span class="hl-tag">&gt;</span>
+6
+7
+8
+9
+10</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"box"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"card"</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;h4</span><span class="hl-tag">&gt;</span>Product 1 for Customer 1<span class="hl-tag">&lt;/h4</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span><span class="hl-tag">&gt;</span>Box: <span class="hl-tag">&lt;b</span> <span class="hl-attr">data-fl-box</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span>…<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span> · heading: <span class="hl-tag">&lt;b</span> <span class="hl-attr">data-fl-h</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span>…<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span> · padding: <span class="hl-tag">&lt;b</span> <span class="hl-attr">data-fl-p</span>=<span class="hl-string">""</span><span class="hl-tag">&gt;</span>…<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-fl-s</span>=<span class="hl-string">"min"</span><span class="hl-tag">&gt;</span>minimum<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-fl-s</span>=<span class="hl-string">"mid"</span><span class="hl-tag">&gt;</span>scaling<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">data-fl-s</span>=<span class="hl-string">"max"</span><span class="hl-tag">&gt;</span>maximum<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-comment">&lt;!-- The box size, the values and the minimum / scaling / maximum meter are written by a small docs script --&gt;</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div><div class="oc-demo__code" data-code="2"><div class="oc-code-block" data-lang="css"><pre class="oc-code-block__gutter" aria-hidden="true">1

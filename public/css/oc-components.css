@@ -2656,13 +2656,14 @@ dialog.oc-modal[open] .oc-modal-content {
   }
 }
 
-/* Dropdown — popover in the top layer, tethered to its trigger with anchor positioning */
+/* Dropdown — popover in the top layer, tethered to its trigger with anchor positioning. 0.18.0: in a corner (no room
+   below nor at the end) it also tries both flips at once, so it never falls off the bottom right of the screen. */
 .oc-dropdown-menu[popover] {
   position: fixed;
   inset: auto;
   margin: 4px 0 0;
   position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   transition: opacity var(--oc-transition-fast), display var(--oc-transition-fast) allow-discrete, overlay var(--oc-transition-fast) allow-discrete;
 }
 .oc-dropdown-menu[popover]:popover-open {
@@ -3337,7 +3338,7 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
   inset: auto;
   margin: 4px 0 0;
   position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   inline-size: 18rem;
   max-inline-size: calc(100vw - 1rem);
   padding: 1rem;
@@ -4351,6 +4352,20 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-badge--chart-4 { background: var(--oc-chart-4); }
 .oc-badge--chart-5 { background: var(--oc-chart-5); }
 .oc-badge--chart-6 { background: var(--oc-chart-6); }
+
+/* 0.18.0: the component code (React, Vue, Blade, scripts) sets no fixed inline styles any more; these carry them. */
+/* Site footer: the social links under the newsletter form. */
+.oc-site-footer__social-wrap { margin-block-start: 1.25rem; }
+/* Table columns: the width / min-width a column asks for (data: --oc-col-width, --oc-col-min), the check box column. */
+.oc-table-col--width { width: var(--oc-col-width); }
+.oc-table-col--min { min-width: var(--oc-col-min); }
+.oc-table-col--select { width: 2.5rem; }
+/* The hidden frame that prints recovery codes. */
+.oc-print-frame { position: fixed; inline-size: 0; block-size: 0; border: 0; inset: auto auto 0 0; }
+/* Barcode SVG: a QR code is square; the bars keep their own shape through the viewBox of the SVG (no ratio needed). */
+.oc-barcode__qr { aspect-ratio: 1 / 1; }
+/* Browser frame body with the background an item asks for (data: --oc-browser-frame-bg). */
+.oc-browser-frame__body--bg { background: var(--oc-browser-frame-bg); }
 
 /* File: packages/ui/src/showcase.css */
 /* Map: accent presets -> text/eyebrow/buttons -> backdrop -> sections -> code window/browser frame ->
@@ -5682,7 +5697,7 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
   transition-delay: 0.35s, 0.35s, 0.35s;
 }
 /* flipping at screen edges only for the popover engine (fresh layout on open); the hover fallback keeps its side */
-.oc-hover-card-content:popover-open { position-try-fallbacks: flip-block, flip-inline; }
+.oc-hover-card-content:popover-open { position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-hover-card--top > .oc-hover-card-content { inset-block-start: auto; inset-block-end: anchor(top); margin: 0 0 0.5rem; }
 .oc-hover-card--top > .oc-hover-card-content::before { inset-block: 100% auto; }
 .oc-hover-card-content--sm { inline-size: 14rem; padding: 0.75rem; }
@@ -6867,37 +6882,45 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-modal-content--scroll > .oc-modal-body { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
 
 /* ---- Popover and dropdown menu: side, align and offset ----
-   Compound PopoverContent sets data-side / data-align; 0.18.0: the dropdown menu takes the same (side / align props). */
+   Compound PopoverContent sets data-side / data-align; 0.18.0: the dropdown menu takes the same (side / align props).
+   0.18.0: a popover or dropdown menu in a corner (no room on the side nor at the start) also tries both flips at once. */
 .oc-popover[popover][data-side] { margin: 0; }
-.oc-popover[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-popover[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-popover[popover][data-side="bottom"][data-align="center"] { position-area: block-end; }
 .oc-popover[popover][data-side="bottom"][data-align="end"] { position-area: block-end span-inline-start; }
-.oc-popover[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-popover[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-popover[popover][data-side="top"][data-align="center"] { position-area: block-start; }
 .oc-popover[popover][data-side="top"][data-align="end"] { position-area: block-start span-inline-start; }
-.oc-popover[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-popover[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-popover[popover][data-side="right"][data-align="center"] { position-area: inline-end; }
 .oc-popover[popover][data-side="right"][data-align="end"] { position-area: inline-end span-block-start; }
-.oc-popover[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-popover[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-popover[popover][data-side="left"][data-align="center"] { position-area: inline-start; }
 .oc-popover[popover][data-side="left"][data-align="end"] { position-area: inline-start span-block-start; }
 .oc-dropdown-menu[popover][data-side] { margin: 0; }
-.oc-dropdown-menu[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-dropdown-menu[popover][data-side="bottom"] { margin-block-start: var(--oc-popover-offset, 4px); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="bottom"][data-align="center"] { position-area: block-end; }
 .oc-dropdown-menu[popover][data-side="bottom"][data-align="end"] { position-area: block-end span-inline-start; }
-.oc-dropdown-menu[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.oc-dropdown-menu[popover][data-side="top"] { margin-block-end: var(--oc-popover-offset, 4px); position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="top"][data-align="center"] { position-area: block-start; }
 .oc-dropdown-menu[popover][data-side="top"][data-align="end"] { position-area: block-start span-inline-start; }
-.oc-dropdown-menu[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-dropdown-menu[popover][data-side="right"] { margin-inline-start: var(--oc-popover-offset, 4px); position-area: inline-end span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="right"][data-align="center"] { position-area: inline-end; }
 .oc-dropdown-menu[popover][data-side="right"][data-align="end"] { position-area: inline-end span-block-start; }
-.oc-dropdown-menu[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block; }
+.oc-dropdown-menu[popover][data-side="left"] { margin-inline-end: var(--oc-popover-offset, 4px); position-area: inline-start span-block-end; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 .oc-dropdown-menu[popover][data-side="left"][data-align="center"] { position-area: inline-start; }
 .oc-dropdown-menu[popover][data-side="left"][data-align="end"] { position-area: inline-start span-block-start; }
 
 /* 0.18.0 Popover as wide as its trigger (or PopoverAnchor): data-match-width. Browsers without anchor-size() get the
    trigger width in px from the React / Vue wrapper; the 18rem default no longer applies. */
 .oc-popover[popover][data-match-width] { inline-size: auto; min-inline-size: 0; }
+
+/* 0.18.0 A popover that opens while its anchor still moves (a sheet sliding in, a dialog scaling up) does not open until
+   the anchor has arrived: oc-popover.js (plain HTML, Blade, Livewire) and the React and Vue panels turn the open down and
+   do it again from the anchor (whenSettled), and mark the closed panel with data-oc-settling while it waits. Firefox would
+   otherwise place it where the anchor was a frame or more earlier. Should an open panel still carry the mark, it stays
+   invisible. */
+.oc-popover[popover][data-oc-settling]:popover-open { opacity: 0; pointer-events: none; }
 @supports (inline-size: anchor-size(width)) {
   .oc-popover[popover][data-match-width] { inline-size: anchor-size(width); }
 }
@@ -11348,6 +11371,31 @@ img.oc-combobox-option-image {
   inset: auto;
   overflow-x: hidden;
 }
+/* 0.18.0: the place as data, measured by the script or wrapper (--oc-portal-top / -left / -width); after the inset: auto
+   above so it wins. A plain inline top / left / width keeps working. */
+.oc-combobox-list.oc-combobox-list--portal,
+.oc-combobox-list.oc-combobox-list--portal[popover] { top: var(--oc-portal-top, auto); left: var(--oc-portal-left, auto); width: var(--oc-portal-width, auto); }
+
+/* 0.18.0: CSS anchor positioning. Where the browser has the whole set (anchor-scope, position-area,
+   position-try-fallbacks, anchor-size; the script tests the same list) CSS places the top-layer list: under the field,
+   at least 12rem wide, at most the viewport minus 16px, flipped to the other side or above when there is no room. It
+   follows the field while a sheet slides in or the page scrolls, without a script; the script then sets no style on the
+   list. Each .oc-combobox scopes the anchor name, so many comboboxes on one page each anchor to their own field. Older
+   browsers keep the measured place above. */
+@supports (anchor-scope: --a) and (position-area: block-end) and (position-try-fallbacks: flip-block) and (width: anchor-size(width)) {
+  .oc-combobox { anchor-scope: --oc-combobox; }
+  .oc-combobox .oc-combobox-input { anchor-name: --oc-combobox; }
+  .oc-combobox-list.oc-combobox-list--portal[popover] {
+    position-anchor: --oc-combobox;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 4px;
+    inline-size: max(anchor-size(width), 12rem);
+    max-inline-size: calc(100vw - 16px);
+  }
+}
 
 /* Ghost trigger (0.17.2, .oc-combobox--ghost): for a header bar. No border, no shadow, no margin; muted text that gets
    fuller on hover and focus, with a light background (tinted with the module colour when there is one). The focus ring
@@ -12937,6 +12985,15 @@ textarea.oc-textarea--ledger,
   -webkit-mask: var(--oc-rating-star) left center / var(--oc-rating-size) var(--oc-rating-size) repeat-x;
   mask: var(--oc-rating-star) left center / var(--oc-rating-size) var(--oc-rating-size) repeat-x;
 }
+/* 0.18.0: the number of stars as a class (3 to 10; 5 needs none). Another number: --oc-rating-max as data on the element. */
+.oc-rating--max-3 { --oc-rating-max: 3; }
+.oc-rating--max-4 { --oc-rating-max: 4; }
+.oc-rating--max-5 { --oc-rating-max: 5; }
+.oc-rating--max-6 { --oc-rating-max: 6; }
+.oc-rating--max-7 { --oc-rating-max: 7; }
+.oc-rating--max-8 { --oc-rating-max: 8; }
+.oc-rating--max-9 { --oc-rating-max: 9; }
+.oc-rating--max-10 { --oc-rating-max: 10; }
 .oc-rating--sm, .oc-rating-input.oc-rating-input--sm { --oc-rating-size: 0.875rem; }
 .oc-rating--lg, .oc-rating-input.oc-rating-input--lg { --oc-rating-size: 1.5rem; }
 
@@ -14037,13 +14094,14 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 .oc-emoji-picker__trigger:hover { color: var(--oc-foreground); background: var(--oc-surface-strong); }
 .oc-emoji-picker__trigger:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
 
-/* The panel: floats above the trigger (implicit anchor of popovertarget), flips when there is no room. */
+/* The panel: floats above the trigger (implicit anchor of popovertarget), flips when there is no room (0.18.0: in a corner
+   both ways at once). */
 .oc-emoji-picker[popover] {
   position: fixed;
   inset: auto;
   margin: 0 0 0.375rem;
   position-area: block-start span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   inline-size: 17.5rem;
   max-block-size: 18rem;
   overflow-y: auto;

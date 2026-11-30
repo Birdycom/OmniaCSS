@@ -792,6 +792,10 @@ select {
   background-color: var(--color-red-50);
 }
 
+.bg-red-60 {
+  background-color: var(--color-red-60);
+}
+
 .text-red-60 {
   color: var(--color-red-60);
 }
@@ -824,6 +828,10 @@ select {
   background-color: var(--color-red-80);
 }
 
+.hover\:bg-red-95:hover {
+  background-color: var(--color-red-95);
+}
+
 .bg-orange-50 {
   background-color: var(--color-orange-50);
 }
@@ -850,10 +858,6 @@ select {
 
 .text-yellow-50 {
   color: var(--color-yellow-50);
-}
-
-.bg-yellow-60 {
-  background-color: var(--color-yellow-60);
 }
 
 .bg-yellow {
@@ -946,6 +950,10 @@ select {
 
 .hover\:bg-green-80:hover {
   background-color: var(--color-green-80);
+}
+
+.hover\:bg-green-95:hover {
+  background-color: var(--color-green-95);
 }
 
 .bg-teal-10 {
@@ -1254,6 +1262,10 @@ select {
   background-color: var(--color-red-50);
 }
 
+.bg-red-60 {
+  background-color: var(--color-red-60);
+}
+
 .text-red-60 {
   color: var(--color-red-60);
 }
@@ -1286,6 +1298,10 @@ select {
   background-color: var(--color-red-80);
 }
 
+.hover\:bg-red-95:hover {
+  background-color: var(--color-red-95);
+}
+
 .text-darkorange-95 {
   color: var(--color-darkorange-95);
 }
@@ -1316,10 +1332,6 @@ select {
 
 .text-yellow-50 {
   color: var(--color-yellow-50);
-}
-
-.bg-yellow-60 {
-  background-color: var(--color-yellow-60);
 }
 
 .bg-yellow {
@@ -1432,6 +1444,10 @@ select {
 
 .hover\:bg-green-80:hover {
   background-color: var(--color-green-80);
+}
+
+.hover\:bg-green-95:hover {
+  background-color: var(--color-green-95);
 }
 
 .bg-teal-10 {
@@ -2174,14 +2190,6 @@ select {
   font-size: 1.05rem;
 }
 
-.font-2\.75 {
-  font-size: 2.75rem;
-}
-
-.font-3\.4 {
-  font-size: 3.4rem;
-}
-
 /* The text decoration line properties */
 .underline {
   text-decoration-line: underline;
@@ -2578,9 +2586,6 @@ select {
 }
 
 /* 0.18.0: invisible text color, for text that shows the background through it (.bg-clip-text) */
-.text-transparent {
-  color: transparent;
-}
 
 /* Font smoothing */
 
@@ -2849,10 +2854,6 @@ select {
 
 .mb-0\.2 {
   margin-bottom: 0.25rem;  /* 4px */;
-}
-
-.m-0\.5 {
-  margin: 0.5rem;  /* 8px */;
 }
 
 .mt-0\.5 {
@@ -3494,10 +3495,6 @@ select {
 
 .h-9 {
   height: 9rem;  /* 144px */;
-}
-
-.h-9\.5 {
-  height: 9.5rem;  /* 152px */;
 }
 
 .h-10 {
@@ -7526,6 +7523,15 @@ select {
   filter: sepia(1);
 }
 
+/* 0.18.0: remove a filter on hover or keyboard focus (of the element itself, or of its .group parent): a blurred amount
+   or a grey picture that shows on request. Fade it with .transition-filter + .duration-*. */
+.hover\:filter-none:hover,
+.focus-visible\:filter-none:focus-visible,
+.group:hover .group-hover\:filter-none,
+.group:focus-visible .group-focus-visible\:filter-none {
+  filter: none;
+}
+
 /* Backdrop filter utilities */
 .backdrop-filter-none {
   backdrop-filter: none;
@@ -7646,7 +7652,13 @@ select {
   transition-property: clip-path;
 }
 
-:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip) {
+.transition-filter {
+  transition-property: filter, -webkit-backdrop-filter;
+  transition-property: filter, backdrop-filter;
+  transition-property: filter, backdrop-filter, -webkit-backdrop-filter;
+}
+
+:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip, .transition-filter) {
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -8112,6 +8124,10 @@ select {
   rotate: 180deg;
 }
 
+.group:focus-visible .group-focus-visible\:rotate-180 {
+  rotate: 180deg;
+}
+
 /* Accent color */
 .accent-auto {
   accent-color: auto;
@@ -8282,6 +8298,10 @@ select {
 
 .scroll-pt-4 {
   scroll-padding-top: 1rem;
+}
+
+.scroll-pl-4 {
+  scroll-padding-left: 1rem;
 }
 
 /* Scroll snap */
@@ -11011,10 +11031,6 @@ select {
   inset: 1rem;
 }
 
-.inset-auto {
-  inset: auto;
-}
-
 /* 0.18.0: an inner box at a quarter / a fifth of the parent on every side */
 
 .inset-1\/5 {
@@ -11308,10 +11324,6 @@ select {
   max-inline-size: 28rem;
 }
 
-.inline-size-lg {
-  inline-size: 32rem;
-}
-
 .max-inline-size-2xl {
   max-inline-size: 42rem;
 }
@@ -11433,20 +11445,12 @@ select {
   inline-size: 8rem;
 }
 
-.block-size-32 {
-  block-size: 8rem;
-}
-
 .block-size-36 {
   block-size: 9rem;
 }
 
 .block-size-40 {
   block-size: 10rem;
-}
-
-.min-block-size-40 {
-  min-block-size: 10rem;
 }
 
 .min-inline-size-48 {
@@ -11520,6 +11524,14 @@ select {
           mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--oc-mask-ring, 0.75rem)), black calc(100% - var(--oc-mask-ring, 0.75rem) + 0.05rem));
 }
 
+.mask-ring-sm {
+  --oc-mask-ring: 0.3rem;
+}
+
+.mask-ring-lg {
+  --oc-mask-ring: 1.5rem;
+}
+
 /* Mask position */
 
 /* Mask repeat */
@@ -11568,6 +11580,18 @@ select {
 
 .scroll-p-12 {
   scroll-padding: 3rem;
+}
+
+.shadow-color-current {
+  --oc-shadow-color: currentcolor;
+}
+
+.shadow-color-transparent {
+  --oc-shadow-color: transparent;
+}
+
+.shadow-color-orange {
+  --oc-shadow-color: var(--color-orange-50);
 }
 
 .drop-shadow-magenta {
