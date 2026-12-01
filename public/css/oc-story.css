@@ -173,3 +173,25 @@
 .st-h--50.st-h--50 { height: 50px; }
 .st-h--100.st-h--100 { height: 100px; }
 .st-h--150.st-h--150 { height: 150px; }
+
+/* Version 0.0.1 in real screenshots (partials/story-2022.html): three pages side by side, one column on a phone (the
+   360 px shots). Image and caption share the rows of the grid (subgrid), so the captions start on one line. */
+.st-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); grid-auto-rows: auto auto; gap: 0.6rem 1rem; padding: 1rem; }
+.st-shot { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0.6rem; margin: 0; min-inline-size: 0; }
+.st-shot img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--hm-rule); border-radius: calc(var(--oc-radius) - 2px); }
+.st-shot figcaption { display: grid; align-content: start; gap: 0.15rem; font-size: 0.85rem; line-height: 1.4; }
+.st-shot figcaption b { font-weight: 600; }
+.st-shot figcaption span { color: var(--hm-note); }
+@media (max-width: 40rem) { .st-shots { grid-auto-rows: auto; } .st-shot { grid-row: auto; grid-template-rows: auto auto; } }
+.st-side-note { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--hm-note); }
+
+/* The 2022 colors of version 0.0.1 as they were in its CSS (historic values, no Omnia token): RAL from ral-colors.json,
+   the first Omnia palette from Omnia-colors.json. Used as --oc-swatch by the 2022 side of the steps. */
+.st-sw--ral3020 { --oc-swatch: hsl(5deg 84% 40%); }
+.st-sw--ral5015 { --oc-swatch: hsl(198deg 100% 35%); }
+.st-sw--ral6018 { --oc-swatch: hsl(96deg 44% 42%); }
+.st-sw--ral1003 { --oc-swatch: hsl(40deg 100% 49%); }
+.st-sw--red { --oc-swatch: hsl(0deg 100% 50%); }
+.st-sw--green { --oc-swatch: hsl(120deg 100% 25%); }
+.st-sw--blue { --oc-swatch: hsl(240deg 100% 50%); }
+.st-sw--purple { --oc-swatch: hsl(300deg 100% 25%); }

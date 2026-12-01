@@ -1,47 +1,81 @@
 // File: apps/docs/src/lib/whats-new.mjs
-// <oc-whats-new> on the docs home: the green "What is new" panel of the latest release, the same panel (.dx-new) as at
-// the top of the OmniaUI overview pages (/ui/components.html#whats-new and /ui/blocks.html#whats-new, made by
-// scripts/build-galleries.mjs in the OmniaUI repo): the release line, then the new and the updated components and blocks
-// as chips that link to their pages (Pro ones marked).
-// Map: latest release (docs/release-history.json) -> new and updated OmniaUI pages (../omniaUI/public/data/oc-*-nav.json,
-//      "new" / "updated" set by its build-nav.mjs) -> HTML. Without the OmniaUI checkout next to this repo (CI) only the
-//      release line shows, in the same panel.
+// <oc-whats-new> on the docs home: the green "What is new" panel (.dx-new) about OmniaCSS itself: the release line, then
+// the new CSS of the newest version (the sections marked with <span class="oc-badge-version">vX.Y.Z</span>) and the docs
+// pages that version changed, as chips that link to the right section or page. Components and blocks are OmniaUI: they
+// stay in the same panel at the top of the OmniaUI overview pages (/ui/components.html and /ui/blocks.html).
+// Map: docs content (apps/docs/src/content/docs/**.html) -> newest version badge -> its sections + the pages that name
+//      that version (badge or "(v0.18.0)" in a table row or text) -> HTML. No badge at all: only the release line shows.
 
 import fs from "node:fs";
 import path from "node:path";
-import { OMNIAUI_URL, RELEASES, REPO } from "./site.mjs";
+import { CONTENT, RELEASES } from "./site.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const unesc = (s) => String(s).replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " })[e]);
 const date = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const semver = (v) => v.split(".").map(Number);
+const newer = (a, b) => { const x = semver(a), y = semver(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** Items of one OmniaUI nav file that its newest release brought ("new") or added to ("updated"):
- *  [{ label, href, pro, since, updated }]; pro only for a page that is OmniaUI Pro as a whole ("all"), not Free + Pro. */
-function freshItems(file) {
-  const full = path.join(REPO, "..", "omniaUI", "public", "data", file);
-  if (!fs.existsSync(full)) return [];
-  const nav = JSON.parse(fs.readFileSync(full, "utf8"));
-  return nav.leftSections.flatMap((g) => g.items).filter((i) => i.new || i.updated)
-    .map((i) => ({ label: i.label, href: i.href, pro: i.pro === "all", since: i.new || i.updated, updated: !i.new }));
+function htmlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const full = path.join(dir, e.name);
+    return e.isDirectory() ? htmlFiles(full) : e.name.endsWith(".html") ? [full] : [];
+  });
 }
 
-export function whatsNewHtml() {
+/** Page label from the <!--oc-page {"title": "OmniaCSS Docs - X"}--> header, else from the file name. */
+function pageLabel(src, rel) {
+  const t = src.match(/^<!--oc-page\s+(\{[\s\S]*?\})-->/);
+  let title = "";
+  try { title = t ? JSON.parse(t[1]).title || "" : ""; } catch { title = (t?.[1].match(/"title":\s*"([^"]*)"/) || [])[1] || ""; }
+  title = title.replace(/^OmniaCSS Docs\s*-\s*/, "").trim();
+  return title || rel.replace(/(\/index)?\.html$/, "").split("/").pop();
+}
+
+/** The new CSS of the newest version found in the docs content:
+ *  { version, sections: [{ label, page, href }], pages: [{ label, href }] }, or null when no page has a version badge.
+ *  dir is the docs content folder (default apps/docs/src/content/docs); urls start with base (default "/docs/"). */
+export function freshCss(dir = path.join(CONTENT, "docs"), base = "/docs/") {
+  const pages = htmlFiles(dir).map((file) => {
+    const rel = path.relative(dir, file).split(path.sep).join("/");
+    const src = fs.readFileSync(file, "utf8");
+    // Comments (the oc-page header with its <style>, notes) are not content.
+    const body = src.replace(/<!--[\s\S]*?-->/g, "");
+    return { rel, src, body, href: base + rel.replace(/(^|\/)index\.html$/, "$1"), label: pageLabel(src, rel) };
+  });
+  let version = "";
+  for (const p of pages) for (const m of p.body.matchAll(/class="oc-badge-version">v(\d+\.\d+\.\d+)</g)) if (!version || newer(m[1], version)) version = m[1];
+  if (!version) return null;
+  const v = reEsc(version);
+  const badge = new RegExp(`<span class="oc-badge-version">v${v}</span>`);
+  const sections = [];
+  const changed = [];
+  for (const p of [...pages].sort((a, b) => a.rel.localeCompare(b.rel))) {
+    for (const m of p.body.matchAll(/<h([2-4])\b([^>]*)>([\s\S]*?)<\/h\1>/g)) {
+      const id = (m[2].match(/\bid="([^"]+)"/) || [])[1];
+      if (!id || !badge.test(m[3])) continue;
+      const label = unesc(m[3].replace(badge, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+      if (label) sections.push({ label, page: p.label, href: `${p.href}#${id}` });
+    }
+    // A page changed in this version: a badge, or the version named in a row or a sentence ("(v0.18.0)", "(0.18.0)").
+    if (new RegExp(`oc-badge-version">v${v}<|\\(v?${v}[),]|, v${v}\\)`).test(p.body)) changed.push({ label: p.label, href: p.href });
+  }
+  return { version, sections, pages: changed };
+}
+
+export function whatsNewHtml(fresh = freshCss()) {
   const latest = RELEASES[0];
   if (!latest) return "";
-  const components = freshItems("oc-components-nav.json");
-  const blocks = freshItems("oc-blocks-nav.json");
-  const since = components[0]?.since || blocks[0]?.since || "";
+  const version = fresh?.version || "";
   const byLabel = (a, b) => a.label.localeCompare(b.label);
-  const chip = (i) => `<a class="dx-new-chip" href="${OMNIAUI_URL}${esc(i.href)}">${esc(i.label)}${i.pro ? "<em>Pro</em>" : ""}</a>`;
+  const chip = (i) => `<a class="dx-new-chip" href="${esc(i.href)}">${esc(i.label)}${i.page ? `<small>${esc(i.page)}</small>` : ""}</a>`;
   const group = (title, items) => items.length ? `<div class="dx-new-group"><h3>${title} <small>${items.length}</small></h3><div class="dx-new-chips">${[...items].sort(byLabel).map(chip).join("")}</div></div>` : "";
-  const groups = [
-    group("New components", components.filter((i) => !i.updated)),
-    group("Updated components", components.filter((i) => i.updated)),
-    group("New blocks", blocks.filter((i) => !i.updated)),
-    group("Updated blocks", blocks.filter((i) => i.updated)),
-  ].join("");
+  const groups = fresh ? [group("New in the CSS", fresh.sections), group("Updated docs pages", fresh.pages)].join("") : "";
   return `<aside class="dx-new" id="whats-new" aria-labelledby="whats-new-title">
-          <div class="dx-new-head"><span class="dx-new-badge">New</span><h2 id="whats-new-title">What is new${since ? ` in v${esc(since)}` : ""}</h2>
-          <p>Latest release <a href="/release-notes.html#v${esc(latest.version.replace(/\./g, "-"))}"><b>v${esc(latest.version)}</b></a> on ${esc(date(latest.date))}. <a href="${OMNIAUI_URL}/ui/components.html">All components</a> · <a href="${OMNIAUI_URL}/ui/blocks.html">All blocks</a></p></div>
+          <div class="dx-new-head"><span class="dx-new-badge">New</span><h2 id="whats-new-title">What is new${version ? ` in v${esc(version)}` : ""}</h2>
+          <p>Latest release <a href="/release-notes.html#v${esc(latest.version.replace(/\./g, "-"))}"><b>v${esc(latest.version)}</b></a> on ${esc(date(latest.date))}. <a href="/docs/css-catalog.html">CSS catalog</a> · <a href="/release-notes.html">All release notes</a></p></div>
           ${groups}
         </aside>`;
 }

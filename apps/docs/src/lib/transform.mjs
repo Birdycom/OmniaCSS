@@ -356,7 +356,7 @@ export function transform(content, route = "") {
 
   const demoMarkup = [...body.querySelectorAll("oc-demo")].map((d) => d.innerHTML).join(" ");
 
-  // 0. <oc-whats-new>: the latest release and the new OmniaUI components and blocks (lib/whats-new.mjs).
+  // 0. <oc-whats-new>: the latest release and the new CSS of the newest version (lib/whats-new.mjs).
   for (const el of [...body.querySelectorAll("oc-whats-new")]) replaceWithHtml(document, el, whatsNewHtml());
   // 0a. <oc-release-notes>: every release from docs/release-history.json (lib/release-notes.mjs, /release-notes.html).
   for (const el of [...body.querySelectorAll("oc-release-notes")]) replaceWithHtml(document, el, releaseNotesHtml());

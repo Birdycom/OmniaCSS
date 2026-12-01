@@ -123,19 +123,21 @@
 /* On a whole page the viewport works too: */
 h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/progress.html">Progress</a> gives you a bar ready-made, with its value and a success, warning or danger tone; <a href="/ui/components/meter-row.html">Meter row</a> adds a label, the value and a level that follows the percentage.</p>
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/progress.html">Progress</a> is a finished bar for one value out of a maximum: a backup, a disk, a quota. Use <code>progress()</code> above when a size or a color of your own should follow a value; use Progress when you only need to show that value as a bar, with the right role and ARIA for screen readers.</p>
+          <p class="oc-section-content__desc">The track is <code>.oc-progress</code> (<code>role="progressbar"</code> with <code>aria-valuenow</code>, <code>aria-valuemin</code> and <code>aria-valuemax</code>), the bar inside is <code>.oc-progress-bar</code>. Its width is the custom property <code>--oc-progress-value</code> (a percentage); the tone is <code>.oc-progress-bar--success</code>, <code>--warning</code> or <code>--danger</code>, without one the bar takes the primary color. In React, Vue and Blade the <code>value</code> and <code>max</code> props (default 100) set the width and <code>variant</code> the tone; <code>levels</code> picks the tone from the value instead (warning from 70%, danger from 90%), and <code>size</code> (<code>xs</code>, <code>sm</code>) makes the bar thinner. <a href="/ui/components/meter-row.html">Meter row</a> adds a label and the value next to the bar.</p>
+          <p class="oc-section-content__desc">Install <code>@birdycom/omniaui</code> and load its stylesheet <code>@birdycom/omniaui/dist/components.css</code> after OmniaCSS; the components come from <code>@birdycom/omniaui-react</code>, <code>@birdycom/omniaui-vue</code> or the Laravel package <code>birdycom/omniaui-laravel</code> (<code>&lt;x-oc::progress&gt;</code>). All props: <a href="/ui/components/progress.html">Progress in OmniaUI</a>.</p>
           <oc-demo title="In OmniaUI: Progress">
 <div class="oc-eg">
   <div class="oc-eg__panels oc-eg__panels--min-15">
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-progress-bar--success</code>
       <div class="oc-eg__note">Done, or healthy: a finished backup.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"><div class="oc-progress-bar oc-progress-bar--success w-full"></div></div></div>
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"><div class="oc-progress-bar oc-progress-bar--success" style="--oc-progress-value: 100%"></div></div></div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-progress-bar--warning</code>
       <div class="oc-eg__note">Getting full: time to clean up soon.</div>
-      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"><div class="oc-progress-bar oc-progress-bar--warning w-perc-4/5"></div></div></div>
+      <div class="oc-eg__stage oc-eg__stage--plain pv-1 ph-1.2 grid align-center oc-eg__stage--h-4.5"><div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"><div class="oc-progress-bar oc-progress-bar--warning" style="--oc-progress-value: 80%"></div></div></div>
     </div>
     <div class="oc-eg__panel">
       <code class="oc-eg__name">.oc-progress-bar--danger</code>
@@ -144,8 +146,8 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
     </div>
   </div>
 </div>
-<oc-code lang="html">&lt;div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"&gt;&lt;div class="oc-progress-bar oc-progress-bar--success w-full"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"&gt;&lt;div class="oc-progress-bar oc-progress-bar--warning w-perc-4/5"&gt;&lt;/div&gt;&lt;/div&gt;
+<oc-code lang="html">&lt;div class="oc-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Backup"&gt;&lt;div class="oc-progress-bar oc-progress-bar--success" style="--oc-progress-value: 100%"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="oc-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Storage"&gt;&lt;div class="oc-progress-bar oc-progress-bar--warning" style="--oc-progress-value: 80%"&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="oc-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Quota"&gt;&lt;div class="oc-progress-bar oc-progress-bar--danger" style="--oc-progress-value: 95%"&gt;&lt;/div&gt;&lt;/div&gt;</oc-code>
 <oc-code lang="tsx">&lt;Progress value={100} variant="success" aria-label="Backup" /&gt;
 &lt;Progress value={80} variant="warning" aria-label="Storage" /&gt;
@@ -371,7 +373,9 @@ h1 { font-size: calc(1.5rem + progress(100vw, 20rem, 80rem) * 2rem); }</oc-code>
 }
 /* other types: attr(data-size type(&lt;length&gt;)), attr(data-color type(&lt;color&gt;)), attr(data-n type(&lt;integer&gt;)) */</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/chart.html">Chart tokens</a> give you bars, a legend and a pie in the five chart colors, for light and dark.</p>
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/chart.html">Chart tokens</a> are the colors and a few small helpers for simple charts without a chart library: a row of bars, a legend and a pie. Use <code>attr()</code> above to read a value from your own markup; use the chart tokens when you want bars and a legend that already share five series colors, in light and dark.</p>
+          <p class="oc-section-content__desc"><code>.oc-chart-bars</code> is a row of bars: the height of each <code>li</code> is <code>--oc-bar</code> (a percentage of the row). <code>.oc-chart-legend</code> lists the series with an <code>.oc-chart-swatch</code> each. The colors come by position: the first child gets <code>--oc-chart-1</code>, the second <code>--oc-chart-2</code>, up to <code>--oc-chart-5</code>, so the bars and the legend match without any color class. Give the row <code>role="img"</code> and an <code>aria-label</code> with the values. These are classes only, the same in React and Vue.</p>
+          <p class="oc-section-content__desc">Install <code>@birdycom/omniaui</code> and load its stylesheet <code>@birdycom/omniaui/dist/components.css</code> after OmniaCSS. More examples, the pie and the line chart: <a href="/ui/components/chart.html">Chart in OmniaUI</a>.</p>
           <oc-demo title="In OmniaUI: Chart tokens">
 <div class="inline-size-full">
   <ul class="oc-chart-bars" role="img" aria-label="Revenue by quarter: 40, 65, 50, 85 percent of target">
@@ -469,7 +473,9 @@ export function Example() {
 .card { padding: if(media(width &gt;= 40rem): 2rem; else: 1rem); }
 .grid { display: if(supports(display: grid-lanes): grid-lanes; else: grid); }</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/status-dot.html">Status dot</a> gives every state its own color (working, waiting, done, error, idle); <a href="/ui/components/severity-card.html">Severity card</a> does the same for a whole card.</p>
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/status-dot.html">Status dot</a> is a small light with a text for the state of a job: working, waiting, done, error or idle. Use <code>if()</code> above when one property of your own should switch on a condition; use the status line when you need these five states, with fixed colors, on many screens.</p>
+          <p class="oc-section-content__desc">A line is <code>.oc-status</code> with an <code>.oc-status-dot</code>, the text in <code>.oc-status__text</code> and an optional <code>.oc-status__meta</code> at the end (a time, a count). The tone is the modifier on the dot: <code>.oc-status-dot--working</code> (it pulses), <code>--waiting</code>, <code>--done</code>, <code>--error</code> or <code>--idle</code>. The dot is decoration (<code>aria-hidden</code>), so the text must name the state. In React <code>&lt;Status tone="…" meta="…"&gt;</code>, in Vue <code>&lt;OcStatus&gt;</code>, in Blade <code>&lt;x-oc::status&gt;</code>; <code>&lt;StatusDot&gt;</code> is the dot alone. <a href="/ui/components/severity-card.html">Severity card</a> does the same for a whole card.</p>
+          <p class="oc-section-content__desc">Install <code>@birdycom/omniaui</code> and load its stylesheet <code>@birdycom/omniaui/dist/components.css</code> after OmniaCSS; the components come from <code>@birdycom/omniaui-react</code>, <code>@birdycom/omniaui-vue</code> or <code>birdycom/omniaui-laravel</code>. All tones and props: <a href="/ui/components/status-dot.html">Status dot in OmniaUI</a>.</p>
           <oc-demo title="In OmniaUI: Status dot">
 <div class="grid gap-0.5 inline-size-cap-88">
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Working · Reading src/styles/theme.css and three other files</span><span class="oc-status__meta">2:14</span></p>
@@ -574,7 +580,9 @@ import { OcStatus } from "@birdycom/omniaui-vue";
 /* Only for one property: */
 .panel { block-size: calc-size(auto, size + 2rem); }</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/accordion.html">Accordion</a> is this pattern ready-made: native <code>details</code>, one item open at a time, and the same slide with <code>interpolate-size</code>.</p>
+          <p class="oc-section-content__desc">In OmniaUI: <a href="/ui/components/accordion.html">Accordion</a> is the pattern above ready-made: native <code>details</code> and <code>summary</code>, with borders, spacing, a chevron and the same slide with <code>interpolate-size</code>. Use <code>calc-size()</code> and <code>interpolate-size</code> yourself for one panel of your own; use the accordion for a list of questions or settings that should look the same everywhere.</p>
+          <p class="oc-section-content__desc">The list is <code>.oc-accordion</code>, each item a <code>details.oc-accordion-item</code> with a <code>summary.oc-accordion-trigger</code> and the text in <code>.oc-accordion-content</code>. Items with the same <code>name</code> open one at a time, without JavaScript; <code>open</code> opens an item from the start. In React <code>&lt;Accordion&gt;</code> takes <code>name</code> for all items and <code>flush</code> for no outer border, <code>&lt;AccordionItem&gt;</code> takes <code>title</code>, <code>name</code> and <code>open</code>; in Vue <code>&lt;OcAccordion&gt;</code>, in Blade <code>&lt;x-oc::accordion&gt;</code>.</p>
+          <p class="oc-section-content__desc">Install <code>@birdycom/omniaui</code> and load its stylesheet <code>@birdycom/omniaui/dist/components.css</code> after OmniaCSS. All props and variants: <a href="/ui/components/accordion.html">Accordion in OmniaUI</a>.</p>
           <oc-demo title="In OmniaUI: Accordion">
 <div class="oc-accordion">
   <details class="oc-accordion-item" name="faq" open>

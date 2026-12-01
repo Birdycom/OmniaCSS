@@ -4314,10 +4314,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* Button with its label at the start and the icon at the end (a select-like trigger). */
 .oc-btn--between { justify-content: space-between; }
 /* Progress: a capped track width; the value as a custom property (data: style="--oc-progress-value: 40%"), the
-   marker position the same way (--oc-progress-at). The old style="width: …" / style="left: …" keeps working. */
+   marker position the same way (--oc-progress-at). The old style="width: …" / style="left: …" keeps working, and so does
+   a width utility on the bar (.w-perc-4/5, .w-full): :where() keeps these two rules at zero specificity. */
 .oc-progress--cap-28 { inline-size: min(100%, 28rem); }
-.oc-progress-bar { width: var(--oc-progress-value, auto); }
-.oc-progress-marker { inset-inline-start: var(--oc-progress-at, auto); }
+:where(.oc-progress-bar) { width: var(--oc-progress-value, auto); }
+:where(.oc-progress-marker) { inset-inline-start: var(--oc-progress-at, auto); }
 /* Skeleton text line of 80% (the default line is 60%). */
 .oc-skeleton--w-80 { width: 80%; }
 /* Sidebar of a fixed height (a preview in a page) and of another width. */
@@ -4511,9 +4512,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   text-wrap: balance;
 }
 /* A long word (a German or Dutch compound) breaks instead of running off a phone screen. Hyphens need a lang
-   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash. */
+   attribute on the page; only words of 10+ letters get a hyphen, so a short title never gets a stray dash.
+   0.18.0: anywhere instead of break-word, so the title also breaks as a grid or flex item (break-word does not lower
+   the min-content width, and the item then pushed the page wider than the screen). */
 :is(.oc-display, .oc-display--page) {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
@@ -5051,8 +5054,14 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   .oc-site-footer__about { grid-column: 1 / -1; }
 }
 @container (max-width: 54rem) {
-  .oc-site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .oc-site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 0.18.0: on a phone (or a narrow preview) the two columns get a smaller gap, and a long word in a link (an e-mail
+   address) breaks instead of pushing the footer wider than the screen. */
+@container (max-width: 30rem) {
+  .oc-site-footer__grid { gap: 1.5rem; }
+}
+.oc-site-footer :is(.oc-site-footer__list, .oc-site-footer__about) a { overflow-wrap: anywhere; }
 
 /* Reveal on scroll: elements slide in when they enter the viewport (scroll-driven, no JS; visible without support) */
 @supports (animation-timeline: view()) {
@@ -5468,8 +5477,10 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   appearance: none;
   display: block;
   inline-size: 100%;
-  block-size: var(--oc-slider-thumb);
-  margin: 0;
+  /* 0.18.0: 4px of room around the thumb (the negative margin keeps the layout), so its focus ring is not clipped by
+     the input box: a range input paints nothing outside itself. */
+  block-size: calc(var(--oc-slider-thumb) + 8px);
+  margin: -4px 0;
   padding: 0;
   background: transparent;
   cursor: pointer;
@@ -5510,11 +5521,11 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   box-shadow: 0 1px 3px oklch(from var(--color-black-60) l c h / 0.25);
 }
 .oc-slider:hover::-webkit-slider-thumb { scale: 1.08; }
-.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
-.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.28); }
+.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
+.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
 .oc-slider:disabled { opacity: 0.5; cursor: not-allowed; }
 /* In a vertical writing mode the inline axis is vertical: inline-size is the height of the slider. */
-.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: var(--oc-slider-thumb); }
+.oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: calc(var(--oc-slider-thumb) + 8px); margin: 0 -4px; }
 /* Scale under a stepped slider: one mark per step (or per labelled value), centered under the thumb positions.
    The padding keeps the first and last mark under the thumb center at min and max. */
 .oc-slider-scale {
@@ -11500,6 +11511,29 @@ img.oc-combobox-option-image {
   background: var(--oc-background);
 }
 .oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-icon { visibility: hidden; }
+/* 0.18.0: the open field stays on screen. Anchored to its trigger it opens towards the start and flips towards the end
+   when the start has no room (a language code near the left edge of a phone, long input or not). Browsers without
+   anchor-scope get [data-typing-end] from combobox.js and the wrappers instead (same flip, measured once). */
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+.oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+@supports (anchor-scope: all) and (position-try-fallbacks: flip-inline) {
+  .oc-combobox.oc-combobox--icon-only[data-typing] { anchor-name: --oc-combobox-typing; anchor-scope: --oc-combobox-typing; }
+  .oc-combobox.oc-combobox--icon-only[data-typing] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end] > .oc-combobox-input,
+  .oc-combobox.oc-combobox--icon-only[data-typing][data-typing-end]:has(> .oc-combobox-icon:not(:empty)) > .oc-combobox-input {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    position-anchor: --oc-combobox-typing;
+    position-area: center span-inline-start;
+    position-try-fallbacks: flip-inline;
+    max-inline-size: calc(100vw - 1rem);
+  }
+}
 .oc-combobox-code {
   font-size: 0.75rem;
   font-weight: 600;
