@@ -12,7 +12,7 @@
         </div>
 
         <div class="oc-section-content">
-          <p class="oc-section-content__desc"><strong>What it does:</strong> <code>border-radius</code> rounds the corners of an element's box; the radius also clips the background and any content that overflows if <code>overflow</code> is not visible. <strong>When to use:</strong> cards, buttons, inputs, avatars (<code>.round-full</code>). Pick one or two radii for your design system and use them consistently. <strong>Gotchas:</strong> a huge radius such as <code>.round-full</code> on a non-square box gives a pill, not an ellipse; nested rounded elements look best when the inner radius equals the outer radius minus the padding; and child images do not get rounded unless the parent has <code>overflow: hidden</code> or the image has its own radius. Combine with <code>corner-shape</code> for bevels and squircles. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius" target="_blank" rel="noopener">MDN: border-radius</a>.</p>
+          <p class="oc-section-content__desc"><strong>What it does:</strong> <code>border-radius</code> rounds the corners of an element's box; the radius also clips the background and any content that overflows if <code>overflow</code> is not visible. <strong>When to use:</strong> cards, buttons, inputs, avatars (<code>.round-full</code>). Pick one or two corner sizes for your design system and use them consistently. <strong>Gotchas:</strong> a huge radius such as <code>.round-full</code> on a non-square box gives a pill, not an ellipse; nested rounded elements look best when the inner radius equals the outer radius minus the padding; and child images do not get rounded unless the parent has <code>overflow: hidden</code> or the image has its own radius. Combine with <code>corner-shape</code> for bevels and squircles. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius" target="_blank" rel="noopener">MDN: border-radius</a>.</p>
 
           <h3 class="oc-section-content__title">CSS classes</h3>
           <p class="oc-section-content__desc">All classes set <code>border-radius</code>. Use <code>.round-none</code> … <code>.round-12</code> or <code>.round-full</code> for all corners; use <code>.round-t*</code>, <code>.round-r*</code>, <code>.round-b*</code>, <code>.round-l*</code> for one side, or <code>.round-tl*</code>, <code>.round-tr*</code>, <code>.round-bl*</code>, <code>.round-br*</code> for a single corner, and <code>.round-tlbr*</code>, <code>.round-trbl*</code> for two opposite corners. The number (1–12) is the size step.</p>
@@ -136,8 +136,8 @@
 &lt;div class="round-full"&gt;C1&lt;/div&gt;
 &lt;span class="round-full border-2 border-solid border-magenta-80 bg-magenta-mix-10"&gt;New&lt;/span&gt;</oc-code></oc-demo>
 
-<h3 class="oc-section-content__title mt-8">In practice: one card, three radii</h3>
-<p class="oc-section-content__desc">A real card mixes three radii: a larger one for the card (<code>.round-8</code>), a smaller one for the input and buttons (<code>.round-4</code>) and <code>.round-full</code> for the avatar. The card has <code>overflow: hidden</code>, so the image strip at the top gets the card corners too. The second card uses <code>.round-none</code> for comparison.</p>
+<h3 class="oc-section-content__title mt-8">In practice: one card, three corner sizes</h3>
+<p class="oc-section-content__desc">A real card mixes three corner sizes (the radius of the rounding): larger corners for the card (<code>.round-8</code>), smaller ones for the input and buttons (<code>.round-4</code>) and <code>.round-full</code> for the avatar. The card has <code>overflow: hidden</code>, so the image strip at the top gets the card corners too. The second card uses <code>.round-none</code> for comparison.</p>
 
 <oc-demo title="round-8 card, round-4 controls, round-full avatar">
 <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
@@ -189,7 +189,7 @@
 <h3 class="oc-section-content__title mt-8">Nested radius: inner = outer minus padding</h3>
 <p class="oc-section-content__desc">When a rounded box sits inside another one, give the inner box the outer radius minus the padding. Left: both use 1.5rem, so the gap between the curves is uneven at the corners. Right: the 1rem padding gives 1.5rem − 1rem = 0.5rem (<code>.round-4</code>), so the gap is even all around.</p>
 
-<oc-demo title="nested radii">
+<oc-demo title="nested rounded corners">
 <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.round-10 › .round-10</code><div class="oc-eg__note">Both boxes 1.5rem: the gap is uneven at the corners.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="p-1 round-10 border-2 border-solid border-magenta-80"><div class="bd-inner round-10 bg-magenta-mix-10">Same radius<small>outer 1.5rem, inner 1.5rem</small></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.round-10 › .round-4</code><div class="oc-eg__note">Inner radius = outer radius minus the padding: the gap is even all around.</div><div class="oc-eg__stage oc-eg__stage--plain bd-in"><div class="p-1 round-10 border-2 border-solid border-magenta-80"><div class="bd-inner round-4 bg-magenta-mix-10">Minus padding<small>outer 1.5rem, inner 0.5rem</small></div></div></div></div>

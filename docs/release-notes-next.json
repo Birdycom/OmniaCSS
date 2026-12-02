@@ -52,7 +52,16 @@
     "Utilities: .grid-cols-fit-{n} and .grid-cols-fill-{n} responsive columns without media queries (repeat(auto-fit / auto-fill, minmax(min(100%, n x 0.25rem), 1fr))), plus .grid-cols-auto-1fr, .grid-cols-1fr-1fr, .grid-rows-auto-1fr and .grid-rows-1fr.",
     "Card: padding steps .oc-card--p-0.5, --p-1, --p-1.25, --p-1.5, --px-1.25 and --py-1; card grid: .oc-card-grid--min-12 to --min-20 and --gap-0.5 / --gap-0.75 / --gap-1.",
     "Heading: .oc-heading--flush (no margin). OTP input: .oc-otp--len-4 / --len-6 / --len-8 set the number of cells. Glass: .oc-glass--round-9 (20px corners).",
-    "Rating: .oc-rating--max-3 to .oc-rating--max-10 set the number of stars with a class (React, Vue and Blade pick it from max); any other number stays --oc-rating-max as data next to the score."
+    "Rating: .oc-rating--max-3 to .oc-rating--max-10 set the number of stars with a class (React, Vue and Blade pick it from max); any other number stays --oc-rating-max as data next to the score.",
+    "Shadows: hover:, focus:, active: and focus-visible: variants for shadow-glow and shadow-neon (hover:shadow-neon, focus-visible:shadow-glow …), so a glow can appear on hover or keyboard focus with classes only.",
+    "Text and borders: .text-3d-{color} sets the five layers of .text-shadow-3d (shades 40 to 80) and .conic-fill-{color} sets the face of .border-conic-spin (shade 50), for every Omnia color, without a style block of your own.",
+    "Variant group-focus-within: .group-focus-within:opacity-50, -75 and -100, .group-focus-within:visible and .group-focus-within:block show a child while the focus is anywhere inside its .group parent, so actions that appear on hover also appear for keyboard users.",
+    "Anchor positioning: .anchor-visibility-anchor-visible writes position-visibility: anchor-visible, the current name. .anchor-visibility-anchors-visible stays as an alias. Both write the older value anchors-visible first, because Firefox only knows that value.",
+    "Utilities: .shadow-color-{color} (and .shadow-color-current / -transparent) sets the color of every shadow: .shadow-*, .shadow-glow, .shadow-neon, .text-shadow-* and .drop-shadow-*.",
+    "Utilities: shapes per corner, .corner-{tl|tr|bl|br}-{round|scoop|bevel|square} (plus squircle on the top corners and notch on the bottom corners), and .corner-superellipse-0.5, -2 and -3.",
+    "Utilities: .hover:filter-none, .focus-visible:filter-none, .group-hover:filter-none and .group-focus-visible:filter-none remove a blur or grayscale on request, .transition-filter fades it, and .group-focus-visible:rotate-180 turns an arrow when the parent gets keyboard focus.",
+    "Utilities: .flex-{0.5|0.75|1.25|1.5|1.6|2|3} (flex: n 1 0%), .max-w-{30|40|45|50|55|65|70|75|80}ch, .grid-cols-auto-auto, .grid-cols-auto-flex, .grid-cols-auto-1fr-auto, .grid-cols-{20|24|26|28|32|40}-1fr, .inset-1/4, .inset-1/5, .round-inherit, negative offsets .-top-, .-right-, .-bottom- and .-left-{1|2|4|8|12|16|24}, .object-y-{25|33|40|60|67|75} and negative outline offsets (.-outline-offset-{n}).",
+    "Utilities: .decoration-skip-ink-{auto|none|all}, .text-transparent, .border-spacing-y-{1|2|4}, .border-{t|r|b|l}-border and -border-strong, .mask-ring-sm and -lg, .h-10vh, .h-10svh, .h-10lvh and .h-10dvh, .stroke-1.5, -12 and -14, font sizes .font-0.9, 0.95, 1.05, 1.35, 1.6, 2.75 and 3.4, .gap-0.4, .mt-0.35 and .animate-duration-3000, -5000, -10000 and -20000."
   ],
   "improved": [
     "Combobox: the portal list stays inside the combobox as a manual popover in the top layer where the browser has popovers, so it works inside a modal dialog, sheet or drawer; older browsers keep the list in document.body.",
@@ -76,7 +85,11 @@
     "Table: the header of the action column (th.oc-table-actions) is aligned to the end, like its buttons.",
     "Docs: the Button page and the button snippet use only classes, in the preview and in every code tab; the theming example sets the button tokens in CSS (a class or :root) instead of an inline style.",
     "Combobox: the portal list in the top layer is placed by CSS anchor positioning (under the field, at least 12rem wide, flipped to the other side or above when there is no room) without a script and without a style on the list in Chrome/Edge 131, Firefox 147 and Safari 26 and newer. Older browsers use the script; for the user nothing changes.",
-    "Popover: the compound popover (React, Vue) opens with showPopover({ source }) from the PopoverAnchor or the trigger instead of an anchor name in a style; CSS anchor positioning places it without a script in Chrome/Edge 137, Firefox 147 and Safari 26 and newer. Older browsers use the script; for the user nothing changes."
+    "Popover: the compound popover (React, Vue) opens with showPopover({ source }) from the PopoverAnchor or the trigger instead of an anchor name in a style; CSS anchor positioning places it without a script in Chrome/Edge 137, Firefox 147 and Safari 26 and newer. Older browsers use the script; for the user nothing changes.",
+    "Masonry gallery (Pro): filtering is smooth again. The matching tiles fade and settle in a short, staggered animation instead of jumping to their new place like a page reload (CSS only, no script). With reduced motion the tiles simply switch.",
+    "Masonry gallery (Pro): every tile is a framed card in its own tone, so light photos stay apart on a light page, and --tall, --square and --wide now also shape photos, not only art.",
+    "Sidebars block: on a phone or in a narrow column the sidebar moves above the content and both take the full width.",
+    "Docs: the release notes now start at 0.1.0 (May 2022), with the early versions from the archive, and sections that already existed in 0.1.0 carry that version badge."
   ],
   "changed": [
     "DecimalInput rounds half away from zero on the visible digits (1,005 becomes 1,01; -1,005 becomes -1,01), and onValueChange gets the rounded number. Check code that expected the typed, unrounded value.",
@@ -87,7 +100,8 @@
     "SaveStatus compact and split bar segments: data-tooltip with .oc-tooltip instead of a title attribute.",
     "text-contrast-{color}-{step}: no contrast-color() override any more (only .text-contrast asks the browser).",
     "Component count: the galleries and the home count real components only. Guides are no longer counted: 189 components (184 free, 5 Pro) instead of 193 (188 free). Flavours: HTML, React, Vue and Blade (Livewire uses the Blade components).",
-    "Barcode: no --oc-barcode-ratio and no aspect-ratio on .oc-barcode__bars any more; the viewBox of the SVG keeps the shape (same sizes)."
+    "Barcode: no --oc-barcode-ratio and no aspect-ratio on .oc-barcode__bars any more; the viewBox of the SVG keeps the shape (same sizes).",
+    "shadow-glow and shadow-neon look stronger: the glow is now a ring, a near halo and a wide halo (it was a faint 32px blur), so it is clearly visible on a dark surface. Check pages that use them; set a softer color with .shadow-color-{color} if needed."
   ],
   "fixed": [
     "Combobox, dropdown, popover and tooltip could not be clicked inside an open modal dialog, sheet or drawer (the list in document.body was inert).",
@@ -152,6 +166,9 @@
     "Date, time and month fields (.oc-input) are as high as a text field in Chromium; a label row (.oc-field-label-row) is as high as its info icon, so inputs side by side start on one line.",
     "A split with timelines (or .align-items-start) starts at the top. Gallery cards keep their footer on one line; a long add command ends in an ellipsis and shows in full as a tooltip.",
     "Docs: shorter explanations and titles in the example grids and on the docs home, so cards line up across rows on wide screens; numeric columns in the paper invoice demo are right-aligned (data-numeric).",
-    "Popover (Blade with a Livewire model): an open from the model now anchors to its trigger instead of the corner of the screen."
+    "Popover (Blade with a Livewire model): an open from the model now anchors to its trigger instead of the corner of the screen.",
+    "Slider: the focus ring of the thumb is a solid ring with a page-colored gap and is no longer clipped, also on an upright slider and on a tinted panel.",
+    "Content blocks: a focused answer field shows a ring around its row, so focus stays visible next to the right-answer style.",
+    "Language menu: near the left edge of a phone the list opens towards the end and stays on screen."
   ]
 }

@@ -267,8 +267,8 @@ Newest first.
 | `0.7.0` | 2026-10-16 | Same version as OmniaUI: list table and field chrome |
 | `0.6.0` | 2026-10-15 | OmniaCSS and OmniaUI split: components, blocks, wrappers and Laravel moved to OmniaUI; npm scope @birdycom |
 | `0.5.0` | 2026-10-14 | New components and app blocks, docs page check, TOC and spacing fixes |
-| `0.4.0` | 2026-10-12 | npm packages; on-demand build (12 MB → a few KB); PostCSS plugin (`@omnia;`); light-dark() theming without JavaScript; CSS-first modal, dropdown, accordion, tabs, theme switch and counter; docs as an Astro static site; semver release workflow |
-| `0.3.0` | 2026-10-12 | Modern CSS utilities (anchor positioning, container queries, view transitions, scroll animations, gradients, logical properties, SVG); MDN coverage audit; browser support tables from MDN browser-compat-data |
+| `0.4.0` | 2026-10-13 | npm packages; on-demand build (12 MB → a few KB); PostCSS plugin (`@omnia;`); light-dark() theming without JavaScript; CSS-first modal, dropdown, accordion, tabs, theme switch and counter; docs as an Astro static site; semver release workflow |
+| `0.3.0` | 2026-03-27 | Modern CSS utilities (anchor positioning, container queries, view transitions, scroll animations, gradients, logical properties, SVG); MDN coverage audit; browser support tables from MDN browser-compat-data |
 | `0.2.0` | 2026-04-09 | Component primitives and blocks, icon catalog, standardized docs layout |
 | `0.1.0` | 2026-03-20 | Baseline: SCSS utility framework with Omnia, HTML and RAL colors (OKLCH), spacing, sizing, typography, flex/grid and documentation |
 

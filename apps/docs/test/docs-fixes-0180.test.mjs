@@ -30,9 +30,11 @@ test("source table: a file path gets .wrap-normal, never a style attribute", () 
   assert.match(out, /<code class="wrap-normal">src\/<wbr>scss\/<wbr>/);
 });
 
-test("border-radius: the card demo has three radii and the heading says so", () => {
+test("border-radius: the card demo has three corner sizes and the heading says so", () => {
   const src = read("borders/border-radius.html");
-  assert.match(src, /In practice: one card, three radii/);
+  assert.match(src, /In practice: one card, three corner sizes/);
+  // 0.18.0 (2/12): plain words instead of the plural "radii" in the docs text
+  assert.doesNotMatch(src.replace(/<oc-code[\s\S]*?<\/oc-code>/g, ""), /\bradii\b/);
   assert.doesNotMatch(src, /four radii/);
 });
 
