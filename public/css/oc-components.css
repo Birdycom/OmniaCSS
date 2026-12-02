@@ -5521,8 +5521,10 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   box-shadow: 0 1px 3px oklch(from var(--color-black-60) l c h / 0.25);
 }
 .oc-slider:hover::-webkit-slider-thumb { scale: 1.08; }
-.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
-.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px oklch(from var(--oc-ring) l c h / 0.45); }
+/* 0.18.0: a solid ring with a page-colored gap (the half-transparent halo disappeared on a tinted panel, mostly on the
+   upright slider). Both rings fit in the 4px of room around the thumb. */
+.oc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--oc-background), 0 0 0 4px var(--oc-ring); }
+.oc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--oc-background), 0 0 0 4px var(--oc-ring); }
 .oc-slider:disabled { opacity: 0.5; cursor: not-allowed; }
 /* In a vertical writing mode the inline axis is vertical: inline-size is the height of the slider. */
 .oc-slider--vertical { writing-mode: vertical-lr; direction: rtl; inline-size: 10rem; block-size: calc(var(--oc-slider-thumb) + 8px); margin: 0 -4px; }

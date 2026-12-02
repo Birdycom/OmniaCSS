@@ -57,7 +57,10 @@ $_anchor-names: ('oc', 'trigger', 'menu', 'tooltip');
 
 /* Position visibility — hide the element when its anchor is hidden or it overflows */
 .anchor-visibility-always { position-visibility: always; }
-.anchor-visibility-anchors-visible { position-visibility: anchors-visible; }
+/* anchor-visible is the current spec name; anchors-visible stays first as the fallback for
+   browsers that only know the older name (Firefox 159 rejects anchor-visible). */
+.anchor-visibility-anchor-visible,
+.anchor-visibility-anchors-visible { position-visibility: anchors-visible; position-visibility: anchor-visible; }
 .anchor-visibility-no-overflow { position-visibility: no-overflow; }
 
 /* Anchor size — match the anchor's width (dropdown menus) */

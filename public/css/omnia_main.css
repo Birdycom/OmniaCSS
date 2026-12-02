@@ -444206,21 +444206,52 @@ select {
   --oc-shadow-color: var(--color-black-50);
 }
 
-/* Glow: soft colored light around the element (uses the shadow color, default Omnia blue) */
+/* Glow: colored light around the element (uses the shadow color, default Omnia blue). 0.18.0: a ring, a near halo and
+   a wide one, so the glow is clearly visible on a dark surface (it was a faint 32px blur at 60%). */
 .shadow-glow {
-  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.35), 0 0 32px -4px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.6);
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
 }
 
 .hover\:shadow-lg:hover {
   box-shadow: 0 10px 15px -3px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.18), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.75)), 0 4px 6px -4px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.14), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.65)), 0 0 0 1px light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.22)), inset 0 1px 0 0 light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.14));
 }
 
-.hover\:shadow-glow:hover {
-  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.35), 0 0 32px -4px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.6);
-}
-
 /* Neon: three layers of light in the shadow color (default Omnia sky cyan; change it with .drop-shadow-{color}) */
 .shadow-neon {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+/* State variants of glow and neon (hover:, focus:, active:, focus-visible:), so a glow can fade in on hover and on
+   keyboard focus with classes only. 0.18.0: hover:shadow-neon and focus-visible:shadow-glow / -neon were missing. */
+.hover\:shadow-glow:hover {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.hover\:shadow-neon:hover {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+.focus\:shadow-glow:focus {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.focus\:shadow-neon:focus {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+.active\:shadow-glow:active {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.active\:shadow-neon:active {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+.focus-visible\:shadow-glow:focus-visible {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.focus-visible\:shadow-neon:focus-visible {
   box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
 }
 
@@ -447715,8 +447746,12 @@ select {
   position-visibility: always;
 }
 
+/* anchor-visible is the current spec name; anchors-visible stays first as the fallback for
+   browsers that only know the older name (Firefox 159 rejects anchor-visible). */
+.anchor-visibility-anchor-visible,
 .anchor-visibility-anchors-visible {
   position-visibility: anchors-visible;
+  position-visibility: anchor-visible;
 }
 
 .anchor-visibility-no-overflow {
@@ -455091,9 +455126,33 @@ select {
   --oc-shadow-color: var(--color-red-50);
 }
 
+.conic-fill-red {
+  --oc-conic-fill: var(--color-red-50);
+}
+
+.text-3d-red {
+  --oc-3d-c1: var(--color-red-40);
+  --oc-3d-c2: var(--color-red-50);
+  --oc-3d-c3: var(--color-red-60);
+  --oc-3d-c4: var(--color-red-70);
+  --oc-3d-c5: var(--color-red-80);
+}
+
 .drop-shadow-pink,
 .shadow-color-pink {
   --oc-shadow-color: var(--color-pink-50);
+}
+
+.conic-fill-pink {
+  --oc-conic-fill: var(--color-pink-50);
+}
+
+.text-3d-pink {
+  --oc-3d-c1: var(--color-pink-40);
+  --oc-3d-c2: var(--color-pink-50);
+  --oc-3d-c3: var(--color-pink-60);
+  --oc-3d-c4: var(--color-pink-70);
+  --oc-3d-c5: var(--color-pink-80);
 }
 
 .drop-shadow-orange,
@@ -455101,9 +455160,33 @@ select {
   --oc-shadow-color: var(--color-orange-50);
 }
 
+.conic-fill-orange {
+  --oc-conic-fill: var(--color-orange-50);
+}
+
+.text-3d-orange {
+  --oc-3d-c1: var(--color-orange-40);
+  --oc-3d-c2: var(--color-orange-50);
+  --oc-3d-c3: var(--color-orange-60);
+  --oc-3d-c4: var(--color-orange-70);
+  --oc-3d-c5: var(--color-orange-80);
+}
+
 .drop-shadow-yellow,
 .shadow-color-yellow {
   --oc-shadow-color: var(--color-yellow-50);
+}
+
+.conic-fill-yellow {
+  --oc-conic-fill: var(--color-yellow-50);
+}
+
+.text-3d-yellow {
+  --oc-3d-c1: var(--color-yellow-40);
+  --oc-3d-c2: var(--color-yellow-50);
+  --oc-3d-c3: var(--color-yellow-60);
+  --oc-3d-c4: var(--color-yellow-70);
+  --oc-3d-c5: var(--color-yellow-80);
 }
 
 .drop-shadow-violet,
@@ -455111,9 +455194,33 @@ select {
   --oc-shadow-color: var(--color-violet-50);
 }
 
+.conic-fill-violet {
+  --oc-conic-fill: var(--color-violet-50);
+}
+
+.text-3d-violet {
+  --oc-3d-c1: var(--color-violet-40);
+  --oc-3d-c2: var(--color-violet-50);
+  --oc-3d-c3: var(--color-violet-60);
+  --oc-3d-c4: var(--color-violet-70);
+  --oc-3d-c5: var(--color-violet-80);
+}
+
 .drop-shadow-magenta,
 .shadow-color-magenta {
   --oc-shadow-color: var(--color-magenta-50);
+}
+
+.conic-fill-magenta {
+  --oc-conic-fill: var(--color-magenta-50);
+}
+
+.text-3d-magenta {
+  --oc-3d-c1: var(--color-magenta-40);
+  --oc-3d-c2: var(--color-magenta-50);
+  --oc-3d-c3: var(--color-magenta-60);
+  --oc-3d-c4: var(--color-magenta-70);
+  --oc-3d-c5: var(--color-magenta-80);
 }
 
 .drop-shadow-purple,
@@ -455121,9 +455228,33 @@ select {
   --oc-shadow-color: var(--color-purple-50);
 }
 
+.conic-fill-purple {
+  --oc-conic-fill: var(--color-purple-50);
+}
+
+.text-3d-purple {
+  --oc-3d-c1: var(--color-purple-40);
+  --oc-3d-c2: var(--color-purple-50);
+  --oc-3d-c3: var(--color-purple-60);
+  --oc-3d-c4: var(--color-purple-70);
+  --oc-3d-c5: var(--color-purple-80);
+}
+
 .drop-shadow-indigo,
 .shadow-color-indigo {
   --oc-shadow-color: var(--color-indigo-50);
+}
+
+.conic-fill-indigo {
+  --oc-conic-fill: var(--color-indigo-50);
+}
+
+.text-3d-indigo {
+  --oc-3d-c1: var(--color-indigo-40);
+  --oc-3d-c2: var(--color-indigo-50);
+  --oc-3d-c3: var(--color-indigo-60);
+  --oc-3d-c4: var(--color-indigo-70);
+  --oc-3d-c5: var(--color-indigo-80);
 }
 
 .drop-shadow-lime,
@@ -455131,9 +455262,33 @@ select {
   --oc-shadow-color: var(--color-lime-50);
 }
 
+.conic-fill-lime {
+  --oc-conic-fill: var(--color-lime-50);
+}
+
+.text-3d-lime {
+  --oc-3d-c1: var(--color-lime-40);
+  --oc-3d-c2: var(--color-lime-50);
+  --oc-3d-c3: var(--color-lime-60);
+  --oc-3d-c4: var(--color-lime-70);
+  --oc-3d-c5: var(--color-lime-80);
+}
+
 .drop-shadow-green,
 .shadow-color-green {
   --oc-shadow-color: var(--color-green-50);
+}
+
+.conic-fill-green {
+  --oc-conic-fill: var(--color-green-50);
+}
+
+.text-3d-green {
+  --oc-3d-c1: var(--color-green-40);
+  --oc-3d-c2: var(--color-green-50);
+  --oc-3d-c3: var(--color-green-60);
+  --oc-3d-c4: var(--color-green-70);
+  --oc-3d-c5: var(--color-green-80);
 }
 
 .drop-shadow-teal,
@@ -455141,9 +455296,33 @@ select {
   --oc-shadow-color: var(--color-teal-50);
 }
 
+.conic-fill-teal {
+  --oc-conic-fill: var(--color-teal-50);
+}
+
+.text-3d-teal {
+  --oc-3d-c1: var(--color-teal-40);
+  --oc-3d-c2: var(--color-teal-50);
+  --oc-3d-c3: var(--color-teal-60);
+  --oc-3d-c4: var(--color-teal-70);
+  --oc-3d-c5: var(--color-teal-80);
+}
+
 .drop-shadow-cyan,
 .shadow-color-cyan {
   --oc-shadow-color: var(--color-cyan-50);
+}
+
+.conic-fill-cyan {
+  --oc-conic-fill: var(--color-cyan-50);
+}
+
+.text-3d-cyan {
+  --oc-3d-c1: var(--color-cyan-40);
+  --oc-3d-c2: var(--color-cyan-50);
+  --oc-3d-c3: var(--color-cyan-60);
+  --oc-3d-c4: var(--color-cyan-70);
+  --oc-3d-c5: var(--color-cyan-80);
 }
 
 .drop-shadow-turquoise,
@@ -455151,9 +455330,33 @@ select {
   --oc-shadow-color: var(--color-turquoise-50);
 }
 
+.conic-fill-turquoise {
+  --oc-conic-fill: var(--color-turquoise-50);
+}
+
+.text-3d-turquoise {
+  --oc-3d-c1: var(--color-turquoise-40);
+  --oc-3d-c2: var(--color-turquoise-50);
+  --oc-3d-c3: var(--color-turquoise-60);
+  --oc-3d-c4: var(--color-turquoise-70);
+  --oc-3d-c5: var(--color-turquoise-80);
+}
+
 .drop-shadow-blue,
 .shadow-color-blue {
   --oc-shadow-color: var(--color-blue-50);
+}
+
+.conic-fill-blue {
+  --oc-conic-fill: var(--color-blue-50);
+}
+
+.text-3d-blue {
+  --oc-3d-c1: var(--color-blue-40);
+  --oc-3d-c2: var(--color-blue-50);
+  --oc-3d-c3: var(--color-blue-60);
+  --oc-3d-c4: var(--color-blue-70);
+  --oc-3d-c5: var(--color-blue-80);
 }
 
 .drop-shadow-shallowblue,
@@ -455161,9 +455364,33 @@ select {
   --oc-shadow-color: var(--color-shallowblue-50);
 }
 
+.conic-fill-shallowblue {
+  --oc-conic-fill: var(--color-shallowblue-50);
+}
+
+.text-3d-shallowblue {
+  --oc-3d-c1: var(--color-shallowblue-40);
+  --oc-3d-c2: var(--color-shallowblue-50);
+  --oc-3d-c3: var(--color-shallowblue-60);
+  --oc-3d-c4: var(--color-shallowblue-70);
+  --oc-3d-c5: var(--color-shallowblue-80);
+}
+
 .drop-shadow-duskblue,
 .shadow-color-duskblue {
   --oc-shadow-color: var(--color-duskblue-50);
+}
+
+.conic-fill-duskblue {
+  --oc-conic-fill: var(--color-duskblue-50);
+}
+
+.text-3d-duskblue {
+  --oc-3d-c1: var(--color-duskblue-40);
+  --oc-3d-c2: var(--color-duskblue-50);
+  --oc-3d-c3: var(--color-duskblue-60);
+  --oc-3d-c4: var(--color-duskblue-70);
+  --oc-3d-c5: var(--color-duskblue-80);
 }
 
 .drop-shadow-twilightblue,
@@ -455171,9 +455398,33 @@ select {
   --oc-shadow-color: var(--color-twilightblue-50);
 }
 
+.conic-fill-twilightblue {
+  --oc-conic-fill: var(--color-twilightblue-50);
+}
+
+.text-3d-twilightblue {
+  --oc-3d-c1: var(--color-twilightblue-40);
+  --oc-3d-c2: var(--color-twilightblue-50);
+  --oc-3d-c3: var(--color-twilightblue-60);
+  --oc-3d-c4: var(--color-twilightblue-70);
+  --oc-3d-c5: var(--color-twilightblue-80);
+}
+
 .drop-shadow-stormblue,
 .shadow-color-stormblue {
   --oc-shadow-color: var(--color-stormblue-50);
+}
+
+.conic-fill-stormblue {
+  --oc-conic-fill: var(--color-stormblue-50);
+}
+
+.text-3d-stormblue {
+  --oc-3d-c1: var(--color-stormblue-40);
+  --oc-3d-c2: var(--color-stormblue-50);
+  --oc-3d-c3: var(--color-stormblue-60);
+  --oc-3d-c4: var(--color-stormblue-70);
+  --oc-3d-c5: var(--color-stormblue-80);
 }
 
 .drop-shadow-frostblue,
@@ -455181,9 +455432,33 @@ select {
   --oc-shadow-color: var(--color-frostblue-50);
 }
 
+.conic-fill-frostblue {
+  --oc-conic-fill: var(--color-frostblue-50);
+}
+
+.text-3d-frostblue {
+  --oc-3d-c1: var(--color-frostblue-40);
+  --oc-3d-c2: var(--color-frostblue-50);
+  --oc-3d-c3: var(--color-frostblue-60);
+  --oc-3d-c4: var(--color-frostblue-70);
+  --oc-3d-c5: var(--color-frostblue-80);
+}
+
 .drop-shadow-mistblue,
 .shadow-color-mistblue {
   --oc-shadow-color: var(--color-mistblue-50);
+}
+
+.conic-fill-mistblue {
+  --oc-conic-fill: var(--color-mistblue-50);
+}
+
+.text-3d-mistblue {
+  --oc-3d-c1: var(--color-mistblue-40);
+  --oc-3d-c2: var(--color-mistblue-50);
+  --oc-3d-c3: var(--color-mistblue-60);
+  --oc-3d-c4: var(--color-mistblue-70);
+  --oc-3d-c5: var(--color-mistblue-80);
 }
 
 .drop-shadow-vividblue,
@@ -455191,9 +455466,33 @@ select {
   --oc-shadow-color: var(--color-vividblue-50);
 }
 
+.conic-fill-vividblue {
+  --oc-conic-fill: var(--color-vividblue-50);
+}
+
+.text-3d-vividblue {
+  --oc-3d-c1: var(--color-vividblue-40);
+  --oc-3d-c2: var(--color-vividblue-50);
+  --oc-3d-c3: var(--color-vividblue-60);
+  --oc-3d-c4: var(--color-vividblue-70);
+  --oc-3d-c5: var(--color-vividblue-80);
+}
+
 .drop-shadow-skycyan,
 .shadow-color-skycyan {
   --oc-shadow-color: var(--color-skycyan-50);
+}
+
+.conic-fill-skycyan {
+  --oc-conic-fill: var(--color-skycyan-50);
+}
+
+.text-3d-skycyan {
+  --oc-3d-c1: var(--color-skycyan-40);
+  --oc-3d-c2: var(--color-skycyan-50);
+  --oc-3d-c3: var(--color-skycyan-60);
+  --oc-3d-c4: var(--color-skycyan-70);
+  --oc-3d-c5: var(--color-skycyan-80);
 }
 
 .drop-shadow-wheat,
@@ -455201,9 +455500,33 @@ select {
   --oc-shadow-color: var(--color-wheat-50);
 }
 
+.conic-fill-wheat {
+  --oc-conic-fill: var(--color-wheat-50);
+}
+
+.text-3d-wheat {
+  --oc-3d-c1: var(--color-wheat-40);
+  --oc-3d-c2: var(--color-wheat-50);
+  --oc-3d-c3: var(--color-wheat-60);
+  --oc-3d-c4: var(--color-wheat-70);
+  --oc-3d-c5: var(--color-wheat-80);
+}
+
 .drop-shadow-peru,
 .shadow-color-peru {
   --oc-shadow-color: var(--color-peru-50);
+}
+
+.conic-fill-peru {
+  --oc-conic-fill: var(--color-peru-50);
+}
+
+.text-3d-peru {
+  --oc-3d-c1: var(--color-peru-40);
+  --oc-3d-c2: var(--color-peru-50);
+  --oc-3d-c3: var(--color-peru-60);
+  --oc-3d-c4: var(--color-peru-70);
+  --oc-3d-c5: var(--color-peru-80);
 }
 
 .drop-shadow-brown,
@@ -455211,9 +455534,33 @@ select {
   --oc-shadow-color: var(--color-brown-50);
 }
 
+.conic-fill-brown {
+  --oc-conic-fill: var(--color-brown-50);
+}
+
+.text-3d-brown {
+  --oc-3d-c1: var(--color-brown-40);
+  --oc-3d-c2: var(--color-brown-50);
+  --oc-3d-c3: var(--color-brown-60);
+  --oc-3d-c4: var(--color-brown-70);
+  --oc-3d-c5: var(--color-brown-80);
+}
+
 .drop-shadow-white,
 .shadow-color-white {
   --oc-shadow-color: var(--color-white-50);
+}
+
+.conic-fill-white {
+  --oc-conic-fill: var(--color-white-50);
+}
+
+.text-3d-white {
+  --oc-3d-c1: var(--color-white-40);
+  --oc-3d-c2: var(--color-white-50);
+  --oc-3d-c3: var(--color-white-60);
+  --oc-3d-c4: var(--color-white-70);
+  --oc-3d-c5: var(--color-white-80);
 }
 
 .drop-shadow-snow,
@@ -455221,9 +455568,33 @@ select {
   --oc-shadow-color: var(--color-snow-50);
 }
 
+.conic-fill-snow {
+  --oc-conic-fill: var(--color-snow-50);
+}
+
+.text-3d-snow {
+  --oc-3d-c1: var(--color-snow-40);
+  --oc-3d-c2: var(--color-snow-50);
+  --oc-3d-c3: var(--color-snow-60);
+  --oc-3d-c4: var(--color-snow-70);
+  --oc-3d-c5: var(--color-snow-80);
+}
+
 .drop-shadow-azure,
 .shadow-color-azure {
   --oc-shadow-color: var(--color-azure-50);
+}
+
+.conic-fill-azure {
+  --oc-conic-fill: var(--color-azure-50);
+}
+
+.text-3d-azure {
+  --oc-3d-c1: var(--color-azure-40);
+  --oc-3d-c2: var(--color-azure-50);
+  --oc-3d-c3: var(--color-azure-60);
+  --oc-3d-c4: var(--color-azure-70);
+  --oc-3d-c5: var(--color-azure-80);
 }
 
 .drop-shadow-beige,
@@ -455231,9 +455602,33 @@ select {
   --oc-shadow-color: var(--color-beige-50);
 }
 
+.conic-fill-beige {
+  --oc-conic-fill: var(--color-beige-50);
+}
+
+.text-3d-beige {
+  --oc-3d-c1: var(--color-beige-40);
+  --oc-3d-c2: var(--color-beige-50);
+  --oc-3d-c3: var(--color-beige-60);
+  --oc-3d-c4: var(--color-beige-70);
+  --oc-3d-c5: var(--color-beige-80);
+}
+
 .drop-shadow-ivory,
 .shadow-color-ivory {
   --oc-shadow-color: var(--color-ivory-50);
+}
+
+.conic-fill-ivory {
+  --oc-conic-fill: var(--color-ivory-50);
+}
+
+.text-3d-ivory {
+  --oc-3d-c1: var(--color-ivory-40);
+  --oc-3d-c2: var(--color-ivory-50);
+  --oc-3d-c3: var(--color-ivory-60);
+  --oc-3d-c4: var(--color-ivory-70);
+  --oc-3d-c5: var(--color-ivory-80);
 }
 
 .drop-shadow-linen,
@@ -455241,9 +455636,33 @@ select {
   --oc-shadow-color: var(--color-linen-50);
 }
 
+.conic-fill-linen {
+  --oc-conic-fill: var(--color-linen-50);
+}
+
+.text-3d-linen {
+  --oc-3d-c1: var(--color-linen-40);
+  --oc-3d-c2: var(--color-linen-50);
+  --oc-3d-c3: var(--color-linen-60);
+  --oc-3d-c4: var(--color-linen-70);
+  --oc-3d-c5: var(--color-linen-80);
+}
+
 .drop-shadow-silver,
 .shadow-color-silver {
   --oc-shadow-color: var(--color-silver-50);
+}
+
+.conic-fill-silver {
+  --oc-conic-fill: var(--color-silver-50);
+}
+
+.text-3d-silver {
+  --oc-3d-c1: var(--color-silver-40);
+  --oc-3d-c2: var(--color-silver-50);
+  --oc-3d-c3: var(--color-silver-60);
+  --oc-3d-c4: var(--color-silver-70);
+  --oc-3d-c5: var(--color-silver-80);
 }
 
 .drop-shadow-gray,
@@ -455251,9 +455670,33 @@ select {
   --oc-shadow-color: var(--color-gray-50);
 }
 
+.conic-fill-gray {
+  --oc-conic-fill: var(--color-gray-50);
+}
+
+.text-3d-gray {
+  --oc-3d-c1: var(--color-gray-40);
+  --oc-3d-c2: var(--color-gray-50);
+  --oc-3d-c3: var(--color-gray-60);
+  --oc-3d-c4: var(--color-gray-70);
+  --oc-3d-c5: var(--color-gray-80);
+}
+
 .drop-shadow-black,
 .shadow-color-black {
   --oc-shadow-color: var(--color-black-50);
+}
+
+.conic-fill-black {
+  --oc-conic-fill: var(--color-black-50);
+}
+
+.text-3d-black {
+  --oc-3d-c1: var(--color-black-40);
+  --oc-3d-c2: var(--color-black-50);
+  --oc-3d-c3: var(--color-black-60);
+  --oc-3d-c4: var(--color-black-70);
+  --oc-3d-c5: var(--color-black-80);
 }
 
 /* Gap decorations — lines drawn in the gaps of grid, flex and multi-column layouts */
@@ -459348,6 +459791,26 @@ select {
 
 .group:hover .group-hover\:no-underline {
   text-decoration-line: none;
+}
+
+.group:focus-within .group-focus-within\:opacity-100 {
+  opacity: 1;
+}
+
+.group:focus-within .group-focus-within\:opacity-75 {
+  opacity: 0.75;
+}
+
+.group:focus-within .group-focus-within\:opacity-50 {
+  opacity: 0.5;
+}
+
+.group:focus-within .group-focus-within\:visible {
+  visibility: visible;
+}
+
+.group:focus-within .group-focus-within\:block {
+  display: block;
 }
 
 /* End state variant utilities */

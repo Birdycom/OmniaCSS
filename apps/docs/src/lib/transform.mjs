@@ -533,7 +533,7 @@ export function transform(content, route = "") {
     for (const code of sourceSection.querySelectorAll("td code")) {
       if (code.children.length || !code.textContent.includes("/")) continue;
       code.innerHTML = code.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\//g, "/<wbr>");
-      code.setAttribute("style", "overflow-wrap: normal"); // break only there, never inside the file name (beats the docs-shell anywhere)
+      code.classList.add("wrap-normal"); // break only there, never inside the file name (oc-docs-v2.css leaves .wrap-normal alone)
     }
   }
   // 3c''. "Browser support" is its own section (h2 + table) right above the source section, wherever the author or

@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Interactivity: Performance & accessibility","description":"OmniaCSS utilities for will-change rendering hints and reading order for keyboard and screen reader users, part of the interactivity utilities.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Inside the example stages */\n    .pa-stage { display: grid; place-items: center; padding: 1.5rem 1rem; }\n    .pa-rf { padding: 1rem; }\n    .rf-demo { display: grid; gap: 1.5rem; inline-size: min(100%, 34rem); }\n    .rf-row { display: grid; gap: 0.6rem; }\n    .rf-row__head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; font-size: 0.9rem; }\n    .rf-buttons { gap: 0.75rem; justify-content: flex-end; }\n    .rf-item { display: grid; gap: 0.3rem; justify-items: center; padding: 0.35rem; border-radius: 10px; outline: 2px solid transparent; transition: outline-color 0.15s, background-color 0.15s; }\n    .rf-item small { color: var(--oc-muted-foreground); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }\n    .rf-item.is-now { outline-color: var(--oc-ring); background: oklch(from var(--oc-primary) l c h / 0.1); }\n    .rf-item.is-now small { color: var(--oc-primary); }\n    .rf-note { margin: 0; color: var(--oc-muted-foreground); font-size: 0.85rem; }\n  .rf-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }\n    .rf-item:has(button:focus-visible) { outline-color: var(--color-orange-95); background: oklch(from var(--color-orange-95) l c h / 0.12); }\n    .rf-item button:focus-visible { outline: 3px solid var(--color-orange-95); outline-offset: 2px; }\n\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (reading-flow: flex-visual) { .sup-note--rflow { display: none; } }\n  </style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Interactivity: Performance & accessibility","description":"OmniaCSS utilities for will-change rendering hints and reading order for keyboard and screen reader users, part of the interactivity utilities.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Inside the example stages */\n    .pa-stage { display: grid; place-items: center; padding: 1.5rem 1rem; }\n    .pa-rf { padding: 1rem; }\n    .rf-demo { display: grid; gap: 1.5rem; inline-size: min(100%, 34rem); }\n    .rf-row { display: grid; gap: 0.6rem; }\n    .rf-row__head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; font-size: 0.9rem; }\n    .rf-buttons { flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }\n    .rf-item { display: grid; gap: 0.3rem; justify-items: center; padding: 0.35rem; border-radius: 10px; outline: 2px solid transparent; transition: outline-color 0.15s, background-color 0.15s; }\n    .rf-item small { color: var(--oc-muted-foreground); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }\n    .rf-item.is-now { outline-color: var(--oc-ring); background: oklch(from var(--oc-primary) l c h / 0.1); }\n    .rf-item.is-now small { color: var(--oc-primary); }\n    .rf-note { margin: 0; color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .rf-log { color: var(--oc-foreground); font-weight: 600; }\n  .rf-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }\n    .rf-item:has(button:focus-visible) { outline-color: var(--color-orange-95); background: oklch(from var(--color-orange-95) l c h / 0.12); }\n    .rf-item button:focus-visible { outline: 3px solid var(--color-orange-95); outline-offset: 2px; }\n\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (reading-flow: flex-visual) { .sup-note--rflow { display: none; } }\n  </style>"]}-->
 <section class="oc-docs-section" id="performance-a11y">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Performance &amp; accessibility</h2>
@@ -56,8 +56,8 @@
 
           <p class="oc-section-content__desc"><strong>The example:</strong> both rows hold the same three buttons. In the HTML they are written as Save, Cancel, Help, but CSS shows them the other way round. The small number under each button is the place it has for the <kbd>Tab</kbd> key. Read the numbers from left to right: in the first row they run 3, 2, 1 (backwards), in the second row 1, 2, 3 (as you read). Try it with the real keyboard: click <strong>Start here</strong> in a row and press <kbd>Tab</kbd> three times. The demo uses no JavaScript.</p>
           <oc-demo title="reading-flow: Tab follows the order you see (Chrome 137+)">
-            <div class="oc-eg"><div class="sup-note sup-note--rflow"><b>Not in this browser yet.</b> Your browser does not support <code>reading-flow</code>: in both rows Tab follows the HTML order.</div><div class="oc-eg__legend"><span class="oc-eg__key oc-eg__key--strong">Click Start here, then press Tab three times</span></div><div class="oc-eg__panels">
-<div class="oc-eg__panel"><code class="oc-eg__name">.flex-row-reverse + .reading-flow-flex-visual</code><div class="oc-eg__note">The focused button gets an orange ring. In the first row it walks backwards (right to left), in the second row left to right.</div><div class="oc-eg__stage oc-eg__stage--plain pa-rf"><div class="rf-demo">
+            <div class="oc-eg"><div class="sup-note sup-note--rflow"><b>Not in this browser yet.</b> Your browser does not support <code>reading-flow</code>: in both rows Tab follows the HTML order, so the second row also runs backwards. The line under each row shows the order you really get.</div><div class="oc-eg__legend"><span class="oc-eg__key oc-eg__key--strong">Click Start here, then press Tab three times</span></div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.flex-row-reverse + .reading-flow-flex-visual</code><div class="oc-eg__note">The focused button gets an orange ring, and the line under each row writes down the order your browser really used. In the first row Tab walks backwards (right to left), in the second row left to right.</div><div class="oc-eg__stage oc-eg__stage--plain pa-rf"><div class="rf-demo">
               <div class="rf-row">
                 <div class="rf-row__head"><span>Without the class: <kbd>Tab</kbd> follows the HTML, so it runs backwards</span></div>
                 <div class="rf-line"><button class="oc-btn oc-btn--sm oc-btn--outline rf-start" type="button">Start here</button>
@@ -66,6 +66,7 @@
                   <span class="rf-item"><button class="oc-btn oc-btn--secondary" type="button">Cancel</button><small>Tab 2</small></span>
                   <span class="rf-item"><button class="oc-btn oc-btn--secondary" type="button">Help</button><small>Tab 3</small></span>
                 </div></div>
+                <p class="rf-note">Your Tab order: <output class="rf-log">click Start here, then press Tab</output></p>
               </div>
               <div class="rf-row">
                 <div class="rf-row__head"><span>With <code>.reading-flow-flex-visual</code>: <kbd>Tab</kbd> follows what you see</span></div>
@@ -75,6 +76,7 @@
                   <span class="rf-item"><button class="oc-btn oc-btn--secondary" type="button">Cancel</button><small>Tab 2</small></span>
                   <span class="rf-item"><button class="oc-btn oc-btn--secondary" type="button">Help</button><small>Tab 1</small></span>
                 </div></div>
+                <p class="rf-note">Your Tab order: <output class="rf-log">click Start here, then press Tab</output></p>
               </div>
             </div></div></div>
             </div></div>
@@ -83,7 +85,7 @@
   &lt;b&gt;Not in this browser yet.&lt;/b&gt;
   Your browser does not support
   &lt;code&gt;reading-flow&lt;/code&gt;
-  : in both rows Tab follows the HTML order.
+  : in both rows Tab follows the HTML order, so the second row also runs backwards. The line under each row shows the order you really get.
 &lt;/div&gt;
 &lt;span&gt;Without the class: &lt;kbd&gt;Tab&lt;/kbd&gt; follows the HTML, so it runs backwards&lt;/span&gt;
 &lt;button class="oc-btn oc-btn--sm oc-btn--outline rf-start" type="button"&gt;Start here&lt;/button&gt;
@@ -95,6 +97,7 @@
   &lt;button class="oc-btn oc-btn--secondary" type="button"&gt;Help&lt;/button&gt;
   &lt;small&gt;Tab 3&lt;/small&gt;
 &lt;/div&gt;
+&lt;p&gt;Your Tab order: &lt;output&gt;click Start here, then press Tab&lt;/output&gt;&lt;/p&gt;
 
 &lt;span&gt;With &lt;code&gt;.reading-flow-flex-visual&lt;/code&gt;: &lt;kbd&gt;Tab&lt;/kbd&gt; follows what you see&lt;/span&gt;
 &lt;button class="oc-btn oc-btn--sm oc-btn--outline rf-start" type="button"&gt;Start here&lt;/button&gt;
@@ -105,7 +108,24 @@
   &lt;small&gt;Tab 2&lt;/small&gt;
   &lt;button class="oc-btn oc-btn--secondary" type="button"&gt;Help&lt;/button&gt;
   &lt;small&gt;Tab 1&lt;/small&gt;
-&lt;/div&gt;</oc-code></oc-demo>
+&lt;/div&gt;
+&lt;p&gt;Your Tab order: &lt;output&gt;click Start here, then press Tab&lt;/output&gt;&lt;/p&gt;</oc-code></oc-demo>
           <p class="oc-section-content__desc">In a browser without <code>reading-flow</code> (Firefox, Safari) both rows behave like the first one, so the numbers in the second row only hold in Chrome 137+. The grid values (<code>.reading-flow-grid-rows</code>, <code>-grid-columns</code>, <code>-grid-order</code>) work the same way for items that a grid places in another order than the HTML; <code>.reading-flow-normal</code> and <code>.reading-flow-source-order</code> go back to the HTML order.</p>
         </div>
       </section>
+
+<script>
+  // Reading flow: writes down, per row, the buttons in the order the browser really focused them with Tab, so the
+  // example also tells the truth in a browser without reading-flow. Focus on "Start here" starts a new list.
+  document.querySelectorAll(".rf-row").forEach((row) => {
+    const log = row.querySelector(".rf-log");
+    if (!log) return;
+    let seen = [];
+    row.addEventListener("focusin", (e) => {
+      if (e.target.classList.contains("rf-start")) { seen = []; log.textContent = "press Tab"; return; }
+      if (!e.target.closest(".rf-buttons")) return;
+      seen.push(e.target.textContent.trim());
+      log.textContent = seen.join(" → ");
+    });
+  });
+</script>

@@ -332,6 +332,7 @@
     --color-green-mix-10: color-mix(in oklch, oklch(51.9751831387% 0.1768582447 142.4953450414deg) 10%, transparent);
     --color-teal-mix-10: color-mix(in oklch, oklch(54.3122569117% 0.0927100472 194.768959898deg) 10%, transparent);
     --color-blue-mix-50: color-mix(in oklch, oklch(45.2013718174% 0.3132143886 264.0520226164deg) 50%, transparent);
+    --color-shallowblue-mix-50: color-mix(in oklch, oklch(17.7334256349% 0.0341134019 269.5585332855deg) 50%, transparent);
     --color-vividblue-mix-20: color-mix(in oklch, oklch(72.9222202005% 0.1410846659 258.2807037581deg) 20%, transparent);
     --color-white-mix-5: color-mix(in oklch, oklch(100% 0 none) 5%, transparent);
     --color-white-mix-10: color-mix(in oklch, oklch(100% 0 none) 10%, transparent);
@@ -645,6 +646,7 @@
     --color-black-mix-40: color-mix(in oklch, oklch(0% 0 none) 40%, transparent);
     /* RAL palette (single token per color, no steps) */
     --color-ral1003: oklch(79.104142146% 0.1673469268 74.3878048539deg);
+    --color-ral1005: oklch(68.9371798923% 0.143624959 78.147070642deg);
     --color-ral2004: oklch(62.7057080478% 0.1913511032 41.1332710147deg);
     --color-ral3020: oklch(50.9586514272% 0.1923117288 30.0378379827deg);
     --color-ral4005: oklch(55.0282255488% 0.0778808952 296.6223402177deg);
@@ -1018,6 +1020,10 @@ select {
   background-color: var(--color-shallowblue-80);
 }
 
+.bg-shallowblue-90 {
+  background-color: var(--color-shallowblue-90);
+}
+
 .bg-mistblue-10 {
   background-color: var(--color-mistblue-10);
 }
@@ -1175,6 +1181,10 @@ select {
 
 .bg-ral1003 {
   background-color: var(--color-ral1003);
+}
+
+.text-ral1005 {
+  color: var(--color-ral1005);
 }
 
 .bg-ral3020 {
@@ -1605,6 +1615,10 @@ select {
 
 .text-blue-mix-50 {
   color: var(--color-blue-mix-50);
+}
+
+.bg-shallowblue-mix-50 {
+  background-color: var(--color-shallowblue-mix-50);
 }
 
 .bg-vividblue-mix-20 {
@@ -2857,6 +2871,10 @@ select {
   margin-top: 4rem;  /* 64px */;
 }
 
+.mt-5 {
+  margin-top: 5rem;  /* 80px */;
+}
+
 .mt-6 {
   margin-top: 6rem;  /* 96px */;
 }
@@ -3082,6 +3100,10 @@ select {
 
 .p-inline-1 {
   padding-inline: 1rem;  /* 16px */;
+}
+
+.p-block-1 {
+  padding-block: 1rem;  /* 16px */;
 }
 
 .p-inline-end-1\.2 {
@@ -7037,21 +7059,36 @@ select {
   --oc-shadow-color: var(--color-black-50);
 }
 
-/* Glow: soft colored light around the element (uses the shadow color, default Omnia blue) */
+/* Glow: colored light around the element (uses the shadow color, default Omnia blue). 0.18.0: a ring, a near halo and
+   a wide one, so the glow is clearly visible on a dark surface (it was a faint 32px blur at 60%). */
 .shadow-glow {
-  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.35), 0 0 32px -4px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.6);
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
 }
 
 .hover\:shadow-lg:hover {
   box-shadow: 0 10px 15px -3px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.18), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.75)), 0 4px 6px -4px light-dark(oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.14), oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.65)), 0 0 0 1px light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.22)), inset 0 1px 0 0 light-dark(transparent, oklch(from var(--color-white-50) l c h / 0.14));
 }
 
-.hover\:shadow-glow:hover {
-  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.35), 0 0 32px -4px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.6);
-}
-
 /* Neon: three layers of light in the shadow color (default Omnia sky cyan; change it with .drop-shadow-{color}) */
 .shadow-neon {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+/* State variants of glow and neon (hover:, focus:, active:, focus-visible:), so a glow can fade in on hover and on
+   keyboard focus with classes only. 0.18.0: hover:shadow-neon and focus-visible:shadow-glow / -neon were missing. */
+.hover\:shadow-glow:hover {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.hover\:shadow-neon:hover {
+  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
+}
+
+.focus-visible\:shadow-glow:focus-visible {
+  box-shadow: 0 0 0 1px oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.7), 0 0 0.75rem 0.125rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.8), 0 0 2.5rem 0.5rem oklch(from var(--oc-shadow-color, var(--color-vividblue-80)) l c h/0.45);
+}
+
+.focus-visible\:shadow-neon:focus-visible {
   box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
 }
 
@@ -9793,8 +9830,12 @@ select {
   position-visibility: always;
 }
 
+/* anchor-visible is the current spec name; anchors-visible stays first as the fallback for
+   browsers that only know the older name (Firefox 159 rejects anchor-visible). */
+.anchor-visibility-anchor-visible,
 .anchor-visibility-anchors-visible {
   position-visibility: anchors-visible;
+  position-visibility: anchor-visible;
 }
 
 .anchor-visibility-no-overflow {
@@ -11472,8 +11513,20 @@ select {
   --oc-shadow-color: var(--color-magenta-50);
 }
 
+.text-3d-teal {
+  --oc-3d-c1: var(--color-teal-40);
+  --oc-3d-c2: var(--color-teal-50);
+  --oc-3d-c3: var(--color-teal-60);
+  --oc-3d-c4: var(--color-teal-70);
+  --oc-3d-c5: var(--color-teal-80);
+}
+
 .drop-shadow-blue {
   --oc-shadow-color: var(--color-blue-50);
+}
+
+.conic-fill-black {
+  --oc-conic-fill: var(--color-black-50);
 }
 
 /* Gap decorations — lines drawn in the gaps of grid, flex and multi-column layouts */
@@ -12257,6 +12310,10 @@ select {
   color: var(--color-white-2);
 }
 
+.group:focus-within .group-focus-within\:opacity-100 {
+  opacity: 1;
+}
+
 /* End state variant utilities */
 
 .dark .dark\:bg-gray-800 {
@@ -12417,6 +12474,14 @@ responsive breakpoint mixin:
   .\!container {
     max-width: 80rem !important;
   }
+}
+
+::view-transition-old(*.slide) {
+  animation: oc-vt-slide-out 250ms ease-in both !important;
+}
+
+::view-transition-new(*.slide) {
+  animation: oc-vt-slide-in 250ms ease-out both !important;
 }
 
 .backdrop\:bg-black-mix-40::backdrop {
@@ -12652,10 +12717,6 @@ responsive breakpoint mixin:
   outline-offset: 1rem;
 }
 
-.hover\:shadow-neon:hover {
-  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
-}
-
 .hover\:text-shadow-3d-2:hover {
   --oc-3d-step: 2px;
 }
@@ -12693,6 +12754,14 @@ responsive breakpoint mixin:
 
 .focus\:outline-solid:focus {
   outline-style: solid;
+}
+
+.focus\:p-block-0\.6:focus {
+  padding-block: 0.625rem;
+}
+
+.focus\:p-inline-1:focus {
+  padding-inline: 1rem;
 }
 
 .focus-visible\:border-8:focus-visible {
@@ -12751,10 +12820,6 @@ responsive breakpoint mixin:
   outline-color: var(--color-vividblue-80);
 }
 
-.focus-visible\:shadow-neon:focus-visible {
-  box-shadow: 0 0 0.6rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 2.5rem var(--oc-shadow-color, var(--color-skycyan-50)), 0 0 5rem oklch(from var(--oc-shadow-color, var(--color-skycyan-50)) l c h/0.5);
-}
-
 .focus-visible\:text-black-40:focus-visible {
   color: var(--color-black-40);
 }
@@ -12793,6 +12858,22 @@ responsive breakpoint mixin:
 
 .group-has-playing\:animate-running:is(:where(.group):has([data-playing]) *) {
   animation-play-state: running;
+}
+
+.group-has-playing\:bg-green-50:is(:where(.group):has(:playing) *) {
+  background-color: var(--color-green-50);
+}
+
+.group-has-playing\:bg-green-50:is(:where(.group):has(:playing) *) {
+  background-color: var(--color-green-50);
+}
+
+.group-has-playing\:bg-green-50:is(:where(.group):has([data-playing]) *) {
+  background-color: var(--color-green-50);
+}
+
+.group-has-playing\:bg-green-50:is(:where(.group):has([data-playing]) *) {
+  background-color: var(--color-green-50);
 }
 
 .group-has-playing\:inline:is(:where(.group):has(:playing) *) {
