@@ -92,6 +92,7 @@
     "Docs: the release notes now start at 0.1.0 (May 2022), with the early versions from the archive, and sections that already existed in 0.1.0 carry that version badge."
   ],
   "changed": [
+    "Button: colour classes on an .oc-btn now win over the button's own colours: bg-*, hover:bg-* (and focus:, active: …), text-* (text-white) and border colour classes, whatever the load order. Without a hover class a button with bg-* keeps that fill on hover. Buttons that already carried such classes (they used to be ignored) can look different now: check them. Without colour classes every button looks exactly as before, and element rules such as button { background: … } still do not fill an .oc-btn. Variants with their own look (secondary, outline, ghost, soft …) keep it.",
     "DecimalInput rounds half away from zero on the visible digits (1,005 becomes 1,01; -1,005 becomes -1,01), and onValueChange gets the rounded number. Check code that expected the typed, unrounded value.",
     "Laravel: after updating, run php artisan view:clear so the compiled Blade views use the new components.",
     "ChartLine (React, Vue, Blade) and .oc-chart-pie no longer have sample defaults: pass title, sub, series, labels and xLabels (and label for the aria-label) yourself, and set the pie slices with --oc-pie-stops or an inline background. A chart that relied on the sample data or text now renders empty.",

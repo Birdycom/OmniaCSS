@@ -383,13 +383,29 @@ flex-direction: column;
      --oc-btn-outline-mix      share of the label colour in the outline border               default 0% (--oc-border)
      --oc-btn-disabled-opacity dimming of a disabled button                                  default 0.5 */
   border-radius: var(--oc-btn-radius, var(--oc-radius));
-  border: 1px solid transparent;
-  background: var(--oc-primary);
-  color: var(--oc-primary-foreground);
+  /* Width and style only: the border colour is set below, so a border colour class can win. */
+  border-width: 1px;
+  border-style: solid;
+  border-image: none;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
   user-select: none;
+}
+
+/* Colour classes win (0.18.0): bg-*, hover:bg-*, text-*, border-* (any state prefix) on a filled .oc-btn.
+   Without such a class the fill, label and border colour come from a (0,1,0) rule, exactly as before. With one, that
+   rule steps aside (the :not(:where()) guard adds no specificity) and a (0,0,2) rule gives the same defaults: the
+   utility (0,1,0) beats it, while an element rule such as `button { background: … }` (0,0,1) still does not.
+   A class that only looks like a colour class (text-sm, border-2) changes nothing: the (0,0,2) rule fills it in. */
+.oc-btn:not(:where([class*="bg-"])) { background: var(--oc-primary); }
+.oc-btn:not(:where([class*="text-"])) { color: var(--oc-primary-foreground); }
+.oc-btn:not(:where([class*="border-"])) { border-color: transparent; }
+/* x-oc-btn and y-oc-btn never match an element: they only lift the specificity to (0,0,2). */
+:where(.oc-btn):not(x-oc-btn):not(y-oc-btn) {
+  background: var(--oc-primary);
+  color: var(--oc-primary-foreground);
+  border-color: transparent;
 }
 
 .oc-btn:hover {
@@ -397,11 +413,13 @@ flex-direction: column;
 }
 
 /* Filled (primary) button: --oc-btn-hover-mix mixes --oc-btn-hover-tint into the hover colour. At the default 100% the
-   colour is the button's own (primary, or the module colour), so nothing changes. Variants with their own fill keep theirs. */
+   colour is the button's own (primary, or the module colour), so nothing changes. Variants with their own fill keep theirs,
+   and so does a button with a bg-* class (no hover:bg-* class: it keeps its utility fill on hover). */
 .oc-btn:not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain, .oc-btn--toggle,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  [class*="bg-"]
 )):hover {
   background-color: color-mix(in oklab, var(--oc-module, var(--oc-primary)) var(--oc-btn-hover-mix, 100%), var(--oc-btn-hover-tint, var(--oc-foreground)));
 }
@@ -423,10 +441,8 @@ flex-direction: column;
 }
 
 /* Default variant (same as primary — dark bg, light text) */
-.oc-btn--default {
-  background: var(--oc-primary);
-  color: var(--oc-primary-foreground);
-}
+.oc-btn--default:not(:where([class*="bg-"])) { background: var(--oc-primary); }
+.oc-btn--default:not(:where([class*="text-"])) { color: var(--oc-primary-foreground); }
 
 /* Secondary — muted bg */
 .oc-btn--secondary {
@@ -8009,12 +8025,30 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 [data-module="teal"] { --oc-module: light-dark(color-mix(in oklab, var(--color-teal-70), var(--color-green-70)), color-mix(in oklab, var(--color-teal-10), var(--color-green-10))); }
 [data-module="slate"] { --oc-module: light-dark(var(--color-stormblue-30), var(--color-stormblue-2)); }
 
-/* Primary (default) button: flat module colour. Variants (secondary, outline, ghost ...) keep their own look. */
+/* Primary (default) button: flat module colour. Variants (secondary, outline, ghost ...) keep their own look.
+   A bg-* or text-* class wins (0.18.0), as on every .oc-btn: the guarded rules step aside and the (0,0,2) rule fills in
+   the module colours for a class that is no colour class (see BUTTONS in components.css). */
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  [class*="bg-"]
 )) {
+  background: var(--oc-module, var(--oc-primary));
+}
+.oc-btn:where([data-module], [data-module] *):not(:where(
+  .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
+  .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  [class*="text-"]
+)) {
+  color: var(--oc-module-fg, var(--oc-primary-foreground));
+}
+:where(.oc-btn:where([data-module], [data-module] *):not(:where(
+  .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
+  .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
+  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+))):not(x-oc-btn):not(y-oc-btn) {
   background: var(--oc-module, var(--oc-primary));
   color: var(--oc-module-fg, var(--oc-primary-foreground));
 }
