@@ -138,7 +138,6 @@ export const STYLE_FREE = [
   "apps/docs/src/content/docs/utilities.html",
   "apps/docs/src/content/docs/writing-modes/index.html",
   "apps/docs/src/content/index.html",
-  "apps/docs/src/content/pages/position.html",
   "apps/docs/src/partials/story-2022.html",
   "apps/docs/src/partials/story-steps.html",
   "apps/docs/src/content/docs/svg/index.html",
