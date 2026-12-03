@@ -318,6 +318,8 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
    after "_", "/" and "." in table code), and only a token that still does not fit breaks mid-word. */
 :is(.oc-docs-content, .ocd-content) .oc-table-ref { max-inline-size: 100%; }
 :is(.oc-docs-content, .ocd-content) .oc-table-ref :is(td, th) { overflow-wrap: normal; hyphens: manual; text-wrap: balance; }
+/* Every table cell, caption and hint in the docs: no lone short word on the last line (pretty does not fix 2 to 4 lines). */
+:is(.oc-docs-content, .ocd-content) :is(td, th, figcaption, caption) { text-wrap: balance; }
 :is(.oc-docs-content, .ocd-content) .oc-table-ref code:not(.wrap-normal) { white-space: normal; overflow-wrap: break-word; }
 /* Inline code in running text and link lists (a long file path such as src/scss/variables/_variables_typography.scss)
    breaks inside the word when it does not fit, instead of pushing the page wider on a phone. In a table cell it is

@@ -929,6 +929,39 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__stage { box-sizing: border-box; align-self: stretch; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
 .oc-eg__stage:has(> .oc-paper, > .oc-paper-lift), .oc-eg__stage > .oc-paper-lift { display: grid; }
 .oc-eg__stage--plain { background: var(--eg-bg); }
+/* 0.18.0, demo stage on a phone: a direct child is never wider than its stage and may shrink; rows of buttons, chips or
+   boxes (.flex) wrap in a narrow stage. Zero specificity: a page rule or a utility of the lesson (w-max, flex-nowrap,
+   min-w-*) still wins, so demos that show an overflow on purpose keep doing so. */
+:where(.oc-eg__stage) > :where(*) { min-inline-size: 0; max-inline-size: 100%; }
+@container oc-eg (width < 22rem) {
+  :where(.oc-eg__stage) :where(.flex) { flex-wrap: wrap; }
+}
+/* 0.18.0, CSS docs demos in a narrow card or on a phone (meet-uitlijning 2/12). Doubled classes win over the page rules;
+   large specimen type scales with the example (cqi of .oc-eg), fixed-width boxes share the row, long words may break. */
+.oc-eg__stage:has(> :is(.mo-kern, .td-zoom, .text-outline, [class*="text-stroke-"], .cr-type)) { container-type: inline-size; }
+.mo-kern.mo-kern { font-size: clamp(2rem, 18cqi, 4rem); }
+.td-zoom.td-zoom { font-size: clamp(1.5rem, 16cqi, 2.6rem); }
+.oc-eg__stage > :is(.text-outline, [class*="text-stroke-"]) { font-size: clamp(1.5rem, 17cqi, 3rem); }
+.cr-type.cr-type { font-size: clamp(0.85rem, 5cqi, 1.7rem); }
+.flt-secret.flt-secret { min-inline-size: 0; }
+.flt-secret.flt-secret strong { font-size: clamp(1rem, 4cqi, 1.6rem); }
+.fx-w.fx-w { inline-size: min(var(--fx-iw, 5.5rem), calc((100% - 1rem) / 3)); }
+.al-logos > .al-logo.al-logo { min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.ix-form.ix-form, .ix-form.ix-form label { min-inline-size: 0; }
+.ix-form.ix-form label { flex-wrap: wrap; }
+.grid-areas-holy-grail > [class*="area-"] { min-inline-size: 0; overflow-wrap: anywhere; }
+.rs-scope.rs-scope { grid-template-columns: minmax(0, 1fr); }
+.rs-scope .oc-theme-pick { flex-wrap: wrap; max-inline-size: 100%; }
+.sz-cards.sz-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.sz-item.sz-item > .sz-who { flex: 1 1 8rem; min-inline-size: 0; overflow-wrap: anywhere; }
+@container oc-eg (width < 26rem) {
+  .sz-item.sz-item { flex-wrap: wrap; }
+  /* Spacing scale: the bar (its padding is the step) gets a row of its own under the step and the value. */
+  .sp-step.sp-step { grid-template-columns: 3rem minmax(0, 1fr); grid-template-areas: none; }
+  .sp-step.sp-step .sp-bar { grid-area: auto; grid-column: 1 / -1; }
+}
+.fx-ctr.fx-ctr { min-inline-size: 0; }
+.fx-ctr.fx-ctr > .oc-input { min-inline-size: 0; max-inline-size: 100%; }
 /* 0.18.0 stage and panel modifiers, so an example needs no style attribute (they come after the stage rules on
    purpose: a utility such as .bg-card would lose against .oc-eg__stage, which is loaded later).
    --card: the card surface · --inverse: an inverted band (text in the page background) · --h-5 / --h-6: stage height
@@ -1098,7 +1131,6 @@ main.oc-docs-content { position: relative; }
 .ps--h-14.ps--h-14 { --eg-h: 14rem; }
 
 /* Live demos of a utility setting (the code tab next to it shows the custom property itself: that is the lesson). */
-.conic-fill--black-30.conic-fill--black-30 { --oc-conic-fill: var(--color-black-30); }
 .wave-color--magenta-50.wave-color--magenta-50 { --oc-wave-color: var(--color-magenta-50); }
 .wave-color--magenta-90.wave-color--magenta-90 { --oc-wave-color: var(--color-magenta-90); }
 .flt-pane--tint.flt-pane--tint { --oc-glass-tint: var(--color-black-50); --oc-glass-alpha: 0.3; }

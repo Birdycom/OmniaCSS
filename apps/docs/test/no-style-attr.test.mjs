@@ -30,8 +30,6 @@ export const STYLE_FREE = [
   "apps/docs/src/content/legal/privacy.html",
   "apps/docs/src/content/legal/terms.html",
   "apps/docs/src/content/pages/colors.html",
-  "apps/docs/src/content/pages/sizing.html",
-  "apps/docs/src/content/pages/spacing.html",
   "apps/docs/src/content/release-notes.html",
   "apps/docs/src/content/story.html",
   "apps/docs/src/content/docs/alignment/align-content.html",
