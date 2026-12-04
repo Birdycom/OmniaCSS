@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=7739d0da40"><link rel="stylesheet" href="/css/oc-components.css?v=200dd5ee67"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=17cace9e2b"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=2a70fcfe9b"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=67a9b99ad1"><link rel="stylesheet" href="/css/oc-components.css?v=200dd5ee67"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=593b9c345c"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -63,6 +63,8 @@
     .fx-box small { font-size: 0.8rem; font-weight: 500; }
     .fx-text .fx-ctr { margin-inline: 0.35rem; }
     .fx-ctr { outline: 2px dashed var(--color-vividblue-90); outline-offset: 3px; }
+    /* In a narrow example the auto column took all the room (the field has a width): two equal columns, same zigzag. */
+    @container oc-eg (width < 36rem) { .grid-cols-auto-flex:has(> .fx-ctr) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cols-auto-flex > .fx-ctr > .oc-input { min-inline-size: 0; } }
     .fx-text { color: var(--oc-foreground); font-size: 0.95rem; line-height: 2.2; }
     .fx-chip { align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--color-forestgreen-60); color: var(--color-white-50); font-size: 0.85rem; font-weight: 600; line-height: 1.6; }
     .fx-chip::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--color-white-50); }
@@ -84,6 +86,7 @@
     <div class="ocd-topbar-actions">
       <a class="oc-btn oc-btn--sm" href="https://omniaui.test/ui/pro#pricing">Pro</a>
       <button type="button" class="ocd-search-trigger" data-ocd-search aria-label="Search the docs (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      
       <fieldset class="oc-theme-switch ocm-theme" aria-label="Color theme">
         <label><input type="radio" name="oc-theme" value="system" checked> System</label>
         <label><input type="radio" name="oc-theme" value="light"> Light</label>
@@ -93,6 +96,7 @@
   </header>
 
   <dialog class="ocd-search-dialog" id="ocd-search" aria-label="Search">
+    
     <div class="ocd-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Search pages, utilities and components" aria-label="Search" role="combobox" aria-controls="ocd-search-results" aria-expanded="true" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
     <ul class="ocd-search-results" id="ocd-search-results" role="listbox" aria-label="Results"></ul>
     <p class="ocd-search-empty" hidden>No results. Try a CSS property such as <code>clamp</code>, a class such as <code>snap-x</code> or a component name.</p>

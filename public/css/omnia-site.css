@@ -7649,9 +7649,10 @@ select {
 }
 
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
-   to the number of characters and use a monospace font (the width is counted in ch). */
+   to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
+   (0.6ch border): with border-box sizing the caret took the room of the last character. */
 .animate-typing {
-  inline-size: calc(var(--oc-typing-chars, 20) * 1ch);
+  inline-size: calc((var(--oc-typing-chars, 20) + 0.6) * 1ch);
   max-inline-size: 100%;
   overflow: hidden;
   white-space: nowrap;
@@ -9720,14 +9721,21 @@ select {
   position-visibility: always;
 }
 
-/* anchor-visible is the current spec name; anchors-visible stays first as the fallback for
-   browsers that only know the older name (Firefox 159 rejects anchor-visible). */
+/* anchor-visible is the current spec name. Browsers that only know the older name (Firefox 159 rejects
+   anchor-visible) get anchors-visible through a custom property inside @supports: written as a plain value, Chromium
+   logs a deprecation warning for it while parsing, even inside a @supports block that does not apply. */
 .anchor-visibility-anchor-visible,
 .anchor-visibility-anchors-visible {
-  position-visibility: anchors-visible;
   position-visibility: anchor-visible;
 }
 
+@supports not (position-visibility: anchor-visible) {
+  .anchor-visibility-anchor-visible,
+  .anchor-visibility-anchors-visible {
+    --oc-anchor-visible-old: anchors-visible;
+    position-visibility: var(--oc-anchor-visible-old);
+  }
+}
 .anchor-visibility-no-overflow {
   position-visibility: no-overflow;
 }
