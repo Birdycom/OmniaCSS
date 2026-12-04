@@ -26,6 +26,17 @@
   --oc-block-accent: var(--oc-primary);
 }
 
+/* 0.18.0: a centered block (max width + auto side margins) fills its parent up to that max width. Auto margins alone
+   size it to fit-content as a child of a grid or a flex column, so it did not shrink (stats: 508px in a 313px column).
+   :where() keeps this at zero specificity, so a width utility on the block still wins. */
+:where(.oc-block-hero, .oc-block-hero-split, .oc-block-auth, .oc-block-pricing, .oc-block-features, .oc-block-testimonials,
+  .oc-block-footer, .oc-block-cta, .oc-block-stats, .oc-block-twofactor, .oc-block-step-view, .oc-block-about,
+  .oc-block-contact-form, .oc-block-contact, .oc-block-faq, .oc-block-faq-inner, .oc-block-profile) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 /* ===================================================================
    HERO BLOCKS
    Full-width hero sections for landing pages
@@ -674,6 +685,17 @@
   pointer-events: none;
 }
 
+/* 0.18.0: the hidden checkbox is the keyboard stop of the menu button (a label is not focusable). Its focus shows on the
+   button that opens it: the focus ring of a button and its tooltip. */
+.oc-block-shell:has(> .oc-block-shell-toggle:focus-visible) :is(.oc-block-appbar > label[for], .oc-block-shell-menu-button) {
+  outline: 2px solid var(--oc-ring);
+  outline-offset: 2px;
+}
+.oc-block-shell:has(> .oc-block-shell-toggle:focus-visible) .oc-block-appbar > label.oc-tooltip[for]::after {
+  opacity: 1;
+  scale: 1;
+}
+
 /* CSS-only toggle: <label for="toggle"> flips the checkbox, :has() reacts.
    Wide shell: checked folds the full sidebar to an icon rail.
    Narrow shell (container <= 44rem): the sidebar already is a rail; checked opens it full width as an overlay.
@@ -1039,6 +1061,15 @@
 
 .oc-block-authpage--plain { background: var(--oc-background); border: 1px solid var(--oc-border); }
 
+/* 0.18.0: a real sign-in page. --full fills the viewport (100dvh) without the frame, so the page background does not run
+   on under a 30rem box. The split and minimal layouts have the same modifier (further down, after their own rules). */
+.oc-block-authpage--full,
+.oc-block-authpage--full.oc-block-authpage--plain {
+  min-block-size: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
 .oc-block-authcard {
   display: flex;
   flex-direction: column;
@@ -1177,6 +1208,11 @@
 /* Minimal: no card, one centered column */
 
 .oc-block-authmin { display: grid; place-items: center; min-block-size: 26rem; padding: 2rem 1rem; color: var(--oc-foreground); background: var(--oc-background); border: 1px solid var(--oc-border); border-radius: calc(var(--oc-radius) + 4px); }
+
+/* 0.18.0: full-page split and minimal sign-in layouts (see .oc-block-authpage--full). */
+.oc-block-authduo--full { min-block-size: 100dvh; border: 0; border-radius: 0; }
+.oc-block-authduo--full > .oc-block-authduo-grid { min-block-size: 100dvh; }
+.oc-block-authmin--full { min-block-size: 100dvh; border: 0; border-radius: 0; }
 
 /* ===================================================================
    SIDEBAR FAMILY (sidebar-01..16) — a demo frame around .oc-sidebar plus a page-shaped main area

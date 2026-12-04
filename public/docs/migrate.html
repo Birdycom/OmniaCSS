@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=fbe6c787f9"><link rel="stylesheet" href="/css/oc-components.css?v=200dd5ee67"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=593b9c345c"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=fbe6c787f9"><link rel="stylesheet" href="/css/oc-components.css?v=200dd5ee67"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=11b27ff6d0"><link rel="stylesheet" href="/css/oc-blocks.css?v=58717af17e"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=ab7e7b9fa8"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=f8c8844b28"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=703ac3961a">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -140,6 +140,7 @@ export default defineConfig({
 3</pre><pre class="code-preview"><code><span class="hl-comment">// postcss.config.js</span>
 import omniaMigrate from <span class="hl-string">"@birdycom/omniacss-migrate/postcss"</span>;
 export default { plugins: [omniaMigrate({ content: [<span class="hl-string">"resources/views/**/*.blade.php"</span>, <span class="hl-string">"resources/js/**/*.{vue,tsx,jsx,js}"</span>] })] };</code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div>
+          <p><strong>Content detection</strong> <span class="oc-badge-version">v0.18.0</span>: without <code>content</code> the plugin picks the globs itself. Laravel (<code>artisan</code>): <code>resources/views/**/*.blade.php</code>, <code>resources/js/**/*.{js,ts,jsx,tsx,vue,svelte}</code> and <code>app/**/*.php</code>. Laravel for Rust (<code>Cargo.toml</code>) and Laravel for Go (<code>go.mod</code>), both beta, next to a <code>resources/</code> folder: <code>resources/views/**/*.html</code> and the same <code>resources/js</code> glob. Otherwise <code>index.html</code> and <code>src/**</code>. When the globs find 0 source files or 0 classes, Vite and PostCSS show a warning.</p>
         </div>
       </section>
 

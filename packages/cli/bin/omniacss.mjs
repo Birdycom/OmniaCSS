@@ -81,7 +81,10 @@ async function loadConfig(flags) {
 /** Detect the project type so `init` can propose sensible content globs. */
 async function detectContent() {
   const exists = async (p) => !!(await fs.stat(path.join(cwd, p)).catch(() => null));
-  if (await exists("artisan")) return ["resources/views/**/*.blade.php", "resources/js/**/*.{js,ts,jsx,tsx,vue}"];
+  const js = "resources/js/**/*.{js,ts,jsx,tsx,vue,svelte}";
+  if (await exists("artisan")) return ["resources/views/**/*.blade.php", js];
+  // Laravel for Rust (Cargo.toml) and Laravel for Go (go.mod): .html views in resources/views, frontend in resources/js.
+  if (await exists("resources") && ((await exists("Cargo.toml")) || (await exists("go.mod")))) return ["resources/views/**/*.html", js];
   if (await exists("astro.config.mjs")) return ["src/**/*.{astro,html,md,mdx,jsx,tsx,vue,svelte}"];
   if (await exists("nuxt.config.ts")) return ["{app,components,pages,layouts}/**/*.vue"];
   if (await exists("src")) return ["index.html", "src/**/*.{html,js,ts,jsx,tsx,vue,svelte}"];
@@ -199,6 +202,9 @@ async function cmdBuild(flags) {
     await fs.mkdir(path.dirname(out), { recursive: true });
     await fs.writeFile(out, css);
     console.log(`omniacss: ${files.length} files scanned → ${path.relative(cwd, out)} (${(css.length / 1024).toFixed(1)} KB) in ${Date.now() - started}ms`);
+    // No files or no classes: the page would silently miss its CSS.
+    if (!files.length) console.warn(`omniacss: warning: 0 source files found for content ${config.content.join(", ")} — no classes generated. Set "content" in ${CONFIG} or pass --content.`);
+    else if (!candidates.size) console.warn(`omniacss: warning: ${files.length} files scanned but 0 classes found — check "content" in ${CONFIG}.`);
     return files;
   };
 

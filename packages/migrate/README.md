@@ -108,7 +108,7 @@ Options: `--bs 3|4|5` (default: detected from `package.json`, the `<link>`, a lo
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `content` | detected (Laravel, Astro, Nuxt, Vite) | globs with class names; `@source` is honoured too |
+| `content` | detected (Laravel, Laravel for Rust `Cargo.toml` and Laravel for Go `go.mod` with `resources/`, Astro, Nuxt, Vite) | globs with class names; `@source` is honoured too; 0 files or 0 classes gives a warning |
 | `core` | `true` | `true` Omnia core on demand, `"tokens"` only the color tokens and base, `false` you load Omnia yourself |
 | `preflight` | `true` | include the base reset |
 | `layers` | `true` | cascade layers |

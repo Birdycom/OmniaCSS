@@ -2,7 +2,7 @@
 
 ```bash
 npm install -D @birdycom/omniacss-cli
-npx omniacss init                    # omnia.config.json (detects Laravel, Astro, Nuxt, Vite)
+npx omniacss init                    # omnia.config.json (detects Laravel, Laravel for Rust/Go, Astro, Nuxt, Vite)
 npx omniacss build --watch           # only the CSS your project uses
 npx omniacss build --minify
 npx omniacss migrate scan            # Tailwind CSS -> OmniaCSS (needs @birdycom/omniacss-migrate)

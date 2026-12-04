@@ -61,7 +61,11 @@
     "Utilities: shapes per corner, .corner-{tl|tr|bl|br}-{round|scoop|bevel|square} (plus squircle on the top corners and notch on the bottom corners), and .corner-superellipse-0.5, -2 and -3.",
     "Utilities: .hover:filter-none, .focus-visible:filter-none, .group-hover:filter-none and .group-focus-visible:filter-none remove a blur or grayscale on request, .transition-filter fades it, and .group-focus-visible:rotate-180 turns an arrow when the parent gets keyboard focus.",
     "Utilities: .flex-{0.5|0.75|1.25|1.5|1.6|2|3} (flex: n 1 0%), .max-w-{30|40|45|50|55|65|70|75|80}ch, .grid-cols-auto-auto, .grid-cols-auto-flex, .grid-cols-auto-1fr-auto, .grid-cols-{20|24|26|28|32|40}-1fr, .inset-1/4, .inset-1/5, .round-inherit, negative offsets .-top-, .-right-, .-bottom- and .-left-{1|2|4|8|12|16|24}, .object-y-{25|33|40|60|67|75} and negative outline offsets (.-outline-offset-{n}).",
-    "Utilities: .decoration-skip-ink-{auto|none|all}, .text-transparent, .border-spacing-y-{1|2|4}, .border-{t|r|b|l}-border and -border-strong, .mask-ring-sm and -lg, .h-10vh, .h-10svh, .h-10lvh and .h-10dvh, .stroke-1.5, -12 and -14, font sizes .font-0.9, 0.95, 1.05, 1.35, 1.6, 2.75 and 3.4, .gap-0.4, .mt-0.35 and .animate-duration-3000, -5000, -10000 and -20000."
+    "Utilities: .decoration-skip-ink-{auto|none|all}, .text-transparent, .border-spacing-y-{1|2|4}, .border-{t|r|b|l}-border and -border-strong, .mask-ring-sm and -lg, .h-10vh, .h-10svh, .h-10lvh and .h-10dvh, .stroke-1.5, -12 and -14, font sizes .font-0.9, 0.95, 1.05, 1.35, 1.6, 2.75 and 3.4, .gap-0.4, .mt-0.35 and .animate-duration-3000, -5000, -10000 and -20000.",
+    "omniacss-migrate and omniacss init: Laravel for Rust (Cargo.toml) and Laravel for Go (go.mod), both beta, are recognized next to a resources/ folder: resources/views/**/*.html and resources/js/**/*.{js,ts,jsx,tsx,vue,svelte} are scanned without your own content globs.",
+    "Auth page blocks (login, signup, OTP, forgot and reset password): fullPage (Vue full-page, Blade full-page) fills the viewport without the frame, for a real sign-in page (.oc-block-authpage--full, .oc-block-authduo--full, .oc-block-authmin--full).",
+    "Auth page blocks: noValidate (Vue no-validate, Blade no-validate) turns the browser's own messages off, and showPasswordLabel, hidePasswordLabel and togglePasswordLabel (Blade show-label, hide-label, toggle-label) set the texts of the password button. Blade also takes the field labels, placeholders, forgot link, terms link, quote and logo as props.",
+    "App shell: toggleLabel (Vue toggle-label, Blade toggle-label) names the hidden sidebar checkbox; app-shell.js (npx omniaui copy-js app-shell) closes the sidebar on a phone after a link or Escape."
   ],
   "improved": [
     "Combobox: the portal list stays inside the combobox as a manual popover in the top layer where the browser has popovers, so it works inside a modal dialog, sheet or drawer; older browsers keep the list in document.body.",
@@ -103,7 +107,9 @@
     "text-contrast-{color}-{step}: no contrast-color() override any more (only .text-contrast asks the browser).",
     "Component count: the galleries and the home count real components only. Guides are no longer counted: 189 components (184 free, 5 Pro) instead of 193 (188 free). Flavours: HTML, React, Vue and Blade (Livewire uses the Blade components).",
     "Barcode: no --oc-barcode-ratio and no aspect-ratio on .oc-barcode__bars any more; the viewBox of the SVG keeps the shape (same sizes).",
-    "shadow-glow and shadow-neon look stronger: the glow is now a ring, a near halo and a wide halo (it was a faint 32px blur), so it is clearly visible on a dark surface. Check pages that use them; set a softer color with .shadow-color-{color} if needed."
+    "shadow-glow and shadow-neon look stronger: the glow is now a ring, a near halo and a wide halo (it was a faint 32px blur), so it is clearly visible on a dark surface. Check pages that use them; set a softer color with .shadow-color-{color} if needed.",
+    "Auth page blocks show no demo content any more without props: no footer or legal line with links to \"#\", no forgot or terms link, no social buttons, no quote or Company 1 logo in the panel and no name@company1.example placeholder. Pass footer, legal, forgot, terms, social and panel yourself (the docs demos show how). Labels and button texts keep their English defaults.",
+    "App shell: the hidden sidebar checkbox is called \"Toggle sidebar\" by default (it was \"Collapse sidebar\", which was wrong on a phone, where it opens the sidebar)."
   ],
   "fixed": [
     "Combobox, dropdown, popover and tooltip could not be clicked inside an open modal dialog, sheet or drawer (the list in document.body was inert).",
@@ -172,6 +178,13 @@
     "Slider: the focus ring of the thumb is a solid ring with a page-colored gap and is no longer clipped, also on an upright slider and on a tinted panel.",
     "Content blocks: a focused answer field shows a ring around its row, so focus stays visible next to the right-answer style.",
     "Language menu: near the left edge of a phone the list opens towards the end and stays on screen.",
-    ".animate-typing: the blinking caret no longer covers the last character; the width counts the 0.6ch caret."
+    ".animate-typing: the blinking caret no longer covers the last character; the width counts the 0.6ch caret.",
+    "omniacss-migrate: a project without artisan, astro.config or nuxt.config no longer builds empty CSS without a word: 0 source files or 0 classes give a clear warning in Vite and PostCSS (and in omniacss build). The Rust target/ folder is skipped when scanning.",
+    "Blocks with a max width and auto side margins (stats, hero, features, pricing, testimonials, CTA, FAQ, contact, about, profile, auth and others, and the Pro masonry, services and watch layouts) now fill their parent as a child of a grid or a flex column, so they shrink on a phone (stats was 508px wide in a 313px column).",
+    "App shell: with the keyboard the hidden checkbox is the first stop; its focus now shows on the menu button (focus ring and tooltip).",
+    "App shell on a phone (below 48rem) and in a narrow shell: a link in the open sidebar and Escape close it, the focus goes back to the menu button (React, Vue, Blade, Livewire and HTML).",
+    "Password input (Blade): toggle-label sets the accessible name of the show / hide button.",
+    "StatCard: a big amount (\"€ 1.234.568.098,33\" in a 226px tile, four tiles side by side) no longer runs past the tile: the value gets a smaller font in a narrow tile (container query) and ends in an ellipsis as the last resort, the full value stays in the text. The KPI cards of OmniaUI Pro do the same.",
+    "Line chart: the hover column of the first and last point no longer reaches half a column past the chart (23px with weekly buckets), so two charts side by side no longer show the tooltip of the left chart over the right one."
   ]
 }
