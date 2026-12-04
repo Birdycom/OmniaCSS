@@ -444283,10 +444283,11 @@ select {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--oc-conic-width, 3px));
+  inset: 0;
   border-radius: inherit;
 }
 
+/* Both layers stay inside the padding box (inset 0), so they add no scrollable overflow; the blur glows outside. */
 .border-conic-spin::before {
   background: var(--oc-conic-ring);
   filter: blur(var(--oc-conic-blur, 1.5rem));
@@ -444294,8 +444295,7 @@ select {
 }
 
 .border-conic-spin::after {
-  border: var(--oc-conic-width, 3px) solid transparent;
-  background: var(--oc-conic-fill, var(--oc-card)) padding-box;
+  background: var(--oc-conic-fill, var(--oc-card));
 }
 
 @media (prefers-reduced-motion: reduce) {
