@@ -60,7 +60,8 @@ test("release notes: colour classes on .oc-btn win, listed under changed", () =>
   // Before "npm run release" the notes are in release-notes-next.json; the release moves them into release-history.json.
   const next = JSON.parse(fs.readFileSync(path.join(root, "docs/release-notes-next.json"), "utf8"));
   const history = JSON.parse(fs.readFileSync(path.join(root, "docs/release-history.json"), "utf8"));
-  const notes = next.changed?.length ? next : history.releases.find((r) => r.version === "0.18.0")?.notes ?? {};
+  // 0.18.1: once 0.18.0 is in the history, release-notes-next.json holds the notes of the next version.
+  const notes = history.releases.find((r) => r.version === "0.18.0")?.notes ?? next;
   const line = (notes.changed ?? []).find((l) => l.startsWith("Button: colour classes on an .oc-btn now win"));
   assert.ok(line);
   assert.match(line, /can look different now/);

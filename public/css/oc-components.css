@@ -97,6 +97,17 @@
      generated from its tokens/semantic.json. scripts/build-packages.mjs puts that file in front of this one,
      so dist/components.css stays standalone. Re-theme there (or override the tokens after this file). */
 
+  /* 0.18.1: control heights (outer height, border included). One scale for every control that can stand in a row:
+     buttons, icon buttons, inputs, selects, segmented, pill tabs, date and quantity fields, data-table toolbars.
+     A field next to a button of the same size is exactly as tall. --oc-control-line is the one line box they share;
+     the vertical padding of each control is derived from it, so nothing gets a fixed height and a label that wraps
+     still grows. Re-theme the scale here (e.g. --oc-control-sm: 2.25rem) and every small control follows. */
+  --oc-control-line: 1.25rem;
+  --oc-control-xs: calc(1.75rem + 2px);
+  --oc-control-sm: calc(2rem + 2px);
+  --oc-control-md: calc(2.25rem + 2px);
+  --oc-control-lg: calc(2.5rem + 2px);
+
   /* Swatch colors */
   --oc-bg-swatch: var(--oc-muted);
   --oc-border-swatch: var(--oc-border);  
@@ -373,8 +384,10 @@ flex-direction: column;
   /* --oc-btn-weight: a theme can make every button bolder (600). */
   font-weight: var(--oc-btn-weight, 500);
   font-size: 0.875rem;
-  line-height: 1.25rem;
-  padding: 0.5rem 1rem;
+  /* 0.18.1: line box and vertical padding from the control scale (--oc-control-line, --oc-control-md), so changing the
+     scale changes every button size too; by default the same 1.25rem line and 0.5rem padding as before. */
+  line-height: var(--oc-control-line);
+  padding: calc((var(--oc-control-md) - var(--oc-control-line) - 2px) / 2) 1rem;
   /* Theming tokens (0.17.1), all unset by default so nothing changes:
      --oc-btn-radius           corner of every button (sizes stay 2px smaller/larger)       default var(--oc-radius)
      --oc-btn-hover-mix        how much primary stays on hover; the rest is --oc-btn-hover-tint   default 100% (no mix)
@@ -543,34 +556,36 @@ flex-direction: column;
 /* Sizes */
 .oc-btn--xs {
   font-size: 0.75rem;
-  padding: 0.25rem 0.5rem;
+  padding: calc((var(--oc-control-xs) - var(--oc-control-line) - 2px) / 2) 0.5rem;
   border-radius: calc(var(--oc-btn-radius, var(--oc-radius)) - 2px);
 }
 
 .oc-btn--sm {
   font-size: 0.8rem;
-  padding: 0.375rem 0.75rem;
+  padding: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2) 0.75rem;
   border-radius: calc(var(--oc-btn-radius, var(--oc-radius)) - 2px);
 }
 
 .oc-btn--lg {
   font-size: var(--oc-btn-lg-size, 1rem);
-  padding: var(--oc-btn-lg-padding, 0.625rem 1.5rem);
+  padding: var(--oc-btn-lg-padding, calc((var(--oc-control-lg) - var(--oc-control-line) - 2px) / 2) 1.5rem);
   border-radius: calc(var(--oc-btn-radius, var(--oc-radius)) + 2px);
 }
 
 /* Square, exactly as tall as a text button of the same size, so both line up in a toolbar. */
 .oc-btn--icon {
-  --oc-btn-square: calc(2.25rem + 2px);
+  --oc-btn-square: var(--oc-control-md);
+  /* 0.18.1: border-box, so the square is the outer size with or without a global box-sizing reset. */
+  box-sizing: border-box;
   padding: 0;
   inline-size: var(--oc-btn-square);
   block-size: var(--oc-btn-square);
   flex-shrink: 0;
 }
 
-.oc-btn--icon.oc-btn--xs { --oc-btn-square: calc(1.75rem + 2px); }
-.oc-btn--icon.oc-btn--sm { --oc-btn-square: calc(2rem + 2px); }
-.oc-btn--icon.oc-btn--lg { --oc-btn-square: calc(2.5rem + 2px); }
+.oc-btn--icon.oc-btn--xs { --oc-btn-square: var(--oc-control-xs); }
+.oc-btn--icon.oc-btn--sm { --oc-btn-square: var(--oc-control-sm); }
+.oc-btn--icon.oc-btn--lg { --oc-btn-square: var(--oc-control-lg); }
 
 /* Webicons in a button: <iconify-icon> before (or after) the label, the same size as an inline SVG. */
 .oc-btn > iconify-icon { font-size: 1.15em; flex-shrink: 0; }
@@ -841,6 +856,15 @@ flex-direction: column;
   outline: none;
 }
 
+/* 0.18.1: a one-line field (input, select) shares the button line box, so it is exactly --oc-control-md high
+   (it was 1px taller than a button: line-height 1.5 gave 21px). A textarea keeps its roomier 1.5. --sm matches
+   .oc-btn--sm and the small segmented control (--oc-control-sm). The select does the same in its own rule below. */
+.oc-input:where(:not(textarea)) { line-height: var(--oc-control-line); }
+.oc-input--sm:where(:not(textarea)) {
+  font-size: 0.8125rem;
+  padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2);
+}
+
 .oc-input::placeholder {
   color: var(--oc-muted-foreground);
 }
@@ -887,13 +911,22 @@ textarea.oc-input,
 .oc-input-group .oc-input:first-child { border-radius: var(--oc-radius) 0 0 var(--oc-radius); }
 .oc-input-group .oc-input:last-child { border-radius: 0 var(--oc-radius) var(--oc-radius) 0; }
 
+/* 0.18.1: muted text on a muted surface. In a neutral theme (muted #f5f5f5, muted-foreground #737373) the plain muted
+   foreground has 4.35:1 on --oc-muted (AA needs 4.5:1). One shared token mixes a step of the foreground in (the same mix
+   as the pill tabs, 0.18.0); it is set on the element itself, so a local theme (glass, paper, hero media) still counts.
+   Every part that puts --oc-muted-foreground text on an --oc-muted background uses color: var(--oc-on-muted-foreground). */
+:where(.oc-input-addon, .oc-avatar, .oc-table th, .oc-kbd, .oc-btn-group-text, .oc-data-table-tab-count, .oc-severity-card-tag,
+  .oc-stat-card-trend, .oc-avatar-picker__preview, .oc-topbar-strip) {
+  --oc-on-muted-foreground: color-mix(in oklab, var(--oc-muted-foreground) 70%, var(--oc-foreground));
+}
+
 .oc-input-addon {
   display: flex;
   align-items: center;
   padding: 0 0.75rem;
   border: 1px solid var(--oc-input);
   background: var(--oc-muted);
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   font-size: 0.875rem;
   white-space: nowrap;
 }
@@ -914,7 +947,8 @@ textarea.oc-input,
   width: 100%;
   font-family: inherit;
   font-size: var(--oc-input-size, 0.875rem);
-  line-height: 1.5;
+  /* 0.18.1: the button line box, so a select is --oc-control-md high like an input and a button. */
+  line-height: var(--oc-control-line);
   padding: var(--oc-input-padding, 0.5rem 0.75rem);
   padding-inline-end: 2rem;
   border: 1px solid var(--oc-input-border, var(--oc-input));
@@ -936,6 +970,11 @@ textarea.oc-input,
   box-shadow: 0 0 0 var(--oc-ring-width, 2px) color-mix(in srgb, var(--oc-ring) var(--oc-ring-alpha, 25%), transparent);
 }
 .oc-select[aria-invalid="true"] { border-color: var(--oc-destructive); }
+/* 0.18.1: small select, as tall as .oc-input--sm and .oc-btn--sm. */
+.oc-select--sm {
+  font-size: 0.8125rem;
+  padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2);
+}
 
 /* Select option dark theme — prevents white background in dropdowns */
 .oc-select option {
@@ -1807,7 +1846,7 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
   background: var(--oc-muted);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   flex-shrink: 0;
 }
 
@@ -1917,7 +1956,10 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
   border-bottom: none;
   border-radius: calc(var(--oc-radius) - 2px);
   margin-bottom: 0;
-  padding: 6px 14px;
+  /* 0.18.1: the pill list (4px padding around the trigger) is --oc-control-md high, like a button and an input next
+     to it (it was 41px: 6px padding and the inherited 1.5 line height). */
+  line-height: var(--oc-control-line);
+  padding: calc((var(--oc-control-md) - var(--oc-control-line) - 8px) / 2) 14px;
   /* 0.18.0: the inactive text sits on --oc-muted, not on the page; muted-foreground alone fell under 4.5:1 there in neutral
      themes (#737373 on #f5f5f5 = 4.35:1). A step towards the foreground keeps it readable in light and dark. Also the
      radio .oc-tabset variant (same selector). */
@@ -2135,7 +2177,7 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .oc-table th {
   background: var(--oc-muted);
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   font-weight: 600;
 }
 .oc-table tbody tr:hover {
@@ -3501,9 +3543,13 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
   border: 1px solid var(--oc-border);
   border-radius: var(--oc-radius);
 }
+/* 0.18.1: the whole control (1px border + 3px padding around the items) is --oc-control-md high, --sm is
+   --oc-control-sm: the same height as a button, input or select of that size next to it (sm was 29px beside a 34px
+   field). The item padding comes from the shared line box; no fixed height. */
 .oc-segmented-item {
   position: relative;
-  padding: 0.25rem 0.75rem;
+  line-height: var(--oc-control-line);
+  padding: calc((var(--oc-control-md) - var(--oc-control-line) - 8px) / 2) 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -3515,6 +3561,21 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
   transition: background var(--oc-transition-fast), color var(--oc-transition-fast);
 }
 .oc-segmented-item:hover { color: var(--oc-foreground); }
+/* 0.18.1: an icon in an item sits in the shared line box (top-aligned, as high as --oc-control-line), so an icon-only item
+   is exactly as high as a text item and the control keeps its --oc-control-md / --oc-control-sm height. */
+.oc-segmented-item > iconify-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  block-size: var(--oc-control-line);
+  font-size: 1.15em;
+}
+.oc-segmented-item > svg {
+  vertical-align: top;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin-block-start: calc((var(--oc-control-line) - 1.15em) / 2);
+}
 .oc-segmented-item input {
   position: absolute;
   inset: 0;
@@ -3532,7 +3593,7 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
 .oc-segmented-item:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
 .oc-segmented--block { display: flex; }
 .oc-segmented--block .oc-segmented-item { flex: 1; text-align: center; }
-.oc-segmented--sm .oc-segmented-item { padding: 0.125rem 0.5rem; font-size: 0.7rem; }
+.oc-segmented--sm .oc-segmented-item { padding: calc((var(--oc-control-sm) - var(--oc-control-line) - 8px) / 2) 0.5rem; font-size: 0.7rem; }
 
 /* ===================================================================
    STEPPER — wizard step navigation. States per item: --done · --active · --todo (default)
@@ -4447,10 +4508,13 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 /* Gradient button: a calm shift inside one color family (from the accent to a slightly deeper tone of it), in the
    normal button shape. No glow underneath and no lift on hover. Colors: --oc-accent-from / --oc-accent-to of the nearest
    .oc-accent--* scope (the brand colors by default). The text color follows the fill; --oc-btn-gradient-ink sets it
-   by hand. Add .oc-btn--pill for round ends. */
+   by hand. Add .oc-btn--pill for round ends.
+   0.18.1: both ends of the fill are capped at a lightness of 0.5 (oklch), so white text keeps at least 4.5:1 on any accent
+   and in dark mode too (a light brand color gave 2.3:1, the glow call to action 3.7:1). A dark accent stays as it is.
+   --oc-btn-gradient-from / --oc-btn-gradient-to set the ends by hand (then --oc-btn-gradient-ink is yours to check). */
 .oc-btn--gradient {
-  --oc-btn-gradient-from: var(--oc-accent-from);
-  --oc-btn-gradient-to: color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to));
+  --oc-btn-gradient-from: oklch(from var(--oc-accent-from) min(l, 0.5) c h);
+  --oc-btn-gradient-to: oklch(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) c h);
   border-color: transparent;
   /* border-box: the gradient also runs under the transparent 1px border of .oc-btn; from the padding box it would
      repeat in that border and show a thin stripe of the other end's color on both sides. */
@@ -4664,7 +4728,14 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 @keyframes oc-float { 50% { translate: 0 -12px; } }
 
 /* Product / feature card with a soft hover lift and an accent border (no glow) */
-.oc-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); gap: var(--oc-card-gap, 1.25rem); }
+/* 0.18.1: running text in cards, steps and the footer wraps "pretty": no single word alone on the last line. One shared
+   rule (no specificity, so a text-wrap of your own still wins); headings keep their balance. */
+:where(.oc-product-card__summary, .oc-feature-card__text, .oc-link-card__text, .oc-steps p, .oc-site-footer__about p,
+  .oc-card-description, .oc-card-content p, .oc-tint-card__text, .oc-media-card__text, .oc-shot > figcaption) { text-wrap: pretty; }
+
+/* 0.18.1: grid-auto-rows 1fr, so every card in the grid is equally high, also across rows (the tallest card sets the row;
+   no fixed height). --subgrid and --bands size their own rows (the parts of a card share rows) and keep auto rows. */
+.oc-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); grid-auto-rows: 1fr; gap: var(--oc-card-gap, 1.25rem); }
 /* Wide cards (projects, case studies): from 32rem, three in a row on a wide screen. */
 .oc-card-grid--wide { --oc-card-min: 32rem; --oc-card-gap: 1.5rem; }
 /* --fit: the cards stretch over the full width when there are fewer than fit in a row (auto-fit instead of auto-fill). */
@@ -5068,12 +5139,16 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-site-footer__list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-style: normal; }
 .oc-site-footer a { color: inherit; text-decoration: none; }
 .oc-site-footer a:hover { color: var(--oc-foreground); }
-.oc-site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block-start: 3rem; padding-block: 1.5rem; border-block-start: 1px solid var(--oc-border); color: var(--oc-footer-bottom-color, inherit); font-size: 0.85rem; }
+.oc-site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block-start: 3rem; padding-block: 1.5rem; border-block-start: 1px solid var(--oc-border); color: var(--oc-footer-bottom-color, var(--oc-footer-bottom-ink)); font-size: 0.85rem; }
+/* 0.18.1: the small print of the bottom bar (text, legal links, build number) sits on the footer gradient; muted text alone
+   fell under 4.5:1 there (3.9-4.0:1). A step towards the foreground, as --oc-on-muted-foreground does on muted surfaces,
+   in light and dark mode; set on the footer, so a local theme counts. --oc-footer-bottom-color still sets it by hand. */
+.oc-site-footer { --oc-footer-bottom-ink: color-mix(in oklab, var(--oc-muted-foreground) 60%, var(--oc-foreground)); }
 /* A second title further down in a column (e.g. "Tools" under the projects). */
 .oc-site-footer__subtitle { margin-block-start: 1.75rem; }
 /* Legal links in the bottom bar (Terms · Privacy · Cookies) and the build number after them. */
 .oc-site-footer__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.oc-site-footer__build { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.oc-site-footer__build { font-variant-numeric: tabular-nums; } /* 0.18.1: no opacity (it took the contrast under 4.5:1) */
 @container (max-width: 66rem) {
   .oc-site-footer__grid { grid-template-columns: repeat(var(--oc-footer-cols-md, 3), minmax(0, 1fr)); }
   .oc-site-footer__about { grid-column: 1 / -1; }
@@ -5479,7 +5554,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   block-size: 1.4rem;
   padding: 0 0.35rem;
   font: 600 0.6875rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
   border: 1px solid var(--oc-border);
   border-block-end-width: 2px;
@@ -6376,7 +6451,7 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
   align-items: center;
   padding: 0 0.75rem;
   font-size: 0.875rem;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
   border: 1px solid var(--oc-input);
   margin-left: -1px;
@@ -7254,18 +7329,27 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 }
 
 /* parts/app-data-table-rich.css */
-/* File: packages/ui/src/parts/app-data-table-rich.css | Map: control height -> header (sort icons, columns) -> type tabs -> filter row -> name, truncate and count cells -> card fields */
+/* File: packages/ui/src/parts/app-data-table-rich.css | Map: control height (0.18.1: --oc-control-sm) -> header (sort icons, columns) -> type tabs -> filter row -> name, truncate and count cells -> card fields */
 /* The rich relations list on top of app-data-table.css: tabs that filter a column, filter selects with an icon,
    rich cells and the label/value lines of the card view. Behaviour: data-oc-col-filter in src/data-table.js. */
 
-/* Every control is 2rem high: search, filter selects, trash pills, icon buttons, rows per page and the pager. */
-.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, .oc-data-table-footer) :is(.oc-input, .oc-select) { block-size: 2rem; padding-block: 0; font-size: 0.8125rem; }
-.oc-data-table .oc-data-table-page { min-block-size: 2rem; }
-.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, thead) .oc-btn--icon { --oc-btn-square: 2rem; }
+/* Every control is --oc-control-sm high: search, filter selects, trash pills, icon buttons, rows per page and the pager.
+   0.18.1: from the shared control scale (was a fixed 2rem, which is 32px with a box-sizing reset and 34px without),
+   so a small segmented control or a small button next to the search lines up; the column button in the header keeps 2rem. */
+.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters, .oc-data-table-footer) :is(.oc-input, .oc-select) {
+  box-sizing: border-box;
+  line-height: var(--oc-control-line);
+  padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2);
+  font-size: 0.8125rem;
+}
+.oc-data-table .oc-data-table-page { box-sizing: border-box; min-block-size: var(--oc-control-sm); }
+.oc-data-table :is(.oc-data-table-toolbar, .oc-data-table-filters) .oc-btn--icon { --oc-btn-square: var(--oc-control-sm); }
+.oc-data-table thead .oc-btn--icon { --oc-btn-square: 2rem; }
 .oc-data-table-toolbar .oc-filter-pill {
   display: inline-flex;
   align-items: center;
-  block-size: 2rem;
+  box-sizing: border-box;
+  min-block-size: var(--oc-control-sm);
   padding-inline: 0.625rem;
   border-radius: calc(var(--oc-radius) - 2px);
 }
@@ -7319,7 +7403,7 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
   font-size: 0.6875rem;
   line-height: 1.125rem;
   text-align: center;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
   border-radius: 999px;
 }
@@ -7934,6 +8018,8 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 /* .oc-card-grid--bands (0.17.0): the cards in the grid share their rows (subgrid). The bands of cards side by side are
    as high as the highest band, with a longer translation or larger text too, so the content below starts on one line;
    no height to guess with --oc-card-band-min-h. Works for every card with a band, content and an optional footer. */
+/* 0.18.1: the band, content and footer rows of a card differ in height: auto rows, not the 1fr of .oc-card-grid. */
+.oc-card-grid.oc-card-grid--bands { grid-auto-rows: auto; }
 .oc-card-grid--bands > .oc-card {
   display: grid;
   grid-row: span 2;
@@ -8407,7 +8493,7 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-severity-card-title { display: block; overflow: hidden; font-size: 0.875rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in oklch, var(--oc-severity-color) 60%, var(--oc-foreground)); }
 /* Tags under the title (data types, categories). */
 .oc-severity-card-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-block-start: 0.375rem; }
-.oc-severity-card-tag { padding: 0.125rem 0.375rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6875rem; color: var(--oc-muted-foreground); background: var(--oc-muted); border-radius: 4px; }
+.oc-severity-card-tag { padding: 0.125rem 0.375rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6875rem; color: var(--oc-on-muted-foreground); background: var(--oc-muted); border-radius: 4px; }
 
 /* Level badge ("High") in the severity color. */
 .oc-severity-card-level {
@@ -8994,7 +9080,7 @@ ol.oc-sortable-list > .oc-sortable-item > .oc-sortable-item__body::before {
 .oc-stat-card-label { display: block; margin-block-start: 0.25rem; overflow: hidden; font-size: 0.75rem; color: var(--oc-muted-foreground); text-overflow: ellipsis; white-space: nowrap; }
 
 /* Optional trend chip next to the value ("+12%"). */
-.oc-stat-card-trend { display: inline-block; margin-inline-start: 0.375rem; padding: 0.125rem 0.375rem; font-size: 0.6875rem; font-weight: 600; vertical-align: middle; border-radius: 999px; color: var(--oc-muted-foreground); background: var(--oc-muted); }
+.oc-stat-card-trend { display: inline-block; margin-inline-start: 0.375rem; padding: 0.125rem 0.375rem; font-size: 0.6875rem; font-weight: 600; vertical-align: middle; border-radius: 999px; color: var(--oc-on-muted-foreground); background: var(--oc-muted); }
 .oc-stat-card-trend--up { color: color-mix(in oklch, var(--oc-success) 75%, var(--oc-foreground)); background: oklch(from var(--oc-success) l c h / 0.12); }
 .oc-stat-card-trend--down { color: color-mix(in oklch, var(--oc-destructive) 70%, var(--oc-foreground)); background: oklch(from var(--oc-destructive) l c h / 0.12); }
 
@@ -11004,7 +11090,7 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
   overflow: hidden;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
   border: 1px dashed var(--oc-border-strong, var(--oc-border));
   border-radius: 50%;
@@ -11549,6 +11635,8 @@ img.oc-combobox-option-image {
   text-overflow: clip;
 }
 .oc-combobox--icon-only > .oc-combobox-input::placeholder { color: transparent; }
+/* 0.18.1: a selection in the hidden label (select all, a double click) stays invisible too, not grey text over the icon. */
+.oc-combobox--icon-only:not([data-typing]) > .oc-combobox-input::selection { background: transparent; color: transparent; }
 .oc-combobox.oc-combobox--icon-only > .oc-combobox-icon {
   inset-inline: 0;
   inline-size: 100%;
@@ -11819,7 +11907,9 @@ img.oc-combobox-option-image {
 .oc-date-field {
   display: inline-flex;
   align-items: stretch;
-  block-size: 2.5rem;
+  /* 0.18.1: the shared control scale (was 2.5rem, taller than an input or a button beside it). */
+  box-sizing: border-box;
+  block-size: var(--oc-control-md);
   background: var(--oc-background);
   border: 1px solid var(--oc-input, var(--oc-border));
   border-radius: var(--oc-radius);
@@ -11860,7 +11950,7 @@ img.oc-combobox-option-image {
   white-space: nowrap;
 }
 .oc-date-field__week:empty { display: none; }
-.oc-date-field--sm { block-size: 2rem; }
+.oc-date-field--sm { block-size: var(--oc-control-sm); }
 .oc-date-field--sm .oc-date-field__icon { inline-size: 2rem; font-size: 1rem; }
 .oc-date-field:has(.oc-date-field__input:disabled) { opacity: 0.55; }
 .oc-date-field:has(.oc-date-field__input[aria-invalid="true"]) { border-color: var(--oc-destructive); }
@@ -11921,15 +12011,22 @@ img.oc-combobox-option-image {
 /* parts/forms-density.css */
 /* File: packages/ui/src/parts/forms-density.css | Map: compact scope -> inputs, selects, date fields, textareas -> buttons -> field gaps */
 /* Form density: .oc-density-compact on a form or any wrapper makes its controls
-   2rem high instead of 2.5rem, for dense editors (invoice templates, inline tables). The default needs no class. */
+   --oc-control-sm high instead of --oc-control-md, for dense editors (invoice templates, inline tables). The default needs no class.
+   0.18.1: from the shared control scale (was a fixed 2rem), so compact fields, buttons and icon buttons stay equally high. */
 
-.oc-density-compact :is(.oc-input, .oc-select, .oc-date-field) { block-size: 2rem; font-size: 0.8125rem; }
-.oc-density-compact :is(.oc-input, .oc-select) { padding-block: 0; }
-.oc-density-compact .oc-textarea { padding-block: 0.375rem; font-size: 0.8125rem; }
+.oc-density-compact :is(.oc-input, .oc-select):where(:not(textarea)) {
+  box-sizing: border-box;
+  line-height: var(--oc-control-line);
+  padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2);
+  font-size: 0.8125rem;
+}
+.oc-density-compact .oc-date-field { block-size: var(--oc-control-sm); font-size: 0.8125rem; }
+/* A textarea (.oc-textarea, or a textarea with .oc-input) keeps its rows: smaller text and padding, no squashed height. */
+.oc-density-compact :is(.oc-textarea, textarea.oc-input) { padding-block: 0.375rem; font-size: 0.8125rem; }
 .oc-density-compact .oc-date-field__icon { inline-size: 2rem; font-size: 1rem; }
 .oc-density-compact .oc-date-field__input { font-size: 0.8125rem; }
-.oc-density-compact .oc-btn:not(.oc-btn--icon, .oc-btn--plain, .oc-btn--inline) { padding-block: 0.3125rem; font-size: 0.8125rem; }
-.oc-density-compact .oc-btn--icon { --oc-btn-square: 2rem; }
+.oc-density-compact .oc-btn:not(.oc-btn--icon, .oc-btn--plain, .oc-btn--inline) { padding-block: calc((var(--oc-control-sm) - var(--oc-control-line) - 2px) / 2); font-size: 0.8125rem; }
+.oc-density-compact .oc-btn--icon { --oc-btn-square: var(--oc-control-sm); }
 .oc-density-compact .oc-field { gap: 0.25rem; }
 .oc-density-compact .oc-field-label { font-size: 0.75rem; }
 
@@ -13015,7 +13112,9 @@ textarea.oc-textarea--ledger,
   inline-size: fit-content;
   justify-self: start;
   align-items: stretch;
-  block-size: 2.25rem;
+  /* 0.18.1: the shared control scale (was 2.25rem, 2px lower than a button or an input beside it). */
+  box-sizing: border-box;
+  block-size: var(--oc-control-md);
   background: var(--oc-background);
   border: 1px solid var(--oc-input, var(--oc-border));
   border-radius: var(--oc-radius);
@@ -13058,7 +13157,7 @@ textarea.oc-textarea--ledger,
 .oc-quantity__input:focus { outline: none; }
 .oc-quantity:has(.oc-quantity__input:focus-visible) { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
 .oc-quantity:has(.oc-quantity__input:disabled) { opacity: 0.5; }
-.oc-quantity--sm { block-size: 2rem; }
+.oc-quantity--sm { block-size: var(--oc-control-sm); }
 .oc-quantity--sm .oc-quantity__step { inline-size: 2rem; }
 .oc-quantity--sm .oc-quantity__input { inline-size: 2.75rem; font-size: 0.8125rem; }
 
@@ -16252,7 +16351,7 @@ span.oc-breadcrumb-ellipsis:hover { background: transparent; color: var(--oc-mut
   gap: 0.25rem 1rem;
   padding: 0.35rem clamp(14px, 2vw, 28px);
   font-size: 0.78rem;
-  color: var(--oc-muted-foreground);
+  color: var(--oc-on-muted-foreground);
   background: var(--oc-muted);
 }
 .oc-topbar-strip a { color: inherit; text-decoration: none; }
@@ -16594,6 +16693,8 @@ span.oc-breadcrumb-ellipsis:hover { background: transparent; color: var(--oc-mut
 .oc-shot-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-shot-min, 18rem)), 1fr));
+  /* 0.18.1: every figure equally high, also across rows (a caption of two lines no longer makes one figure taller). */
+  grid-auto-rows: 1fr;
   gap: 1.25rem;
 }
 .oc-shot {
@@ -16905,6 +17006,8 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
 .oc-site-footer--dark :is(.oc-site-footer__title, .oc-site-header__brand, a:hover) { color: var(--color-white-50); }
 /* Text and links take the light footer color, also when the page gives p / li a grey of its own. */
 .oc-site-footer--dark :is(p, li) { color: inherit; }
+/* 0.18.1: the bottom bar keeps the light footer color on the dark band (not the theme mix of the plain footer). */
+.oc-site-footer--dark .oc-site-footer__bottom { color: var(--oc-footer-bottom-color, inherit); }
 .oc-site-footer--dark :is(.oc-site-footer__bottom, .oc-site-footer__social a) { border-color: oklch(from var(--color-white-50) l c h / 0.16); }
 
 /* Newsletter: a sign-up field in the brand column. */

@@ -176,7 +176,10 @@ const MINIFY_TARGETS = { chrome: v(123), edge: v(123), firefox: v(120), safari: 
 // Minifying turns CSS escapes back into raw characters ("\002192" -> "→"). Served as text/css without a charset, a
 // non-UTF-8 page then shows "â†’". So non-ASCII in `content` goes back to a 6-digit escape after minifying.
 const escapeContent = (css) => css.replace(/(\bcontent\s*:)([^;}]*)/g, (m, prop, value) =>
-  prop + value.replace(/[^\x00-\x7F]/gu, (ch) => "\\" + ch.codePointAt(0).toString(16).padStart(6, "0")));
+  prop + value.replace(/[^\x00-\x7F]/gu, (ch) => "\\" + ch.codePointAt(0).toString(16).padStart(6, "0")))
+  // 0.18.1: lightningcss minifies "border-image: none" to an empty "border-image:" (an invalid declaration, so the
+  // reset of .oc-btn was lost in the .min.css); put the none back.
+  .replace(/(\bborder-image\s*:)\s*(?=[;}])/g, "$1none");
 
 async function cmdBuild(flags) {
   const config = await loadConfig(flags);

@@ -62,3 +62,26 @@ test("contentWarning: null when files and classes are found", () => {
   assert.equal(contentWarning({ content: ["a"], files: 2, classes: 5, explicit: true }), null);
   assert.match(contentWarning({ content: ["a"], files: 0, classes: 0, explicit: false }), /Pass your own globs/);
 });
+
+// 0.18.1: a Laravel Rust app (Cargo.toml, resources/js with .ts/.tsx, resources/views/app.html, a fixed @layer order and
+// @import "@birdycom/omniacss-migrate" in resources/css/app.css) needs no omniaMigrate({ content }) any more: the detected
+// globs give exactly the CSS of the explicit globs such an app used to pass, without warnings. Checked on a real app too.
+test("laravel-rust: the detected content gives the same CSS as the explicit globs of a Rust app", async () => {
+  const dir = await project({
+    "Cargo.toml": "[package]\nname = \"app\"\n",
+    "resources/views/app.html": '<!doctype html><html><body class="font-sans antialiased"><div id="app"></div></body></html>',
+    "resources/js/app.tsx": 'export const App = () => <main className="flex min-h-screen flex-col gap-6 p-6 md:p-10" />;',
+    "resources/js/pages/Dashboard.tsx": 'export default () => <section className="grid auto-rows-min gap-4 md:grid-cols-3 rounded-xl border" />;',
+    "resources/js/lib/utils.ts": 'export const cls = "text-muted-foreground text-sm truncate";',
+    "resources/routes/web.json": '{"home":"/"}',
+    "target/debug/build/out.html": '<div class="bg-red-500"></div>',
+  });
+  const css = "@layer omnia, theme, base, omnia-components, components, utilities;\n@import '@birdycom/omniacss-migrate';\n";
+  const run = (options) => postcss([omniaMigrate({ cwd: dir, core: "tokens", ...options })]).process(css, { from: path.join(dir, "resources/css/app.css") });
+  const auto = await run({});
+  const explicit = await run({ content: ["resources/js/**/*.{ts,tsx}", "resources/views/**/*.html"] });
+  assert.equal(auto.css, explicit.css);
+  assert.equal(auto.warnings().length, 0, auto.warnings().map((w) => w.text).join("\n"));
+  for (const cls of ["min-h-screen", "gap-4", "truncate", "antialiased"]) assert.match(auto.css, new RegExp(`\\.${cls}\\b`), cls);
+  assert.doesNotMatch(auto.css, /\.bg-red-500/, "target/ is not scanned");
+});
