@@ -57,8 +57,11 @@ test("utilities, colours overview and gradients: coloured buttons are .oc-btn, p
 });
 
 test("release notes: colour classes on .oc-btn win, listed under changed", () => {
-  const notes = JSON.parse(fs.readFileSync(path.join(root, "docs/release-notes-next.json"), "utf8"));
-  const line = notes.changed.find((l) => l.startsWith("Button: colour classes on an .oc-btn now win"));
+  // Before "npm run release" the notes are in release-notes-next.json; the release moves them into release-history.json.
+  const next = JSON.parse(fs.readFileSync(path.join(root, "docs/release-notes-next.json"), "utf8"));
+  const history = JSON.parse(fs.readFileSync(path.join(root, "docs/release-history.json"), "utf8"));
+  const notes = next.changed?.length ? next : history.releases.find((r) => r.version === "0.18.0")?.notes ?? {};
+  const line = (notes.changed ?? []).find((l) => l.startsWith("Button: colour classes on an .oc-btn now win"));
   assert.ok(line);
   assert.match(line, /can look different now/);
 });

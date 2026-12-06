@@ -17,6 +17,20 @@
   `--oc-mode-offline`), the toast action button (`oc-toast-action`) and `oc-copy-field--block`.
 - The media state variants of OmniaCSS: `playing:`, `paused:`, `seeking:`, `buffering:`, `stalled:`, `muted:` and
   `volume-locked:`.
+- The other new variants: `state-[name]:` (custom states, also `group-state-[name]:` and `has-state-[name]:`), `modal:`,
+  `fullscreen:`, `pip:`, `style-[--name:value]:` (container style queries), `picker:`, `checkmark:` and `picker-icon:`
+  (customizable select), `group-focus-within:` and the hover / focus variants of `shadow-glow` and `shadow-neon`.
+- The new utilities of 0.18.0: `text-contrast` and `text-contrast-{color}`, the theme colors as `bg-{token}`,
+  `text-{token}` and `border-{token}`, `round-theme`, `shadow-color-{color}`, `text-3d-{color}`, `conic-fill-{color}`
+  (and `-{shade}`), the corner shapes per corner (`corner-tl-scoop` …) and `corner-superellipse-*`, `grid-cols-fit-{n}`,
+  `grid-cols-fill-{n}`, `grid-cols-max-1fr` and the other column templates, `inline-size-cap-{n}`, the larger logical
+  sizes (68 to 176), `flex-{ratio}`, `max-w-{n}ch`, negative offsets and outline offsets, `object-y-{n}`,
+  `decoration-skip-ink-*`, `text-transparent`, `border-spacing-y-*`, `mask-ring-sm` / `-lg`, `hover:filter-none` and
+  the new font sizes, gaps, strokes and animation durations.
+- OmniaUI classes of 0.18.0: the rich text editor (`oc-rich-text`), the card grid subgrid (`oc-card-grid--subgrid`) and
+  its padding, width and gap steps, `oc-toggle-field--start`, the meter list variants, `oc-rating--max-{n}`,
+  `oc-heading--flush`, `oc-otp--len-{n}`, `oc-glass--round-9`, the full-page sign-in blocks
+  (`oc-block-authpage--full`, `oc-block-authduo--full`, `oc-block-authmin--full`) and `--oc-chart-line-axis-width`.
 
 ## 0.17.3
 

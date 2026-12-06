@@ -1,4 +1,4 @@
-/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.17.3. Do not edit. */
+/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.18.0. Do not edit. */
 /* Semantic theme tokens: every color is light-dark() of an Omnia palette token (oc-colors.css). */
 /* Same source as the desktop export: npx omniacss tokens --format json|dtcg|python */
 :root {
@@ -1918,7 +1918,12 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
   border-radius: calc(var(--oc-radius) - 2px);
   margin-bottom: 0;
   padding: 6px 14px;
+  /* 0.18.0: the inactive text sits on --oc-muted, not on the page; muted-foreground alone fell under 4.5:1 there in neutral
+     themes (#737373 on #f5f5f5 = 4.35:1). A step towards the foreground keeps it readable in light and dark. Also the
+     radio .oc-tabset variant (same selector). */
+  color: color-mix(in oklab, var(--oc-muted-foreground) 70%, var(--oc-foreground));
 }
+.oc-tab-list--pill .oc-tab-trigger:hover { color: var(--oc-foreground); }
 
 .oc-tab-list--pill .oc-tab-trigger.is-active,
 .oc-tab-list--pill .oc-tab-trigger[aria-selected="true"] {
@@ -3502,7 +3507,9 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--oc-muted-foreground);
+  /* 0.18.0: the inactive text sits on --oc-muted; muted-foreground alone fell under 4.5:1 there in neutral themes (#737373
+     on #f5f5f5 = 4.35:1). A step towards the foreground, as on the pill tabs; every size (the --sm size inherits it). */
+  color: color-mix(in oklab, var(--oc-muted-foreground) 70%, var(--oc-foreground));
   border-radius: calc(var(--oc-radius) - 2px);
   cursor: pointer;
   transition: background var(--oc-transition-fast), color var(--oc-transition-fast);
@@ -8975,8 +8982,15 @@ ol.oc-sortable-list > .oc-sortable-item > .oc-sortable-item__body::before {
 .oc-stat-card-icon svg { inline-size: 1.25rem; block-size: 1.25rem; }
 
 /* Text column: number on top, label below (ellipsis when too long). */
-.oc-stat-card-body { min-inline-size: 0; }
-.oc-stat-card-value { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--oc-foreground); }
+/* 0.18.0: the body is a size container, so a big amount ("€ 1.234.568.098,33" in a 226px tile) gets a smaller font
+   instead of running past the tile edge; the last resort is an ellipsis (the full value stays in the text, so screen
+   readers and copy-paste get all of it). contain-intrinsic-inline-size keeps a sensible width when the card itself
+   sizes to its content (a flex row). */
+.oc-stat-card-body { flex: 1 1 auto; min-inline-size: 0; container: oc-stat-card / inline-size; contain-intrinsic-inline-size: auto 8rem; }
+.oc-stat-card-value { display: block; overflow: hidden; font-size: 1.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--oc-foreground); text-overflow: ellipsis; white-space: nowrap; }
+@container oc-stat-card (max-width: 16rem) { .oc-stat-card-value { font-size: 1.25rem; } }
+@container oc-stat-card (max-width: 13rem) { .oc-stat-card-value { font-size: 1.0625rem; } }
+@container oc-stat-card (max-width: 10rem) { .oc-stat-card-value { font-size: 0.9375rem; } }
 .oc-stat-card-label { display: block; margin-block-start: 0.25rem; overflow: hidden; font-size: 0.75rem; color: var(--oc-muted-foreground); text-overflow: ellipsis; white-space: nowrap; }
 
 /* Optional trend chip next to the value ("+12%"). */
@@ -10087,8 +10101,8 @@ button.oc-block-type-picker-item {
 .oc-chart-line__path--dashed { stroke-dasharray: 5 4; }
 
 /* ---- Hover columns: one per x value; the column is the hit area, the dots and tip live inside ---- */
-/* The first and last hit columns reach half a column past the plot; clip them sideways (keeping room for the edge
-   dots) so a chart at full width never makes its parent scroll. */
+/* The first and last hit columns used to reach half a column past the plot (0.18.0: now they stop at its edge, see below);
+   the clip keeps room for the edge dots so a chart at full width never makes its parent scroll. */
 .oc-chart-line__cols { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; overflow-x: clip; overflow-clip-margin: 0.5rem; }
 .oc-chart-line__col {
   position: absolute;
@@ -10099,11 +10113,17 @@ button.oc-block-type-picker-item {
   outline: 0;
   cursor: crosshair;
 }
+/* 0.18.0: the first and last column are half as wide and end at the plot edge, with their point (cursor line, dots,
+   tooltip anchor) on that edge. A full column reached half a column past the chart card (23px with weekly buckets) and
+   caught the pointer over a chart next to it, which then showed the tooltip of the wrong chart. */
+.oc-chart-line__col:first-child { --oc-chart-line-anchor: 0%; inline-size: calc(50% / (var(--n) - 1)); translate: 0 0; }
+.oc-chart-line__col:last-child { --oc-chart-line-anchor: 100%; inline-size: calc(50% / (var(--n) - 1)); translate: -100% 0; }
+.oc-chart-line__col:only-child { --oc-chart-line-anchor: 50%; inline-size: 100%; translate: 0 0; inset-inline-start: 0; }
 .oc-chart-line__col::before {
   content: "";
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   border-inline-start: 1px dashed var(--oc-chart-axis, var(--oc-muted-foreground));
   opacity: 0;
 }
@@ -10113,7 +10133,7 @@ button.oc-block-type-picker-item {
   --oc-chart-color: var(--oc-chart-1);
   position: absolute;
   inset-block-end: var(--y);
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   inline-size: 0.6rem;
   block-size: 0.6rem;
   border: 2px solid var(--oc-card);
@@ -10133,7 +10153,7 @@ button.oc-block-type-picker-item {
   position: absolute;
   z-index: 2;
   inset-block-start: 0.25rem;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--oc-chart-line-anchor, 50%);
   display: grid;
   gap: 0.3rem;
   min-inline-size: 8.5rem;
