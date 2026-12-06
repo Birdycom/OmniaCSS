@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaCSS Docs - Container Queries", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    /* Stage inside of the example kit; the dashed box is the container and stops at the edge of the stage. */\n    .cqd-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 1rem; }\n    .cqd-stage--fill { justify-items: stretch; }\n    .cqd-stage--fill > div { display: grid; }\n    .cqd-stage--flush { padding: 0; }\n    .cqd-stage--pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }\n    .cqd-box { box-sizing: border-box; display: grid; align-content: start; inline-size: 40rem; min-inline-size: 13rem; max-inline-size: 100%; padding: 1rem; border: 2px dashed var(--color-vividblue-90); border-radius: 12px; background: var(--oc-card); }\n    .cqd-readout { justify-self: start; inline-size: fit-content; margin-block-end: 0.75rem; padding: 0.35rem 0.7rem; border-radius: 6px; background: var(--oc-card); font: 700 0.9rem/1.2 ui-monospace, monospace; color: var(--oc-foreground); }\n    .cqd-read::after { content: \"base (< 20rem)\"; }\n    @container (min-width: 20rem) { .cqd-read::after { content: \"cq-xs: >= 20rem\"; } }\n    @container (min-width: 24rem) { .cqd-read::after { content: \"cq-sm: >= 24rem\"; } }\n    @container (min-width: 28rem) { .cqd-read::after { content: \"cq-md: >= 28rem\"; } }\n    @container (min-width: 32rem) { .cqd-read::after { content: \"cq-lg: >= 32rem\"; } }\n    @container (min-width: 36rem) { .cqd-read::after { content: \"cq-xl: >= 36rem\"; } }\n    .cqd-bars { display: grid; gap: 6px; }\n    .cqd-bar { padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 0.95rem !important; background: var(--oc-primary); color: var(--oc-primary-foreground); font: 600 0.78rem ui-monospace, monospace; }\n    .cqd-cqi { display: grid; gap: 4px; padding: 4cqi; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); }\n    .cqd-cqi strong { font-size: clamp(1rem, 7cqi, 2.4rem); line-height: 1.1; }\n    .cqd-cqi span { font-size: 0.9rem; color: var(--oc-muted-foreground); }\n    .cqd-inner { inline-size: 16rem; max-inline-size: 100%; }\n    .cqd-named { padding: 1rem; border-radius: 8px; background: var(--oc-card); border: 1px solid var(--oc-border); font-size: 1rem; }\n    @container sidebar (min-width: 26rem) { .cqd-named { background: var(--color-forestgreen-90); color: var(--color-white-50); border-color: transparent; } }\n    .cqd-tone { display: grid; place-content: center; min-block-size: 5rem; padding: 12px 16px; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); font: 600 0.8rem ui-monospace, monospace; }\n    @container style(--tone: info) { .cqd-tone { background: var(--color-dodgerblue-90); color: var(--color-white-50); border-color: transparent; } }\n    @container style(--tone: warn) { .cqd-tone { background: var(--color-darkorange-90); color: var(--color-white-50); border-color: transparent; } }\n    @container style(--tone: ok) { .cqd-tone { background: var(--color-forestgreen-90); color: var(--color-white-50); border-color: transparent; } }\n    .cqd-scroller { box-sizing: border-box; inline-size: 100%; block-size: 11rem; overflow: auto; padding: 0 12px 12px; border-radius: 6px; }\n    .cqd-sticky { position: sticky; top: 0; margin-inline: -12px; }\n    .cqd-stuck { padding: 10px 12px; background: var(--oc-card); border-block-end: 1px solid var(--oc-border); font-weight: 600; font-size: 0.85rem; }\n    @container scroll-state(stuck: top) { .cqd-stuck { background: var(--oc-primary); color: var(--oc-primary-foreground); } }\n  \n  \n    .cqd-box > .grid > div { display: grid; align-content: center; min-block-size: 5.5rem; font-size: 1.1rem; }\n    .cqd-box strong { font-size: 1.15rem; }\n    .cqd-box p.oc-demo-hint { font-size: 0.95rem; color: var(--oc-foreground); }\n  \n/* containment and content-visibility demos */\n.cqd-cbox { position: relative; block-size: 6rem; padding: 0.75rem; border: 2px dashed var(--oc-foreground); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n.cqd-cbox.contain-size { block-size: auto; }\n.cqd-badge { position: absolute; inset: -0.9rem -0.9rem auto auto; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--color-crimson-70); color: var(--color-white-50); font-weight: 700; font-size: 0.8rem; }\n.cqd-cpad { padding: 1.4rem 1.4rem 0.75rem; }\n.cqd-cv { padding: 0.75rem 1rem; border: 2px dashed var(--oc-foreground); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n.cqd-cv b { display: block; }\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (container-type: scroll-state) { .sup-note--sstate { display: none; } }\n  </style>"]}-->
+<!--oc-page {"title": "OmniaCSS Docs - Container Queries", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    /* Stage inside of the example kit; the dashed box is the container and stops at the edge of the stage. */\n    .cqd-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 1rem; }\n    .cqd-stage--fill { justify-items: stretch; }\n    .cqd-stage--fill > div { display: grid; }\n    .cqd-stage--flush { padding: 0; }\n    .cqd-stage--pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }\n    .cqd-box { box-sizing: border-box; display: grid; align-content: start; inline-size: 40rem; min-inline-size: 13rem; max-inline-size: 100%; padding: 1rem; border: 2px dashed var(--color-vividblue-90); border-radius: 12px; background: var(--oc-card); }\n    .cqd-readout { justify-self: start; inline-size: fit-content; margin-block-end: 0.75rem; padding: 0.35rem 0.7rem; border-radius: 6px; background: var(--oc-card); font: 700 0.9rem/1.2 ui-monospace, monospace; color: var(--oc-foreground); }\n    .cqd-read::after { content: \"base (< 20rem)\"; }\n    @container (min-width: 20rem) { .cqd-read::after { content: \"cq-xs: >= 20rem\"; } }\n    @container (min-width: 24rem) { .cqd-read::after { content: \"cq-sm: >= 24rem\"; } }\n    @container (min-width: 28rem) { .cqd-read::after { content: \"cq-md: >= 28rem\"; } }\n    @container (min-width: 32rem) { .cqd-read::after { content: \"cq-lg: >= 32rem\"; } }\n    @container (min-width: 36rem) { .cqd-read::after { content: \"cq-xl: >= 36rem\"; } }\n    .cqd-bars { display: grid; gap: 6px; }\n    .cqd-bar { padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 0.95rem !important; background: var(--oc-primary); color: var(--oc-primary-foreground); font: 600 0.78rem ui-monospace, monospace; }\n    .cqd-cqi { display: grid; gap: 4px; padding: 4cqi; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); }\n    .cqd-cqi strong { font-size: clamp(1rem, 7cqi, 2.4rem); line-height: 1.1; }\n    .cqd-cqi span { font-size: 0.9rem; color: var(--oc-muted-foreground); }\n    .cqd-inner { inline-size: 16rem; max-inline-size: 100%; }\n    .cqd-named { padding: 1rem; border-radius: 8px; background: var(--oc-card); border: 1px solid var(--oc-border); font-size: 1rem; }\n    @container sidebar (min-width: 26rem) { .cqd-named { background: var(--color-forestgreen-90); color: var(--color-white-50); border-color: transparent; } }\n    .cqd-tone { display: grid; place-content: center; min-block-size: 5rem; padding: 12px 16px; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); font: 600 0.8rem ui-monospace, monospace; }\n    @container style(--tone: info) { .cqd-tone { background: var(--color-dodgerblue-90); color: var(--color-white-50); border-color: transparent; } }\n    @container style(--tone: warn) { .cqd-tone { background: var(--color-darkorange-90); color: var(--color-white-50); border-color: transparent; } }\n    @container style(--tone: ok) { .cqd-tone { background: var(--color-forestgreen-90); color: var(--color-white-50); border-color: transparent; } }\n    .cqd-chip { display: grid; place-content: center; min-block-size: 5rem; padding: 12px 16px; border-radius: 10px; font: 600 0.8rem ui-monospace, monospace; }\n    :where(.cqd-chip) { background: var(--oc-card); color: var(--oc-foreground); border: 1px solid var(--oc-border); }\n    .cqd-scroller { box-sizing: border-box; inline-size: 100%; block-size: 11rem; overflow: auto; padding: 0 12px 12px; border-radius: 6px; }\n    .cqd-sticky { position: sticky; top: 0; margin-inline: -12px; }\n    .cqd-stuck { padding: 10px 12px; background: var(--oc-card); border-block-end: 1px solid var(--oc-border); font-weight: 600; font-size: 0.85rem; }\n    @container scroll-state(stuck: top) { .cqd-stuck { background: var(--oc-primary); color: var(--oc-primary-foreground); } }\n  \n  \n    .cqd-box > .grid > div { display: grid; align-content: center; min-block-size: 5.5rem; font-size: 1.1rem; }\n    .cqd-box strong { font-size: 1.15rem; }\n    .cqd-box p.oc-demo-hint { font-size: 0.95rem; color: var(--oc-foreground); }\n  \n/* containment and content-visibility demos */\n.cqd-cbox { position: relative; block-size: 6rem; padding: 0.75rem; border: 2px dashed var(--oc-foreground); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n.cqd-cbox.contain-size { block-size: auto; }\n.cqd-badge { position: absolute; inset: -0.9rem -0.9rem auto auto; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--color-crimson-70); color: var(--color-white-50); font-weight: 700; font-size: 0.8rem; }\n.cqd-cpad { padding: 1.4rem 1.4rem 0.75rem; }\n.cqd-cv { padding: 0.75rem 1rem; border: 2px dashed var(--oc-foreground); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n.cqd-cv b { display: block; }\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (container-type: scroll-state) { .sup-note--sstate { display: none; } }\n  \n    /* Room for the tallest state of each dashed box (measured while dragging from its narrowest to its widest): the box keeps its height, so only the steps of the lesson show and the page below never jumps. */\n    .cqd-hold--grid { min-block-size: 23.5rem; }\n    .cqd-hold--bars { min-block-size: 20.75rem; }\n    .cqd-hold--cqi { min-block-size: 9.875rem; }\n  </style>"]}-->
 <section class="oc-docs-section" id="container-queries">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Container Queries</h2>
@@ -65,6 +65,8 @@
                 <tr><td><code>.cq-md:{utility}</code></td><td>@container (min-width: 28rem)</td></tr>
                 <tr><td><code>.cq-lg:{utility}</code></td><td>@container (min-width: 32rem)</td></tr>
                 <tr><td><code>.cq-xl:{utility}</code></td><td>@container (min-width: 36rem)</td></tr>
+                <tr><td><code>.style-[--tone:warn]:{utility}</code></td><td>@container style(--tone: warn), any utility, on demand</td></tr>
+                <tr><td><code>.style-[--tone:warn]/card:{utility}</code></td><td>@container card style(--tone: warn), only the container named card</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -78,7 +80,7 @@
           <oc-demo title="cq-inline + cq-sm:grid-cols-2 + cq-lg:grid-cols-3">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.cq-inline .cq-sm:grid-cols-2 .cq-lg:grid-cols-3</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: one column, two from 24rem, three from 32rem. The label shows the active step.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage">
-<div class="cqd-box cq-inline resize-x overflow-auto">
+<div class="cqd-box cq-inline resize-x overflow-auto oc-eg__drag cqd-hold--grid">
               <div class="cqd-readout cqd-read" aria-hidden="true"></div>
               <div class="grid grid-cols-1 cq-sm:grid-cols-2 cq-lg:grid-cols-3 gap-1">
                 <div class="p-1 round-2 font-semibold text-white bg-vividblue-90">Card 1</div>
@@ -102,7 +104,7 @@
           <oc-demo title="Resize handle: container breakpoints">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.cq-xs:block … .cq-xl:block</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: each breakpoint the box passes shows one more bar.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage">
-<div class="cqd-box cq-inline resize-x overflow-auto">
+<div class="cqd-box cq-inline resize-x overflow-auto oc-eg__drag cqd-hold--bars">
               <div class="cqd-readout cqd-read" aria-hidden="true"></div>
               <div class="cqd-bars">
                 <div class="cqd-bar">base</div>
@@ -128,12 +130,12 @@
           <p class="oc-section-content__desc">The same card placed in a narrow and a wide container. The viewport width never matters, only the width of the nearest container.</p>
           <oc-demo title="Same component, two containers">
             <div class="oc-eg"><div class="oc-eg__panels">
-<div class="oc-eg__panel"><code class="oc-eg__name">.cq-md:flex</code><div class="oc-eg__note">The same card in a 15rem and in a 32rem container. Only the wide container puts the icon next to the text (from 28rem); the viewport width does not matter.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--pair"><div class="cqd-box cq-inline" style="inline-size:15rem;max-inline-size:100%">
+<div class="oc-eg__panel"><code class="oc-eg__name">.cq-md:flex</code><div class="oc-eg__note">The same card in a 15rem and in a 32rem container. Only the wide container puts the icon next to the text (from 28rem); the viewport width does not matter.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--pair"><div class="cqd-box cq-inline max-inline-full cqd-box--15">
                 <div class="grid gap-1 cq-md:flex cq-md:flex-row">
                   <div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">&#9670;</div>
                   <div><strong>Narrow</strong><p class="m-0 oc-demo-hint">15rem: stacked.</p></div>
                 </div>
-              </div><div class="cqd-box cq-inline" style="inline-size:32rem;max-inline-size:100%">
+              </div><div class="cqd-box cq-inline max-inline-full cqd-box--32">
                 <div class="grid gap-1 cq-md:flex cq-md:flex-row">
                   <div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true">&#9670;</div>
                   <div><strong>Wide</strong><p class="m-0 oc-demo-hint">Up to 32rem: side by side from 28rem (<code>.cq-md:flex</code>). On a phone this box is narrower, so it stacks too.</p></div>
@@ -141,17 +143,27 @@
               </div></div></div>
             </div></div>
           <oc-code lang="html">&lt;!-- The same card in two containers --&gt;
-&lt;div class="cq-inline" style="inline-size: 15rem"&gt;
+&lt;div class="cq-inline max-inline-full"&gt;
   &lt;div class="grid gap-1 cq-md:flex cq-md:flex-row"&gt;
     &lt;div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true"&gt;&amp;#9670;&lt;/div&gt;
-    &lt;div&gt;&lt;strong&gt;Narrow&lt;/strong&gt; &lt;p&gt;15rem: stacked.&lt;/p&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;strong&gt;Narrow&lt;/strong&gt;
+      &lt;p class="m-0"&gt;15rem: stacked.&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;div class="cq-inline" style="inline-size: 32rem"&gt;
+&lt;div class="cq-inline max-inline-full"&gt;
   &lt;div class="grid gap-1 cq-md:flex cq-md:flex-row"&gt;
     &lt;div class="oc-icon-tile oc-icon-tile--lg" aria-hidden="true"&gt;&amp;#9670;&lt;/div&gt;
-    &lt;div&gt;&lt;strong&gt;Wide&lt;/strong&gt; &lt;p&gt;Side by side from 28rem.&lt;/p&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;strong&gt;Wide&lt;/strong&gt;
+      &lt;p class="m-0"&gt;
+        Up to 32rem: side by side from 28rem (
+        &lt;code&gt;.cq-md:flex&lt;/code&gt;
+        ). On a phone this box is narrower, so it stacks too.
+      &lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
@@ -160,14 +172,18 @@
           <oc-demo title="font-size and padding in cqi">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">clamp(1rem, 7cqi, 2.4rem) · padding: 4cqi</code><div class="oc-eg__note">Drag the bottom-right corner of the dashed box: the headline and its padding grow and shrink with the box.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage">
-<div class="cqd-box cq-inline resize-x overflow-auto">
+<div class="cqd-box cq-inline resize-x overflow-auto oc-eg__drag cqd-hold--cqi">
               <div class="cqd-cqi"><strong>Fluid headline</strong><span>font-size: clamp(1rem, 7cqi, 2.4rem); padding: 4cqi</span></div>
             </div>
 </div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="cq-inline resize-x overflow-auto"&gt;
-  &lt;div style="padding: 4cqi"&gt;
-    &lt;strong style="font-size: clamp(1rem, 7cqi, 2.4rem)"&gt;Fluid headline&lt;/strong&gt;
+          <oc-code lang="html">&lt;style&gt;
+  .fluid-card { padding: 4cqi; }
+  .fluid-card strong { font-size: clamp(1rem, 7cqi, 2.4rem); }
+&lt;/style&gt;
+&lt;div class="cq-inline resize-x overflow-auto"&gt;
+  &lt;div class="fluid-card"&gt;
+    &lt;strong&gt;Fluid headline&lt;/strong&gt;
     &lt;span&gt;font-size: clamp(1rem, 7cqi, 2.4rem); padding: 4cqi&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -178,7 +194,7 @@
           <oc-demo title="@container sidebar (min-width: 26rem)">
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.cq-name-sidebar · @container sidebar (min-width: 26rem)</code><div class="oc-eg__note">Drag the dashed box wider than 26rem: the card turns green, although its own container stays 16rem.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage">
-<div class="cqd-box cq-inline cq-name-sidebar resize-x overflow-auto">
+<div class="cqd-box cq-inline cq-name-sidebar resize-x overflow-auto oc-eg__drag">
               <div class="cqd-readout cqd-read" aria-hidden="true"></div>
               <div class="cqd-inner cq-inline cq-name-card"><div class="cqd-named">I follow the sidebar, not my parent</div></div>
             </div>
@@ -200,7 +216,7 @@
           <h4 class="oc-section-content__title mt-6">Style queries</h4>
           <p class="oc-section-content__desc"><code>@container style(--tone: warn)</code> queries the computed value of a custom property on a parent, so a component can change look from a single data attribute or token set by its parent, without extra classes. The custom property does not need any <code>container-type</code>. <strong>Gotcha:</strong> only custom properties are supported cross-browser (Chrome, Edge, Safari 18+ and current Firefox); older browsers ignore the query, so the base style must still look acceptable. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries#container_style_queries" target="_blank" rel="noopener">MDN: style queries</a>.</p>
           <oc-demo title="@container style(--tone: ...)">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 12rem">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-12">
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: info</code><div class="oc-eg__note">The parent sets --tone: info, so the query paints the box blue.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: info"><div class="cqd-tone">Info message</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: warn</code><div class="oc-eg__note">The parent sets --tone: warn, so the query paints the box orange.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: warn"><div class="cqd-tone">Warning</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">--tone: ok</code><div class="oc-eg__note">The parent sets --tone: ok, so the query paints the box green.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: ok"><div class="cqd-tone">All good</div></div></div></div>
@@ -214,6 +230,35 @@
   @container style(--tone: warn) { .tone { background: var(--color-darkorange-90); color: var(--color-white-50); } }
   @container style(--tone: ok)   { .tone { background: var(--color-forestgreen-90); color: var(--color-white-50); } }
 &lt;/style&gt;</oc-code></oc-demo>
+
+          <h4 class="oc-section-content__title mt-6" id="style-variant">The style-[…]: variant <span class="oc-badge-version">v0.18.0</span></h4>
+          <p class="oc-section-content__desc">The same query as a variant, so you need no CSS of your own: <code>style-[--tone:warn]:bg-orange-50</code> writes <code>@container style(--tone: warn)</code> around the utility. Write the colon without spaces; an underscore becomes a space (<code>style-[--size:very_large]:</code>). Add <code>/name</code> to ask one named container (<code>style-[--tone:warn]/card:</code>). Without a value (<code>style-[--featured]:</code>) the query asks whether the property is set at all. Here the text color comes from <code>text-contrast-*</code>, so it stays readable on every tone.</p>
+          <oc-demo title="style-[--tone:info]:bg-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:ok]:bg-green-60">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-12">
+<div class="oc-eg__panel"><code class="oc-eg__name">--tone: info</code><div class="oc-eg__note">The parent sets --tone: info; style-[--tone:info]: applies.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: info"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 sent</div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--tone: warn</code><div class="oc-eg__note">Same classes, the parent sets --tone: warn.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: warn"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 due soon</div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--tone: ok</code><div class="oc-eg__note">Same classes, the parent sets --tone: ok.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--fill"><div style="--tone: ok"><div class="cqd-chip style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80 style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50 style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60">Invoice 1 paid</div></div></div></div>
+            </div></div>
+          <oc-code lang="html">&lt;div style="--tone: info"&gt;
+  &lt;div class="style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80
+              style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50
+              style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60"&gt;Invoice 1 sent&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style="--tone: warn"&gt;
+  &lt;div class="style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80
+              style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50
+              style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60"&gt;Invoice 1 due soon&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style="--tone: ok"&gt;
+  &lt;div class="style-[--tone:info]:bg-vividblue-80 style-[--tone:info]:text-contrast-vividblue-80
+              style-[--tone:warn]:bg-orange-50 style-[--tone:warn]:text-contrast-orange-50
+              style-[--tone:ok]:bg-green-60 style-[--tone:ok]:text-contrast-green-60"&gt;Invoice 1 paid&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- generated by omniacss build --&gt;
+@container style(--tone: warn) {
+  .style-\[--tone\:warn\]\:bg-orange-50 { background-color: var(--color-orange-50); }
+}</oc-code></oc-demo>
 
           <h4 class="oc-section-content__title mt-6">Scroll-state container: stuck</h4>
           <p class="oc-section-content__desc">With <code>.cq-scroll-state</code> on a sticky element, <code>@container scroll-state(stuck: top)</code> styles its children only while it is stuck. Scroll the box: the bar changes once it sticks to the top. (Chrome/Edge 133+; other browsers keep the base style.)</p>
@@ -230,13 +275,19 @@
             </div>
 </div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="overflow-auto" style="height: 12rem"&gt;
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not support scroll-state queries: the bar sticks to the top, but it does not turn blue.
+&lt;/div&gt;
+&lt;div class="overflow-auto h-12"&gt;
   &lt;div class="cq-scroll-state sticky top-0"&gt;
     &lt;div class="bar"&gt;Sticky bar: scroll down&lt;/div&gt;
   &lt;/div&gt;
-  &lt;p&gt;Scroll this box. …&lt;/p&gt;
+  &lt;p&gt;Scroll this box. The sticky bar above is a scroll-state container; its child switches colour only while the bar is stuck to the top edge.&lt;/p&gt;
   &lt;p&gt;Order 1 for Customer 1 was paid on Monday and packed on Tuesday.&lt;/p&gt;
-  &lt;!-- … more text … --&gt;
+  &lt;p&gt;Order 2 waits for the bank transfer. We send a reminder after seven days.&lt;/p&gt;
+  &lt;p&gt;Order 3 is on its way. The parcel should arrive within two working days.&lt;/p&gt;
+  &lt;p&gt;Keep scrolling: the bar stays at the top and keeps its stuck color.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;style&gt;
@@ -267,16 +318,29 @@
           </div>
 
           <p class="oc-section-content__desc">Two of these have a visible effect: <code>.contain-paint</code> clips what sticks out, and <code>.contain-size</code> makes the box ignore its content for its size. <code>.contain-layout</code>, <code>.contain-style</code>, <code>.contain-content</code> and <code>.contain-strict</code> only let the browser skip work, so they look the same as <code>.contain-none</code>; <code>.contain-inline-size</code> is <code>.contain-size</code> for the width only.</p>
-          <oc-demo title="contain-paint, contain-size"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+          <oc-demo title="contain-paint, contain-size"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">no contain</code><div class="oc-eg__note">The badge is placed half outside the box and is drawn there.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cbox "><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.contain-paint</code><div class="oc-eg__note">Nothing inside is painted outside the box: the badge is cut off.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cbox contain-paint"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.contain-size</code><div class="oc-eg__note">The box ignores its content for its size: without a height it collapses and the text spills out.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad" style="padding-block-end: 3.5rem"><div class="cqd-cbox contain-size"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
-</div></div><oc-code lang="html">&lt;div class="relative" style="height: 6rem"&gt;
-  &lt;span class="absolute" style="top: -0.9rem; right: -0.9rem"&gt;New&lt;/span&gt;
-  Product 1 …
+<div class="oc-eg__panel"><code class="oc-eg__name">.contain-size</code><div class="oc-eg__note">The size ignores the content: without a height it collapses.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad cqd-cpad--3.5"><div class="cqd-cbox contain-size"><span class="cqd-badge">New</span>Product 1<br>The badge sticks out at the top right.</div></div></div>
+</div></div><oc-code lang="html">&lt;!-- cqd-badge = page CSS of this demo: an absolute badge at top: -0.9rem; right: -0.9rem (half outside the box) --&gt;
+&lt;div&gt;
+  &lt;span&gt;New&lt;/span&gt;
+  Product 1
+  &lt;br&gt;
+  The badge sticks out at the top right.
 &lt;/div&gt;
-&lt;div class="relative contain-paint" style="height: 6rem"&gt;…the same…&lt;/div&gt;
-&lt;div class="relative contain-size"&gt;…the same, no height…&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="contain-paint"&gt;
+  &lt;span&gt;New&lt;/span&gt;
+  Product 1
+  &lt;br&gt;
+  The badge sticks out at the top right.
+&lt;/div&gt;
+&lt;div class="contain-size"&gt;
+  &lt;span&gt;New&lt;/span&gt;
+  Product 1
+  &lt;br&gt;
+  The badge sticks out at the top right.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="content-visibility">Content visibility</h3>
           <p class="oc-section-content__desc"><code>.content-auto</code> skips rendering of off-screen content until it is needed. Combine with <code>.contain-intrinsic-auto-*</code> so the placeholder keeps a realistic height and the scrollbar does not jump.</p>
@@ -299,11 +363,17 @@
           </div>
 
           <p class="oc-section-content__desc"><code>.content-auto</code> looks like <code>.content-visible</code>: the browser only skips the content while it is off screen, which you notice as speed on a long page, not on screen. The <code>.contain-intrinsic-*</code> classes give such a skipped box a stand-in height (200, 500 or 1000px) so the scroll bar does not jump.</p>
-          <oc-demo title="content-visible, content-hidden"><div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem">
+          <oc-demo title="content-visible, content-hidden"><div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.content-visible</code><div class="oc-eg__note">The default: the content is laid out and painted.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cv content-visible"><b>Product 1</b>A long product description that the browser has to lay out and paint.</div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.content-hidden</code><div class="oc-eg__note">The content is skipped: only the empty box is drawn. Unlike .none, the box stays and its state is kept.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cv content-hidden"><b>Product 1</b>A long product description that the browser has to lay out and paint.</div></div></div>
-</div></div><oc-code lang="html">&lt;div class="content-visible"&gt;&lt;b&gt;Product 1&lt;/b&gt; A long product description …&lt;/div&gt;
-&lt;div class="content-hidden"&gt;&lt;b&gt;Product 1&lt;/b&gt; A long product description …&lt;/div&gt;</oc-code></oc-demo>
+<div class="oc-eg__panel"><code class="oc-eg__name">.content-hidden</code><div class="oc-eg__note">Only the empty box is drawn; unlike .none its state is kept.</div><div class="oc-eg__stage oc-eg__stage--plain cqd-cpad"><div class="cqd-cv content-hidden"><b>Product 1</b>A long product description that the browser has to lay out and paint.</div></div></div>
+</div></div><oc-code lang="html">&lt;div class="content-visible"&gt;
+  &lt;b&gt;Product 1&lt;/b&gt;
+  A long product description that the browser has to lay out and paint.
+&lt;/div&gt;
+&lt;div class="content-hidden"&gt;
+  &lt;b&gt;Product 1&lt;/b&gt;
+  A long product description that the browser has to lay out and paint.
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="usage">Usage example</h3>
           <p class="oc-section-content__desc">For queries the variants do not cover, write your own <code>@container</code> rule against a named container.</p>
@@ -324,7 +394,7 @@
 
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc">Size container queries degrade gracefully: without support the base (mobile-first) classes stay active. Scroll-state queries are newer and are simply ignored by browsers that lack them.</p>
-          <oc-compat features="css.properties.container-type css.properties.container-type.scroll-state css.properties.container-name css.at-rules.container css.at-rules.container.scroll-state_queries css.properties.contain css.properties.content-visibility css.properties.contain-intrinsic-size"></oc-compat>
+          <oc-compat features="css.properties.container-type css.properties.container-type.scroll-state css.properties.container-name css.at-rules.container css.at-rules.container.scroll-state_queries css.at-rules.container.style_queries_for_custom_properties css.properties.contain css.properties.content-visibility css.properties.contain-intrinsic-size"></oc-compat>
         </div>
 
         <div class="oc-section-footer">

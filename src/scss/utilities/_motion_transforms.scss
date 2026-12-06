@@ -10,7 +10,9 @@
 .transition-shadow { transition-property: box-shadow; }
 .transition-transform { transition-property: transform, translate, scale, rotate; }
 .transition-clip { transition-property: clip-path; }
-:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip) {
+// 0.18.0: filters fade too (a blur or grayscale that goes away on hover: pair with hover:filter-none / group-hover:filter-none)
+.transition-filter { transition-property: filter, backdrop-filter; }
+:is(.transition-all, .transition-colors, .transition-opacity, .transition-shadow, .transition-transform, .transition-clip, .transition-filter) {
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -83,9 +85,10 @@
 /* Float: drift to --oc-float-x / -y and grow to --oc-float-scale, then back (--oc-float-duration, 6s) */
 .animate-float { animation: oc-float var(--oc-float-duration, 6s) ease-in-out infinite alternate; }
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
-   to the number of characters and use a monospace font (the width is counted in ch). */
+   to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
+   (0.6ch border): with border-box sizing the caret took the room of the last character. */
 .animate-typing {
-  inline-size: calc(var(--oc-typing-chars, 20) * 1ch);
+  inline-size: calc((var(--oc-typing-chars, 20) + 0.6) * 1ch);
   max-inline-size: 100%;
   overflow: hidden;
   white-space: nowrap;
@@ -205,3 +208,5 @@
 }
 .group:hover .group-hover\:translate-x-full { translate: 100% 0; }
 .group:hover .group-hover\:rotate-180 { rotate: 180deg; }
+// 0.18.0: the same turn when the parent (.group) gets keyboard focus
+.group:focus-visible .group-focus-visible\:rotate-180 { rotate: 180deg; }

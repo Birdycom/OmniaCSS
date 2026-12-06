@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Transforms","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Every sample: a flat field, a dashed ghost at the original place, and the transformed box inside the ghost. */\n    @media (max-width: 640px) {  .tf-box, button.tf-box { font-size: 0.72rem; } }\n    .tf-stage--start .tf-ghost { inline-size: 38cqi; }\n    .tf-stage { container-type: inline-size; display: grid; place-items: center; aspect-ratio: 1; max-block-size: 16rem; inline-size: 100%; overflow: clip; }\n    /* Capped: with a strong perspective a larger box would shoot far out of its tile on a wide screen. */\n    .tf-stage--big .tf-ghost { inline-size: min(64cqi, 7.5rem); }\n    .tf-stage--start { place-items: center start; padding-inline-start: 12%; }\n    .tf-ghost { position: relative; inline-size: min(46cqi, 6rem); aspect-ratio: 1; border-radius: 10px; }\n    /* The dashed outline is drawn on top, so the original place stays visible even under a grown box. */\n    .tf-ghost::after { content: \"\"; position: absolute; z-index: 1; inset: 0; border: 2px dashed var(--oc-foreground); border-radius: 10px; opacity: 0.55; pointer-events: none; }\n    /* A moved box only partly covers its old place: draw the outline under it, so the label stays clear. */\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"]) { isolation: isolate; }\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"])::after { z-index: -1; }\n    .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }\n    button.tf-box { border: 0; font: inherit; font-weight: 700; cursor: pointer; }\n    .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    /* The origin point: a ring that stays put while the box turns around it. */\n    .tf-origin .tf-box::after { content: \"\"; position: absolute; inline-size: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--color-orange-60); border: 2px solid var(--color-white-50); translate: -50% -50%; }\n    .tf-origin .origin-center::after { inset: 50% auto auto 50%; }\n    .tf-origin .origin-top::after { inset: 0 auto auto 50%; }\n    .tf-origin .origin-top-right::after { inset: 0 auto auto 100%; }\n    .tf-origin .origin-right::after { inset: 50% auto auto 100%; }\n    .tf-origin .origin-bottom-right::after { inset: 100% auto auto 100%; }\n    .tf-origin .origin-bottom::after { inset: 100% auto auto 50%; }\n    .tf-origin .origin-bottom-left::after { inset: 100% auto auto 0; }\n    .tf-origin .origin-left::after { inset: 50% auto auto 0; }\n    .tf-origin .origin-top-left::after { inset: 0 auto auto 0; }\n    .tf-origin .tf-ghost { inline-size: 40cqi; }\n    /* Keyboard focus gets the same move as hover (OmniaCSS has focus-visible: variants for scale, rotate and translate-y only). */\n    .tf-box.hover\\:skew-x-12:focus-visible { --oc-skew-x: 12deg; transform: skewX(12deg); }\n    .tf-box.hover\\:translate-x-8:focus-visible { translate: 2rem 0; }\n    .tf-box.hover\\:-translate-y-4:focus-visible { translate: 0 -1rem; }\n    /* Real use: a card that grows a little, a button whose arrow slides */\n    .tf-use { display: grid; gap: 6px; align-content: start; padding: 18px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    a.tf-use:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tf-use small { color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .tf-use > strong { font-size: 1rem; }\n    .tf-arrow { display: inline-block; transition: translate 0.3s; }\n    .oc-btn:is(:hover, :focus-visible) .tf-arrow { translate: 0.25rem 0; }\n    .tf-chev { display: inline-block; transition: rotate 0.3s; }\n    details[open] .tf-chev { rotate: 180deg; }\n    .tf-use summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; list-style: none; }\n    .tf-use summary::-webkit-details-marker { display: none; }\n    .tf-use summary:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; border-radius: 4px; }\n    /* 3D flip card with a flat color per face */\n    .tf3d-scene { inline-size: min(100%, 20rem); block-size: 12rem; border-radius: 14px; cursor: pointer; }\n    .tf3d-scene:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tf3d-card { position: relative; inline-size: 100%; block-size: 100%; transition: rotate 0.7s; }\n    .tf3d-scene:is(:hover, :focus-visible) .tf3d-card { rotate: y 180deg; }\n    .tf3d-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 16px; border-radius: 14px; text-align: center; color: var(--color-white-50); }\n    .tf3d-face strong { font-size: 1.3rem; }\n    .tf3d-front { background: var(--color-indigo-60); }\n    .tf3d-back { rotate: y 180deg; background: var(--color-teal-70); }\n    .tf3d-wrap { display: grid; justify-items: center; padding: 28px 16px; }\n    @media (prefers-reduced-motion: reduce) { .tf3d-card, .tf-arrow, .tf-chev { transition: none; } }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n</style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Transforms","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Every sample: a flat field, a dashed ghost at the original place, and the transformed box inside the ghost. */\n    @media (max-width: 640px) {  .tf-box, button.tf-box { font-size: 0.72rem; } }\n    .tf-stage--start .tf-ghost { inline-size: 38cqi; }\n    .tf-stage { container-type: inline-size; display: grid; place-items: center; aspect-ratio: 1; max-block-size: 16rem; inline-size: 100%; overflow: clip; }\n    /* Capped: with a strong perspective a larger box would shoot far out of its tile on a wide screen. */\n    .tf-stage--big .tf-ghost { inline-size: min(64cqi, 7.5rem); }\n    .tf-stage--start { place-items: center start; padding-inline-start: 12%; }\n    .tf-ghost { position: relative; inline-size: min(46cqi, 6rem); aspect-ratio: 1; border-radius: 10px; }\n    /* The dashed outline is drawn on top, so the original place stays visible even under a grown box. */\n    .tf-ghost::after { content: \"\"; position: absolute; z-index: 1; inset: 0; border: 2px dashed var(--oc-foreground); border-radius: 10px; opacity: 0.55; pointer-events: none; }\n    /* A moved box only partly covers its old place: draw the outline under it, so the label stays clear. */\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"]) { isolation: isolate; }\n    .tf-ghost:has(> .tf-box[class*=\"translate-\"])::after { z-index: -1; }\n    .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }\n    button.tf-box { border: 0; font: inherit; font-weight: 700; cursor: pointer; }\n    .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    /* The origin point: a ring that stays put while the box turns around it. */\n    .tf-origin .tf-box::after { content: \"\"; position: absolute; inline-size: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--color-orange-60); border: 2px solid var(--color-white-50); translate: -50% -50%; }\n    .tf-origin .origin-center::after { inset: 50% auto auto 50%; }\n    .tf-origin .origin-top::after { inset: 0 auto auto 50%; }\n    .tf-origin .origin-top-right::after { inset: 0 auto auto 100%; }\n    .tf-origin .origin-right::after { inset: 50% auto auto 100%; }\n    .tf-origin .origin-bottom-right::after { inset: 100% auto auto 100%; }\n    .tf-origin .origin-bottom::after { inset: 100% auto auto 50%; }\n    .tf-origin .origin-bottom-left::after { inset: 100% auto auto 0; }\n    .tf-origin .origin-left::after { inset: 50% auto auto 0; }\n    .tf-origin .origin-top-left::after { inset: 0 auto auto 0; }\n    .tf-origin .tf-ghost { inline-size: 40cqi; }\n    /* Keyboard focus gets the same move as hover (OmniaCSS has focus-visible: variants for scale, rotate and translate-y only). */\n    .tf-box.hover\\:skew-x-12:focus-visible { --oc-skew-x: 12deg; transform: skewX(12deg); }\n    .tf-box.hover\\:translate-x-8:focus-visible { translate: 2rem 0; }\n    .tf-box.hover\\:-translate-y-4:focus-visible { translate: 0 -1rem; }\n    /* Real use: a card that grows a little, a button whose arrow slides */\n    .tf-use { display: grid; gap: 6px; align-content: start; min-inline-size: 0; padding: 12px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); text-decoration: none; }\n    a.tf-use:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .tf-use small { color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .tf-use > strong { font-size: 1rem; }\n    .tf-arrow { display: inline-block; transition: translate 0.3s; }\n    .oc-btn:is(:hover, :focus-visible) .tf-arrow { translate: 0.25rem 0; }\n    .tf-chev { display: inline-block; transition: rotate 0.3s; }\n    details[open] .tf-chev { rotate: 180deg; }\n    .tf-use summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; list-style: none; }\n    .tf-use summary::-webkit-details-marker { display: none; }\n    .tf-use summary:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; border-radius: 4px; }\n    /* 3D flip card with a flat color per face */\n    .tf3d-scene { inline-size: min(100%, 20rem); block-size: 12rem; border-radius: 14px; cursor: pointer; }\n    .tf3d-scene:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 4px; }\n    .tf3d-card { position: relative; inline-size: 100%; block-size: 100%; transition: rotate 0.7s; }\n    .tf3d-scene:is(:hover, :focus-visible) .tf3d-card { rotate: y 180deg; }\n    .tf3d-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 16px; border-radius: 14px; text-align: center; color: var(--color-white-50); }\n    .tf3d-face strong { font-size: 1.3rem; }\n    .tf3d-front { background: var(--color-indigo-60); }\n    .tf3d-back { rotate: y 180deg; background: var(--color-teal-70); }\n    .tf3d-wrap { display: grid; justify-items: center; padding: 28px 16px; }\n    @media (prefers-reduced-motion: reduce) { .tf3d-card, .tf-arrow, .tf-chev { transition: none; } }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n</style>"]}-->
 <section class="oc-docs-section" id="scale-rotate">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Scale &amp; Rotate</h2>
@@ -23,6 +23,7 @@
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.hover:scale-{95,100,105,110,125,150}</code> · <code>.hover:rotate-{0,1,2,3,6,12,45,90,180}</code></td><td>applied on :hover; combine with .transition-transform</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.focus-visible:scale-{95…125}</code> · <code>.focus-visible:rotate-{0…180}</code></td><td>the same on keyboard focus</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.group-hover:scale-{105,110,125}</code> · <code>.group-hover:rotate-180</code></td><td>applied when a parent with <code>.group</code> is hovered</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.group-focus-visible:rotate-180</code></td><td>rotate: 180deg when a parent with <code>.group</code> has keyboard focus (v0.18.0)</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -32,7 +33,7 @@
 
           <p class="oc-section-content__desc">All scale values on the same box. Below 100 the box shrinks inside its dashed outline; above 100 it grows past it, while the outline (the space the layout keeps) stays the same.</p>
           <oc-demo title="All scale values">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-0</code><div class="oc-eg__note">Shrunk to nothing: the box is gone.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-0">0</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-50</code><div class="oc-eg__note">Scaled to 50% of its size.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-50">50</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-75</code><div class="oc-eg__note">Scaled to 75% of its size.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-75">75</div></div></div></div>
@@ -45,20 +46,24 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-150</code><div class="oc-eg__note">Scaled to 150% of its size.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-150">150</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-0"&gt;0&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-50"&gt;50&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-75"&gt;75&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-90"&gt;90&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-95"&gt;95&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-100"&gt;100&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-105"&gt;105&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-110"&gt;110&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-125"&gt;125&lt;/div&gt;&lt;/div&gt;
-&lt;div class="tf-ghost"&gt;&lt;div class="tf-box scale-150"&gt;150&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;style&gt;
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  @media (max-width: 640px) { .tf-box { font-size: 0.72rem; } }
+&lt;/style&gt;
+&lt;div class="tf-box scale-0"&gt;0&lt;/div&gt;
+&lt;div class="tf-box scale-50"&gt;50&lt;/div&gt;
+&lt;div class="tf-box scale-75"&gt;75&lt;/div&gt;
+&lt;div class="tf-box scale-90"&gt;90&lt;/div&gt;
+&lt;div class="tf-box scale-95"&gt;95&lt;/div&gt;
+&lt;div class="tf-box scale-100"&gt;100&lt;/div&gt;
+&lt;div class="tf-box scale-105"&gt;105&lt;/div&gt;
+&lt;div class="tf-box scale-110"&gt;110&lt;/div&gt;
+&lt;div class="tf-box scale-125"&gt;125&lt;/div&gt;
+&lt;div class="tf-box scale-150"&gt;150&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Rotation turns the box around its center. The number stays readable so you can follow the turn: at <code>.rotate-180</code> it is upside down. The last box combines two classes.</p>
           <oc-demo title="Rotate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-0</code><div class="oc-eg__note">Not turned.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-0">0°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-45</code><div class="oc-eg__note">Turned 45 degrees clockwise.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45">45°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-90</code><div class="oc-eg__note">Turned 90 degrees clockwise.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-90">90°</div></div></div></div>
@@ -66,6 +71,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.scale-75 .rotate-45</code><div class="oc-eg__note">Shrunk to 75% and turned 45 degrees.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box scale-75 rotate-45">both</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-0"&gt;0°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45"&gt;45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-90"&gt;90°&lt;/div&gt;&lt;/div&gt;
@@ -74,7 +85,7 @@
 
           <p class="oc-section-content__desc">Every box is turned 45 degrees with <code>.rotate-45</code>; only the origin differs. The orange dot marks the origin: it is the one point that stays in place. The tiles are laid out like the origins themselves (top left in the top-left corner).</p>
           <oc-demo title="All transform origins (rotate-45)">
-<div class="oc-eg tf-origin"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg tf-origin"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.origin-top-left</code><div class="oc-eg__note">Turns 45 degrees around its top-left corner.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45 origin-top-left"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.origin-top</code><div class="oc-eg__note">Turns 45 degrees around the middle of its top edge.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45 origin-top"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.origin-top-right</code><div class="oc-eg__note">Turns 45 degrees around its top-right corner.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45 origin-top-right"></div></div></div></div>
@@ -86,6 +97,14 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.origin-bottom-right</code><div class="oc-eg__note">Turns 45 degrees around its bottom-right corner.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box rotate-45 origin-bottom-right"></div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top-left"&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top"&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box rotate-45 origin-top-right"&gt;&lt;/div&gt;&lt;/div&gt;
@@ -98,7 +117,7 @@
 
           <p class="oc-section-content__desc">Hover a box, or press Tab to focus it: the change animates because each box also has <code>.transition-transform</code> and a <code>.duration-*</code>. The first two use OmniaCSS <code>focus-visible:</code> variants; skew has none, so the third box gets one rule of its own for keyboard focus.</p>
           <oc-demo title="On hover and focus (transition + hover variant)">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:scale-125</code><div class="oc-eg__note">Hover or Tab: grows to 125%.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:scale-125 focus-visible:scale-125">hover</button></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:rotate-180</code><div class="oc-eg__note">Hover or Tab: turns 180 degrees with a spring.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-500 ease-spring hover:rotate-180 focus-visible:rotate-180">hover</button></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:skew-x-12</code><div class="oc-eg__note">Hover or Tab: slants 12 degrees. Focus needs its own rule here.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 hover:skew-x-12">hover</button></div></div></div>
@@ -110,7 +129,7 @@
 
           <p class="oc-section-content__desc">In practice: a card that grows a little on hover or focus, a button whose arrow slides forward, and a disclosure whose arrow turns over when it opens (click it).</p>
           <oc-demo title="Practical: card, button arrow, disclosure">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:scale-105</code><div class="oc-eg__note">Hover the card or Tab to it: it grows a little.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><a class="tf-use transition-transform duration-300 ease-out hover:scale-105 focus-visible:scale-105" tabindex="0"><strong>Product 1</strong><small>€ 49 · grows to 105% on hover or focus</small></a></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">translate on :hover</code><div class="oc-eg__note">Hover the button or Tab to it: the arrow slides to the right.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="tf-use"><strong>Invoice 1</strong><small>Customer 1 · € 1,280</small><span><a class="oc-btn" tabindex="0">Open invoice <span class="tf-arrow" aria-hidden="true">&rarr;</span></a></span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">rotate on [open]</code><div class="oc-eg__note">Open the details: the arrow turns upside down.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><details class="tf-use"><summary>Shipping details <span class="tf-chev" aria-hidden="true">&darr;</span></summary><small>Ships within 2 days to Customer 1, info@company1.example.</small></details></div></div>
@@ -148,40 +167,62 @@
           </div>
           <p class="oc-section-content__desc">The box leaves its dashed outline; the outline is where the layout still thinks the box is. <code>.translate-x-full</code> moves it by its own width.</p>
           <oc-demo title="Translate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-4</code><div class="oc-eg__note">Moves 1rem to the right.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-4">x 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-y-4</code><div class="oc-eg__note">Moves 1rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box translate-y-4">y 1rem</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-8 .translate-y-2</code><div class="oc-eg__note">Moves 2rem right and 0.5rem down.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-8 translate-y-2">x + y</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.translate-x-full</code><div class="oc-eg__note">Moves right by its own full width.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><div class="tf-box translate-x-full">100%</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-x-4"&gt;x 1rem&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-y-4"&gt;y 1rem&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-x-8 translate-y-2"&gt;x + y&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box translate-x-full"&gt;100%&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
           <oc-demo title="Skew">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.skew-x-6</code><div class="oc-eg__note">Slants 6 degrees along the x axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box skew-x-6">x 6°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.skew-x-12</code><div class="oc-eg__note">Slants 12 degrees along the x axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box skew-x-12">x 12°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.skew-y-6</code><div class="oc-eg__note">Slants 6 degrees along the y axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box skew-y-6">y 6°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.skew-y-12</code><div class="oc-eg__note">Slants 12 degrees along the y axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><div class="tf-box skew-y-12">y 12°</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-x-6"&gt;x 6°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-x-12"&gt;x 12°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-y-6"&gt;y 6°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;div class="tf-box skew-y-12"&gt;y 12°&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
           <p class="oc-section-content__desc">Hover a box or Tab to it. The first slides right, the second lifts. The third is the everyday version: a card that lifts by a quarter rem, with the OmniaCSS <code>focus-visible:-translate-y-1</code> variant for the keyboard.</p>
           <oc-demo title="Hover and focus: slide and lift">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:translate-x-8</code><div class="oc-eg__note">Hover or Tab: slides 2rem to the right.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--start"><div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:translate-x-8">hover</button></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hover:-translate-y-4</code><div class="oc-eg__note">Hover or Tab: lifts 1rem.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:-translate-y-4">hover</button></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.hover:-translate-y-1</code><div class="oc-eg__note">Hover the card or Tab to it: it lifts 0.25rem.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1" tabindex="0" style="inline-size: 80%;"><strong>Customer 1</strong><small>lifts 0.25rem</small></a></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.hover:-translate-y-1</code><div class="oc-eg__note">Hover the card or Tab to it: it lifts 0.25rem.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5" tabindex="0"><strong>Customer 1</strong><small>lifts 0.25rem</small></a></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box, .tf-use: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"]) { isolation: isolate; }
+  .tf-ghost:has(&gt; .tf-box[class*="translate-"])::after { z-index: -1; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost"&gt;&lt;button type="button" class="tf-box transition-transform duration-300 ease-out hover:translate-x-8"&gt;hover&lt;/button&gt;&lt;/div&gt;
 &lt;div class="tf-ghost"&gt;&lt;button type="button" class="tf-box transition-transform duration-300 ease-out hover:-translate-y-4"&gt;hover&lt;/button&gt;&lt;/div&gt;
-&lt;a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1" href="/customers/1"&gt;&lt;strong&gt;Customer 1&lt;/strong&gt;&lt;small&gt;lifts 0.25rem&lt;/small&gt;&lt;/a&gt;</oc-code></oc-demo>
+&lt;a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5" tabindex="0"&gt;&lt;strong&gt;Customer 1&lt;/strong&gt;&lt;small&gt;lifts 0.25rem&lt;/small&gt;&lt;/a&gt;</oc-code></oc-demo>
         </div>
       </section>
 
@@ -214,7 +255,7 @@
           <h3 class="oc-section-content__title mt-8">Perspective strength</h3>
           <p class="oc-section-content__desc">Every box is turned 60 degrees around the y axis with <code>.rotate-y-60</code>; only the perspective on its parent (the dashed outline) differs. With a small perspective the near edge looms large and the far edge shrinks; with <code>.perspective-none</code> there is no depth and the box just looks narrower.</p>
           <oc-demo title="perspective-100 … perspective-none (same rotate-y-60)">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-100</code><div class="oc-eg__note">Very close: a strong 3D effect.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--big"><div class="tf-ghost perspective-100"><div class="tf-box rotate-y-60">100</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-250</code><div class="oc-eg__note">Close: still a strong effect.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--big"><div class="tf-ghost perspective-250"><div class="tf-box rotate-y-60">250</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-500</code><div class="oc-eg__note">A medium 3D effect.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--big"><div class="tf-ghost perspective-500"><div class="tf-box rotate-y-60">500</div></div></div></div>
@@ -222,6 +263,12 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-none</code><div class="oc-eg__note">No perspective: the turned box just looks narrower.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage tf-stage--big"><div class="tf-ghost perspective-none"><div class="tf-box rotate-y-60">none</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost perspective-100"&gt;&lt;div class="tf-box rotate-y-60"&gt;100&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-250"&gt;&lt;div class="tf-box rotate-y-60"&gt;250&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-y-60"&gt;500&lt;/div&gt;&lt;/div&gt;
@@ -230,12 +277,18 @@
 
           <p class="oc-section-content__desc">The three axes in the same <code>.perspective-500</code>: x tips the box backwards, y turns it like a door, z turns it flat on the screen.</p>
           <oc-demo title="rotate-x, rotate-y, rotate-z">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-x-45</code><div class="oc-eg__note">Tilts 45 degrees around the x axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost perspective-500"><div class="tf-box rotate-x-45">x 45°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-y-45</code><div class="oc-eg__note">Turns 45 degrees around the y axis.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost perspective-500"><div class="tf-box rotate-y-45">y 45°</div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.rotate-z-45</code><div class="oc-eg__note">Turns 45 degrees flat, like .rotate-45.</div><div class="oc-eg__stage oc-eg__stage--plain tf-stage"><div class="tf-ghost perspective-500"><div class="tf-box rotate-z-45">z 45°</div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .tf-ghost, .tf-box: shapes and sizes from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;style&gt;
+  .tf-box, button.tf-box { font-size: 0.72rem; }
+  .tf-box { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: 8px; background: var(--color-vividblue-90); color: var(--color-white-50); font-size: 0.85rem; font-weight: 700; }
+  button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+  .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
+&lt;/style&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-x-45"&gt;x 45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-y-45"&gt;y 45°&lt;/div&gt;&lt;/div&gt;
 &lt;div class="tf-ghost perspective-500"&gt;&lt;div class="tf-box rotate-z-45"&gt;z 45°&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
@@ -243,7 +296,7 @@
           <h3 class="oc-section-content__title mt-8">Flip card with backface-hidden</h3>
           <p class="oc-section-content__desc">Hover the card or focus it with Tab. Both faces have <code>.backface-hidden</code>, the back face is turned 180 degrees in advance, and the card uses <code>.transform-3d</code> so the faces keep their depth. With reduced motion the card switches sides without the turn.</p>
           <oc-demo title="transform-3d + backface-hidden">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.perspective-1000 .transform-3d .backface-hidden</code><div class="oc-eg__note">Hover the card or Tab to it: it flips and shows its back.</div><div class="oc-eg__stage oc-eg__stage--plain tf3d-wrap"><div class="tf3d-scene perspective-1000" tabindex="0" aria-label="Product 1 card, focus to see the back">
                 <div class="tf3d-card transform-3d">
                   <div class="tf3d-face tf3d-front backface-hidden"><strong>Product 1</strong><span>Hover or focus to flip</span></div>
@@ -251,10 +304,10 @@
                 </div>
               </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="scene perspective-1000" tabindex="0"&gt;
-  &lt;div class="card transform-3d"&gt;   &lt;!-- rotate: y 180deg on :hover / :focus-visible --&gt;
-    &lt;div class="face backface-hidden"&gt;Product 1&lt;/div&gt;
-    &lt;div class="face backface-hidden" style="rotate: y 180deg"&gt;€ 49&lt;/div&gt;
+<oc-code lang="html">&lt;div class="perspective-1000" tabindex="0" aria-label="Product 1 card, focus to see the back"&gt;
+  &lt;div class="transform-3d"&gt;
+    &lt;div class="backface-hidden"&gt;&lt;strong&gt;Product 1&lt;/strong&gt;&lt;span&gt;Hover or focus to flip&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="backface-hidden"&gt;&lt;strong&gt;€ 49&lt;/strong&gt;&lt;span&gt;In stock · ships in 2 days&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
         </div>

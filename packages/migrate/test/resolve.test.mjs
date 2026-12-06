@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createContext, compileToken, resolveToken, parseToken } from "../src/index.mjs";
+import { themeFromConfig } from "../src/project.mjs";
 
 const ctx = createContext();
 const css = (t, c = ctx) => compileToken(t, c);
@@ -152,7 +153,25 @@ test("project theme variables win over defaults", () => {
   has("bg-primary", /background-color: var\(--color-primary\);/, c);
   has("rounded-lg", /border-radius: var\(--radius-lg\);/, c);
   has("text-tiny", /font-size: var\(--text-tiny\);/, c);
-  assert.equal(css("bg-primary"), null);
+  // Without a project definition the Omnia semantic token is used: it follows light and dark mode
+  has("bg-primary", /background-color: var\(--oc-primary, light-dark\(var\(--color-[a-z]+-\d+\), var\(--color-[a-z]+-\d+\)\)\);/);
+});
+
+test("semantic names follow the theme token, not one palette color", () => {
+  has("text-primary", /^\.text-primary \{\n  color: var\(--oc-primary, light-dark\(/);
+  has("border-border", /border-color: var\(--oc-border, light-dark\(/);
+  has("text-muted-foreground", /color: var\(--oc-muted-foreground, light-dark\(/);
+  has("bg-destructive", /background-color: var\(--oc-destructive, light-dark\(/);
+  has("ring-ring", /var\(--oc-ring, var\(--oc-primary, light-dark\(/);
+  has("text-primary/50", /color-mix\(in oklab, var\(--oc-primary, /);
+  assert.equal(css("text-not-a-token"), null);
+});
+
+test("a project theme color (shadcn: hsl(var(--primary))) still wins over the semantic fallback", () => {
+  const t = themeFromConfig({ theme: { extend: { colors: { primary: { DEFAULT: "hsl(var(--primary))" } } } } }, ctx);
+  assert.deepEqual(t.decls, [["--color-primary", "hsl(var(--primary))"]]);
+  const c = createContext({ themeVars: t.decls.map(([k]) => k) });
+  has("text-primary", /color: var\(--color-primary\);/, c);
 });
 
 test("Tailwind 3 naming differs for shadow and ring", () => {

@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaCSS Docs - Scroll-driven Animations", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    .sd-scroller { box-sizing: border-box; inline-size: 100%; block-size: 17rem; overflow-y: auto; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); color: var(--oc-foreground); }\n    .sd-stack { display: grid; gap: 1rem; padding: 1rem; }\n    .sd-hint { margin: 0; text-align: center; color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .sd-gap { block-size: 10rem; }\n    .sd-bar { position: sticky; inset-block-start: 0; z-index: 2; block-size: 6px; background: var(--color-vividblue-90); }\n    .sd-bar-out { block-size: 6px; border-radius: 3px; background: var(--color-vividblue-90); transform-origin: 0 50%; animation-name: oc-scroll-progress; animation-timing-function: linear; animation-fill-mode: both; }\n    .sd-track { inline-size: 100%; border-radius: 3px; background: var(--oc-muted); }\n    .sd-cap { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; z-index: 1; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }\n    .sd-hscroll { display: flex; gap: 1rem; box-sizing: border-box; inline-size: min(100%, 30rem); margin-inline: auto; padding: 1rem; overflow-x: auto; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); scroll-snap-type: x proximity; }\n    .sd-hitem { flex: 0 0 9rem; display: grid; place-items: center; block-size: 7rem; border-radius: 12px; color: var(--color-white-50); font-weight: 700; background: var(--a); scroll-snap-align: start; }\n    .sd-hitem:nth-child(5n+1) { --a: var(--color-vividblue-90); }\n    .sd-hitem:nth-child(5n+2) { --a: var(--color-magenta-90); }\n    .sd-hitem:nth-child(5n+3) { --a: var(--color-orange-95); }\n    .sd-hitem:nth-child(5n+4) { --a: var(--color-teal-70); }\n    .sd-hitem:nth-child(5n+5) { --a: var(--color-steelblue-80); }\n    .sd-label { font-size: 0.8rem; color: var(--oc-muted-foreground); }\n    @keyframes sd-pop { 0% { scale: 0.7; opacity: 0.3; } 50% { scale: 1; opacity: 1; } 100% { scale: 0.7; opacity: 0.3; } }\n    @media (prefers-reduced-motion: reduce) { .sd-bar, .sd-bar-out, .sd-hitem { animation: none; } }\n  /* Room after the last item, so it can come to rest at the start of the field like the others. */\n    .sd-hscroll { scroll-padding-inline: 1rem; }\n    .sd-hscroll::after { content: \"\"; flex: 0 0 calc(100% - 9rem); }\n  /* Inside the example stage: room around the scroll box. */\n    .sd-stage { padding: 1rem; }\n      /* Parallax: three windows side by side inside a taller scroller. overflow: clip, because an overflow: hidden box\n       is a scroll container and would become the timeline of the layer (then nothing moves). */\n    .sd-scroller--tall { block-size: 20rem; }\n    .sd-gap--tall { block-size: 12rem; }\n    .sd-gap--end { block-size: 18rem; }\n    .sd-para { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }\n    .sd-win { position: relative; block-size: 10rem; overflow: clip; border-radius: 10px; background: var(--color-skycyan-20); }\n    .sd-win .sd-layer { position: absolute; inset: -40% 0; background: radial-gradient(circle, var(--color-orange-60) 0 2.25rem, transparent 2.3rem); }\n    .sd-layer--slow, .sd-layer--fast { animation-timing-function: linear; animation-fill-mode: both; }\n    .sd-layer--slow { animation-name: sd-slow; }\n    .sd-layer--fast { animation-name: sd-fast; }\n    @keyframes sd-slow { from { translate: 0 -8%; } to { translate: 0 8%; } }\n    @keyframes sd-fast { from { translate: 0 -30%; } to { translate: 0 30%; } }\n    .sd-win .sd-cap { inset: auto auto 0.6rem 50%; translate: -50% 0; }\n    @media (max-width: 40rem) { .sd-para { gap: 0.5rem; } .sd-win .sd-cap { font-size: 0.7rem; padding: 0.25rem 0.5rem; white-space: normal; text-align: center; } }\n    /* Range: a meter in each card fills during its range */\n    .sd-range { display: grid; gap: 0.35rem; padding: 0.9rem 1rem; border-radius: 10px; border: 1px solid var(--oc-border); background: var(--oc-card); color: var(--oc-foreground); }\n    .sd-meter { display: block; block-size: 10px; border-radius: 5px; overflow: clip; background: var(--oc-muted); }\n    .sd-fill { display: block; block-size: 100%; background: var(--color-teal-70); transform-origin: 0 50%; animation-name: sd-grow; animation-timing-function: linear; animation-fill-mode: both; }\n    @keyframes sd-grow { from { scale: 0 1; } to { scale: 1 1; } }\n    .sd-hitem { animation-name: sd-pop; animation-timing-function: linear; animation-fill-mode: both; }\n    @media (prefers-reduced-motion: reduce) { .sd-layer--slow, .sd-layer--fast, .sd-fill { animation: none; } }\n\n</style>"]}-->
+<!--oc-page {"title": "OmniaCSS Docs - Scroll-driven Animations", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    .sd-scroller { box-sizing: border-box; inline-size: 100%; block-size: 17rem; overflow-y: auto; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); color: var(--oc-foreground); }\n    .sd-stack { display: grid; gap: 1rem; padding: 1rem; }\n    .sd-hint { margin: 0; text-align: center; color: var(--oc-muted-foreground); font-size: 0.85rem; }\n    .sd-gap { block-size: 10rem; }\n    .sd-bar { position: sticky; inset-block-start: 0; z-index: 2; block-size: 6px; background: var(--color-vividblue-90); }\n    .sd-bar-out { block-size: 6px; border-radius: 3px; background: var(--color-vividblue-90); transform-origin: 0 50%; animation-name: oc-scroll-progress; animation-timing-function: linear; animation-fill-mode: both; }\n    .sd-track { inline-size: 100%; border-radius: 3px; background: var(--oc-muted); }\n    .sd-cap { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; z-index: 1; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }\n    .sd-hscroll { display: flex; gap: 1rem; box-sizing: border-box; inline-size: min(100%, 30rem); margin-inline: auto; padding: 1rem; overflow-x: auto; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); scroll-snap-type: x proximity; }\n    .sd-hitem { flex: 0 0 9rem; display: grid; place-items: center; block-size: 7rem; border-radius: 12px; color: var(--color-white-50); font-weight: 700; background: var(--a); scroll-snap-align: start; }\n    .sd-hitem:nth-child(5n+1) { --a: var(--color-vividblue-90); }\n    .sd-hitem:nth-child(5n+2) { --a: var(--color-magenta-90); }\n    .sd-hitem:nth-child(5n+3) { --a: var(--color-orange-95); }\n    .sd-hitem:nth-child(5n+4) { --a: var(--color-teal-70); }\n    .sd-hitem:nth-child(5n+5) { --a: var(--color-steelblue-80); }\n    .sd-label { font-size: 0.8rem; color: var(--oc-muted-foreground); }\n    @keyframes sd-pop { 0% { scale: 0.7; opacity: 0.3; } 50% { scale: 1; opacity: 1; } 100% { scale: 0.7; opacity: 0.3; } }\n    @media (prefers-reduced-motion: reduce) { .sd-bar, .sd-bar-out, .sd-hitem { animation: none; } }\n  /* Room after the last item, so it can come to rest at the start of the field like the others. */\n    .sd-hscroll { scroll-padding-inline: 1rem; }\n    .sd-hscroll::after { content: \"\"; flex: 0 0 calc(100% - 9rem); }\n  /* Inside the example stage: room around the scroll box. */\n    .sd-stage { padding: 1rem; }\n      /* Parallax: three windows side by side inside a taller scroller. overflow: clip, because an overflow: hidden box\n       is a scroll container and would become the timeline of the layer (then nothing moves). */\n    .sd-scroller--tall { block-size: 20rem; }\n    .sd-gap--tall { block-size: 12rem; }\n    .sd-gap--end { block-size: 18rem; }\n    .sd-para { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }\n    .sd-win { position: relative; block-size: 10rem; overflow: clip; border-radius: 10px; background: var(--color-skycyan-20); }\n    .sd-win .sd-layer { position: absolute; inset: -40% 0; background: radial-gradient(circle, var(--color-orange-60) 0 2.25rem, transparent 2.3rem); }\n    .sd-layer--slow, .sd-layer--fast { animation-timing-function: linear; animation-fill-mode: both; }\n    .sd-layer--slow { animation-name: sd-slow; }\n    .sd-layer--fast { animation-name: sd-fast; }\n    @keyframes sd-slow { from { translate: 0 -8%; } to { translate: 0 8%; } }\n    @keyframes sd-fast { from { translate: 0 -30%; } to { translate: 0 30%; } }\n    .sd-win .sd-cap { inset: auto auto 0.6rem 50%; translate: -50% 0; }\n    @media (max-width: 40rem) { .sd-para { gap: 0.5rem; } .sd-win .sd-cap { box-sizing: border-box; max-inline-size: calc(100% - 0.5rem); font-size: 0.7rem; padding: 0.25rem 0.35rem; white-space: normal; text-align: center; hyphens: auto; overflow-wrap: anywhere; } }\n    /* Range: a meter in each card fills during its range */\n    .sd-range { display: grid; gap: 0.35rem; padding: 0.9rem 1rem; border-radius: 10px; border: 1px solid var(--oc-border); background: var(--oc-card); color: var(--oc-foreground); }\n    .sd-meter { display: block; block-size: 10px; border-radius: 5px; overflow: clip; background: var(--oc-muted); }\n    .sd-fill { display: block; block-size: 100%; background: var(--color-teal-70); transform-origin: 0 50%; animation-name: sd-grow; animation-timing-function: linear; animation-fill-mode: both; }\n    @keyframes sd-grow { from { scale: 0 1; } to { scale: 1 1; } }\n    .sd-hitem { animation-name: sd-pop; animation-timing-function: linear; animation-fill-mode: both; }\n    @media (prefers-reduced-motion: reduce) { .sd-layer--slow, .sd-layer--fast, .sd-fill { animation: none; } }\n\n</style>"]}-->
 <section class="oc-docs-section" id="scroll-animations">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Scroll-driven Animations</h2>
@@ -77,16 +77,16 @@
   &lt;!-- The preset follows the page (scroll(root)); .timeline-scroll points it at this box instead --&gt;
   &lt;div class="bar animate-scroll-progress timeline-scroll"&gt;&lt;/div&gt;
   &lt;p&gt;Scroll this box: the bar at the top follows the progress.&lt;/p&gt;
-  &lt;div class="card"&gt;&lt;strong&gt;Section one&lt;/strong&gt;&lt;span&gt;The bar is sticky and scaled by scroll().&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;strong&gt;Section one&lt;/strong&gt;&lt;span&gt;The bar is sticky and scaled by &lt;code&gt;scroll()&lt;/code&gt;.&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;Section two&lt;/strong&gt;&lt;span&gt;0% at the top, 100% at the bottom.&lt;/span&gt;&lt;/div&gt;
-  &lt;div class="card"&gt;&lt;strong&gt;Section three&lt;/strong&gt;&lt;span&gt;The class is .animate-scroll-progress.&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;strong&gt;Section three&lt;/strong&gt;&lt;span&gt;The class is &lt;code&gt;.animate-scroll-progress&lt;/code&gt;.&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;Section four&lt;/strong&gt;&lt;span&gt;Nothing here listens to scroll events.&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;Section five&lt;/strong&gt;&lt;span&gt;Almost there.&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;The end&lt;/strong&gt;&lt;span&gt;Bar full.&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- For the whole page use the preset as it is: it follows scroll(root) --&gt;
-&lt;div class="fixed top-0 left-0 w-full animate-scroll-progress" style="block-size: 4px; background: var(--color-vividblue-90)"&gt;&lt;/div&gt;
+&lt;div class="fixed top-0 left-0 w-full animate-scroll-progress block-size-1 bg-vividblue-90"&gt;&lt;/div&gt;
 
 &lt;style&gt;
   .scroller { block-size: 17rem; overflow-y: auto; }
@@ -131,7 +131,7 @@
             </div></div></div>
 </div></div>
           <oc-code lang="html">&lt;div class="scroller" tabindex="0" aria-label="Scrollable parallax demo"&gt;
-  &lt;p&gt;Scroll this box down ↓&lt;/p&gt;
+  &lt;p&gt;Scroll this box down ↓ (mouse wheel, touch or the scrollbar)&lt;/p&gt;
   &lt;div class="gap"&gt;&lt;/div&gt;
   &lt;div class="row"&gt;
     &lt;div class="window"&gt;&lt;div class="layer"&gt;&lt;/div&gt;&lt;span&gt;No animation&lt;/span&gt;&lt;/div&gt;
@@ -139,6 +139,7 @@
     &lt;div class="window"&gt;&lt;div class="layer fast timeline-view"&gt;&lt;/div&gt;&lt;span&gt;Fast layer&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="gap"&gt;&lt;/div&gt;
+  &lt;p&gt;Scroll back up ↑&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;style&gt;
@@ -203,11 +204,13 @@
 </div></div>
           <oc-code lang="html">&lt;div class="scroller" tabindex="0" aria-label="Scrollable range demo"&gt;
   &lt;div class="gap"&gt;&lt;/div&gt;
+  &lt;p&gt;Scroll this box slowly down ↓ and watch when each bar fills.&lt;/p&gt;
   &lt;div class="card"&gt;&lt;strong&gt;.animate-range-entry&lt;/strong&gt; fills while the card enters the box&lt;span class="meter"&gt;&lt;span class="fill timeline-view animate-range-entry"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;.animate-range-entry-half&lt;/strong&gt; fills during the first half of the entry&lt;span class="meter"&gt;&lt;span class="fill timeline-view animate-range-entry-half"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;.animate-range-contain&lt;/strong&gt; fills while the card is completely inside&lt;span class="meter"&gt;&lt;span class="fill timeline-view animate-range-contain"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;.animate-range-cover&lt;/strong&gt; fills over the whole trip, from entering to gone&lt;span class="meter"&gt;&lt;span class="fill timeline-view animate-range-cover"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class="card"&gt;&lt;strong&gt;.animate-range-exit&lt;/strong&gt; fills while the card leaves at the top&lt;span class="meter"&gt;&lt;span class="fill timeline-view animate-range-exit"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;p&gt;The last two bars fill while their cards leave at the top.&lt;/p&gt;
   &lt;div class="gap end"&gt;&lt;/div&gt;
 &lt;/div&gt;
 
@@ -258,25 +261,23 @@
               </div>
             </div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="timeline-scope-oc"&gt;
+          <oc-code lang="html">&lt;div class="timeline-scope-oc grid gap-1 w-full"&gt;
   &lt;!-- outside the scroller, but it follows it --&gt;
-  &lt;div class="track"&gt;&lt;div class="bar timeline-oc"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;div class="scroller scroll-timeline-oc" tabindex="0" aria-label="Scrollable named timeline demo"&gt;
+  &lt;div class="timeline-oc"&gt;&lt;/div&gt;
+  &lt;div class="scroll-timeline-oc" tabindex="0" aria-label="Scrollable named timeline demo"&gt;
     &lt;p&gt;The bar above lives outside this box.&lt;/p&gt;
-    &lt;div class="card"&gt;&lt;strong&gt;One&lt;/strong&gt;&lt;span&gt;scroll-timeline: --oc-timeline&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="card"&gt;&lt;strong&gt;Two&lt;/strong&gt;&lt;span&gt;timeline-scope on the shared parent&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="card"&gt;&lt;strong&gt;Three&lt;/strong&gt;&lt;span&gt;animation-timeline: --oc-timeline&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="card"&gt;&lt;strong&gt;Four&lt;/strong&gt;&lt;span&gt;keep scrolling&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="card"&gt;&lt;strong&gt;Five&lt;/strong&gt;&lt;span&gt;done&lt;/span&gt;&lt;/div&gt;
+    &lt;strong&gt;One&lt;/strong&gt;
+    &lt;span&gt;scroll-timeline: --oc-timeline&lt;/span&gt;
+    &lt;strong&gt;Two&lt;/strong&gt;
+    &lt;span&gt;timeline-scope on the shared parent&lt;/span&gt;
+    &lt;strong&gt;Three&lt;/strong&gt;
+    &lt;span&gt;animation-timeline: --oc-timeline&lt;/span&gt;
+    &lt;strong&gt;Four&lt;/strong&gt;
+    &lt;span&gt;keep scrolling&lt;/span&gt;
+    &lt;strong&gt;Five&lt;/strong&gt;
+    &lt;span&gt;done&lt;/span&gt;
   &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;style&gt;
-  .scroller { block-size: 17rem; overflow-y: auto; }
-  .track { background: var(--oc-muted); }
-  .bar { block-size: 6px; background: var(--color-vividblue-90); transform-origin: 0 50%;
-    animation-name: oc-scroll-progress; animation-timing-function: linear; animation-fill-mode: both; }
-&lt;/style&gt;</oc-code></oc-demo>
+&lt;/div&gt;</oc-code></oc-demo>
 
           <div class="oc-expandable-table">
             <table class="oc-table-ref">

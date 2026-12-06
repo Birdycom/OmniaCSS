@@ -49,10 +49,11 @@ export function omniaClassNames(full) {
  * - `classes`: the rules of the Omnia classes. These are utilities: after the codemod they replace Tailwind-style
  *   classes, so they sort in with those (see nativeRules in postcss.mjs) and beat every reset, as those classes did.
  * `used` is the set of Omnia class names that were kept.
- * @param {{ candidates: Set<string>, compatCss: string, exclude: Set<string>, cwd?: string, mode?: true|"tokens" }} o
+ * `referencedBy`: other generated CSS (the project theme) whose var(--color-*) tokens must stay available.
+ * @param {{ candidates: Set<string>, compatCss: string, exclude: Set<string>, cwd?: string, mode?: true|"tokens", referencedBy?: string[] }} o
  * @returns {Promise<{ base: string, classes: string, used: Set<string> }>}
  */
-export async function buildCoreCss({ candidates, compatCss, exclude, cwd, mode = true }) {
+export async function buildCoreCss({ candidates, compatCss, exclude, cwd, mode = true, referencedBy = [] }) {
   const engine = await loadEngine(cwd);
   const full = mode === true ? await engine.loadFullCss() : await fs.readFile(path.join(engine.DIST, "oc-colors.css"), "utf8");
   const set = new Set();
@@ -60,9 +61,9 @@ export async function buildCoreCss({ candidates, compatCss, exclude, cwd, mode =
     const known = omniaClassNames(full);
     for (const c of candidates) if (known.has(c) && !exclude.has(c)) set.add(c);
   }
-  const key = `${mode}|${hash(compatCss)}|${[...set].sort().join(" ")}`;
+  const key = `${mode}|${hash(compatCss + referencedBy.join("\n"))}|${[...set].sort().join(" ")}`;
   if (cache.has(key)) return cache.get(key);
-  const parts = { ...splitByClass(engine.generate(full, set, { layer: false, referencedBy: [compatCss] })), used: set };
+  const parts = { ...splitByClass(engine.generate(full, set, { layer: false, referencedBy: [compatCss, ...referencedBy] })), used: set };
   cache.clear();
   cache.set(key, parts);
   return parts;

@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { createContext } from "./resolve.mjs";
 import { nearestToken, parseColor } from "./values.mjs";
 
-const IGNORE = new Set(["node_modules", "vendor", ".git", "storage", "dist", "build", "public", "bootstrap", ".next", ".nuxt", ".output"]);
+const IGNORE = new Set(["node_modules", "vendor", ".git", "storage", "dist", "build", "public", "bootstrap", ".next", ".nuxt", ".output", "target"]);
 
 export async function findFiles(dir, test, max = 400) {
   const out = [];

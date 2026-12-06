@@ -24,11 +24,21 @@
 
           <h3 class="oc-section-content__title">Same width, different total</h3>
           <p class="oc-section-content__desc">Both boxes get <code>width: 14rem</code>, <code>padding: 1.25rem</code> and a <code>0.5rem</code> border. The ruler above each box is exactly 14rem: compare the right edge of the box with the end of the ruler.</p>
-          <oc-demo title="box-border vs box-content"><div class="oc-eg"><div class="oc-eg__legend"><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: var(--color-teal-70)" aria-hidden="true"></span>content</span><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: color-mix(in oklch, var(--color-teal-50) 40%, var(--oc-card))" aria-hidden="true"></span>padding</span><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: var(--color-darkorange-95)" aria-hidden="true"></span>border</span></div><div class="oc-eg__panels" style="--eg-min: 19rem">
+          <oc-demo title="box-border vs box-content"><div class="oc-eg"><div class="oc-eg__legend"><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: var(--color-teal-70)" aria-hidden="true"></span>content</span><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: color-mix(in oklch, var(--color-teal-50) 40%, var(--oc-card))" aria-hidden="true"></span>padding</span><span class="oc-eg__key"><span class="oc-eg__swatch oc-eg__swatch--solid" style="--eg-c: var(--color-darkorange-95)" aria-hidden="true"></span>border</span></div><div class="oc-eg__panels oc-eg__panels--min-19">
             <div class="oc-eg__panel"><code class="oc-eg__name">.box-border</code><div class="oc-eg__note">Padding and border fit inside the 14rem. The box ends exactly at the ruler, the content gets smaller.</div><div class="oc-eg__stage oc-eg__stage--plain bs-field"><div class="bs-ruler"><span>14rem</span></div><div class="box-border bs-box"><div>content</div></div></div></div>
             <div class="oc-eg__panel"><code class="oc-eg__name">.box-content</code><div class="oc-eg__note">The 14rem is only the content. Padding and border come on top: 14 + 2.5 + 1 = 17.5rem in total.</div><div class="oc-eg__stage oc-eg__stage--plain bs-field"><div class="bs-ruler"><span>14rem</span></div><div class="box-content bs-box"><div>content</div></div></div></div>
-          </div></div><oc-code lang="html">&lt;div class="box-border"  style="width: 14rem; padding: 1.25rem; border: 0.5rem solid"&gt;…&lt;/div&gt;  &lt;!-- 14rem in total --&gt;
-&lt;div class="box-content" style="width: 14rem; padding: 1.25rem; border: 0.5rem solid"&gt;…&lt;/div&gt;  &lt;!-- 17.5rem in total --&gt;</oc-code></oc-demo>
+          </div></div><oc-code lang="html">&lt;style&gt;
+  .bs-ruler { inline-size: 14rem; box-sizing: border-box; border-inline: 2px solid var(--oc-foreground); background: linear-gradient(var(--oc-foreground), var(--oc-foreground)) center / 100% 2px no-repeat; text-align: center; }
+  .bs-ruler span { padding-inline: 6px; background: var(--oc-muted); color: var(--oc-foreground); font: 600 0.75rem / 1.4 ui-monospace, monospace; }
+&lt;/style&gt;
+&lt;div class="bs-ruler"&gt;&lt;span&gt;14rem&lt;/span&gt;&lt;/div&gt;
+&lt;div class="box-border"&gt;
+  &lt;div&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="bs-ruler"&gt;&lt;span&gt;14rem&lt;/span&gt;&lt;/div&gt;
+&lt;div class="box-content"&gt;
+  &lt;div&gt;content&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
         </div>
       </section>

@@ -72,11 +72,33 @@ const readJson = async (pkg, file) => parseJson(await read(pkg, file), null, `${
 /** Component name used in code: "src/components/OcAccordion.vue" -> "OcAccordion". */
 const codeName = (file) => path.basename(file).replace(/\.[^.]+$/, "");
 
+// One name per component for every flavour: names.json of @birdycom/omniaui (OmniaUI 0.18.0+) has per name the React,
+// Vue, Blade and Livewire names, the aliases and the guides. Older releases: from the React/Vue manifests.
+const names = await readJson("@birdycom/omniaui", "names.json");
+const kebab = (s) => s.replace(/^Oc(Block)?/, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([a-zA-Z])([0-9])/g, "$1-$2").toLowerCase();
+/** The main name in code: the wrapper named like the page (OcAccordion, not OcAccordionItem), else the first. */
+const mainOf = (codes, name) => codes.find((c) => kebab(c) === name) || codes[0];
+function frameworksOf(kind, name) {
+  const n = names?.[kind]?.[name];
+  if (!n) return null;
+  const blade = n.blade.length ? `x-oc::${kind === "block" ? "block." : ""}${n.blade.includes(name) ? name : n.blade[0]}` : null;
+  return Object.fromEntries(Object.entries({
+    react: n.react.length ? mainOf(n.react, name) : null, vue: n.vue.length ? mainOf(n.vue, name) : null, blade,
+    livewire: n.livewire?.length ? `x-oc::${n.livewire[0]}` : null,
+    ...(n.react.length > 1 ? { reactAll: n.react } : {}), ...(n.vue.length > 1 ? { vueAll: n.vue } : {}),
+    ...(n.aliases?.length ? { aliases: n.aliases } : {}),
+  }).filter(([, v]) => v));
+}
 const wrappers = {};
-for (const [fw, pkg] of [["react", "@birdycom/omniaui-react"], ["vue", "@birdycom/omniaui-vue"]]) {
-  for (const item of (await readJson(pkg, "manifest.json"))?.items || []) {
-    if (!item.snippet) continue;
-    (wrappers[item.snippet] ??= {})[fw] = codeName(item.file);
+if (!names) {
+  for (const [fw, pkg] of [["react", "@birdycom/omniaui-react"], ["vue", "@birdycom/omniaui-vue"]]) {
+    for (const item of (await readJson(pkg, "manifest.json"))?.items || []) {
+      if (!item.snippet) continue;
+      const own = wrappers[item.snippet] ??= {};
+      // The main name: the wrapper named like the snippet wins over its parts (OcAccordion, not OcAccordionItem).
+      const isMain = kebab(codeName(item.file)) === path.basename(item.snippet, ".html");
+      if (!own[fw] || isMain) own[fw] = codeName(item.file);
+    }
   }
 }
 
@@ -87,14 +109,15 @@ for (const [pkg, kind] of [["@birdycom/omniaui", "component"], ["@birdycom/omnia
   for (const item of manifest.items) {
     const html = await read(pkg, item.file);
     if (html === null) { console.warn(`[mcp] ${pkg}: ${item.file} not found, left out`); continue; }
-    items.push({ name: item.name, kind, package: pkg, description: item.description, requires: item.requires, html: html.replace(/\r\n/g, "\n").trim(), frameworks: wrappers[`${pkg}/${item.file}`] || {} });
+    items.push({ name: item.name, kind, package: pkg, description: item.description, requires: item.requires, html: html.replace(/\r\n/g, "\n").trim(), frameworks: frameworksOf(kind, item.name) || wrappers[`${pkg}/${item.file}`] || {} });
   }
 }
 // The Pro blocks and components by name and description only: their HTML is licensed and comes from the customer's own
 // install. "extends": the free component a Pro addition belongs to (tint card, data table): that one is "Free + Pro".
 const proJson = await readJson("@birdycom/omniaui-blocks", "pro.json");
-const pro = (proJson?.items || []).map(({ name, description }) => ({ name, description }));
-const proComponents = (proJson?.components || []).map(({ name, extends: base, description }) => ({ name, ...(base ? { extends: base } : {}), description }));
+// frameworks: the name in the licensed React, Vue and Blade packages (BlockCalendar01, OcBlockCalendar01, <x-oc::block.calendar-01 />).
+const pro = (proJson?.items || []).map(({ name, description, frameworks }) => ({ name, description, ...(frameworks ? { frameworks } : {}) }));
+const proComponents = (proJson?.components || []).map(({ name, extends: base, description, frameworks }) => ({ name, ...(base ? { extends: base } : {}), description, ...(frameworks ? { frameworks } : {}) }));
 
 // The OmniaUI docs search index: ../omniaUI, else the committed file in the OmniaUI repo (this version's tag, then
 // main), else the live site. The live site alone failed CI while omniaui.eu was being deployed (it served HTML).
@@ -113,10 +136,16 @@ async function uiSearchIndex() {
 }
 const uiDocs = parseJson(await uiSearchIndex(), [], "omniaui.eu search index");
 
-await fs.writeFile(path.join(out, "omniaui.json.gz"), zlib.gzipSync(JSON.stringify({ items, pro, proComponents }), { level: 9 }));
+// Guides: OmniaUI docs pages that explain (forms, theming …) without a component of their own: listed with their URL.
+const guides = (names?.guides || []).map((name) => {
+  const page = uiDocs.find((d) => d.u === `/ui/components/${name}`);
+  return { name, title: page?.t || name, url: `https://omniaui.eu/ui/components/${name}` };
+});
+
+await fs.writeFile(path.join(out, "omniaui.json.gz"), zlib.gzipSync(JSON.stringify({ items, pro, proComponents, guides }), { level: 9 }));
 await fs.writeFile(path.join(out, "search-index-ui.json"), JSON.stringify(uiDocs));
 
 const pages = JSON.parse(await fs.readFile(path.join(out, "search-index.json"), "utf8")).length;
 const count = (k) => items.filter((i) => i.kind === k).length;
-console.log(`[mcp] dist ready: class index, ${count("component")} components + ${count("block")} blocks (${pro.length} Pro blocks and ${proComponents.length} Pro components listed), ` +
+console.log(`[mcp] dist ready: class index, ${count("component")} components + ${count("block")} blocks + ${guides.length} guides (${pro.length} Pro blocks and ${proComponents.length} Pro components listed), ` +
   `${pages} + ${uiDocs.length} docs pages`);

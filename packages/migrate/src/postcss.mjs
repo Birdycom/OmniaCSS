@@ -25,13 +25,42 @@ import { applyVariant, splitTop } from "./variants.mjs";
 const TW_IMPORT = /^["'](?:tailwindcss|@birdycom\/omniacss-migrate)(?:\/(theme|preflight|utilities|base|components)(?:\.css)?)?["']/;
 const fileTokenCache = new Map();
 
+/**
+ * The project kind and its content globs when none are given.
+ * Laravel for Rust (Cargo.toml) and Laravel for Go (go.mod) keep their server views as .html templates in
+ * resources/views and the frontend in resources/js, like a PHP Laravel app without artisan.
+ * @returns {Promise<{ kind: string, content: string[] }>}
+ */
+export async function detectProject(cwd) {
+  const has = (p) => fs.stat(path.join(cwd, p)).then(() => true, () => false);
+  const js = "resources/js/**/*.{js,ts,jsx,tsx,vue,svelte}";
+  if (await has("artisan")) return { kind: "laravel", content: ["resources/views/**/*.blade.php", js, "app/**/*.php"] };
+  if (await has("resources")) {
+    if (await has("Cargo.toml")) return { kind: "laravel-rust", content: ["resources/views/**/*.html", js] };
+    if (await has("go.mod")) return { kind: "laravel-go", content: ["resources/views/**/*.html", js] };
+  }
+  if (await has("astro.config.mjs")) return { kind: "astro", content: ["src/**/*.{astro,html,md,mdx,jsx,tsx,vue,svelte}"] };
+  if (await has("nuxt.config.ts")) return { kind: "nuxt", content: ["{app,components,pages,layouts}/**/*.vue"] };
+  return { kind: "default", content: ["index.html", "src/**/*.{html,js,ts,jsx,tsx,vue,svelte}"] };
+}
+
 /** Default content globs when none are given. */
 export async function defaultContent(cwd) {
-  const has = (p) => fs.stat(path.join(cwd, p)).then(() => true, () => false);
-  if (await has("artisan")) return ["resources/views/**/*.blade.php", "resources/js/**/*.{js,ts,jsx,tsx,vue}", "app/**/*.php"];
-  if (await has("astro.config.mjs")) return ["src/**/*.{astro,html,md,mdx,jsx,tsx,vue,svelte}"];
-  if (await has("nuxt.config.ts")) return ["{app,components,pages,layouts}/**/*.vue"];
-  return ["index.html", "src/**/*.{html,js,ts,jsx,tsx,vue,svelte}"];
+  return (await detectProject(cwd)).content;
+}
+
+/** Warnings once per distinct situation (a dev server rebuilds the CSS on every change). */
+const warnedContent = new Set();
+/**
+ * A clear warning when the content globs found no files or no classes: without it the page silently misses its CSS.
+ * @returns {string|null} the warning text, or null when everything was found
+ */
+export function contentWarning({ content, files, classes, explicit }) {
+  const globs = [].concat(content).join(", ");
+  const hint = explicit ? "" : ' Pass your own globs: omniaMigrate({ content: ["resources/js/**/*.tsx", ...] }).';
+  if (!files) return `omniacss-migrate found 0 source files for content: ${globs}. No classes will be generated.${hint}`;
+  if (!classes) return `omniacss-migrate scanned ${files} source file(s) for content: ${globs} but found 0 classes it knows. Check the globs.${hint}`;
+  return null;
 }
 
 /** Collect candidate class tokens from content globs. Returns { tokens, files }. */
@@ -158,7 +187,7 @@ export default function omniaMigrate(options = {}) {
       const ctx = withTheme(baseCtx, themeDecls.map(([k]) => k), { ...patch, customVariants, ...(options.important ? { important: true } : {}) });
 
       // --- content ---------------------------------------------------------------------------------------------
-      let compatCss = "", exclude = new Set(), candidates = new Set(), files = [], resolved = [];
+      let compatCss = "", exclude = new Set(), candidates = new Set(), files = [], resolved = [], contentGlobs = null;
       if (hasEntry) {
         const globs = [];
         for (const at of sources) {
@@ -170,10 +199,12 @@ export default function omniaMigrate(options = {}) {
           globs.push(path.relative(cwd, path.resolve(cssDir, g)).replace(/\\/g, "/"));
         }
         let content = options.content ?? null;
+        contentGlobs = { explicit: !!content };
         if (!content) content = [...await defaultContent(cwd), ...globs];
         else content = [].concat(content).concat(globs);
         const collected = await collectTokens(content, cwd);
         files = collected.files;
+        contentGlobs.content = content;
         for (const t of collected.tokens) candidates.add(t);
         for (const t of options.safelist || []) candidates.add(t);
 
@@ -198,7 +229,13 @@ export default function omniaMigrate(options = {}) {
       const themeBody = themeDecls.map(([k, v]) => `  ${k}: ${v};`).join("\n");
       pieces.theme = wrap("theme", (themeBody ? `:root, :host {\n${themeBody}\n}\n` : "") + keyframes.join("\n"));
       pieces.preflight = options.preflight === false ? "" : wrap("base", preflight({ borderColor: ctx.v4 ? "currentColor" : `var(${COLOR_MAP["gray-200"]})` }));
-      const core = options.core === false ? { base: "", classes: "", used: new Set() } : await buildCoreCss({ candidates, compatCss, exclude, cwd, mode: options.core === "tokens" ? "tokens" : true });
+      const core = options.core === false ? { base: "", classes: "", used: new Set() } : await buildCoreCss({ candidates, compatCss, exclude, cwd, mode: options.core === "tokens" ? "tokens" : true, referencedBy: [themeBody] });
+      if (contentGlobs) {
+        const text = contentWarning({ ...contentGlobs, files: files.length, classes: resolved.length + (core.used?.size || 0) });
+        const key = cwd + "\n" + text;
+        if (text && !warnedContent.has(key)) { warnedContent.add(key); result.warn(text, { plugin: "omniacss-migrate" }); }
+        if (!text) for (const k of warnedContent) if (k.startsWith(cwd + "\n")) warnedContent.delete(k);
+      }
       pieces.core = wrap("omnia", core.base);
       pieces.utilities = wrap("utilities", core.classes ? serialize([...resolved, ...nativeRules(core.classes, core.used, ctx)]) : compatCss);
       const all = [pieces.order, pieces.theme, pieces.preflight, pieces.core, pieces.utilities];

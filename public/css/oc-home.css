@@ -267,12 +267,19 @@
 .hm-fig-body { display: grid; gap: 0.5rem; padding: 1rem 1.1rem 0; }
 .hm-fig h3 { font-size: 1.15rem; font-weight: 700; }
 .hm-fig p { font-size: 0.92rem; line-height: 1.6; color: var(--oc-muted-foreground); }
+/* 0.18.0: the figures share the rows of .hm-figs (subgrid): caption, title, text and the try box start on one line in
+   every figure of a row, with a text of two or three lines too; the try boxes are as high as the highest (1fr), also
+   across rows. On a phone (one column) every figure keeps its own height. */
+.hm-figs { grid-auto-rows: auto auto auto 1fr; }
+.hm-figs > .hm-fig { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.hm-figs > .hm-fig > .hm-fig-body { grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+@media (max-width: 40rem) { .hm-figs { grid-auto-rows: auto; } }
 .hm-fig p code { padding: 0.05em 0.3em; border-radius: 4px; background: oklch(from var(--oc-foreground) l c h / 0.06); }
-.hm-try { align-self: end; min-block-size: 6.5rem; display: grid; align-content: center; justify-items: start; margin: 1rem 1.1rem 1.1rem; padding: 1rem; border: 1px dashed var(--hm-rule); border-radius: calc(var(--oc-radius) - 2px); background-image: radial-gradient(circle at 1px 1px, var(--hm-grid-major) 1px, transparent 0); background-size: 8px 8px; }
+.hm-try { align-self: stretch; min-block-size: 6.5rem; display: grid; align-content: center; justify-items: start; margin: 1rem 1.1rem 1.1rem; padding: 1rem; border: 1px dashed var(--hm-rule); border-radius: calc(var(--oc-radius) - 2px); background-image: radial-gradient(circle at 1px 1px, var(--hm-grid-major) 1px, transparent 0); background-size: 8px 8px; }
 
 /* Numbers: one row of cells, lines between them, a mono caption. */
 .hm-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hm-rule); background: var(--oc-background); }
-.hm-numbers > div { position: relative; display: grid; gap: 0.4rem; padding: 2rem 1.5rem 1.6rem; }
+.hm-numbers > div { position: relative; display: grid; align-content: start; gap: 0.4rem; padding: 2rem 1.5rem 1.6rem; }
 .hm-numbers > div + div { border-inline-start: 1px solid var(--hm-rule); }
 .hm-numbers b { font: 800 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--hm-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .hm-numbers > div > span { font-size: 0.9rem; color: var(--oc-muted-foreground); }
@@ -287,6 +294,8 @@
 .hm-spec a:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: -2px; }
 .hm-spec code { justify-self: start; font: 600 0.76rem var(--hm-mono); color: var(--hm-accent); }
 .hm-spec b { font: 700 1.15rem var(--hm-display); }
+/* Card text: no lone short word ("CSS.") on the last line. */
+.hm-spec a span { text-wrap: balance; }
 .hm-spec span { font-size: 0.9rem; line-height: 1.55; color: var(--oc-muted-foreground); }
 
 /* Text left, example right. */
@@ -329,6 +338,10 @@
 .hm-axis--x { grid-column: 2; display: grid; grid-template-columns: repeat(var(--cols, 24), minmax(0, 1fr)); gap: 3px; padding-block-end: 0.35rem; border-block-end: 1px solid var(--hm-tick); }
 .hm-axis--x span { grid-row: 1; grid-column: var(--c); white-space: nowrap; }
 .hm-axis--x span:last-child { justify-self: end; }
+/* 0.18.0: each label owns four columns (and the last one the last four), so its box is as wide as the word: one column
+   of the 24 was narrower than "vividblue". Below 62rem only the first and the last label stay (see the media rule). */
+.hm-axis--x span { grid-column: var(--c) / span 4; }
+.hm-axis--x span:last-child { grid-column: -5 / -1; }
 .hm-axis--y { display: grid; grid-template-rows: repeat(10, 1fr); gap: 3px; text-align: end; }
 .hm-axis--y span { display: grid; align-items: center; }
 .hm-palette { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; }
@@ -395,6 +408,7 @@
   .hm-split, .hm-story { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 }
 @media (max-width: 62rem) {
+  .hm-axis--x span:is(:nth-child(2), :nth-child(3)) { display: none; }
   .hm-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-numbers > div:nth-child(3) { border-inline-start: 0; }
   .hm-numbers > div:nth-child(n + 3) { border-block-start: 1px solid var(--hm-rule); }
@@ -418,3 +432,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hm-spec a, .hm-spec a::after, .hm-stage > div, .hm-palette i, .hm-shot figure { transition: none; }
 }
+
+/* 0.18.0 round 4 (no style attribute needed): the palette has 24 columns; the upright dimension line next to the hero
+   title; a split whose two sides are centered on each other. Doubled where the rules above would win. */
+.hm-palette--24 { --cols: 24; }
+.hm-dim--title.hm-dim--title { inset-inline-end: calc(100% + 1rem); inset-block: 0.1em; }
+.hm-split--center.hm-split--center { align-items: center; }

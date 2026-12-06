@@ -3,7 +3,7 @@
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Flex Basis</h2>
           <span class="oc-section-header__badge-source oc-badge-source">_flexbox.scss</span>
-          <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span>
+          <span class="oc-section-header__badge-version oc-badge-version">v0.1.0</span>
           <p class="oc-section-header__desc">Set the initial main-size of a flex item before free space is distributed.</p>
         </div>
 
@@ -36,45 +36,81 @@
           <p class="oc-section-content__desc">Every row has one item with a basis class and a grey <code>.flex-1</code> item that takes whatever is left. Rem values stay the same on every screen, percentages follow the width of the container.</p>
 
           <oc-demo title="flex-basis values"><div class="oc-eg fx">
-<div class="oc-eg__panels" style="--eg-min:100%"><div class="oc-eg__panel"><code class="oc-eg__name">.basis-*</code><div class="oc-eg__note">One row per basis class: the coloured item gets the basis, the grey .flex-1 item takes the rest.</div><div class="oc-eg__stage oc-eg__stage--plain fx-scale">
-<div class="fx-head"><code>.basis-8</code><span class="fx-cap">flex-basis: 8rem</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-vividblue-90)" class="fx-box basis-8">8rem</div><div class="fx-ghost flex-1">.flex-1</div></div>
-<div class="fx-head"><code>.basis-16</code><span class="fx-cap">flex-basis: 16rem</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-teal-70)" class="fx-box basis-16">16rem</div><div class="fx-ghost flex-1">.flex-1</div></div>
-<div class="fx-head"><code>.basis-perc-1/4</code><span class="fx-cap">flex-basis: 25%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-orange-95)" class="fx-box basis-perc-1/4">25%</div><div class="fx-ghost flex-1">.flex-1</div></div>
-<div class="fx-head"><code>.basis-perc-1/3</code><span class="fx-cap">flex-basis: 33.33%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-magenta-90)" class="fx-box basis-perc-1/3">33.33%</div><div class="fx-ghost flex-1">.flex-1</div></div>
-<div class="fx-head"><code>.basis-perc-1/2</code><span class="fx-cap">flex-basis: 50%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-forestgreen-60)" class="fx-box basis-perc-1/2">50%</div><div class="fx-ghost flex-1">.flex-1</div></div>
-<div class="fx-head"><code>.basis-perc-3/4</code><span class="fx-cap">flex-basis: 75%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div style="--fx-c:var(--color-indigo-60)" class="fx-box basis-perc-3/4">75%</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.basis-*</code><div class="oc-eg__note">One row per basis class: the coloured item gets the basis, the grey .flex-1 item takes the rest.</div><div class="oc-eg__stage oc-eg__stage--plain fx-scale">
+<div class="fx-head"><code>.basis-8</code><span class="fx-cap">flex-basis: 8rem</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-8 fx-c--vividblue-90">8rem</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="fx-head"><code>.basis-16</code><span class="fx-cap">flex-basis: 16rem</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-16 fx-c--teal-70">16rem</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="fx-head"><code>.basis-perc-1/4</code><span class="fx-cap">flex-basis: 25%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-perc-1/4 fx-c--orange-95">25%</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="fx-head"><code>.basis-perc-1/3</code><span class="fx-cap">flex-basis: 33.33%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-perc-1/3 fx-c--magenta-90">33.33%</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="fx-head"><code>.basis-perc-1/2</code><span class="fx-cap">flex-basis: 50%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-perc-1/2 fx-c--forestgreen-60">50%</div><div class="fx-ghost flex-1">.flex-1</div></div>
+<div class="fx-head"><code>.basis-perc-3/4</code><span class="fx-cap">flex-basis: 75%</span></div><div class="oc-eg__stage fx-stage flex gap-0.5"><div class="fx-box basis-perc-3/4 fx-c--indigo-60">75%</div><div class="fx-ghost flex-1">.flex-1</div></div>
 </div></div></div>
-</div><oc-code lang="html">&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-8"&gt;8rem&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-16"&gt;16rem&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-perc-1/4"&gt;25%&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-perc-1/3"&gt;33.33%&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-perc-1/2"&gt;50%&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flex gap-0.5"&gt;&lt;div class="basis-perc-3/4"&gt;75%&lt;/div&gt;&lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
+</div><oc-code lang="html">&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-8&lt;/code&gt;
+  &lt;span&gt;flex-basis: 8rem&lt;/span&gt;
+  &lt;div class="basis-8"&gt;8rem&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-16&lt;/code&gt;
+  &lt;span&gt;flex-basis: 16rem&lt;/span&gt;
+  &lt;div class="basis-16"&gt;16rem&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-perc-1/4&lt;/code&gt;
+  &lt;span&gt;flex-basis: 25%&lt;/span&gt;
+  &lt;div class="basis-perc-1/4"&gt;25%&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-perc-1/3&lt;/code&gt;
+  &lt;span&gt;flex-basis: 33.33%&lt;/span&gt;
+  &lt;div class="basis-perc-1/3"&gt;33.33%&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-perc-1/2&lt;/code&gt;
+  &lt;span&gt;flex-basis: 50%&lt;/span&gt;
+  &lt;div class="basis-perc-1/2"&gt;50%&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="flex gap-0.5"&gt;
+  &lt;code&gt;.basis-perc-3/4&lt;/code&gt;
+  &lt;span&gt;flex-basis: 75%&lt;/span&gt;
+  &lt;div class="basis-perc-3/4"&gt;75%&lt;/div&gt;
+  &lt;div class="flex-1"&gt;.flex-1&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Real use: a sidebar with a fixed basis</h3>
 
           <p class="oc-section-content__desc">A fixed basis plus <code>.flex-shrink-0</code> gives a sidebar that never gets narrower. The content next to it uses <code>.flex-1 .min-w-0</code> so it takes the rest and may shrink.</p>
 
           <oc-demo title="sidebar with a fixed basis"><div class="oc-eg fx">
-<div class="fx-resize fx-sb resize-x overflow-auto">
+<div class="fx-resize fx-sb resize-x overflow-auto oc-eg__drag fx-rmin--25 fx-rh--30">
 <div class="fx-hint"><span>Drag the bottom-right corner: the sidebar keeps 10rem, the content takes what is left.</span></div>
-<div class="oc-eg__panels" style="--eg-min:100%"><div class="oc-eg__panel"><code class="oc-eg__name">.basis-10 .flex-shrink-0 and .flex-1 .min-w-0</code><div class="oc-eg__note">A sidebar that never gets narrower, next to content that takes the rest.</div><div class="oc-eg__stage fx-stage flex gap-1">
-<div class="basis-10 flex-shrink-0 flex flex-col gap-0.5"><div class="fx-box" style="--fx-c:var(--color-indigo-60)">Overview</div><div class="fx-box" style="--fx-c:var(--color-indigo-60);--fx-c:var(--color-slateblue-70)">Orders</div><div class="fx-box" style="--fx-c:var(--color-indigo-60);--fx-c:var(--color-slateblue-70)">Invoices</div><div class="fx-box" style="--fx-c:var(--color-indigo-60);--fx-c:var(--color-slateblue-70)">Settings</div><code class="fx-tagline"><span class="whitespace-nowrap">.basis-10</span> <span class="whitespace-nowrap">.flex-shrink-0</span></code></div>
-<div class="fx-card flex-1 min-w-0" style="overflow-wrap: break-word"><strong>Customer 1</strong><span>Company 1</span><span>12 orders</span><code class="fx-tagline">.flex-1 .min-w-0</code></div>
+<div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.basis-10 .flex-shrink-0 and .flex-1 .min-w-0</code><div class="oc-eg__note">A sidebar that never gets narrower, next to content that takes the rest.</div><div class="oc-eg__stage fx-stage flex gap-1">
+<div class="basis-10 flex-shrink-0 flex flex-col gap-0.5"><div class="fx-box fx-c--indigo-60">Overview</div><div class="fx-box fx-c--slateblue-70">Orders</div><div class="fx-box fx-c--slateblue-70">Invoices</div><div class="fx-box fx-c--slateblue-70">Settings</div><code class="fx-tagline"><span class="whitespace-nowrap">.basis-10</span> <span class="whitespace-nowrap">.flex-shrink-0</span></code></div>
+<div class="fx-card flex-1 min-w-0 break-words"><strong>Customer 1</strong><span>Company 1</span><span>12 orders</span><code class="fx-tagline">.flex-1 .min-w-0</code></div>
 </div></div></div>
 </div>
-</div><oc-code lang="html">&lt;div class="flex gap-1"&gt;
-  &lt;nav class="basis-10 flex-shrink-0 flex flex-col gap-0.5"&gt;
-    &lt;a href="/overview"&gt;Overview&lt;/a&gt;
-    &lt;a href="/orders"&gt;Orders&lt;/a&gt;
-    &lt;a href="/invoices"&gt;Invoices&lt;/a&gt;
-    &lt;a href="/settings"&gt;Settings&lt;/a&gt;
-  &lt;/nav&gt;
-  &lt;main class="flex-1 min-w-0"&gt;
+</div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
+  &lt;span&gt;Drag the bottom-right corner: the sidebar keeps 10rem, the content takes what is left.&lt;/span&gt;
+  &lt;div class="basis-10 flex-shrink-0 flex flex-col gap-0.5"&gt;
+    &lt;div&gt;Overview&lt;/div&gt;
+    &lt;div&gt;Orders&lt;/div&gt;
+    &lt;div&gt;Invoices&lt;/div&gt;
+    &lt;div&gt;Settings&lt;/div&gt;
+    &lt;code&gt;
+      &lt;span class="whitespace-nowrap"&gt;.basis-10&lt;/span&gt;
+      &lt;span class="whitespace-nowrap"&gt;.flex-shrink-0&lt;/span&gt;
+    &lt;/code&gt;
+  &lt;/div&gt;
+  &lt;div class="flex-1 min-w-0 break-words"&gt;
     &lt;strong&gt;Customer 1&lt;/strong&gt;
     &lt;span&gt;Company 1&lt;/span&gt;
     &lt;span&gt;12 orders&lt;/span&gt;
-  &lt;/main&gt;
+    &lt;code&gt;.flex-1 .min-w-0&lt;/code&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8">Fractions and gaps</h3>
@@ -82,22 +118,22 @@
           <p class="oc-section-content__desc">A percentage basis does not subtract the gap. That is why three <code>.basis-perc-1/3</code> items with a gap do not fit on one line.</p>
 
           <oc-demo title="fractions and gap"><div class="oc-eg fx">
-<div class="oc-eg__panels oc-eg__panels--rows" style="--eg-min:100%">
+<div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex .gap-1</code><div class="oc-eg__note">Three times 33.33% plus two gaps is more than 100%. Without wrap the items shrink a little to fit.</div><div class="oc-eg__stage fx-stage flex gap-1"><div class="fx-box basis-perc-1/3">Item 1<small>33.33%</small></div><div class="fx-box basis-perc-1/3">Item 2<small>33.33%</small></div><div class="fx-box basis-perc-1/3">Item 3<small>33.33%</small></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-wrap .gap-1</code><div class="oc-eg__note">With wrap they keep their basis, so Item 3 no longer fits and drops to a new line.</div><div class="oc-eg__stage fx-stage flex flex-wrap gap-1"><div class="fx-box basis-perc-1/3">Item 1<small>33.33%</small></div><div class="fx-box basis-perc-1/3">Item 2<small>33.33%</small></div><div class="fx-box basis-perc-1/3">Item 3<small>33.33%</small></div></div></div>
 </div>
 </div><oc-code lang="html">&lt;!-- No wrap: the three items shrink a little to fit --&gt;
 &lt;div class="flex gap-1"&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 1&lt;/div&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 2&lt;/div&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 3&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 1&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 2&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 3&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Item 3 wraps: 3 × 33.33% + 2 gaps &gt; 100% --&gt;
 &lt;div class="flex flex-wrap gap-1"&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 1&lt;/div&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 2&lt;/div&gt;
-  &lt;div class="basis-perc-1/3"&gt;Item 3&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 1&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 2&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="basis-perc-1/3"&gt;Item 3&lt;small&gt;33.33%&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Equal thirds with a gap: use grid instead --&gt;

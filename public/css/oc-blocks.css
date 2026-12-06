@@ -26,6 +26,17 @@
   --oc-block-accent: var(--oc-primary);
 }
 
+/* 0.18.0: a centered block (max width + auto side margins) fills its parent up to that max width. Auto margins alone
+   size it to fit-content as a child of a grid or a flex column, so it did not shrink (stats: 508px in a 313px column).
+   :where() keeps this at zero specificity, so a width utility on the block still wins. */
+:where(.oc-block-hero, .oc-block-hero-split, .oc-block-auth, .oc-block-pricing, .oc-block-features, .oc-block-testimonials,
+  .oc-block-footer, .oc-block-cta, .oc-block-stats, .oc-block-twofactor, .oc-block-step-view, .oc-block-about,
+  .oc-block-contact-form, .oc-block-contact, .oc-block-faq, .oc-block-faq-inner, .oc-block-profile) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 /* ===================================================================
    HERO BLOCKS
    Full-width hero sections for landing pages
@@ -233,6 +244,14 @@
   text-align: left;
   display: flex;
   flex-direction: column;
+}
+
+/* The cards share the rows of the grid (subgrid): name, description, price, features, button. A longer name or
+   description only moves its own row, so the prices, the lists and the buttons stay on one line in every card. */
+@supports (grid-template-rows: subgrid) {
+  .oc-block-pricing-grid { grid-auto-rows: auto auto auto 1fr auto; }
+  .oc-block-pricing-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .oc-block-pricing-card:not(:has(> .oc-block-pricing-desc)) > .oc-block-pricing-name { grid-row: span 2; }
 }
 
 .oc-block-pricing-card--featured {
@@ -666,6 +685,17 @@
   pointer-events: none;
 }
 
+/* 0.18.0: the hidden checkbox is the keyboard stop of the menu button (a label is not focusable). Its focus shows on the
+   button that opens it: the focus ring of a button and its tooltip. */
+.oc-block-shell:has(> .oc-block-shell-toggle:focus-visible) :is(.oc-block-appbar > label[for], .oc-block-shell-menu-button) {
+  outline: 2px solid var(--oc-ring);
+  outline-offset: 2px;
+}
+.oc-block-shell:has(> .oc-block-shell-toggle:focus-visible) .oc-block-appbar > label.oc-tooltip[for]::after {
+  opacity: 1;
+  scale: 1;
+}
+
 /* CSS-only toggle: <label for="toggle"> flips the checkbox, :has() reacts.
    Wide shell: checked folds the full sidebar to an icon rail.
    Narrow shell (container <= 44rem): the sidebar already is a rail; checked opens it full width as an overlay.
@@ -1031,6 +1061,15 @@
 
 .oc-block-authpage--plain { background: var(--oc-background); border: 1px solid var(--oc-border); }
 
+/* 0.18.0: a real sign-in page. --full fills the viewport (100dvh) without the frame, so the page background does not run
+   on under a 30rem box. The split and minimal layouts have the same modifier (further down, after their own rules). */
+.oc-block-authpage--full,
+.oc-block-authpage--full.oc-block-authpage--plain {
+  min-block-size: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
 .oc-block-authcard {
   display: flex;
   flex-direction: column;
@@ -1170,6 +1209,11 @@
 
 .oc-block-authmin { display: grid; place-items: center; min-block-size: 26rem; padding: 2rem 1rem; color: var(--oc-foreground); background: var(--oc-background); border: 1px solid var(--oc-border); border-radius: calc(var(--oc-radius) + 4px); }
 
+/* 0.18.0: full-page split and minimal sign-in layouts (see .oc-block-authpage--full). */
+.oc-block-authduo--full { min-block-size: 100dvh; border: 0; border-radius: 0; }
+.oc-block-authduo--full > .oc-block-authduo-grid { min-block-size: 100dvh; }
+.oc-block-authmin--full { min-block-size: 100dvh; border: 0; border-radius: 0; }
+
 /* ===================================================================
    SIDEBAR FAMILY (sidebar-01..16) — a demo frame around .oc-sidebar plus a page-shaped main area
    Index: sb · sb-main · sb-bar · sb-body · sb-ph · sb-group (collapsible group) · sb-rail · sb-toggle (icon collapse)
@@ -1299,6 +1343,17 @@
 
 .oc-block-sb-sub { display: block; font-size: 0.75rem; font-weight: 400; color: var(--oc-muted-foreground); }
 
+/* Phone-width frame: a 16rem sidebar would leave the page a sliver, so the sidebar moves above the page and both take
+   the full width. Measured on the frame (container), so a narrow column on a wide screen stacks as well. A container
+   query cannot restyle the frame itself, so every part spans all columns and takes its own row. */
+@container oc-block-sb (max-width: 30rem) {
+  .oc-block-sb > * { grid-column: 1 / -1; }
+  .oc-block-sb > .oc-sidebar,
+  .oc-block-sb:has(.oc-block-sb-toggle:checked) > .oc-sidebar { inline-size: auto; block-size: auto; order: -1; }
+  .oc-block-sb > .oc-sidebar:not(.oc-sidebar--floating) { border-inline: 0; border-block-end: 1px solid var(--oc-border); }
+  .oc-block-sb > .oc-sidebar--floating { margin-block-end: 0; }
+}
+
 /* ===================================================================
    DASHBOARD-01 + CHARTS — charts are plain SVG/CSS on the --oc-chart-1..5 tokens
    Index: chart (card) · chart-svg · chart-line/-area/-grid · chart-months · donut · radial · hbars · spark
@@ -1307,6 +1362,26 @@
 .oc-block-dash-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 
 .oc-block-dash-table { inline-size: 100%; }
+
+/* 0.18.0 modifiers (no style attribute needed). */
+/* Shell and sidebars block of another height. */
+.oc-block-shell--h-30 { --oc-block-shell-height: 30rem; }
+.oc-block-shell--h-auto { --oc-block-shell-height: auto; }
+.oc-block-sb--h-29 { --oc-block-sb-height: 29rem; }
+.oc-block-sb--h-30 { --oc-block-sb-height: 30rem; }
+/* Sidebars block without its frame (inside a dialog) and a body that does not scroll. */
+.oc-block-sb--flat { border: 0; border-radius: 0; }
+.oc-block-sb-body--static { overflow: visible; flex: none; }
+/* Hero actions at the start of the row. */
+.oc-block-hero-actions--start { justify-content: flex-start; }
+
+/* 0.18.0 modifiers, round 3. */
+/* Hero code: the three floating tiles around the window, each on its own place and beat. */
+.oc-block-hero-tile--1 { inset: -0.5rem auto auto 8%; }
+.oc-block-hero-tile--2 { inset: 0 6% auto auto; animation-delay: -2s; }
+.oc-block-hero-tile--3 { inset: auto 10% -0.5rem auto; animation-delay: -4s; }
+/* App shell of 46rem high (a dashboard preview). */
+.oc-block-shell--h-46 { --oc-block-shell-height: 46rem; }
 
 /* parts/app-appbar-overflow.css */
 /* File: packages/blocks/src/parts/app-appbar-overflow.css | Map: overflow nav (no side scroll) -> hidden items keep their width -> More button -> search slot -> narrow screens */
@@ -1357,6 +1432,10 @@
 
 @media (max-width: 47.99rem) {
   .oc-block-appbar-search { flex: 0 1 12rem; }
+}
+/* Phone: the More button keeps only its icon (the word stays its accessible name), so it is never cut off. */
+@media (max-width: 30rem) {
+  .oc-block-appbar-more { gap: 0; font-size: 0; }
 }
 
 /* parts/app-appbar-search-collapse.css */
@@ -1608,6 +1687,9 @@
   background: oklch(from var(--oc-success) min(l, 0.5) c h);
   color: var(--color-white-50);
 }
+/* Focus in an answer field: a ring around the row. The border change alone vanished on the right answer, whose green
+   line and fill win over it, so focus and "right answer" looked the same. */
+.oc-block-content-blocks-answer:has(> .oc-input:focus-visible) { outline: var(--oc-focus-width, 2px) solid var(--oc-ring); outline-offset: 2px; }
 .oc-block-content-blocks-hint { color: var(--oc-muted-foreground); font-size: 0.8125rem; line-height: 1.45; }
 
 /* Add row under the list: a dashed button that opens the menu of block types. */
@@ -1667,7 +1749,8 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--oc-destructive-foreground);
-  background: var(--oc-destructive);
+  /* white on a colour surface: the surface never lighter than L 0.5 (in dark the token is lighter: 3.74:1 before) */
+  background: oklch(from var(--oc-destructive) min(l, 0.5) c h);
   border-radius: 999px;
 }
 .oc-block-content-blocks-item[data-issue="warning"] .oc-block-content-blocks-count { color: var(--oc-warning-foreground); background: var(--oc-warning); }
@@ -1816,7 +1899,7 @@
 }
 
 .oc-block-modulehead:where([data-module], [data-module] *) .oc-block-modulehead-eyebrow {
-  color: var(--oc-module, var(--oc-primary));
+  color: light-dark(oklch(from var(--oc-module, var(--oc-primary)) min(l, 0.45) c h), oklch(from var(--oc-module, var(--oc-primary)) max(l, 0.8) c h));
 }
 
 .oc-block-modulehead--fixed .oc-block-modulehead-band {
@@ -2481,6 +2564,13 @@
   .oc-block-contact-form { padding-inline: var(--oc-block-gap, 0.5rem); }
 }
 
+/* 0.18.0 modifiers (no style attribute needed): the form and the contact column stacked. */
+.oc-block-contact-form-layout--stack { --oc-contact-form-cols: 1fr; }
+
+/* 0.18.0 modifiers, round 3. */
+/* The whole block stacked: form and cards in one column (same as --stack on the layout, set on the block). */
+.oc-block-contact-form--stack { --oc-contact-form-cols: 1fr; }
+
 /* parts/site-contact-grid.css */
 /* File: packages/blocks/src/parts/site-contact-grid.css
    Map: section -> head -> card grid -> card (icon + title on one line, lines) -> plain variant
@@ -2506,6 +2596,20 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   grid-auto-rows: 1fr; /* every card as tall as the tallest, also on the next row */
   gap: 1.25rem;
+}
+/* 0.18.0: the cards share the rows of the grid (subgrid): the titles and every line start on one line in the cards of a
+   row, also when a title or an address wraps in one card only. The grid counts the parts of its fullest card. */
+@supports (grid-template-rows: subgrid) {
+  /* The last row of every card is a flexible track: all flexible tracks of a grid share one size, so the cards are as
+     tall over the rows as well (golden rule), with the extra room under the last line. */
+  .oc-block-contact-grid { --_oc-contact-rows: 2; grid-auto-rows: auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(3 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 3; grid-auto-rows: auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(4 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 4; grid-auto-rows: auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(5 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 5; grid-auto-rows: auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(6 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 6; grid-auto-rows: auto auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(7 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 7; grid-auto-rows: auto auto auto auto auto auto 1fr; }
+.oc-block-contact-grid:has(> * > :nth-child(8 of :not(.oc-product-mark, [hidden]))) { --_oc-contact-rows: 8; grid-auto-rows: auto auto auto auto auto auto auto 1fr; }
+  .oc-block-contact-grid > .oc-block-contact-card { grid-row: span var(--_oc-contact-rows); grid-template-rows: subgrid; }
 }
 /* Exactly three items: narrower minimum, so they share one row instead of two plus a lone one. */
 .oc-block-contact-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
@@ -2719,6 +2823,13 @@ a.oc-block-contact-line:hover { color: var(--oc-brand-1); }
   .oc-block-orbit-visual--float .oc-block-orbit-mark { animation: none; }
 }
 
+/* 0.18.0 modifiers (no style attribute needed): a slower orbit (30s). */
+.oc-block-orbit-visual--duration-30 { --oc-orbit-duration: 30s; }
+
+/* 0.18.0 modifiers, round 3. */
+/* Center mark as wide as --oc-mark-size (doubled: it also wins inside .oc-block-orbit-visual--float). */
+.oc-block-orbit-center--mark.oc-block-orbit-center--mark { inline-size: var(--oc-mark-size); }
+
 /* parts/site-portfolio-grid.css */
 /* File: packages/blocks/src/parts/site-portfolio-grid.css
    Map: section -> head (title left, "all projects" link right) -> card grid -> two-column variant
@@ -2843,3 +2954,6 @@ img.oc-block-profile-thumb { display: block; inline-size: 100%; block-size: auto
 @container (max-width: 34rem) {
   .oc-block-profile-actions { flex-basis: 100%; }
 }
+
+/* 0.18.0 modifiers (no style attribute needed): a bio without its own margin. */
+.oc-block-profile-bio--flush { margin: 0; }

@@ -22,15 +22,15 @@
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.scroll-auto / .scroll-smooth</code><div class="oc-eg__note">Press a part: both boxes go there. The left box jumps, the right box glides.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="grid gap-1 w-full" data-sb-demo>
               <div class="flex gap-1" role="group" aria-label="Go to a part in both boxes"><button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="0">Part 1</button><button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="1">Part 2</button><button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="2">Part 3</button></div>
-              <div class="grid gap-1" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));">
+              <div class="grid gap-1 grid-cols-fit-56">
                 <div class="grid gap-0.5"><code>.scroll-auto</code>
-                  <div class="scroll-auto overflow-y-auto" data-sb-box style="block-size: 9rem; border: 1px solid var(--oc-border); border-radius: 10px;">
-                    <p class="p-1 m-0" style="block-size: 9rem;">Part 1</p><p class="p-1 m-0" style="block-size: 9rem;">Part 2</p><p class="p-1 m-0" style="block-size: 9rem;">Part 3</p>
+                  <div class="scroll-auto overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box>
+                    <p class="p-1 m-0 block-size-36">Part 1</p><p class="p-1 m-0 block-size-36">Part 2</p><p class="p-1 m-0 block-size-36">Part 3</p>
                   </div>
                 </div>
                 <div class="grid gap-0.5"><code>.scroll-smooth</code>
-                  <div class="scroll-smooth overflow-y-auto" data-sb-box style="block-size: 9rem; border: 1px solid var(--oc-border); border-radius: 10px;">
-                    <p class="p-1 m-0" style="block-size: 9rem;">Part 1</p><p class="p-1 m-0" style="block-size: 9rem;">Part 2</p><p class="p-1 m-0" style="block-size: 9rem;">Part 3</p>
+                  <div class="scroll-smooth overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box>
+                    <p class="p-1 m-0 block-size-36">Part 1</p><p class="p-1 m-0 block-size-36">Part 2</p><p class="p-1 m-0 block-size-36">Part 3</p>
                   </div>
                 </div>
               </div>
@@ -43,16 +43,29 @@
                 if (b) for (const box of b.closest("[data-sb-demo]").querySelectorAll("[data-sb-box]")) box.scrollTo({ top: box.children[b.dataset.sbPart].offsetTop - box.offsetTop });
               });
             </script>
-          <oc-code lang="html">&lt;div data-sb-demo&gt;
-  &lt;button type="button" data-sb-part="0"&gt;Part 1&lt;/button&gt;
-  &lt;button type="button" data-sb-part="1"&gt;Part 2&lt;/button&gt;
-  &lt;button type="button" data-sb-part="2"&gt;Part 3&lt;/button&gt;
-
-  &lt;div class="scroll-auto overflow-y-auto" style="height: 9rem" data-sb-box&gt;
-    &lt;p style="height: 9rem"&gt;Part 1&lt;/p&gt;&lt;p style="height: 9rem"&gt;Part 2&lt;/p&gt;&lt;p style="height: 9rem"&gt;Part 3&lt;/p&gt;
+          <oc-code lang="html">&lt;div class="grid gap-1 w-full" data-sb-demo=""&gt;
+  &lt;div class="flex gap-1" role="group" aria-label="Go to a part in both boxes"&gt;
+    &lt;button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="0"&gt;Part 1&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="1"&gt;Part 2&lt;/button&gt;
+    &lt;button class="oc-btn oc-btn--sm oc-btn--outline" type="button" data-sb-part="2"&gt;Part 3&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="scroll-smooth overflow-y-auto" style="height: 9rem" data-sb-box&gt;
-    &lt;p style="height: 9rem"&gt;Part 1&lt;/p&gt;&lt;p style="height: 9rem"&gt;Part 2&lt;/p&gt;&lt;p style="height: 9rem"&gt;Part 3&lt;/p&gt;
+  &lt;div class="grid gap-1 grid-cols-fit-56"&gt;
+    &lt;div class="grid gap-0.5"&gt;
+      &lt;code&gt;.scroll-auto&lt;/code&gt;
+      &lt;div class="scroll-auto overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box=""&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 1&lt;/p&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 2&lt;/p&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 3&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="grid gap-0.5"&gt;
+      &lt;code&gt;.scroll-smooth&lt;/code&gt;
+      &lt;div class="scroll-smooth overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box=""&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 1&lt;/p&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 2&lt;/p&gt;
+        &lt;p class="p-1 m-0 block-size-36"&gt;Part 3&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
@@ -95,13 +108,12 @@
             <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.snap-x + .snap-start + .overflow-x-auto</code><div class="oc-eg__note">Swipe sideways on a touch screen, or drag the thin scroll bar under the slide: each slide clicks into place.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="oc-carousel-wrap"><div class="snap-x overflow-x-auto scroll-smooth scrollbar-thin oc-carousel"><div class="snap-start oc-slide"><b>Slide 1</b><span>1 of 5</span></div><div class="snap-start oc-slide"><b>Slide 2</b><span>2 of 5</span></div><div class="snap-start oc-slide"><b>Slide 3</b><span>3 of 5</span></div><div class="snap-start oc-slide"><b>Slide 4</b><span>4 of 5</span></div><div class="snap-start oc-slide"><b>Slide 5</b><span>5 of 5</span></div></div></div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="flex snap-x overflow-x-auto scroll-smooth scrollbar-thin"&gt;
-  &lt;!-- flex-none w-full: a slide is as wide as the visible field, so the last one can snap too --&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 1&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 2&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 3&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 4&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 5&lt;/div&gt;
+          <oc-code lang="html">&lt;div class="snap-x overflow-x-auto scroll-smooth scrollbar-thin oc-carousel"&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 1&lt;/b&gt;&lt;span&gt;1 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 2&lt;/b&gt;&lt;span&gt;2 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 3&lt;/b&gt;&lt;span&gt;3 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 4&lt;/b&gt;&lt;span&gt;4 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 5&lt;/b&gt;&lt;span&gt;5 of 5&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
           <p class="oc-section-content__desc" data-touch-hint>The other snap classes (<code>.snap-center</code>, <code>.snap-end</code>, <code>.snap-always</code>, <code>.snap-y</code>, <code>.snap-proximity</code> …) have their own examples on the <a href="../scroll-snap/">Scroll snap</a> page. This one is made for touch: on a phone or tablet you swipe sideways and the slide clicks into place. With a mouse, drag the thin scroll bar under the slide, or hold <kbd>Shift</kbd> and turn the scroll wheel.</p>
 
@@ -126,12 +138,16 @@
             <div class="oc-eg"><div class="sup-note sup-note--marker"><b>Not in this browser yet.</b> Your browser does not draw scroll markers: there are no dots, but you can still scroll or swipe the slides.</div><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.scroll-markers-after</code><div class="oc-eg__note">Click a dot under the slide to jump to that slide. The dots are made by CSS alone.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="oc-carousel-wrap"><div class="snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after oc-carousel"><div class="snap-start oc-slide"><b>Slide 1</b><span>1 of 5</span></div><div class="snap-start oc-slide"><b>Slide 2</b><span>2 of 5</span></div><div class="snap-start oc-slide"><b>Slide 3</b><span>3 of 5</span></div><div class="snap-start oc-slide"><b>Slide 4</b><span>4 of 5</span></div><div class="snap-start oc-slide"><b>Slide 5</b><span>5 of 5</span></div></div></div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;div class="flex snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after"&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 1&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 2&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 3&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 4&lt;/div&gt;
-  &lt;div class="snap-start flex-none w-full"&gt;Slide 5&lt;/div&gt;
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not draw scroll markers: there are no dots, but you can still scroll or swipe the slides.
+&lt;/div&gt;
+&lt;div class="snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after oc-carousel"&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 1&lt;/b&gt;&lt;span&gt;1 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 2&lt;/b&gt;&lt;span&gt;2 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 3&lt;/b&gt;&lt;span&gt;3 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 4&lt;/b&gt;&lt;span&gt;4 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 5&lt;/b&gt;&lt;span&gt;5 of 5&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;!-- the look of the dots: .oc-carousel::scroll-marker { … } (site CSS of these docs) --&gt;</oc-code></oc-demo>
 

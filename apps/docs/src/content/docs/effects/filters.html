@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Filters & Backdrop","description":"Filter utilities for blur, brightness, contrast, grayscale, sepia, hue-rotate and invert, plus backdrop filters for frosted panels behind content.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Demo layout: three large pictures per row, two on a phone. */\n    .flt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px 20px; inline-size: 100%; }\n    @media (max-width: 640px) { .flt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } }\n    .flt-clip { overflow: hidden; border-radius: 12px; }\n    /* The test picture: a flat landscape (sky, sun, cloud, barn, two hills) above a strip of six hues and a grey ramp.\n       Every shape is a flat palette color; the gradients only cut hard-edged shapes. */\n    .flt-pic { position: relative; isolation: isolate; inline-size: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;\n      background:\n        radial-gradient(9% 12% at 78% 22%, var(--color-yellow-60) 96%, transparent 100%),\n        radial-gradient(15% 7% at 28% 16%, var(--color-white-50) 96%, transparent 100%),\n        linear-gradient(var(--color-red-60) 0 0) 24% 40% / 15% 17% no-repeat,\n        radial-gradient(58% 34% at 20% 66%, var(--color-forestgreen-60) 99%, transparent 100%),\n        radial-gradient(70% 40% at 88% 72%, var(--color-yellowgreen-60) 99%, transparent 100%),\n        var(--color-skycyan-20); }\n    .flt-pic::before, .flt-pic::after { content: \"\"; position: absolute; inset-inline: 0; }\n    .flt-pic::before { inset-block-end: 14%; block-size: 15%; background: linear-gradient(to right, var(--color-red-60) 0 16.66%, var(--color-orange-60) 0 33.33%, var(--color-yellow-60) 0 50%, var(--color-green-50) 0 66.66%, var(--color-blue-60) 0 83.33%, var(--color-purple-60) 0); }\n    .flt-pic::after { inset-block-end: 0; block-size: 14%; background: linear-gradient(to right, var(--color-white-50) 0 16.66%, var(--color-gray-10) 0 33.33%, var(--color-gray-50) 0 50%, var(--color-black-10) 0 66.66%, var(--color-black-30) 0 83.33%, var(--color-black-50) 0); }\n    /* Backdrop demos: a glass panel over the right half of the picture; the left half shows the original. */\n    .flt-glass { position: absolute; z-index: 1; inset: 8% 6% 8% 50%; border-radius: 10px; border: 1px solid oklch(from var(--color-white-50) l c h / 0.75); background: oklch(from var(--color-white-50) l c h / 0.06); }\n    .flt-pic--scene::before, .flt-pic--scene::after { display: none; }\n    .flt-caption { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: oklch(from var(--oc-card) l c h / 0.72); color: var(--oc-foreground); border-block-end: 1px solid oklch(from var(--color-white-50) l c h / 0.4); }\n    .flt-caption strong { font-size: 1rem; }\n    .flt-caption span { font-size: 0.9rem; font-weight: 600; }\n    /* Real uses */\n    .flt-secret { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); cursor: pointer; }\n    .flt-secret small { font-size: 0.85rem; color: var(--oc-muted-foreground); }\n    .flt-secret strong { font-size: clamp(1.15rem, 3.4vw, 1.6rem); white-space: nowrap; transition: filter 0.3s; }\n    .flt-secret:is(:hover, :focus-visible) strong { filter: none; }\n    .flt-secret:focus-visible, .flt-swap:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .flt-swap { display: grid; gap: 8px; margin: 0; padding: 10px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); cursor: pointer; }\n    .flt-swap .flt-pic { transition: filter 0.4s; }\n    .flt-swap:is(:hover, :focus-visible) .flt-pic { filter: none; }\n    .flt-swap figcaption { display: flex; justify-content: space-between; gap: 8px; padding-inline: 4px; font-size: 0.9rem; }\n    .flt-swap figcaption span { color: var(--oc-muted-foreground); }\n    .flt-panel { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 24px 16px; text-align: center; font-size: 0.85rem; }\n    .flt-panel--light { color-scheme: light; background: var(--color-white-50); color: var(--color-shallowblue-90); }\n    .flt-panel--dark { color-scheme: dark; background: var(--color-shallowblue-80); color: var(--color-frostblue-10); }\n    /* A black logo mark drawn in CSS: a ring with a square in it. */\n    .flt-logo { inline-size: 64px; aspect-ratio: 1; border: 7px solid var(--color-black-50); border-radius: 50%; display: grid; place-items: center; }\n    .flt-logo::before { content: \"\"; inline-size: 20px; aspect-ratio: 1; background: var(--color-black-50); }\n    .flt-field { color-scheme: light; display: grid; place-items: center; padding: 24px 14px 30px; background: var(--color-silver-2); color: var(--color-shallowblue-90); }\n    .flt-field figure { display: grid; justify-items: center; gap: 22px; margin: 0; font-size: 0.8rem; text-align: center; }\n    /* A speech bubble: rounded box plus a triangle tail (::after). */\n    .flt-bubble { position: relative; inline-size: 100%; max-inline-size: 13rem; padding: 14px 16px; border-radius: 12px; background: var(--color-white-50); color: var(--color-shallowblue-90); font-size: 0.9rem; font-weight: 600; text-align: start; }\n    .flt-bubble::after { content: \"\"; position: absolute; inset: 100% auto auto 22px; inline-size: 18px; block-size: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }\n    .flt-box-shadow { box-shadow: 0 8px 8px oklch(from var(--color-black-50) l c h / 0.32); }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n.fx-pic { display: grid; padding: 0.5rem; }\n/* A pane over the right half of the picture; .glass gives it tint, edge and backdrop filter. */\n    .flt-pane { position: absolute; z-index: 1; inset: 8% 6% 8% 50%; border-radius: 10px; }\n  </style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Filters & Backdrop","description":"Filter utilities for blur, brightness, contrast, grayscale, sepia, hue-rotate and invert, plus backdrop filters for frosted panels behind content.","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n    /* Demo layout: three large pictures per row, two on a phone. */\n    .flt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px 20px; inline-size: 100%; }\n    @media (max-width: 640px) { .flt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } }\n    /* Cards with an amount: one per row on a phone, so the amount never runs out of its card. */\n    @media (max-width: 640px) { .flt-grid.flt-grid--cards { grid-template-columns: minmax(0, 1fr); } }\n    .flt-clip { overflow: hidden; border-radius: 12px; }\n    /* The test picture: a flat landscape (sky, sun, cloud, barn, two hills) above a strip of six hues and a grey ramp.\n       Every shape is a flat palette color; the gradients only cut hard-edged shapes. */\n    .flt-pic { position: relative; isolation: isolate; inline-size: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;\n      background:\n        radial-gradient(9% 12% at 78% 22%, var(--color-yellow-60) 96%, transparent 100%),\n        radial-gradient(15% 7% at 28% 16%, var(--color-white-50) 96%, transparent 100%),\n        linear-gradient(var(--color-red-60) 0 0) 24% 40% / 15% 17% no-repeat,\n        radial-gradient(58% 34% at 20% 66%, var(--color-forestgreen-60) 99%, transparent 100%),\n        radial-gradient(70% 40% at 88% 72%, var(--color-yellowgreen-60) 99%, transparent 100%),\n        var(--color-skycyan-20); }\n    .flt-pic::before, .flt-pic::after { content: \"\"; position: absolute; inset-inline: 0; }\n    .flt-pic::before { inset-block-end: 14%; block-size: 15%; background: linear-gradient(to right, var(--color-red-60) 0 16.66%, var(--color-orange-60) 0 33.33%, var(--color-yellow-60) 0 50%, var(--color-green-50) 0 66.66%, var(--color-blue-60) 0 83.33%, var(--color-purple-60) 0); }\n    .flt-pic::after { inset-block-end: 0; block-size: 14%; background: linear-gradient(to right, var(--color-white-50) 0 16.66%, var(--color-gray-10) 0 33.33%, var(--color-gray-50) 0 50%, var(--color-black-10) 0 66.66%, var(--color-black-30) 0 83.33%, var(--color-black-50) 0); }\n    /* Backdrop demos: a glass panel over the right half of the picture; the left half shows the original. */\n    .flt-glass { position: absolute; z-index: 1; inset: 8% 6% 8% 50%; border-radius: 10px; border: 1px solid oklch(from var(--color-white-50) l c h / 0.75); background: oklch(from var(--color-white-50) l c h / 0.06); }\n    .flt-pic--scene::before, .flt-pic--scene::after { display: none; }\n    .flt-caption { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: oklch(from var(--oc-card) l c h / 0.72); color: var(--oc-foreground); border-block-end: 1px solid oklch(from var(--color-white-50) l c h / 0.4); }\n    .flt-caption strong { font-size: 1rem; }\n    .flt-caption span { font-size: 0.9rem; font-weight: 600; }\n    /* Real uses */\n    .flt-secret { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); cursor: pointer; }\n    .flt-secret small { font-size: 0.85rem; color: var(--oc-muted-foreground); }\n    .flt-secret strong { font-size: clamp(1.15rem, 3.4vw, 1.6rem); white-space: nowrap; }\n    .flt-secret:focus-visible, .flt-swap:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }\n    .flt-swap { display: grid; gap: 8px; margin: 0; padding: 10px; border: 1px solid var(--oc-border); border-radius: 14px; background: var(--oc-card); color: var(--oc-foreground); cursor: pointer; }\n    .flt-swap figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding-inline: 4px; font-size: 0.9rem; }\n    .flt-swap figcaption > * { white-space: nowrap; }\n    .flt-swap figcaption span { color: var(--oc-muted-foreground); }\n    .flt-panel { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 24px 16px; text-align: center; font-size: 0.85rem; }\n    .flt-panel--light { color-scheme: light; background: var(--color-white-50); color: var(--color-shallowblue-90); }\n    .flt-panel--dark { color-scheme: dark; background: var(--color-shallowblue-80); color: var(--color-frostblue-10); }\n    /* A black logo mark drawn in CSS: a ring with a square in it. */\n    .flt-logo { inline-size: 64px; aspect-ratio: 1; border: 7px solid var(--color-black-50); border-radius: 50%; display: grid; place-items: center; }\n    .flt-logo::before { content: \"\"; inline-size: 20px; aspect-ratio: 1; background: var(--color-black-50); }\n    .flt-field { color-scheme: light; display: grid; place-items: center; padding: 24px 14px 30px; background: var(--color-silver-2); color: var(--color-shallowblue-90); }\n    .flt-field figure { display: grid; justify-items: center; gap: 22px; margin: 0; font-size: 0.8rem; text-align: center; }\n    /* A speech bubble: rounded box plus a triangle tail (::after). */\n    .flt-bubble { position: relative; inline-size: 100%; max-inline-size: 13rem; padding: 14px 16px; border-radius: 12px; background: var(--color-white-50); color: var(--color-shallowblue-90); font-size: 0.9rem; font-weight: 600; text-align: start; }\n    .flt-bubble::after { content: \"\"; position: absolute; inset: 100% auto auto 22px; inline-size: 18px; block-size: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }\n    .flt-box-shadow { box-shadow: 0 8px 8px oklch(from var(--color-black-50) l c h / 0.32); }\n  .fx-in { display: grid; place-items: center; padding: 16px; }\n.fx-pic { display: grid; padding: 0.5rem; }\n/* A pane over the right half of the picture; .glass gives it tint, edge and backdrop filter. */\n    .flt-pane { position: absolute; z-index: 1; inset: 8% 6% 8% 50%; border-radius: 10px; }\n  </style>"]}-->
 <section class="oc-docs-section" id="blur">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Blur Filters</h2>
@@ -7,10 +7,10 @@
           <p class="oc-section-header__desc">Apply Gaussian blur effects to elements using <code>.blur-{size}</code>.</p>
         </div>
         <div class="oc-section-content">
-<p class="oc-section-content__desc"><strong>What it does:</strong> <code>filter</code> applies graphical effects (blur, color shifts, shadows) to an element and everything inside it, after it is rendered. <strong>When to use:</strong> image treatments, disabled/hover states, quick duotone-ish looks, icon recoloring. <strong>Gotchas:</strong> each utility sets the whole <code>filter</code> property, so classes on one element do <em>not</em> stack (the last one wins); a filter creates a stacking context and a containing block for fixed descendants; heavy blurs on large areas cost GPU time. OmniaCSS has no <code>hover:</code> variants for filters: for a hover effect add one rule of your own, as the practical examples below show. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter" target="_blank" rel="noopener">MDN: filter</a>.</p>
+<p class="oc-section-content__desc"><strong>What it does:</strong> <code>filter</code> applies graphical effects (blur, color shifts, shadows) to an element and everything inside it, after it is rendered. <strong>When to use:</strong> image treatments, disabled/hover states, quick duotone-ish looks, icon recoloring. <strong>Gotchas:</strong> each utility sets the whole <code>filter</code> property, so classes on one element do <em>not</em> stack (the last one wins); a filter creates a stacking context and a containing block for fixed descendants; heavy blurs on large areas cost GPU time. To take a filter away on hover or keyboard focus use <code>hover:filter-none</code>, <code>focus-visible:filter-none</code>, or <code>group-hover:filter-none</code> / <code>group-focus-visible:filter-none</code> inside a <code>.group</code>, faded with <code>.transition-filter</code>, as the practical examples below show. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter" target="_blank" rel="noopener">MDN: filter</a>.</p>
 <p class="oc-section-content__desc">Every example uses the same test picture: a flat landscape above a strip of six colors and a grey ramp from white to black. The strip shows what a filter does to color, the ramp shows what it does to light and dark.</p>
 
-          <h3 class="oc-section-content__title mt-8" id="blur-demo">Blur</h3>
+          <h3 class="oc-section-content__title mt-8" id="blur-demo">Blur <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc"><code>blur()</code> applies a Gaussian blur; the value is the standard deviation in pixels. Use it for placeholders, depth of field and to soften decorative backgrounds. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/blur" target="_blank" rel="noopener">MDN: blur()</a></p>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
@@ -22,12 +22,14 @@
                 <tr><td><code>.blur-md</code></td><td>blur(12px)</td></tr>
                 <tr><td><code>.blur-lg</code></td><td>blur(16px)</td></tr>
                 <tr><td><code>.blur-xl</code></td><td>blur(24px)</td></tr>
+                <tr><td><code>.hover:filter-none</code> · <code>.focus-visible:filter-none</code></td><td>filter: none on :hover / :focus-visible (any filter class, v0.18.0)</td></tr>
+                <tr><td><code>.group-hover:filter-none</code> · <code>.group-focus-visible:filter-none</code></td><td>filter: none when a parent with <code>.group</code> is hovered / has keyboard focus (v0.18.0)</td></tr>
               </tbody>
             </table>
           </div>
           <p class="oc-section-content__desc">Compare the edges of the barn and the sun: at <code>.blur-sm</code> they are soft, from <code>.blur-lg</code> the shapes melt into each other. Each picture sits in a wrapper with <code>overflow: hidden</code>, so the blur does not bleed past the rounded corners.</p>
           <oc-demo title="Blur">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.blur-none</code><div class="oc-eg__note">No blur: the original picture.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-clip"><div class="flt-pic blur-none"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.blur-sm</code><div class="oc-eg__note">Blurs the picture by 4px.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-clip"><div class="flt-pic blur-sm"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.blur</code><div class="oc-eg__note">Blurs the picture by 8px.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-clip"><div class="flt-pic blur"></div></div></div></div>
@@ -48,24 +50,21 @@
   &lt;img class="blur-md" src="photo.jpg" alt="Photo"&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In practice: hide an amount until the reader asks for it. Hover the card or focus it with Tab and the blur fades away. The reveal is one rule of your own that sets <code>filter: none</code>.</p>
+          <p class="oc-section-content__desc">In practice: hide an amount until the reader asks for it. Hover the card or focus it with Tab and the blur fades away. The card is a <code>.group</code>; the amount has <code>.blur-sm</code>, and <code>group-hover:filter-none</code> with <code>group-focus-visible:filter-none</code> take the blur away again, faded by <code>.transition-filter</code>.</p>
           <oc-demo title="Practical: blurred amount that shows on hover or focus">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
-<div class="oc-eg__panel"><code class="oc-eg__name">.blur-sm + :hover { filter: none }</code><div class="oc-eg__note">Hover a card or Tab to it to show the amount.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="flt-grid">
-              <div class="flt-secret" tabindex="0"><small>Customer 1 · open invoices</small><strong class="blur-sm">€ 1,280.00</strong><small>Hover or focus to show</small></div>
-              <div class="flt-secret" tabindex="0"><small>Company 1 · balance</small><strong class="blur-sm">€ 24,915.40</strong><small>Hover or focus to show</small></div>
-              <div class="flt-secret" tabindex="0"><small>Product 1 · margin</small><strong class="blur-sm">38 %</strong><small>Hover or focus to show</small></div>
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
+<div class="oc-eg__panel"><code class="oc-eg__name">.blur-sm .group-hover:filter-none</code><div class="oc-eg__note">Hover a card or Tab to it to show the amount.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="flt-grid flt-grid--cards">
+              <div class="flt-secret group" tabindex="0"><small>Customer 1 · open invoices</small><strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none">€ 1,280.00</strong><small>Hover or focus to show</small></div>
+              <div class="flt-secret group" tabindex="0"><small>Company 1 · balance</small><strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none">€ 24,915.40</strong><small>Hover or focus to show</small></div>
+              <div class="flt-secret group" tabindex="0"><small>Product 1 · margin</small><strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none">38 %</strong><small>Hover or focus to show</small></div>
             </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="secret" tabindex="0"&gt;
-  &lt;small&gt;Customer 1 · open invoices&lt;/small&gt;
-  &lt;strong class="blur-sm"&gt;€ 1,280.00&lt;/strong&gt;
-&lt;/div&gt;
-
-&lt;style&gt;
-  .secret strong { transition: filter 0.3s; }
-  .secret:is(:hover, :focus-visible) strong { filter: none; }
-&lt;/style&gt;</oc-code></oc-demo>
+<oc-code lang="html">&lt;!-- .flt-grid, .flt-grid--cards, .flt-secret: the grid and the card look from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="flt-grid flt-grid--cards"&gt;
+  &lt;div class="flt-secret group" tabindex="0"&gt;&lt;small&gt;Customer 1 · open invoices&lt;/small&gt;&lt;strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none"&gt;€ 1,280.00&lt;/strong&gt;&lt;small&gt;Hover or focus to show&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="flt-secret group" tabindex="0"&gt;&lt;small&gt;Company 1 · balance&lt;/small&gt;&lt;strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none"&gt;€ 24,915.40&lt;/strong&gt;&lt;small&gt;Hover or focus to show&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="flt-secret group" tabindex="0"&gt;&lt;small&gt;Product 1 · margin&lt;/small&gt;&lt;strong class="blur-sm transition-filter duration-300 group-hover:filter-none group-focus-visible:filter-none"&gt;38 %&lt;/strong&gt;&lt;small&gt;Hover or focus to show&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
         </div>
       </section>
@@ -95,7 +94,7 @@
           </div>
           <p class="oc-section-content__desc">Watch the grey ramp at the bottom: at 50 the light greys turn mid-grey, at 125 the two lightest steps both become white.</p>
           <oc-demo title="Brightness">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.brightness-50</code><div class="oc-eg__note">brightness(0.5): darker than the original.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic brightness-50"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.brightness-75</code><div class="oc-eg__note">brightness(0.75): darker than the original.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic brightness-75"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.brightness-90</code><div class="oc-eg__note">brightness(0.9): darker than the original.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic brightness-90"></div></div></div>
@@ -129,7 +128,7 @@
             </table>
           </div>
           <oc-demo title="Contrast">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.contrast-50</code><div class="oc-eg__note">contrast(0.5): less contrast than the original.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic contrast-50"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.contrast-75</code><div class="oc-eg__note">contrast(0.75): less contrast than the original.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic contrast-75"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.contrast-100</code><div class="oc-eg__note">contrast(1): the original picture.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic contrast-100"></div></div></div>
@@ -146,7 +145,7 @@
 &lt;!-- The same classes in your own markup --&gt;
 &lt;img class="contrast-125" src="photo.jpg" alt="Photo"&gt;</oc-code></oc-demo>
 
-          <h3 class="oc-section-content__title mt-8" id="gray-demo">Grayscale &amp; sepia</h3>
+          <h3 class="oc-section-content__title mt-8" id="gray-demo">Grayscale &amp; sepia <span class="oc-badge-version">v0.18.0</span></h3>
           <p class="oc-section-content__desc">Remove color completely (<code>grayscale</code>) or tint to a warm brown (<code>sepia</code>). The <code>-0</code> classes reset the effect. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/grayscale" target="_blank" rel="noopener">MDN: grayscale()</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/sepia" target="_blank" rel="noopener">MDN: sepia()</a></p>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
@@ -161,7 +160,7 @@
           </div>
           <p class="oc-section-content__desc">The color strip tells the story: with <code>.grayscale</code> the six hues become six greys, with <code>.sepia</code> they become six browns.</p>
           <oc-demo title="Grayscale &amp; sepia">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.grayscale-0</code><div class="oc-eg__note">No filter: the original colors.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic grayscale-0"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.grayscale</code><div class="oc-eg__note">All color removed: only greys.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic grayscale"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.sepia</code><div class="oc-eg__note">Brown, old-photo tones.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic sepia"></div></div></div>
@@ -175,24 +174,27 @@
 &lt;img class="grayscale" src="photo.jpg" alt="Photo"&gt;
 &lt;img class="sepia" src="photo.jpg" alt="Photo"&gt;</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">In practice: product pictures stay grey until you point at one. Hover a card or Tab to it; the color fades in. The card carries <code>.grayscale</code>; one rule of your own removes the filter on hover and focus.</p>
+          <p class="oc-section-content__desc">In practice: product pictures stay grey until you point at one. Hover a card or Tab to it; the color fades in. The picture carries <code>.grayscale</code>; the card is a <code>.group</code>, so <code>group-hover:filter-none</code> and <code>group-focus-visible:filter-none</code> on the picture give the colors back, faded by <code>.transition-filter</code>.</p>
           <oc-demo title="Practical: grayscale until hover or focus">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 100%;">
-<div class="oc-eg__panel"><code class="oc-eg__name">.grayscale + :hover { filter: none }</code><div class="oc-eg__note">Hover a product or Tab to it: its picture gets its colors back.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="flt-grid">
-              <figure class="flt-swap" tabindex="0"><div class="flt-pic grayscale"></div><figcaption><strong>Product 1</strong><span>€ 49</span></figcaption></figure>
-              <figure class="flt-swap" tabindex="0"><div class="flt-pic grayscale"></div><figcaption><strong>Product 2</strong><span>€ 59</span></figcaption></figure>
-              <figure class="flt-swap" tabindex="0"><div class="flt-pic grayscale"></div><figcaption><strong>Product 3</strong><span>€ 69</span></figcaption></figure>
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-full">
+<div class="oc-eg__panel"><code class="oc-eg__name">.grayscale .group-hover:filter-none</code><div class="oc-eg__note">Hover a product or Tab to it: its picture gets its colors back.</div><div class="oc-eg__stage oc-eg__stage--plain fx-in"><div class="flt-grid">
+              <figure class="flt-swap group" tabindex="0"><div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"></div><figcaption><strong>Product 1</strong><span>€ 49</span></figcaption></figure>
+              <figure class="flt-swap group" tabindex="0"><div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"></div><figcaption><strong>Product 2</strong><span>€ 59</span></figcaption></figure>
+              <figure class="flt-swap group" tabindex="0"><div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"></div><figcaption><strong>Product 3</strong><span>€ 69</span></figcaption></figure>
             </div></div></div>
 </div></div>
-<oc-code lang="html">&lt;figure class="product" tabindex="0"&gt;
-  &lt;img class="grayscale" src="product-1.jpg" alt="Product 1"&gt;
-  &lt;figcaption&gt;Product 1&lt;/figcaption&gt;
-&lt;/figure&gt;
+<oc-code lang="html">&lt;!-- .flt-grid, .flt-swap, .flt-pic: the grid, the card and the picture from page CSS (decoration only); the OmniaCSS classes carry the effect --&gt;
+&lt;div class="flt-grid"&gt;
+  &lt;figure class="flt-swap group" tabindex="0"&gt;&lt;div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;strong&gt;Product 1&lt;/strong&gt;&lt;span&gt;€ 49&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure class="flt-swap group" tabindex="0"&gt;&lt;div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;strong&gt;Product 2&lt;/strong&gt;&lt;span&gt;€ 59&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure class="flt-swap group" tabindex="0"&gt;&lt;div class="flt-pic grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none"&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;strong&gt;Product 3&lt;/strong&gt;&lt;span&gt;€ 69&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
 
-&lt;style&gt;
-  .product img { transition: filter 0.4s; }
-  .product:is(:hover, :focus-visible) img { filter: none; }
-&lt;/style&gt;</oc-code></oc-demo>
+&lt;!-- The same classes in your own markup --&gt;
+&lt;figure class="group" tabindex="0"&gt;
+  &lt;img class="grayscale transition-filter duration-500 group-hover:filter-none group-focus-visible:filter-none" src="product-1.jpg" alt="Product 1"&gt;
+  &lt;figcaption&gt;Product 1&lt;/figcaption&gt;
+&lt;/figure&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="hue-demo">Hue rotate</h3>
           <p class="oc-section-content__desc"><code>hue-rotate()</code> spins every color around the color wheel by an angle, a cheap way to re-skin an illustration. Follow the sky, the sun and the color strip: every hue moves along the color wheel, at 180 the blue sky turns peach. The greys do not change at all. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/hue-rotate" target="_blank" rel="noopener">MDN: hue-rotate()</a></p>
@@ -210,7 +212,7 @@
             </table>
           </div>
           <oc-demo title="Hue rotate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.hue-rotate-0</code><div class="oc-eg__note">No change: the original colors.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic hue-rotate-0"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hue-rotate-15</code><div class="oc-eg__note">Every color moves 15 degrees round the color wheel.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic hue-rotate-15"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.hue-rotate-30</code><div class="oc-eg__note">Every color moves 30 degrees round the color wheel.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic hue-rotate-30"></div></div></div>
@@ -241,7 +243,7 @@
             </table>
           </div>
           <oc-demo title="Invert">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">.invert-0</code><div class="oc-eg__note">No filter: the original colors.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic invert-0"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.invert</code><div class="oc-eg__note">Every color flipped to its opposite.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic invert"></div></div></div>
 </div></div>
@@ -254,15 +256,17 @@
 
           <p class="oc-section-content__desc">In practice: a black logo (a ring with a square) disappears on a dark background. <code>.invert</code> turns it white without a second image file. OmniaCSS has no <code>dark:</code> variant for filters, so add the class from your theme switch or write the rule inside your dark theme.</p>
           <oc-demo title="Practical: a black logo on a dark background">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">no filter</code><div class="oc-eg__note">Light background: the black logo shows.</div><div class="oc-eg__stage oc-eg__stage--plain flt-panel flt-panel--light"><div class="flt-logo"></div><div>Light background, no filter</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">no filter</code><div class="oc-eg__note">Dark background: the black logo is gone.</div><div class="oc-eg__stage oc-eg__stage--plain flt-panel flt-panel--dark"><div class="flt-logo"></div><div>Dark background, no filter: the logo is gone</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.invert</code><div class="oc-eg__note">Dark background with .invert: the logo turns white.</div><div class="oc-eg__stage oc-eg__stage--plain flt-panel flt-panel--dark"><div class="flt-logo invert"></div><div>Dark background with <code>.invert</code></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;!-- on a light background: no filter --&gt;
-&lt;img src="logo-black.svg" alt="Company 1"&gt;
+<oc-code lang="html">&lt;!-- .flt-panel, .flt-logo: the two backgrounds and a black logo drawn in page CSS (decoration only); .invert carries the effect --&gt;
+&lt;div class="flt-panel flt-panel--light"&gt;&lt;div class="flt-logo"&gt;&lt;/div&gt;&lt;div&gt;Light background, no filter&lt;/div&gt;&lt;/div&gt;
+&lt;div class="flt-panel flt-panel--dark"&gt;&lt;div class="flt-logo"&gt;&lt;/div&gt;&lt;div&gt;Dark background, no filter: the logo is gone&lt;/div&gt;&lt;/div&gt;
+&lt;div class="flt-panel flt-panel--dark"&gt;&lt;div class="flt-logo invert"&gt;&lt;/div&gt;&lt;div&gt;Dark background with &lt;code&gt;.invert&lt;/code&gt;&lt;/div&gt;&lt;/div&gt;
 
-&lt;!-- on a dark background: .invert turns the black logo white --&gt;
+&lt;!-- The same class in your own markup: a black logo file on a dark background --&gt;
 &lt;img class="invert" src="logo-black.svg" alt="Company 1"&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="sat-demo">Saturate</h3>
@@ -280,7 +284,7 @@
             </table>
           </div>
           <oc-demo title="Saturate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.saturate-0</code><div class="oc-eg__note">No color at all: only greys.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic saturate-0"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.saturate-50</code><div class="oc-eg__note">Half the color strength.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic saturate-50"></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.saturate-100</code><div class="oc-eg__note">saturate(1): the original picture.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic saturate-100"></div></div></div>
@@ -314,7 +318,7 @@
           </div>
           <p class="oc-section-content__desc">Each speech bubble is a rounded box with a small triangle tail. The shadow grows from <code>-sm</code> to <code>-lg</code> and always wraps the tail too. The field stays light in both themes because the default shadow color is black.</p>
           <oc-demo title="Drop shadow">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.drop-shadow-none</code><div class="oc-eg__note">No shadow.</div><div class="oc-eg__stage oc-eg__stage--plain flt-field"><div class="flt-bubble drop-shadow-none">Hi Customer 1</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.drop-shadow-sm</code><div class="oc-eg__note">A small shadow that follows the bubble and its tail.</div><div class="oc-eg__stage oc-eg__stage--plain flt-field"><div class="flt-bubble drop-shadow-sm">Hi Customer 1</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.drop-shadow</code><div class="oc-eg__note">A soft shadow that follows the shape.</div><div class="oc-eg__stage oc-eg__stage--plain flt-field"><div class="flt-bubble drop-shadow">Hi Customer 1</div></div></div>
@@ -330,12 +334,13 @@
 
           <p class="oc-section-content__desc">Why it matters: the same bubble with a <code>box-shadow</code> of the same size (left) and with <code>.drop-shadow-lg</code> (right). Only the drop shadow includes the tail.</p>
           <oc-demo title="box-shadow vs drop-shadow on a speech bubble">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">box-shadow</code><div class="oc-eg__note">The shadow follows the box only: the tail has none.</div><div class="oc-eg__stage oc-eg__stage--plain flt-field"><div class="flt-bubble flt-box-shadow">Your order has shipped.</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.drop-shadow-lg</code><div class="oc-eg__note">The shadow follows the shape: the tail has one too.</div><div class="oc-eg__stage oc-eg__stage--plain flt-field"><div class="flt-bubble drop-shadow-lg">Your order has shipped.</div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .bubble: a rounded box with a small tail drawn by ::after (page CSS) --&gt;
-&lt;div class="bubble" style="box-shadow: 0 8px 8px oklch(from var(--color-black-50) l c h / 0.32)"&gt;Your order has shipped.&lt;/div&gt;
+&lt;!-- flt-box-shadow (page CSS): box-shadow: 0 8px 8px oklch(from var(--color-black-50) l c h / 0.32), the size of drop-shadow-lg --&gt;
+&lt;div class="bubble flt-box-shadow"&gt;Your order has shipped.&lt;/div&gt;
 &lt;div class="bubble drop-shadow-lg"&gt;Your order has shipped.&lt;/div&gt;</oc-code></oc-demo>
 
         </div>
@@ -372,7 +377,7 @@
           <h3 class="oc-section-content__title mt-8" id="bd-blur">Backdrop blur</h3>
           <p class="oc-section-content__desc">In every picture a glass panel covers the right half. Compare the left half (no filter) with what you see through the glass: the sun, the barn and the swatch edges get blurrier from left to right.</p>
           <oc-demo title="Backdrop blur">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-blur-sm</code><div class="oc-eg__note">The glass on the right blurs what is behind it by 4px.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-blur-sm"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-blur</code><div class="oc-eg__note">The glass on the right blurs what is behind it by 8px.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-blur"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-blur-md</code><div class="oc-eg__note">The glass on the right blurs what is behind it by 12px.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-blur-md"></div></div></div></div>
@@ -385,41 +390,49 @@
 &lt;!-- The same classes in your own markup --&gt;
 &lt;div class="relative"&gt;
   &lt;img src="photo.jpg" alt="Photo"&gt;
-  &lt;div class="absolute backdrop-blur-md"
-       style="background: oklch(from var(--oc-background) l c h / 0.1)"&gt;&lt;/div&gt;
+  &lt;div class="absolute inset-0 backdrop-blur-md bg-white-mix-10"&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">In practice: a caption bar across the top of a photo. The bar has a 72% card background plus <code>.backdrop-blur-md</code>, so the name and price stay readable while the picture still shows through.</p>
           <oc-demo title="Practical: frosted caption bar on a picture">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 17rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">no backdrop filter</code><div class="oc-eg__note">The bar is see-through: the picture shows sharp behind the text.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic flt-pic--scene"><div class="flt-caption"><strong>Product 1</strong><span>€ 49</span></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-blur-md</code><div class="oc-eg__note">The picture behind the bar is blurred, so the text reads better.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic flt-pic--scene"><div class="flt-caption backdrop-blur-md"><strong>Product 1</strong><span>€ 49</span></div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;figure class="relative overflow-hidden round-3"&gt;
   &lt;img src="product-1.jpg" alt="Product 1"&gt;
-  &lt;figcaption class="absolute backdrop-blur-md"
-              style="inset: 0 0 auto; background: oklch(from var(--oc-card) l c h / 0.72)"&gt;
-    Product 1 · € 49
+  &lt;!-- flt-caption = page CSS of this demo: a bar across the top (inset: 0 0 auto) with a 72% card color,
+       background: oklch(from var(--oc-card) l c h / 0.72) --&gt;
+  &lt;figcaption class="flt-caption backdrop-blur-md"&gt;
+    &lt;strong&gt;Product 1&lt;/strong&gt;
+    &lt;span&gt;€ 49&lt;/span&gt;
+    &lt;div class="backdrop-blur-md"&gt;&lt;strong&gt;Product 1&lt;/strong&gt;&lt;span&gt;€ 49&lt;/span&gt;&lt;/div&gt;
   &lt;/figcaption&gt;
 &lt;/figure&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="bd-glass">Glass</h3>
           <p class="oc-section-content__desc"><code>.glass</code> is frosted glass in one class: a translucent white tint, a faint edge in the same tint and <code>backdrop-filter: blur(14px) saturate(1.4)</code>. Change the tint, its strength and the filter with three variables. Compare the left half of each picture (no glass) with the right half.</p>
           <oc-demo title="Glass">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.glass</code><div class="oc-eg__note">White tint, blurred and a little more colorful behind it.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-pane glass"></div></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">--oc-glass-tint: black-50</code><div class="oc-eg__note">A dark tint at 30%: smoked glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-pane glass" style="--oc-glass-tint: var(--color-black-50); --oc-glass-alpha: 0.3"></div></div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">--oc-glass-backdrop: blur(4px)</code><div class="oc-eg__note">Less blur: the shapes behind stay clearer.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-pane glass" style="--oc-glass-backdrop: blur(4px)"></div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--oc-glass-tint: black-50</code><div class="oc-eg__note">A dark tint at 30%: smoked glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-pane glass flt-pane--tint"></div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">--oc-glass-backdrop: blur(4px)</code><div class="oc-eg__note">Less blur: the shapes behind stay clearer.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-pane glass flt-pane--blur-4"></div></div></div></div>
 </div></div>
 <oc-code lang="html">&lt;!-- .flt-pic, .flt-pane: the picture and the place of the pane (page CSS); .glass carries the effect --&gt;
 &lt;div class="flt-pic"&gt;&lt;div class="flt-pane glass"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flt-pic"&gt;&lt;div class="flt-pane glass" style="--oc-glass-tint: var(--color-black-50); --oc-glass-alpha: 0.3"&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class="flt-pic"&gt;&lt;div class="flt-pane glass" style="--oc-glass-backdrop: blur(4px)"&gt;&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="flt-pic"&gt;&lt;div class="flt-pane glass flt-pane--tint"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="flt-pic"&gt;&lt;div class="flt-pane glass flt-pane--blur-4"&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;style&gt;
+  /* tune .glass: set its tokens in a class of your own */
+  .flt-pane--tint { --oc-glass-tint: var(--color-black-50); --oc-glass-alpha: 0.3; }
+  .flt-pane--blur-4 { --oc-glass-backdrop: blur(4px); }
+&lt;/style&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="bd-color">Backdrop brightness, contrast, saturate</h3>
           <p class="oc-section-content__desc">Same functions as the element filters, applied only to what is behind the panel. The left half of each picture is the original for comparison.</p>
           <oc-demo title="Backdrop brightness, contrast, saturate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-brightness-50</code><div class="oc-eg__note">Behind the glass the picture is half as bright.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-brightness-50"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-brightness-125</code><div class="oc-eg__note">Behind the glass the picture is brighter.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-brightness-125"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-contrast-50</code><div class="oc-eg__note">Less contrast behind the glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-contrast-50"></div></div></div></div>
@@ -436,13 +449,12 @@
 &lt;div class="flt-pic"&gt;&lt;div class="flt-glass backdrop-saturate-150"&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;!-- The same classes in your own markup --&gt;
-&lt;div class="absolute backdrop-brightness-50"
-     style="background: oklch(from var(--oc-background) l c h / 0.06)"&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="absolute inset-0 backdrop-brightness-50 bg-white-mix-5"&gt;&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="bd-fx">Backdrop grayscale, sepia, invert, hue-rotate</h3>
           <p class="oc-section-content__desc">Color-shifting what shows through the glass. Follow the color strip and the grey ramp across the edge of the panel.</p>
           <oc-demo title="Backdrop grayscale, sepia, invert, hue-rotate">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13 oc-eg__panels--note-3">
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-grayscale</code><div class="oc-eg__note">Only greys behind the glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-grayscale"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-sepia</code><div class="oc-eg__note">Brown, old-photo tones behind the glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-sepia"></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.backdrop-invert</code><div class="oc-eg__note">Inverted colors behind the glass.</div><div class="oc-eg__stage oc-eg__stage--plain fx-pic"><div class="flt-pic"><div class="flt-glass backdrop-invert"></div></div></div></div>
@@ -459,8 +471,7 @@
 &lt;div class="flt-pic"&gt;&lt;div class="flt-glass backdrop-hue-rotate-180"&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;!-- The same classes in your own markup --&gt;
-&lt;div class="absolute backdrop-hue-rotate-180"
-     style="background: oklch(from var(--oc-background) l c h / 0.06)"&gt;&lt;/div&gt;</oc-code></oc-demo>
+&lt;div class="absolute inset-0 backdrop-hue-rotate-180 bg-white-mix-5"&gt;&lt;/div&gt;</oc-code></oc-demo>
 
         </div>
       </section>

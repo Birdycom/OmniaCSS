@@ -42,6 +42,9 @@ export function bpVariant(bp, version, mode = "omnia") {
   return `${name}:`;
 }
 
+/** Classes added in Bootstrap 5.1 - 5.3 (color modes, subtle / emphasis colors, link and focus helpers, stacks, z-index). */
+const BS53 = /^(text-(body|primary|secondary|success|danger|warning|info|light|dark)-(emphasis|secondary|tertiary)|text-body-(secondary|tertiary|emphasis)|bg-(body|primary|secondary|success|danger|warning|info|light|dark)-(subtle|secondary|tertiary)|border-(primary|secondary|success|danger|warning|info|light|dark)-subtle|text-bg-[a-z]+|link-(underline|offset|opacity|body-emphasis)(-[\w-]+)?|link-underline|focus-ring(-[a-z]+)?|icon-link(-hover)?|z-(n1|0|1|2|3)|object-fit-[a-z-]+|(column|row)-gap-[0-5]|vstack|hstack|vr|visually-hidden-focusable|placeholder(-[a-z]+)?|bg-gradient|rounded-(4|5|pill)|border-opacity-\d+|bg-opacity-\d+|text-opacity-\d+|fw-(medium|semibold)|lh-(1|sm|base|lg))$/;
+
 /** Bootstrap 3/4 names that do nothing in a newer major version (the project may style them itself). */
 const LEGACY = [
   [/^col-xs-/, 3], [/^col-(sm|md|lg)-(offset|push|pull)-/, 3], [/^panel/, 3], [/^well$/, 3], [/^label-/, 3], [/^help-block$/, 3],
@@ -89,6 +92,9 @@ export function convertClass(name, ctx) {
   }
 
   const groups = utilityDecls(base, v);
+  // 0.18.0: Bootstrap 5.3 classes without a rule here were taken for the project's own classes and silently left out
+  // of the report: now they are reported for a hand
+  if (!groups && v === 5 && BS53.test(base)) return { kind: "manual", hint: "Bootstrap 5.3 class: no automatic OmniaCSS twin, pick one by hand (theme tokens, text-*/bg-* or an OmniaUI component)" };
   if (!groups) return { kind: "custom" };
   const out = [];
   for (const g of groups) {

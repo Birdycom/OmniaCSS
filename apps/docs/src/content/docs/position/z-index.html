@@ -32,7 +32,7 @@
           <p class="oc-section-content__desc">Both stacks hold the same three cards in the same code order: A, then B, then C. Without a z-index the card that comes last in the code (C) is on top. With a z-index the highest number wins, so card A with <code>.z-30</code> comes to the front.</p>
 
           <p class="oc-section-content__desc"><code>.z-40</code> works like the other steps. <code>.z-auto</code> is the default: the element paints in code order, as in the left stage below.</p>
-          <oc-demo title="Code order versus z-index"><div class="oc-eg ps"><div class="oc-eg__panels" style="--eg-min: 17rem">
+          <oc-demo title="Code order versus z-index"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">No z-index</code><div class="oc-eg__note">Last in the code paints on top.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage relative">
 <div class="ps-stack">
 <div class="ps-box ps-c1"><b>A</b><small>1st in the code</small></div>
@@ -57,34 +57,48 @@
   &lt;div class="absolute z-30"&gt;A&lt;/div&gt;
   &lt;div class="absolute z-20"&gt;B&lt;/div&gt;
   &lt;div class="absolute z-10"&gt;C&lt;/div&gt;
-&lt;/div&gt;</oc-code></oc-demo>
+&lt;/div&gt;
+
+&lt;b&gt;A&lt;/b&gt;
+&lt;small&gt;1st in the code&lt;/small&gt;
+&lt;b&gt;B&lt;/b&gt;
+&lt;small&gt;2nd in the code&lt;/small&gt;
+&lt;b&gt;C&lt;/b&gt;
+&lt;small&gt;3rd in the code&lt;/small&gt;
+&lt;div class="z-30"&gt;&lt;b&gt;A&lt;/b&gt;&lt;small&gt;z-30&lt;/small&gt;&lt;/div&gt;
+&lt;div class="z-20"&gt;&lt;b&gt;B&lt;/b&gt;&lt;small&gt;z-20&lt;/small&gt;&lt;/div&gt;
+&lt;div class="z-10"&gt;&lt;b&gt;C&lt;/b&gt;&lt;small&gt;z-10&lt;/small&gt;&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title">When a higher z-index loses</h3>
           <p class="oc-section-content__desc">On the left the dark-red card has <code>.z-50</code> and still lies <em>under</em> the green card with <code>.z-0</code>. The reason: Parent A has <code>.relative .z-10</code>, which makes it a stacking context, so z-50 only counts inside Parent A; the browser first stacks the parents (10 against 20), and everything in Parent B paints above everything in Parent A. On the right Parent A has no z-index, so it is no stacking context and the z-50 card wins.</p>
 
-          <oc-demo title="Stacking context: a high z-index cannot escape its parent"><div class="oc-eg ps" style="--eg-h: 14rem"><div class="oc-eg__panels" style="--eg-min: 20rem">
+          <oc-demo title="Stacking context: a high z-index cannot escape its parent"><div class="oc-eg ps ps--h-14"><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">Parent A .z-10, Parent B .z-20</code><div class="oc-eg__note">The z-50 card loses.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage relative">
-<div class="ps-ctx ps-ctx--a z-10" style="--ps-c: var(--color-crimson-70)">Parent A: relative z-10<div class="ps-box ps-c6 z-50"><b>z-50</b><small>inside Parent A</small></div></div>
-<div class="ps-ctx ps-ctx--b z-20" style="--ps-c: var(--color-forestgreen-60)">Parent B: relative z-20<div class="ps-box ps-c5 z-0"><b>z-0</b><small>inside Parent B</small></div></div>
+<div class="ps-ctx ps-ctx--a z-10 ps-c--crimson-70">Parent A: relative z-10<div class="ps-box ps-c6 z-50"><b>z-50</b><small>inside Parent A</small></div></div>
+<div class="ps-ctx ps-ctx--b z-20 ps-c--forestgreen-60">Parent B: relative z-20<div class="ps-box ps-c5 z-0"><b>z-0</b><small>inside Parent B</small></div></div>
 </div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">Parent A without z-index, Parent B .z-20</code><div class="oc-eg__note">Now z-50 competes with Parent B directly and wins.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage relative">
-<div class="ps-ctx ps-ctx--a" style="--ps-c: var(--color-crimson-70)">Parent A: relative<div class="ps-box ps-c6 z-50"><b>z-50</b><small>inside Parent A</small></div></div>
-<div class="ps-ctx ps-ctx--b z-20" style="--ps-c: var(--color-forestgreen-60)">Parent B: relative z-20<div class="ps-box ps-c5 z-0"><b>z-0</b><small>inside Parent B</small></div></div>
+<div class="ps-ctx ps-ctx--a ps-c--crimson-70">Parent A: relative<div class="ps-box ps-c6 z-50"><b>z-50</b><small>inside Parent A</small></div></div>
+<div class="ps-ctx ps-ctx--b z-20 ps-c--forestgreen-60">Parent B: relative z-20<div class="ps-box ps-c5 z-0"><b>z-0</b><small>inside Parent B</small></div></div>
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- Problem: z-50 is trapped inside Parent A (z-10), and Parent B (z-20) paints above all of A --&gt;
-&lt;div class="relative z-10"&gt;              &lt;!-- Parent A --&gt;
-  &lt;div class="absolute z-50"&gt;z-50&lt;/div&gt;
+&lt;div class="z-10"&gt;
+  Parent A: relative z-10
+  &lt;div class="z-50"&gt;&lt;b&gt;z-50&lt;/b&gt;&lt;small&gt;inside Parent A&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="relative z-20"&gt;              &lt;!-- Parent B --&gt;
-  &lt;div class="absolute z-0"&gt;z-0&lt;/div&gt;
+&lt;div class="z-20"&gt;
+  Parent B: relative z-20
+  &lt;div class="z-0"&gt;&lt;b&gt;z-0&lt;/b&gt;&lt;small&gt;inside Parent B&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- Fix: Parent A has no z-index, so its z-50 competes with Parent B directly --&gt;
-&lt;div class="relative"&gt;                   &lt;!-- Parent A --&gt;
-  &lt;div class="absolute z-50"&gt;z-50&lt;/div&gt;
+&lt;div&gt;
+  Parent A: relative
+  &lt;div class="z-50"&gt;&lt;b&gt;z-50&lt;/b&gt;&lt;small&gt;inside Parent A&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="relative z-20"&gt;              &lt;!-- Parent B --&gt;
-  &lt;div class="absolute z-0"&gt;z-0&lt;/div&gt;
+&lt;div class="z-20"&gt;
+  Parent B: relative z-20
+  &lt;div class="z-0"&gt;&lt;b&gt;z-0&lt;/b&gt;&lt;small&gt;inside Parent B&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
         </div>

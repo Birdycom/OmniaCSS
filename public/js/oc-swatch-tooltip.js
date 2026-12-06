@@ -1,7 +1,7 @@
 // public/js/oc-swatch-tooltip.js
 // Color values (HEX, RGB, HSL, OKLCH, OKLAB) in the OmniaUI tooltip of palette swatches: a .oc-tooltip__content
 // with the color name as .oc-tooltip__title (larger, capital first letter) and the values under it.
-// Used by the color playground (pages/colors.html, js/colors.js) and docs/colors/palettes.html.
+// Used by docs/colors/palettes.html.
 // Map: rendered background -> sRGB via a 1x1 canvas -> lines -> .oc-tooltip__content inside the swatch
 // A swatch with data-shade="Red 20" (and class oc-tooltip) gets its content on first hover or focus.
 // Classic script (no module): every <script src> gets a cache-busting hash, an import inside a module would not.

@@ -66,3 +66,8 @@ console.log("[sync:omniaui] Done. Run \"npm run docs:build\" to rebuild the site
 // Totals for <oc-count> on the home (apps/docs/src/lib/counts.mjs): a committed copy, so CI builds without ../omniaUI.
 const counts = path.resolve(root, "../omniaUI/public/data/oc-counts.json");
 if (await exists(counts)) await fs.copyFile(counts, path.join(root, "docs/omniaui-counts.json"));
+
+// The style-attribute rule of the docs test (apps/docs/test/no-style-attr.test.mjs): one rule for both sites, OmniaUI
+// is its source; the committed copy keeps CI working without ../omniaUI.
+const styleRule = path.resolve(root, "../omniaUI/packages/ui/test/style-data.mjs");
+if (await exists(styleRule)) await fs.copyFile(styleRule, path.join(root, "apps/docs/test/style-data.mjs"));

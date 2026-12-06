@@ -208,3 +208,15 @@
 .dynamic-range-standard { dynamic-range-limit: standard; }
 .dynamic-range-constrained { dynamic-range-limit: constrained; }
 .dynamic-range-no-limit { dynamic-range-limit: no-limit; }
+
+/* Negative offsets (0.18.0): .-top-{n} / .-right-{n} / .-bottom-{n} / .-left-{n} = -(n * 0.25rem), for a decoration that
+   sticks out of its box (an orb, a floating tile); same steps as .top-{n} plus 12, 16, 24. */
+@each $n in (1, 2, 4, 8, 12, 16, 24) {
+  @each $side in (top, right, bottom, left) {
+    .-#{$side}-#{$n} { #{$side}: -#{$n * 0.25}rem; }
+  }
+}
+/* Vertical focus point of a cropped image (0.18.0): .object-y-{n} = object-position: center n%. */
+@each $n in (25, 33, 40, 60, 67, 75) {
+  .object-y-#{$n} { object-position: center #{$n * 1%}; }
+}

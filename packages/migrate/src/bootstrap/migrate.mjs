@@ -20,7 +20,8 @@ const IGNORE = new Set(["node_modules", "vendor", ".git", "dist", "build", ".cac
 const CLASS_ATTR = /\b(class|className)\s*=\s*(["'])([\s\S]*?)\2/g;
 const TEMPLATE = /<\?[\s\S]*?\?>|\{\{[\s\S]*?\}\}|\{!![\s\S]*?!!\}|\{%[\s\S]*?%\}|\$\{[^}]*\}/g;
 const BS_LINK = /<link\b[^>]*href\s*=\s*["'][^"']*bootstrap(?:\.min)?\.css[^"']*["'][^>]*>/gi;
-const BS_LINK_LINE = /^([ \t]*)(<link\b[^>]*href\s*=\s*["']([^"']*?)bootstrap(?:\.min)?\.css[^"']*["'][^>]*>)/gim;
+// 0.18.0: also a <link> that does not start its line (<head><meta ...><link ...>, a minified head)
+const BS_LINK_LINE = /([ \t]*)(<link\b[^>]*href\s*=\s*["']([^"']*?)bootstrap(?:\.min)?\.css[^"']*["'][^>]*>)/gim;
 
 /** Classes whose OmniaUI twin depends on the element (<select class="form-control">, <input type="radio" class="form-check-input">). */
 const BY_ELEMENT = {
@@ -164,7 +165,9 @@ export async function migrateBootstrap(dir, o = {}) {
         edits++;
         return `${attr}=${q}${r.value}${q}`;
       });
-      out = out.replace(BS_LINK_LINE, (all, indent, link, href) => {
+      out = out.replace(BS_LINK_LINE, (all, indent, link, href, at, whole) => {
+        // the old <link> kept in our own comment of an earlier run stays as it is
+        if (whole.slice(Math.max(0, at - 40), at + indent.length).endsWith("omniacss-migrate: was ")) return all;
         report.links++; edits++;
         const hrefs = linkHrefs(href, o);
         report.hrefs = hrefs;

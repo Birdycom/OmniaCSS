@@ -33,7 +33,7 @@
           </div>
 
           <oc-demo title="Move the mouse over each card: the pointer changes">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.cursor-pointer</code><div class="oc-eg__note">For links and buttons: this can be clicked.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target cursor-pointer" tabindex="0">Point here</div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.cursor-help</code><div class="oc-eg__note">There is help or more information here.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target cursor-help" tabindex="0">Point here</div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.cursor-wait</code><div class="oc-eg__note">The page is busy; wait a moment.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target cursor-wait" tabindex="0">Point here</div></div>
@@ -68,7 +68,7 @@
           </div>
 
           <oc-demo title="Try to select the text in each box">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 20rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">.select-none</code><div class="oc-eg__note">Selection is switched off.</div><div class="oc-eg__stage oc-eg__stage--plain cs-text cursor-default select-none">Drag over this sentence: nothing gets selected.</div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.select-all</code><div class="oc-eg__note">One click selects everything.</div><div class="oc-eg__stage oc-eg__stage--plain cs-text cursor-default select-all">Click once on this sentence: the whole box is selected.</div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.select-text</code><div class="oc-eg__note">Normal text selection, also inside a parent that has select-none.</div><div class="oc-eg__stage oc-eg__stage--plain cs-text cursor-default select-none"><span class="select-text cursor-text">Drag to select a part of this sentence; double-click selects one word.</span> This part is in the parent with select-none.</div></div>
@@ -77,7 +77,7 @@
           <oc-code lang="html">&lt;div class="select-none"&gt;Drag over this sentence: nothing gets selected.&lt;/div&gt;
 &lt;div class="select-all"&gt;Click once on this sentence: the whole box is selected.&lt;/div&gt;
 &lt;div class="select-none"&gt;
-  &lt;span class="select-text"&gt;Drag to select a part of this sentence …&lt;/span&gt; This part is in the parent with select-none.
+  &lt;span class="select-text cursor-text"&gt;Drag to select a part of this sentence; double-click selects one word.&lt;/span&gt; This part is in the parent with select-none.
 &lt;/div&gt;
 &lt;div class="select-auto"&gt;Drag over this sentence: you can select any part of it.&lt;/div&gt;</oc-code></oc-demo>
 
@@ -93,18 +93,24 @@
           </table>
 
           <oc-demo title="pointer-events-none: the element ignores the mouse">
-            <div class="oc-eg"><div class="oc-eg__legend"><span class="oc-eg__key oc-eg__key--strong">Click each check box with the mouse</span></div><div class="oc-eg__panels" style="--eg-min: 15rem; --eg-h: 9.5rem;">
+            <div class="oc-eg"><div class="oc-eg__legend"><span class="oc-eg__key oc-eg__key--strong">Click each check box with the mouse</span></div><div class="oc-eg__panels oc-eg__panels--min-15 oc-eg__panels--h-9.5 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">no class</code><div class="oc-eg__note">A normal label: a click ticks or clears the box.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target"><label class="cs-check"><input type="checkbox"> Mark as read</label></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.pointer-events-none</code><div class="oc-eg__note">The mouse goes straight through: a click does nothing. The Tab key and Space still work.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target"><label class="cs-check pointer-events-none"><input type="checkbox"> Mark as read</label></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">none on the parent, .pointer-events-auto on one child</code><div class="oc-eg__note">The group ignores the mouse, except the one child that turns it back on.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target"><div class="cs-group pointer-events-none"><label class="cs-check"><input type="checkbox"> Archive</label><label class="cs-check pointer-events-auto"><input type="checkbox"> Mark as read</label></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.pointer-events-none</code><div class="oc-eg__note">A click does nothing; the Tab key and Space still work.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target"><label class="cs-check pointer-events-none"><input type="checkbox"> Mark as read</label></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.pointer-events-auto on one child</code><div class="oc-eg__note">The group ignores the mouse, except the one child that turns it back on.</div><div class="oc-eg__stage oc-eg__stage--plain cs-target"><div class="cs-group pointer-events-none"><label class="cs-check"><input type="checkbox"> Archive</label><label class="cs-check pointer-events-auto"><input type="checkbox"> Mark as read</label></div></div></div>
             </div></div>
-          <oc-code lang="html">&lt;label&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;
+          <oc-code lang="html">&lt;style&gt;
+  .cs-check { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1rem; border: 2px solid var(--oc-border); border-radius: 10px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 600; cursor: pointer; }
+  .cs-check input { inline-size: 1.2rem; block-size: 1.2rem; accent-color: var(--color-teal-70); }
+  .cs-check:has(:checked) { border-color: var(--color-teal-70); }
+&lt;/style&gt;
 
-&lt;label class="pointer-events-none"&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;
+&lt;label class="cs-check"&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;
+
+&lt;label class="cs-check pointer-events-none"&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;
 
 &lt;div class="pointer-events-none"&gt;
-  &lt;label&gt;&lt;input type="checkbox"&gt; Archive&lt;/label&gt;                         &lt;!-- ignores the mouse --&gt;
-  &lt;label class="pointer-events-auto"&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;  &lt;!-- clickable again --&gt;
+  &lt;label class="cs-check"&gt;&lt;input type="checkbox"&gt; Archive&lt;/label&gt;                         &lt;!-- ignores the mouse --&gt;
+  &lt;label class="cs-check pointer-events-auto"&gt;&lt;input type="checkbox"&gt; Mark as read&lt;/label&gt;  &lt;!-- clickable again --&gt;
 &lt;/div&gt;</oc-code></oc-demo>
         </div>
       </section>

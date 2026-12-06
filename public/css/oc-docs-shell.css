@@ -852,7 +852,7 @@ p, li { color: var(--text-soft); line-height: 1.55; }
   --eg-c5: var(--color-crimson-70);
   --eg-c6: var(--color-royalblue-70);
   --eg-bg: color-mix(in oklch, var(--oc-muted) 60%, var(--oc-card));
-  --eg-line: color-mix(in oklch, var(--oc-foreground) 24%, transparent);
+  --eg-line: color-mix(in oklch, var(--oc-foreground) 10%, transparent);
   --eg-hatch: repeating-linear-gradient(135deg, var(--eg-line) 0 1.5px, transparent 1.5px 8px);
   display: grid;
   gap: 0.875rem;
@@ -865,18 +865,250 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .oc-eg__key--strong { font-weight: 700; }
 .oc-eg__swatch { inline-size: 2rem; block-size: 1.1rem; border: 1.5px solid var(--oc-border-strong); border-radius: 4px; background: var(--eg-hatch), var(--eg-bg); }
 .oc-eg__swatch--solid { background: var(--eg-c, var(--eg-c1)); border-color: transparent; }
-.oc-eg__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr)); grid-auto-rows: 1fr; gap: 1rem; min-inline-size: 0; }
-/* --rows: every row as tall as its own tallest panel, for a group where one panel is much taller than the rest.
-   On a phone (one column) panels always take their own height: equal heights would only add empty space there. */
-.oc-eg__panels--rows { grid-auto-rows: auto; }
-@media (max-width: 40rem) { .oc-eg__panels { grid-auto-rows: auto; } }
-.oc-eg__panel { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-inline-size: 0; padding: 0.875rem; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
-.oc-eg__name { justify-self: start; max-inline-size: 100%; font-size: 0.8rem; font-weight: 600; }
+/* Every panel spans three rows of the panels grid (name, note, stage) and takes them over with subgrid, so the
+   names, notes and stages of the panels in one row always start on the same line, whether a note runs one, two or
+   three lines. Pure CSS, also across rows (0.18.0, no script): the name row and the note row have a fixed minimum of
+   whole lines (--eg-name-lines, default 1; --eg-note-lines, default 2; 1 line = 0.8rem x 1.45, of a link name 1rem x
+   1.35) and every name and note fits in it, so those rows are equally high in every row group. The stage rows are 1fr:
+   every stage in the group is as tall as the tallest one, also across rows, so all panels end on the same line.
+   A note that needs a third line at the narrowest panel width gets --note-3 on the panels (or a shorter note); a long
+   name --name-2 (--note-4 for four lines). Every multi-column group follows this rule, also one with a much taller
+   panel: its stages all grow to that height, so every row ends on the same line.
+   One column (the container is narrower than two panels and the gap): every panel takes its own height, equal heights
+   would only add empty space there. .oc-eg is the query container; the widths follow --eg-min of each modifier. */
+.oc-eg { container: oc-eg / inline-size; }
+.oc-eg__panels {
+  --eg-line-h: calc(0.8rem * 1.45);
+  --eg-name-h: var(--eg-line-h);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--eg-min, 15rem)), 1fr));
+  grid-auto-rows: minmax(calc(var(--eg-name-lines, 1) * var(--eg-name-h)), auto) minmax(calc(var(--eg-note-lines, 2) * var(--eg-line-h)), auto) 1fr;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+.oc-eg__panels:has(> .oc-eg__panel > .oc-eg__name--link) { --eg-name-h: 1.35rem; }
+.oc-eg__panels--note-3 { --eg-note-lines: 3; }
+.oc-eg__panels--note-4 { --eg-note-lines: 4; }
+.oc-eg__panels--name-2 { --eg-name-lines: 2; }
+.oc-eg__panels--min-full { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; }
+/* The reservation sits on the name and the note themselves: a track minimum alone is not enough, because the padding of
+   the panel (a subgrid) adds to its first row. The track minimum keeps a row group without any note as high. */
+.oc-eg__panels > .oc-eg__panel > .oc-eg__name { min-block-size: calc(var(--eg-name-lines, 1) * 1lh); }
+.oc-eg__panels > .oc-eg__panel > .oc-eg__note { min-block-size: calc(var(--eg-note-lines, 2) * 1lh); }
+@container oc-eg (width < 31rem) { .oc-eg__panels:not([class*="oc-eg__panels--min-"]) { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 20rem) { .oc-eg__panels--min-9\.5 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 21rem) { .oc-eg__panels--min-10 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 23rem) { .oc-eg__panels--min-11 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 25rem) { .oc-eg__panels--min-12 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 27rem) { .oc-eg__panels--min-13 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 29rem) { .oc-eg__panels--min-14 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 31rem) { .oc-eg__panels--min-15 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 33rem) { .oc-eg__panels--min-16 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 35rem) { .oc-eg__panels--min-17 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 37rem) { .oc-eg__panels--min-18 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 39rem) { .oc-eg__panels--min-19 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 41rem) { .oc-eg__panels--min-20 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 43rem) { .oc-eg__panels--min-21 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 45rem) { .oc-eg__panels--min-22 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 61rem) { .oc-eg__panels--min-30 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 73rem) { .oc-eg__panels--min-36 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+@container oc-eg (width < 81rem) { .oc-eg__panels--min-40 { grid-auto-rows: auto; --eg-name-lines: 0; --eg-note-lines: 0; } }
+.oc-eg__panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-inline-size: 0; padding: 0.875rem; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-card); color: var(--oc-foreground); }
+.oc-eg__name { justify-self: start; max-inline-size: 100%; font-size: 0.8rem; font-weight: 600; line-height: 1.45; }
+/* --link: the name is a link to a page (the panels of a section overview). The whole title is underlined; on hover
+   and keyboard focus the line gets thicker. Only the decoration changes, so nothing moves and the panel keeps its height. */
+.oc-eg__name--link { font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--oc-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-thickness 0.2s ease; }
+.oc-eg__name--link:hover, .oc-eg__name--link:focus-visible { text-decoration-thickness: 3px; }
+@media (prefers-reduced-motion: reduce) { .oc-eg__name--link { transition: none; } }
 .oc-eg__note { font-size: 0.8rem; line-height: 1.45; color: var(--oc-muted-foreground); }
-/* The stage follows its note at the top of the panel; when panels in a row are equal height, the spare room stays
-   under the stage instead of opening a gap between the note and the demo. */
-.oc-eg__stage { box-sizing: border-box; align-self: start; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
+/* No lonely short word or number on the last line of a note, a demo text or a section text, at any width (also 1980px):
+   pretty moves a word down where the browser can; demos with a short label use .text-balance. */
+.oc-eg, .oc-section-content__desc { text-wrap: pretty; }
+/* The stage fills its row, so the stages of a row (and of the whole group) end on the same line. A sheet of paper
+   (or its lift wrapper) inside the stage grows with it. */
+.oc-eg__stage { box-sizing: border-box; align-self: stretch; min-inline-size: 0; min-block-size: var(--eg-h, 3.75rem); margin-block-start: 0.35rem; border: 1.5px solid var(--oc-border-strong); border-radius: 8px; background: var(--eg-hatch), var(--eg-bg); }
+.oc-eg__stage:has(> .oc-paper, > .oc-paper-lift), .oc-eg__stage > .oc-paper-lift { display: grid; }
 .oc-eg__stage--plain { background: var(--eg-bg); }
+/* 0.18.0, demo stage on a phone: a direct child is never wider than its stage and may shrink; rows of buttons, chips or
+   boxes (.flex) wrap in a narrow stage. Zero specificity: a page rule or a utility of the lesson (w-max, flex-nowrap,
+   min-w-*) still wins, so demos that show an overflow on purpose keep doing so. */
+:where(.oc-eg__stage) > :where(*) { min-inline-size: 0; max-inline-size: 100%; }
+@container oc-eg (width < 22rem) {
+  :where(.oc-eg__stage) :where(.flex) { flex-wrap: wrap; }
+}
+/* 0.18.0, CSS docs demos in a narrow card or on a phone (meet-uitlijning 2/12). Doubled classes win over the page rules;
+   large specimen type scales with the example (cqi of .oc-eg), fixed-width boxes share the row, long words may break. */
+.oc-eg__stage:has(> :is(.mo-kern, .td-zoom, .text-outline, [class*="text-stroke-"], .cr-type)) { container-type: inline-size; }
+.mo-kern.mo-kern { font-size: clamp(2rem, 18cqi, 4rem); }
+.td-zoom.td-zoom { font-size: clamp(1.5rem, 16cqi, 2.6rem); }
+.oc-eg__stage > :is(.text-outline, [class*="text-stroke-"]) { font-size: clamp(1.5rem, 17cqi, 3rem); }
+.cr-type.cr-type { font-size: clamp(0.75rem, 5.5cqi, 1.7rem); }
+.flt-secret.flt-secret { min-inline-size: 0; }
+.flt-secret.flt-secret strong { font-size: clamp(1rem, 4cqi, 1.6rem); }
+.fx-w.fx-w { inline-size: min(var(--fx-iw, 5.5rem), calc((100% - 1rem) / 3)); }
+.al-logos > .al-logo.al-logo { min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.ix-form.ix-form, .ix-form.ix-form label { min-inline-size: 0; }
+.ix-form.ix-form label { flex-wrap: wrap; }
+.grid-areas-holy-grail > [class*="area-"] { min-inline-size: 0; overflow-wrap: anywhere; }
+.rs-scope.rs-scope { grid-template-columns: minmax(0, 1fr); }
+.rs-scope .oc-theme-pick { flex-wrap: wrap; max-inline-size: 100%; }
+.sz-cards.sz-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.sz-item.sz-item > .sz-who { flex: 1 1 8rem; min-inline-size: 0; overflow-wrap: anywhere; }
+@container oc-eg (width < 26rem) {
+  .sz-item.sz-item { flex-wrap: wrap; }
+  /* Spacing scale: the bar (its padding is the step) gets a row of its own under the step and the value. */
+  .sp-step.sp-step { grid-template-columns: 3rem minmax(0, 1fr); grid-template-areas: none; }
+  .sp-step.sp-step .sp-bar { grid-area: auto; grid-column: 1 / -1; }
+}
+.fx-ctr.fx-ctr { min-inline-size: 0; }
+.fx-ctr.fx-ctr > .oc-input { min-inline-size: 0; max-inline-size: 100%; }
+/* 0.18.0 stage and panel modifiers, so an example needs no style attribute (they come after the stage rules on
+   purpose: a utility such as .bg-card would lose against .oc-eg__stage, which is loaded later).
+   --card: the card surface · --inverse: an inverted band (text in the page background) · --h-5 / --h-6: stage height
+   5rem / 6rem (--eg-h) · panels --min-11: narrowest panel 11rem (--eg-min; the default is 15rem). */
+.oc-eg__stage--card { background: var(--oc-card); }
+.oc-eg__stage--inverse { background: var(--oc-foreground); color: var(--oc-background); }
+.oc-eg__stage--h-5 { --eg-h: 5rem; }
+.oc-eg__stage--h-6 { --eg-h: 6rem; }
+.oc-eg__panels--min-11 { --eg-min: 11rem; }
+/* More stage heights and narrowest panels (rem, same naming: --h-7 = 7rem, --min-18 = 18rem). */
+.oc-eg__stage--h-3\.5 { --eg-h: 3.5rem; }
+.oc-eg__stage--h-4\.5 { --eg-h: 4.5rem; }
+.oc-eg__stage--h-5\.5 { --eg-h: 5.5rem; }
+.oc-eg__stage--h-7 { --eg-h: 7rem; }
+.oc-eg__stage--h-7\.5 { --eg-h: 7.5rem; }
+.oc-eg__stage--h-8\.5 { --eg-h: 8.5rem; }
+.oc-eg__stage--h-9 { --eg-h: 9rem; }
+.oc-eg__stage--h-9\.5 { --eg-h: 9.5rem; }
+.oc-eg__stage--h-12 { --eg-h: 12rem; }
+.oc-eg__stage--h-15 { --eg-h: 15rem; }
+.oc-eg__panels--min-10 { --eg-min: 10rem; }
+.oc-eg__panels--min-13 { --eg-min: 13rem; }
+.oc-eg__panels--min-14 { --eg-min: 14rem; }
+.oc-eg__panels--min-15 { --eg-min: 15rem; }
+.oc-eg__panels--min-17 { --eg-min: 17rem; }
+.oc-eg__panels--min-18 { --eg-min: 18rem; }
+.oc-eg__panels--min-20 { --eg-min: 20rem; }
+/* 0.18.0 A box the reader drags (resize: horizontal / vertical / both): .oc-eg__drag draws a clear grip of three
+   diagonal stripes in the bottom-right corner, where the browser keeps its resize handle. It lies under that handle
+   (pointer-events: none), so dragging works as before in every browser; the stripes are the accent color, visible on a
+   light and a dark page. A box that scrolls its content keeps the grip in its last visible corner (sticky would need a
+   wrapper, so the box itself should not scroll vertically). */
+.oc-eg__drag { position: relative; }
+.oc-eg__drag::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: 2px;
+  z-index: 1;
+  inline-size: 14px;
+  block-size: 14px;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, var(--eg-grip, light-dark(var(--color-vividblue-90), var(--color-vividblue-40))) 2px 4px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.oc-eg__drag:dir(rtl)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+/* Gallery cards (Components, Blocks and Starter kits overview; was a <style> in each page, generated by
+   scripts/build-galleries.mjs). */
+.gx-hero { display: grid; gap: 1.25rem; }
+.gx-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font: 500 0.8rem var(--ocd-mono); color: var(--oc-muted-foreground); }
+.gx-stats b { font: 700 1.5rem var(--ocd-display); color: var(--oc-foreground); margin-inline-end: 0.35rem; }
+.gx-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.gx-chip { --c: var(--color-vividblue-60); display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 999px; color: inherit; font-size: 0.85rem; text-decoration: none; transition: border-color 0.2s; }
+.gx-chip::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--ci, var(--c)); }
+.gx-chip:hover { border-color: var(--c); }
+.gx-jump small { font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
+/* Every card in a grid gets the height of the tallest one (grid-auto-rows: 1fr). */
+.gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }
+.gx-grid--blocks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.gx-card { --c: var(--color-vividblue-60); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border: 1px solid var(--oc-border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; overflow-wrap: break-word; transition: border-color 0.2s, translate 0.2s, box-shadow 0.2s; }
+/* One column as wide as the card (minmax(0, 1fr)): an auto column grew to the longest footer or title row and
+   pushed badge and text past the edge, where overflow: hidden cut them off. Long words break (overflow-wrap). */
+/* The accent edge stays on the straight part of the left side: running into the rounded corners, it cut the
+   border off there. */
+.gx-card::before { content: ""; position: absolute; inset: 14px auto 14px 0; z-index: 1; inline-size: 3px; border-radius: 0 3px 3px 0; background: var(--c); pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.gx-card:hover { border-color: color-mix(in oklch, var(--c) 55%, var(--oc-border)); translate: 0 -2px; box-shadow: 0 10px 30px -18px var(--c); }
+.gx-card:hover::before { opacity: 1; }
+.gx-card:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
+/* Without a thumbnail (components): title row, text that takes the free room, footer at the bottom. */
+.gx-card:not(:has(.gx-shot)) { grid-template-rows: auto 1fr auto; }
+/* 0.18.0: the cards share the rows of the grid (subgrid): picture, title row, text and footer line start on one line in
+   every card of a row, also when a title or a footer wraps; the texts are as high as the longest one (1fr), across rows too. */
+@media (min-width: 40.001rem) {
+  .gx-grid { grid-auto-rows: auto auto 1fr auto; }
+  .gx-grid > .gx-card { grid-row: span 4; grid-template-rows: subgrid; }
+  .gx-grid:not(:has(.gx-shot)) { grid-auto-rows: auto 1fr auto; }
+  .gx-grid:not(:has(.gx-shot)) > .gx-card { grid-row: span 3; }
+  .gx-grid:has(.gx-shot) > .gx-card:not(:has(.gx-shot)) > :first-child { grid-row-start: 2; }
+}
+.gx-card b { font: 600 1.02rem var(--ocd-display); }
+.gx-card span { font-size: 0.86rem; line-height: 1.5; color: var(--oc-muted-foreground); text-wrap: balance; }
+.gx-card span code { font-size: 0.8em; }
+/* Footer: a grid in two parts under a hairline, the add command (or Pro) left (wraps at its spaces inside its column,
+   nothing cut off), the number of demos right, centred next to it. The footer sits at the bottom of its card
+   (align-self: end): compact footers keep their hairline on one line in a row; only a card with a two-line footer has
+   its hairline higher (on purpose: the other cards are not stretched to match it). */
+.gx-card small { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-self: end; align-items: center; gap: 0.25rem 0.5rem; margin-block-start: 0.35rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--oc-border); font: 500 0.7rem var(--ocd-mono); color: var(--oc-muted-foreground); }
+.gx-card small em { font-style: normal; white-space: nowrap; }
+/* The add command keeps the tone of its card, mixed with the text colour so it stays readable (4.5:1) in light and dark. */
+.gx-card small i { grid-column: 1; min-inline-size: 0; font-style: normal; color: color-mix(in oklch, var(--ci, var(--c)) 45%, var(--oc-foreground)); }
+.gx-shot { margin: -1rem -1.1rem 0.4rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; border-block-end: 1px solid var(--oc-border); background: var(--oc-muted); }
+.gx-shot--themed .gx-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(.oc-theme-switch input[value="light"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-light { display: none; }
+  :root:not([data-theme="light"]):not(:has(.oc-theme-switch input[value="light"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-dark { display: block; }
+}
+:root:is([data-theme="dark"], :has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-light { display: none; }
+:root:is([data-theme="dark"], :has(.oc-theme-switch input[value="dark"]:checked:not(.oc-theme-scope *))) .gx-shot--themed .gx-dark { display: block; }
+/* Title row: the name with the New and Pro badges after it, under the thumbnail, never over the image. */
+.gx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+.gx-head b { margin-inline-end: auto; }
+.gx-new { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: linear-gradient(135deg, var(--color-green-70), var(--color-teal-70)); }
+/* New in this release: a green edge and a soft green wash, so they stand out in the grid. */
+.gx-card:has(.gx-new) {
+  border-color: color-mix(in oklch, var(--color-green-60) 55%, var(--oc-border));
+  background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 55%);
+  box-shadow: 0 0 0 1px oklch(from var(--color-green-60) l c h / 0.18), 0 14px 30px -20px oklch(from var(--color-green-70) l c h / 0.7);
+}
+.gx-card:has(.gx-new)::before { background: linear-gradient(var(--color-green-60), var(--color-teal-60)); opacity: 1; }
+.gx-shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center; transition: scale 0.4s; }
+.gx-card:hover .gx-shot img { scale: 1.03; }
+.gx-new--updated { color: light-dark(var(--color-teal-80), var(--color-teal-10)); background: oklch(from var(--color-teal-60) l c h / 0.16); }
+.gx-pro { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-foreground); background: color-mix(in oklch, var(--ocd-accent) 22%, var(--oc-card)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ocd-accent) 45%, transparent); }
+/* What is new (#whats-new): the same panel as the one on the docs home of omniacss.eu. */
+.dx-new { display: grid; gap: 1rem; margin-block: 0.5rem; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in oklch, var(--color-green-60) 45%, var(--oc-border)); border-radius: 14px; background: linear-gradient(160deg, oklch(from var(--color-green-60) l c h / 0.1), transparent 60%); }
+.dx-new-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.35rem 0.75rem; }
+.dx-new-head h2 { margin: 0; font: 600 1.15rem var(--ocd-display); }
+.dx-new-head p { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--oc-muted-foreground); }
+.dx-new-badge { padding: 0.15rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: linear-gradient(135deg, var(--color-green-70), var(--color-teal-70)); }
+.dx-new-group h3 { margin: 0 0 0.5rem; font: 600 0.72rem var(--ocd-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-muted-foreground); }
+.dx-new-group h3 small { font-weight: 500; }
+.dx-new-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.dx-new-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border: 1px solid var(--oc-border); border-radius: 999px; background: var(--oc-card); color: inherit; font-size: 0.85rem; text-decoration: none; transition: border-color 0.2s; }
+.dx-new-chip:hover { border-color: var(--color-green-60); }
+.dx-new-chip:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
+.dx-new-chip em { padding: 0.05rem 0.35rem; border-radius: 999px; font: 700 0.58rem var(--ocd-mono); font-style: normal; text-transform: uppercase; color: var(--oc-primary-foreground); background: var(--ocd-accent); }
+@media (prefers-reduced-motion: reduce) { .gx-card, .gx-card::before, .gx-shot img, .gx-chip, .dx-new-chip { transition: none; } }
+
+/* Gallery tones (components, blocks and starter-kit galleries): the accent of a card or chip. Doubled class: the
+   gallery's own .gx-card / .gx-chip rule comes later in the page and sets the default tone. */
+.gx-tone--vividblue.gx-tone--vividblue { --c: var(--color-vividblue-60); --ci: light-dark(var(--color-vividblue-60), var(--color-vividblue-20)); }
+.gx-tone--indigo.gx-tone--indigo { --c: var(--color-indigo-60); --ci: light-dark(var(--color-indigo-60), var(--color-indigo-20)); }
+.gx-tone--purple.gx-tone--purple { --c: var(--color-purple-60); --ci: light-dark(var(--color-purple-60), var(--color-purple-20)); }
+.gx-tone--teal.gx-tone--teal { --c: var(--color-teal-60); --ci: light-dark(var(--color-teal-60), var(--color-teal-20)); }
+.gx-tone--green.gx-tone--green { --c: var(--color-green-60); --ci: light-dark(var(--color-green-60), var(--color-green-20)); }
+.gx-tone--orange.gx-tone--orange { --c: var(--color-orange-60); --ci: light-dark(var(--color-orange-60), var(--color-orange-20)); }
+.gx-tone--magenta.gx-tone--magenta { --c: var(--color-magenta-60); --ci: light-dark(var(--color-magenta-60), var(--color-magenta-20)); }
+.gx-tone--red.gx-tone--red { --c: var(--color-red-60); --ci: light-dark(var(--color-red-60), var(--color-red-20)); }
+/* Button page, "Theming tokens": the button tokens of the "With tokens" stage. */
+.oc-eg__stage--btn-tokens {
+  --oc-btn-radius: 2px;
+  --oc-btn-hover-mix: 82%;
+  --oc-btn-hover-tint: var(--oc-info);
+  --oc-btn-hover-opacity: 1;
+  --oc-btn-outline-mix: 55%;
+  --oc-btn-disabled-opacity: 0.45;
+}
 .oc-eg__item { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; padding: 0.5rem 0.8rem; border-radius: 6px; background: var(--eg-c, var(--eg-c1)); color: var(--color-white-50); font-size: 0.85rem; font-weight: 600; line-height: 1.25; text-align: center; }
 .oc-eg__item:nth-child(6n+2) { --eg-c: var(--eg-c2); }
 .oc-eg__item:nth-child(6n+3) { --eg-c: var(--eg-c3); }
@@ -889,3 +1121,190 @@ p, li { color: var(--text-soft); line-height: 1.55; }
    control in an example (position: absolute, for instance .sr-only) is placed against the page instead, which
    makes the document taller than the window and lets the whole shell scroll away. */
 main.oc-docs-content { position: relative; }
+
+/* 0.18.0 modifiers (no style attribute needed): a stage of at least 11rem; panels whose stages are 4.5rem. */
+.oc-eg__stage--min-11 { min-block-size: 11rem; }
+.oc-eg__panels--h-4\.5 { --eg-h: 4.5rem; }
+
+/* 0.18.0 modifiers, round 3: the example panels of the CSS docs (--min-<rem> = --eg-min, --h-<rem> = --eg-h, full = 100%). */
+.oc-eg__panels--h-5\.5 { --eg-h: 5.5rem; }
+.oc-eg__panels--h-9 { --eg-h: 9rem; }
+.oc-eg__panels--h-9\.5 { --eg-h: 9.5rem; }
+.oc-eg__panels--h-13\.5 { --eg-h: 13.5rem; }
+.oc-eg__panels--min-9\.5 { --eg-min: 9.5rem; }
+.oc-eg__panels--min-12 { --eg-min: 12rem; }
+.oc-eg__panels--min-16 { --eg-min: 16rem; }
+.oc-eg__panels--min-19 { --eg-min: 19rem; }
+.oc-eg__panels--min-21 { --eg-min: 21rem; }
+.oc-eg__panels--min-22 { --eg-min: 22rem; }
+.oc-eg__panels--min-30 { --eg-min: 30rem; }
+.oc-eg__panels--min-36 { --eg-min: 36rem; }
+.oc-eg__panels--min-40 { --eg-min: 40rem; }
+.oc-eg__panels--min-full { --eg-min: 100%; }
+.oc-eg__stage--h-8 { --eg-h: 8rem; }
+.oc-eg__stage--h-10 { --eg-h: 10rem; }
+.oc-eg__stage--h-11 { --eg-h: 11rem; }
+.oc-eg--bd-pad-1 { --bd-pad: 1rem; }
+.oc-eg--bd-pad-1\.25 { --bd-pad: 1.25rem; }
+.oc-eg--h-7\.5 { --eg-h: 7.5rem; }
+.oc-eg--h-11 { --eg-h: 11rem; }
+.oc-eg--h-12 { --eg-h: 12rem; }
+.oc-eg--h-14 { --eg-h: 14rem; }
+
+/* 0.18.0, round 4: the live demos of the token pages (the code tabs next to them show the tokens as a style
+   attribute: that is the lesson). Your own mode colors (mode-badge) and a card with its own brand tokens (theming). */
+.oc-demo-tokens--mode { --oc-mode-test: var(--color-pink-20); --oc-mode-live: var(--color-skycyan-20); --oc-mode-ink: var(--color-duskblue-90); }
+.oc-demo-tokens--brand { --oc-primary: light-dark(var(--color-purple-40), var(--color-purple-10)); --oc-ring: var(--oc-primary); --oc-radius: 1rem; }
+
+/* 0.18.0 round 4: CSS docs demo modifiers (start) */
+/* Demo colors: the color of one box, card, sample or context. Tripled: the page CSS of the demo (loaded last) gives
+   the boxes their default color with :nth-child() (0,2,0). */
+.fx-c--slateblue-70.fx-c--slateblue-70.fx-c--slateblue-70 { --fx-c: var(--color-slateblue-70); }
+.fx-c--vividblue-90.fx-c--vividblue-90.fx-c--vividblue-90 { --fx-c: var(--color-vividblue-90); }
+.fx-c--teal-70.fx-c--teal-70.fx-c--teal-70 { --fx-c: var(--color-teal-70); }
+.fx-c--orange-95.fx-c--orange-95.fx-c--orange-95 { --fx-c: var(--color-orange-95); }
+.fx-c--magenta-90.fx-c--magenta-90.fx-c--magenta-90 { --fx-c: var(--color-magenta-90); }
+.fx-c--forestgreen-60.fx-c--forestgreen-60.fx-c--forestgreen-60 { --fx-c: var(--color-forestgreen-60); }
+.fx-c--indigo-60.fx-c--indigo-60.fx-c--indigo-60 { --fx-c: var(--color-indigo-60); }
+.fx-c--crimson-70.fx-c--crimson-70.fx-c--crimson-70 { --fx-c: var(--color-crimson-70); }
+.fx-c--purple-60.fx-c--purple-60.fx-c--purple-60 { --fx-c: var(--color-purple-60); }
+.fx-c--royalblue-70.fx-c--royalblue-70.fx-c--royalblue-70 { --fx-c: var(--color-royalblue-70); }
+.fx-c--chocolate-80.fx-c--chocolate-80.fx-c--chocolate-80 { --fx-c: var(--color-chocolate-80); }
+.fx-c--steelblue-80.fx-c--steelblue-80.fx-c--steelblue-80 { --fx-c: var(--color-steelblue-80); }
+.sz-c--teal-70.sz-c--teal-70.sz-c--teal-70 { --sz-c: var(--color-teal-70); }
+.sz-c--slateblue-70.sz-c--slateblue-70.sz-c--slateblue-70 { --sz-c: var(--color-slateblue-70); }
+.sz-c--chocolate-80.sz-c--chocolate-80.sz-c--chocolate-80 { --sz-c: var(--color-chocolate-80); }
+.sz-c--crimson-70.sz-c--crimson-70.sz-c--crimson-70 { --sz-c: var(--color-crimson-70); }
+.sz-c--royalblue-70.sz-c--royalblue-70.sz-c--royalblue-70 { --sz-c: var(--color-royalblue-70); }
+.sz-c--purple-60.sz-c--purple-60.sz-c--purple-60 { --sz-c: var(--color-purple-60); }
+.sz-c--forestgreen-60.sz-c--forestgreen-60.sz-c--forestgreen-60 { --sz-c: var(--color-forestgreen-60); }
+.sz-c--mediumvioletred-70.sz-c--mediumvioletred-70.sz-c--mediumvioletred-70 { --sz-c: var(--color-mediumvioletred-70); }
+.sz-c--seagreen-70.sz-c--seagreen-70.sz-c--seagreen-70 { --sz-c: var(--color-seagreen-70); }
+.sz-c--steelblue-80.sz-c--steelblue-80.sz-c--steelblue-80 { --sz-c: var(--color-steelblue-80); }
+.wm-c--vividblue-90.wm-c--vividblue-90.wm-c--vividblue-90 { --wm-c: var(--color-vividblue-90); }
+.wm-c--teal-70.wm-c--teal-70.wm-c--teal-70 { --wm-c: var(--color-teal-70); }
+.wm-c--purple-60.wm-c--purple-60.wm-c--purple-60 { --wm-c: var(--color-purple-60); }
+.ps-c--crimson-70.ps-c--crimson-70.ps-c--crimson-70 { --ps-c: var(--color-crimson-70); }
+.ps-c--forestgreen-60.ps-c--forestgreen-60.ps-c--forestgreen-60 { --ps-c: var(--color-forestgreen-60); }
+.ps-c--crimson-70-soft.ps-c--crimson-70-soft.ps-c--crimson-70-soft { --ps-c: color-mix(in oklch, var(--color-crimson-70) 80%, transparent); }
+.eg-cc--teal-70.eg-cc--teal-70.eg-cc--teal-70 { --eg-c1: var(--color-teal-70); --eg-c2: var(--color-teal-70); }
+
+/* Demo frames: the size of a stage, a resizable box or a grid of tiles. */
+.fx-iw--7.fx-iw--7 { --fx-iw: 7rem; }
+.fx-mh--13.fx-mh--13 { --fx-mh: 13rem; }
+.fx-rw--28.fx-rw--28 { --fx-rw: 28rem; }
+.fx-rw--30.fx-rw--30 { --fx-rw: 30rem; }
+.fx-rw--34.fx-rw--34 { --fx-rw: 34rem; }
+/* 0.18.0 Drag boxes (flex basis, grow and shrink) keep their room: a reader can drag them down to 25rem (--fx-rmin), and
+   the box is always as tall as it is at that width (--fx-rh-*, its tallest state), so nothing under it moves while
+   dragging. Wider, only the text wraps less: at most a few lines of room stay free at the bottom. */
+.fx-rmin--25.fx-rmin--25 { --fx-rmin: 25rem; }
+.fx-rh--26.fx-rh--26 { min-block-size: 26rem; }
+.fx-rh--30.fx-rh--30 { min-block-size: 30rem; }
+.fx-rh--36\.75.fx-rh--36\.75 { min-block-size: 36.75rem; }
+.fx-rh--50.fx-rh--50 { min-block-size: 50rem; }
+.sz-min--6.sz-min--6 { --sz-min: 6rem; }
+.sz-min--7.sz-min--7 { --sz-min: 7rem; }
+.sz-min--10.sz-min--10 { --sz-min: 10rem; }
+.sz-min--13.sz-min--13 { --sz-min: 13rem; }
+.sz-h--10lvh.sz-h--10lvh { --sz-h: calc(10lvh + 1rem); }
+.ov-frame--compact.ov-frame--compact { --ov-h: 8.5rem; --ov-w: min(100%, 17rem); --ov-bar: 21rem; }
+.ps--h-12.ps--h-12 { --eg-h: 12rem; }
+.ps--h-14.ps--h-14 { --eg-h: 14rem; }
+
+/* Live demos of a utility setting (the code tab next to it shows the custom property itself: that is the lesson). */
+.wave-color--magenta-50.wave-color--magenta-50 { --oc-wave-color: var(--color-magenta-50); }
+.wave-color--magenta-90.wave-color--magenta-90 { --oc-wave-color: var(--color-magenta-90); }
+.flt-pane--tint.flt-pane--tint { --oc-glass-tint: var(--color-black-50); --oc-glass-alpha: 0.3; }
+.flt-pane--blur-4.flt-pane--blur-4 { --oc-glass-backdrop: blur(4px); }
+.gr-headline--brand.gr-headline--brand { --oc-gradient-from: light-dark(var(--color-blue-60), var(--color-vividblue-40)); --oc-gradient-to: light-dark(var(--color-purple-60), var(--color-magenta-40)); }
+.va-card--blue.va-card--blue { --va-accent: var(--color-vividblue-90); }
+.va-card--magenta.va-card--magenta { --va-accent: var(--color-magenta-90); }
+.va-hand--fan-12.va-hand--fan-12 { --oc-fan: 12deg; }
+.fl-bar--cap.fl-bar--cap { --w-cap-a: 40vw; --w-cap-b: 50ch; }
+
+/* Demo values that are the subject of the page (a color syntax, an anchor position, a viewport unit …) or that
+   place one demo element. Doubled: the page CSS of the demo loads after this sheet. */
+.lay-bgbox--dots.lay-bgbox--dots { background-image: radial-gradient(circle, var(--color-dodgerblue-90) 0 32%, transparent 34%); background-size: 2.5rem 2.5rem; }
+.al-wide--13.al-wide--13.al-wide--13 { min-inline-size: 13rem; }
+.ap-pos--corner.ap-pos--corner { top: anchor(top); left: anchor(right); translate: -50% -50%; }
+.ap-pos--below.ap-pos--below { top: anchor(bottom); left: anchor(center); translate: -50% 0; margin: 10px 0 0; }
+.ap-pos--before.ap-pos--before { top: anchor(top); right: anchor(left); margin: 0 10px 0 0; }
+.ap-input--11.ap-input--11 { inline-size: 11rem; }
+.ap-stage--end.ap-stage--end { justify-items: end; }
+.ap-anchor--md.ap-anchor--md { inline-size: 7rem; block-size: 5.5rem; }
+.ap-tooltip--demo.ap-tooltip--demo { inset-block-start: 3.5rem; inset-inline-start: 12px; }
+.bd-sample--purple.bd-sample--purple { border-color: light-dark(var(--color-purple-60), var(--color-purple-20)); }
+.bd-sample--orange-mix.bd-sample--orange-mix { border-color: color-mix(in oklch, var(--color-darkorange-80) 65%, var(--oc-foreground)); }
+.bd-sample--green-alpha.bd-sample--green-alpha { border-color: oklch(from var(--color-forestgreen-50) l c h / 0.6); }
+.bd-sample--outline-indigo.bd-sample--outline-indigo { outline-color: light-dark(var(--color-indigo-60), var(--color-indigo-20)); }
+.bd-sample--outline-magenta-mix.bd-sample--outline-magenta-mix { outline-color: color-mix(in oklch, var(--color-magenta-80) 50%, var(--oc-background)); }
+.fr-btn--offset-5.fr-btn--offset-5 { outline-offset: -5px; }
+.cqd-box--15.cqd-box--15 { inline-size: 15rem; }
+.cqd-box--32.cqd-box--32 { inline-size: 32rem; }
+.cqd-cpad--3\.5.cqd-cpad--3\.5 { padding-block-end: 3.5rem; }
+.fx-bar--65.fx-bar--65 { block-size: 65%; }
+.fx-bar--72.fx-bar--72 { block-size: 72%; }
+.fx-bar--95.fx-bar--95 { block-size: 95%; }
+.dx-p--0\.6.dx-p--0\.6 { padding: 0.6rem; }
+.dx-p--0\.3-0\.6.dx-p--0\.3-0\.6 { padding: 0.3rem 0.6rem; }
+.dx-p--0\.4-0\.6.dx-p--0\.4-0\.6 { padding: 0.4rem 0.6rem; }
+.dx-p--caption.dx-p--caption { padding: 2.5rem 0.9rem 0.75rem; }
+.dx-lh--1\.1.dx-lh--1\.1 { line-height: 1.1; }
+.dx-lh--1\.2.dx-lh--1\.2 { line-height: 1.2; }
+.dx-lh--1\.6.dx-lh--1\.6 { line-height: 1.6; }
+.dx-lh--2\.4.dx-lh--2\.4 { line-height: 2.4; }
+.gr-card__body--stretch.gr-card__body--stretch { justify-items: stretch; }
+.gr-sw--9.gr-sw--9 { inline-size: 9rem; }
+.lx-field--13.lx-field--13 { min-block-size: 13rem; }
+.dx-at--0\.4-4.dx-at--0\.4-4 { inset: 0.4rem auto auto 4%; }
+.dx-at--0\.3-4.dx-at--0\.3-4 { inset: 0.3rem auto auto 4%; }
+.dx-at--1\.6-28.dx-at--1\.6-28 { inset: 1.6rem auto auto 28%; }
+.dx-at--2\.8-52.dx-at--2\.8-52 { inset: 2.8rem auto auto 52%; }
+.dx-at--2\.9-52.dx-at--2\.9-52 { inset: 2.9rem auto auto 52%; }
+.ly-at--0.ly-at--0 { inset-inline-start: 0.0%; inset-block-start: 0.75rem; }
+.ly-at--15.ly-at--15 { inset-inline-start: 15.2%; inset-block-start: 1.65rem; }
+.ly-at--30.ly-at--30 { inset-inline-start: 30.4%; inset-block-start: 2.55rem; }
+.ly-at--45.ly-at--45 { inset-inline-start: 45.6%; inset-block-start: 3.45rem; }
+.ly-at--60.ly-at--60 { inset-inline-start: 60.8%; inset-block-start: 4.35rem; }
+.ly-at--76.ly-at--76 { inset-inline-start: 76.0%; inset-block-start: 5.25rem; }
+.dx-h--1\.8.dx-h--1\.8 { block-size: 1.8rem; }
+.dx-h--eg.dx-h--eg { block-size: var(--eg-h); }
+.dx-w--70.dx-w--70 { inline-size: 70%; }
+.dx-w--8em.dx-w--8em { inline-size: 8em; }
+.dx-max-w--70.dx-max-w--70 { max-inline-size: 70%; }
+.ps-box--r-top.ps-box--r-top { border-radius: 8px 8px 0 0; }
+.ps-box--r-bottom.ps-box--r-bottom { border-radius: 0 0 8px 8px; }
+.ps-box--r-start.ps-box--r-start { border-radius: 8px 0 0 8px; }
+.ps-tag--9.ps-tag--9 { padding-inline-start: 9rem; }
+.ps-page--flush.ps-page--flush { padding: 0; }
+.rs-mini--1.rs-mini--1 { grid-template-columns: repeat(1, 1fr); }
+.rs-mini--2.rs-mini--2 { grid-template-columns: repeat(2, 1fr); }
+.rs-mini--4.rs-mini--4 { grid-template-columns: repeat(4, 1fr); }
+.shp-shape--arrow.shp-shape--arrow { clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%); }
+.dx-shape--triangle.dx-shape--triangle { shape-outside: polygon(50% 0%, 0% 100%, 100% 100%) border-box; }
+.dx-shape--disc.dx-shape--disc { shape-outside: radial-gradient(closest-side, var(--color-black-50) 98%, transparent 100%); }
+.sz-tick--hatch.sz-tick--hatch { background-image: repeating-linear-gradient(135deg, var(--color-forestgreen-60) 0 2px, transparent 2px 5px); }
+.sz-tick--ring.sz-tick--ring { outline: 2px solid var(--sz-tick-strong); outline-offset: -2px; }
+.dx-gap--0\.3.dx-gap--0\.3 { gap: 0.3rem; }
+.dx-pe--3\.2.dx-pe--3\.2 { padding-inline-end: 3.2rem; }
+.dx-be--dashed.dx-be--dashed { border-inline-end: 2px dashed var(--oc-foreground); }
+.sz-resize--min-14.sz-resize--min-14 { min-inline-size: 14rem; }
+.sp-pbox--min-11.sp-pbox--min-11 { min-block-size: 11rem; }
+.sp-mel--min-8.sp-mel--min-8 { min-block-size: 8rem; }
+.oc-eg__swatch--card.oc-eg__swatch--card { background: var(--oc-card); }
+.dx-mt--0\.5.dx-mt--0\.5 { margin-top: 0.5rem; }
+.dx-font--cursive.dx-font--cursive { font-family: cursive; }
+.dx-fw--400.dx-fw--400 { font-weight: 400; }
+.wm-field--9.wm-field--9 { block-size: 9rem; }
+.dx-rotate--0.dx-rotate--0 { transform: rotate(0deg); }
+.ps-box--r-all.ps-box--r-all { border-radius: 8px; }
+.lx-hg--rows-auto.lx-hg--rows-auto { grid-template-rows: auto; }
+.sz-fill--start.sz-fill--start { place-items: start; text-align: start; }
+.sz-area--min-15.sz-area--min-15 { min-block-size: 15rem; }
+.sz-resize--28.sz-resize--28 { inline-size: min(100%, 28rem); }
+.sv-svg--blue-90.sv-svg--blue-90 { color: var(--color-vividblue-90); }
+.sv-svg--teal-70.sv-svg--teal-70 { color: var(--color-teal-70); }
+.sv-svg--purple-60.sv-svg--purple-60 { color: var(--color-purple-60); }
+.sv-svg--red-70.sv-svg--red-70 { color: var(--color-red-70); }
+/* 0.18.0 round 4: CSS docs demo modifiers (end) */

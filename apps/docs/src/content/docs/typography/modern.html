@@ -32,7 +32,7 @@
 
           <oc-demo title="text-box-normal vs text-box-trim">
             
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 13rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-13">
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-box-normal</code><div class="oc-eg__note">The box keeps the space above and below the letters.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in ty-center"><span class="text-box-normal inline-block p-0.5 round-2 font-2 text-dodgerblue-95 dark:text-dodgerblue-30 bg-dodgerblue-mix-30">Omnia</span></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-box-trim</code><div class="oc-eg__note">The space above the capitals and below the baseline is cut away.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in ty-center"><span class="text-box-trim inline-block p-0.5 round-2 font-2 text-forestgreen-95 dark:text-forestgreen-30 bg-forestgreen-mix-30">Omnia</span></div></div>
 </div></div>
@@ -64,7 +64,7 @@
 
           <p class="oc-section-content__desc">Each tile holds the same two source lines, with four spaces in the middle of each line. Look at what happens to those spaces and to the line break. <code>.whitespace-preserve-spaces</code> is not in Chrome yet (it looks like the first tile there). <code>.text-stable</code> and <code>.text-wrap-auto</code> give the same picture in every browser today: they only change how lines re-wrap while someone is typing, so they have no example.</p>
           <oc-demo title="whitespace-collapse, preserve, preserve-breaks, break-spaces">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 20rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">.whitespace-collapse</code><div class="oc-eg__note">The default: the spaces shrink to one and the line break becomes a space.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-ws font-monospace whitespace-collapse">Order    1042
 Shipped    today</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.whitespace-preserve</code><div class="oc-eg__note">Every space and the line break stay, as in a &lt;pre&gt;.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-ws font-monospace whitespace-preserve">Order    1042
@@ -103,21 +103,27 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Compare the three sizes: the number is how many lines high the first letter is. The large letter has no room of its own, so the lines next to it start right against it. In the wide tile below, variants on <code>::first-letter</code> add that room (<code>first-letter:m-inline-end-0.5</code>), a bold weight and a color: a real drop cap with classes only.</p>
           <oc-demo title="initial-letter-2, initial-letter-3, initial-letter-3-2 and a styled drop cap">
-<div class="oc-eg"><div class="sup-note sup-note--il"><b>Not in this browser yet.</b> Your browser does not support <code>initial-letter</code>: the first letter stays at text size (only the bold weight and the color of the last tile show).</div><div class="oc-eg__panels" style="--eg-min: 15rem;">
+<div class="oc-eg"><div class="sup-note sup-note--il"><b>Not in this browser yet.</b> Your browser does not support <code>initial-letter</code>: the first letter stays at text size (only the bold weight and the color of the last tile show).</div><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.initial-letter-2</code><div class="oc-eg__note">The first letter is two lines high.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="mo-il initial-letter-2">Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.</p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.initial-letter-3</code><div class="oc-eg__note">Three lines high; the text flows around it.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="mo-il initial-letter-3">Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.</p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.initial-letter-3-2</code><div class="oc-eg__note">Three lines high, but sunk only two lines: it sticks out above the text.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="mo-il initial-letter-3-2">Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.</p></div></div>
 </div>
-<div class="oc-eg__panels" style="--eg-min: 100%;">
+<div class="oc-eg__panels oc-eg__panels--min-full">
 <div class="oc-eg__panel"><code class="oc-eg__name">.initial-letter-3 + first-letter:m-inline-end-0.5 first-letter:font-bold first-letter:text-vividblue-90</code><div class="oc-eg__note">The same drop cap with room after the letter, a bold weight and a color.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="mo-il mo-il--wide initial-letter-3 first-letter:m-inline-end-0.5 first-letter:font-bold first-letter:text-vividblue-90 dark:first-letter:text-vividblue-40">OmniaCSS generates utility classes from SCSS source files. Each class does one thing, so you compose layouts directly in your markup without writing custom CSS for every component. The first letter of this paragraph is three lines high and the text flows around it.</p></div></div>
 </div></div>
-<oc-code lang="html">&lt;p class="initial-letter-2"&gt;Company 1 packs every order by hand …&lt;/p&gt;
-&lt;p class="initial-letter-3"&gt;Company 1 packs every order by hand …&lt;/p&gt;
-&lt;p class="initial-letter-3-2"&gt;Company 1 packs every order by hand …&lt;/p&gt;
+<oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not support
+  &lt;code&gt;initial-letter&lt;/code&gt;
+  : the first letter stays at text size (only the bold weight and the color of the last tile show).
+&lt;/div&gt;
+&lt;p class="initial-letter-2"&gt;Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.&lt;/p&gt;
+&lt;p class="initial-letter-3"&gt;Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.&lt;/p&gt;
+&lt;p class="initial-letter-3-2"&gt;Company 1 packs every order by hand and ships it within 24 hours. You get an e-mail with a tracking link as soon as the parcel leaves the warehouse.&lt;/p&gt;
 
 &lt;!-- A styled drop cap: room after the letter, bold and blue, with first-letter: variants --&gt;
 &lt;p class="initial-letter-3 first-letter:m-inline-end-0.5 first-letter:font-bold first-letter:text-vividblue-90 dark:first-letter:text-vividblue-40"&gt;
-  OmniaCSS generates utility classes from SCSS source files. …
+  OmniaCSS generates utility classes from SCSS source files. Each class does one thing, so you compose layouts directly in your markup without writing custom CSS for every component. The first letter of this paragraph is three lines high and the text flows around it.
 &lt;/p&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="text-emphasis">Text emphasis</h3>
@@ -142,7 +148,7 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
           </div>
 
           <oc-demo title="emphasis-dot, emphasis-sesame, emphasis-open-circle, emphasis-under">
-            <div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem;">
+            <div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15 oc-eg__panels--name-2">
 <div class="oc-eg__panel"><code class="oc-eg__name">.emphasis-dot</code><div class="oc-eg__note">A small dot above every letter.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s"><span class="emphasis-dot">Only today</span></p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.emphasis-circle</code><div class="oc-eg__note">A larger filled circle above every letter.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s"><span class="emphasis-circle">Only today</span></p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.emphasis-open-circle</code><div class="oc-eg__note">An open circle above every letter.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s"><span class="emphasis-open-circle">Only today</span></p></div></div>
@@ -150,15 +156,15 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 <div class="oc-eg__panel"><code class="oc-eg__name">.emphasis-triangle</code><div class="oc-eg__note">A small filled triangle above every letter.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s"><span class="emphasis-triangle">Only today</span></p></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.emphasis-circle .emphasis-under</code><div class="oc-eg__note">Filled circles, placed under the letters.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s"><span class="emphasis-circle emphasis-under">Only today</span></p></div></div>
 </div></div>
-            <div class="oc-eg em-orig"><div class="oc-eg__panels" style="--eg-min: 16rem;">
+            <div class="oc-eg em-orig"><div class="oc-eg__panels oc-eg__panels--min-16">
 <div class="oc-eg__panel"><code class="oc-eg__name">Original use, in Japanese</code><div class="oc-eg__note">The marks stress 今日だけ, “only today”. In Japanese this does the job that italics or bold do in English.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><p class="em-s">Sale <span lang="ja" class="emphasis-sesame">今日だけ</span></p></div></div>
 </div></div>
-          <oc-code lang="html">&lt;span class="emphasis-dot"&gt;Only today&lt;/span&gt;
-&lt;span class="emphasis-circle"&gt;Only today&lt;/span&gt;
-&lt;span class="emphasis-open-circle"&gt;Only today&lt;/span&gt;
-&lt;span class="emphasis-sesame"&gt;Only today&lt;/span&gt;
-&lt;span class="emphasis-triangle"&gt;Only today&lt;/span&gt;
-&lt;span class="emphasis-circle emphasis-under"&gt;Only today&lt;/span&gt;
+          <oc-code lang="html">&lt;p&gt;&lt;span class="emphasis-dot"&gt;Only today&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="emphasis-circle"&gt;Only today&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="emphasis-open-circle"&gt;Only today&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="emphasis-sesame"&gt;Only today&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="emphasis-triangle"&gt;Only today&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="emphasis-circle emphasis-under"&gt;Only today&lt;/span&gt;&lt;/p&gt;
 
 &lt;!-- The original use: stress a Japanese word --&gt;
 &lt;p&gt;Sale &lt;span lang="ja" class="emphasis-sesame"&gt;今日だけ&lt;/span&gt;&lt;/p&gt;</oc-code></oc-demo>
@@ -190,7 +196,7 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Each row compares two classes on the same Japanese text. Top row: the brackets and the comma. Middle row: the gap between the Latin word, the number and the Japanese letters. Bottom row: where a narrow column breaks its lines. The <code>hanging-*</code> classes work only in Safari; Chrome and Firefox ignore them, so they have no example here.</p>
           <oc-demo title="text-spacing-trim, text-autospace and break-auto-phrase">
-<div class="oc-eg"><div class="sup-note sup-note--cjk"><b>Not in this browser yet.</b> Your browser does not support <code>text-spacing-trim</code> or <code>break-auto-phrase</code>: in those two rows both panels look the same. <code>text-autospace</code> works.</div><div class="oc-eg__panels oc-eg__panels--rows" style="--eg-min: 20rem;">
+<div class="oc-eg"><div class="sup-note sup-note--cjk"><b>Not in this browser yet.</b> Your browser does not support <code>text-spacing-trim</code> or <code>break-auto-phrase</code>: in those two rows both panels look the same. <code>text-autospace</code> works.</div><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-spacing-trim-space-all</code><div class="oc-eg__note">Every bracket and comma keeps its full width, so the marks in the middle leave wide gaps.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div lang="ja" class="mo-cjk text-spacing-trim-space-all">「東京」、（大阪）。</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-spacing-trim-normal</code><div class="oc-eg__note">The default: marks that stand side by side share their space, so the gaps close.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div lang="ja" class="mo-cjk text-spacing-trim-normal">「東京」、（大阪）。</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.text-autospace-none</code><div class="oc-eg__note">Latin letters, numbers and Japanese letters touch.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div lang="ja" class="mo-cjk text-autospace-none">OmniaCSSは2026年に</div></div></div>
@@ -198,15 +204,25 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 <div class="oc-eg__panel"><code class="oc-eg__name">without .break-auto-phrase</code><div class="oc-eg__note">Japanese may break between any two letters, even in the middle of a word.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div lang="ja" class="mo-cjk mo-cjk--col">日本語の文章を読みやすく改行します。</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.break-auto-phrase</code><div class="oc-eg__note">Lines break only between phrases, so each line reads as a whole.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div lang="ja" class="mo-cjk mo-cjk--col break-auto-phrase">日本語の文章を読みやすく改行します。</div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div lang="ja" class="text-spacing-trim-space-all"&gt;「東京」、（大阪）。&lt;/div&gt;
+<oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not support
+  &lt;code&gt;text-spacing-trim&lt;/code&gt;
+  or
+  &lt;code&gt;break-auto-phrase&lt;/code&gt;
+  : in those two rows both panels look the same.
+  &lt;code&gt;text-autospace&lt;/code&gt;
+  works.
+&lt;/div&gt;
+&lt;div lang="ja" class="text-spacing-trim-space-all"&gt;「東京」、（大阪）。&lt;/div&gt;
 &lt;div lang="ja" class="text-spacing-trim-normal"&gt;「東京」、（大阪）。&lt;/div&gt;
 
 &lt;div lang="ja" class="text-autospace-none"&gt;OmniaCSSは2026年に&lt;/div&gt;
 &lt;div lang="ja" class="text-autospace-normal"&gt;OmniaCSSは2026年に&lt;/div&gt;
 
-&lt;!-- A narrow column (7em wide) --&gt;
-&lt;div lang="ja" style="max-inline-size: 7em"&gt;日本語の文章を読みやすく改行します。&lt;/div&gt;
-&lt;div lang="ja" class="break-auto-phrase" style="max-inline-size: 7em"&gt;日本語の文章を読みやすく改行します。&lt;/div&gt;</oc-code></oc-demo>
+&lt;!-- A narrow column: mo-cjk--col (page CSS) is max-inline-size: 7em --&gt;
+&lt;div lang="ja" class="mo-cjk--col"&gt;日本語の文章を読みやすく改行します。&lt;/div&gt;
+&lt;div lang="ja" class="mo-cjk--col break-auto-phrase"&gt;日本語の文章を読みやすく改行します。&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="font-rendering">Font rendering &amp; tab size</h3>
           <p class="oc-section-content__desc">Switches for variable font optical sizing, kerning, synthesized bold/italic, color font palettes and the width of tab characters in <code>&lt;pre&gt;</code>.</p>
@@ -234,7 +250,7 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">Each row compares two classes on the same words. Kerning moves letter pairs such as A and V closer together (here in <code>.font-serif</code>, whose kerning is strong). Optical sizing lets a variable font (here Roboto Flex) draw large text thinner and tighter. <code>.font-synthesis-none</code> stops the browser from faking a bold or italic style that the font does not have (Cedarville Cursive has only one style). <code>.font-palette-light</code> and <code>.font-palette-dark</code> only work with a color font that ships light and dark palettes; none of the fonts OmniaCSS loads has them, so they have no example.</p>
           <oc-demo title="font-kerning, font-optical and font-synthesis-none">
-<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--rows" style="--eg-min: 20rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-20">
 <div class="oc-eg__panel"><code class="oc-eg__name">.font-kerning-normal</code><div class="oc-eg__note">Kerning is on: A and V, A and T tuck into each other. The teal bar shows how long the word is.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-kern font-serif font-kerning-normal"><span class="mo-meas">AVATAR</span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.font-kerning-none</code><div class="oc-eg__note">Kerning is off: every letter keeps its full box, the gaps look uneven and the bar is longer.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-kern font-serif font-kerning-none"><span class="mo-meas">AVATAR</span></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.font-optical-auto</code><div class="oc-eg__note">The default: at this size the font uses its large-text design, thin and tight.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-huge font-roboto font-optical-auto">Rag 3</div></div></div>
@@ -242,18 +258,18 @@ Shipped    today&lt;/div&gt;</oc-code></oc-demo>
 <div class="oc-eg__panel"><code class="oc-eg__name">.font-cursive .font-bold .font-italic</code><div class="oc-eg__note">The font has no bold or italic, so the browser fakes them: thicker and slanted.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-big font-cursive font-bold font-italic">Thank you</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">… + .font-synthesis-none</code><div class="oc-eg__note">No faking: the text stays in the one style the font really has.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><div class="mo-big font-cursive font-bold font-italic font-synthesis-none">Thank you</div></div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="font-serif font-4 font-kerning-normal"&gt;AVATAR&lt;/div&gt;
-&lt;div class="font-serif font-4 font-kerning-none"&gt;AVATAR&lt;/div&gt;
+<oc-code lang="html">&lt;div class="font-serif font-kerning-normal"&gt;&lt;span&gt;AVATAR&lt;/span&gt;&lt;/div&gt;
+&lt;div class="font-serif font-kerning-none"&gt;&lt;span&gt;AVATAR&lt;/span&gt;&lt;/div&gt;
 
-&lt;div class="font-roboto font-4 font-optical-auto"&gt;Rag 3&lt;/div&gt;
-&lt;div class="font-roboto font-4 font-optical-none"&gt;Rag 3&lt;/div&gt;
+&lt;div class="font-roboto font-optical-auto"&gt;Rag 3&lt;/div&gt;
+&lt;div class="font-roboto font-optical-none"&gt;Rag 3&lt;/div&gt;
 
 &lt;div class="font-cursive font-bold font-italic"&gt;Thank you&lt;/div&gt;
 &lt;div class="font-cursive font-bold font-italic font-synthesis-none"&gt;Thank you&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc">The same code block three times, indented with tab characters: the class decides how wide one tab is (2, 4 or 8 spaces).</p>
           <oc-demo title="tab-2, tab-4, tab-8 on a pre block">
-<div class="oc-eg"><div class="oc-eg__panels" style="--eg-min: 15rem;">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-15">
 <div class="oc-eg__panel"><code class="oc-eg__name">.tab-2</code><div class="oc-eg__note">One tab is as wide as two spaces.</div><div class="oc-eg__stage oc-eg__stage--plain ty-in"><pre class="mo-pre tab-2">{
 	"id": 1,
 	"tags": [

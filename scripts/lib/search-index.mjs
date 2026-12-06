@@ -9,6 +9,18 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parseHTML } from "linkedom";
 
+/** Keywords from the first column of reference tables: class names, with a brace list spelled out, so
+ *  ".scroll-pl-{0,1,4}" is found as scroll-pl-0, scroll-pl-1 and scroll-pl-4 (a range "{95…125}" stays as it is).
+ *  @param {string[]} codes text of the code elements @returns {string} space separated, at most 400 words */
+export function tableKeywords(codes) {
+  const expand = (t) => t.replace(/([\w:.\-[\]()]*)\{([^{}…]*,[^{}…]*)\}([\w\-]*)/g, (_, pre, list, post) =>
+    [pre, ...list.split(",").map((x) => `${pre}${x.trim()}${post}`)].join(" "));
+  return [...new Set(codes
+    .flatMap((c) => expand(c).split(/[\s/,|{}]+/))
+    .map((w) => w.replace(/^\./, "").replace(/[^\w:.\-[\]()]/g, ""))
+    .filter((w) => w.length > 1))].slice(0, 400).join(" ");
+}
+
 /**
  * @param {string} dist folder with the built pages
  * @param {string} outFile where to write the JSON
@@ -20,6 +32,8 @@ export async function buildSearchIndex(dist, outFile, { siteName, featured = [] 
     const url = "/" + rel.split(path.sep).join("/");
     if (/(^|\/)404\.html$/.test(url)) continue;
     const html = await fs.readFile(path.join(dist, rel), "utf8");
+    // Moved pages ("robots": "noindex" in the page meta) only point to their new place: not in the search.
+    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
     const { document } = parseHTML(html);
     const main = document.querySelector(".oc-docs-content, .ocd-content");
     if (!main) continue;
@@ -37,10 +51,7 @@ export async function buildSearchIndex(dist, outFile, { siteName, featured = [] 
       .filter((h) => !h.closest(".oc-demo, .oc-section-footer, .oc-compat"))
       .map((h) => [h.id, h.textContent.replace(/\s+/g, " ").trim()])
       .filter(([, text]) => text && text !== title && !/^(browser support|source)/i.test(text));
-    const keywords = [...new Set([...main.querySelectorAll(".oc-table-ref td:first-child code")]
-      .flatMap((c) => c.textContent.split(/[\s/,|{}]+/))
-      .map((w) => w.replace(/^\./, "").replace(/[^\w:.\-[\]()]/g, ""))
-      .filter((w) => w.length > 1))].slice(0, 120).join(" ");
+    const keywords = tableKeywords([...main.querySelectorAll(".oc-table-ref td:first-child code")].map((c) => c.textContent));
     entries.push({ t: title, u: url, g: group, h: headings, k: keywords, ...(featured.includes(url) ? { f: 1 } : {}), ...(pro ? { p: pro } : {}) });
   }
   entries.sort((a, b) => a.g.localeCompare(b.g) || a.t.localeCompare(b.t));

@@ -61,10 +61,6 @@ async function collect() {
     const posix = rel.split(path.sep).join("/");
     if (!SKIP.some((re) => re.test(posix))) files.set(posix, local);
   }
-  // The palette playground (js/colors.js) loads /src/scss/json/*.json; on Herd index.php serves them.
-  for await (const rel of fs.glob("*.json", { cwd: path.join(root, "src/scss/json") })) {
-    files.set(`src/scss/json/${rel}`, path.join(root, "src/scss/json", rel));
-  }
   return files;
 }
 

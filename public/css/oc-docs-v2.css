@@ -169,7 +169,8 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
 }
 .oc-toc-title { margin: 0 0 0.6rem; font: 600 0.68rem var(--ocd-mono); letter-spacing: 0.1em; }
 .oc-toc-list { gap: 1px; border-inline-start: 1px solid var(--ocd-rule); }
-.oc-toc-link { position: relative; padding: 0.28rem 0.75rem; border: 0; border-radius: 0; font-size: 0.84rem; }
+.oc-toc-link { position: relative; padding: 0.28rem 0.75rem; border: 0; border-radius: 0; font-size: 0.84rem; text-wrap: balance; }
+/* balance (also on reference table cells below): no short word such as "lvh" or "(1px)" alone on the last line of a TOC link or a cell; pretty does not prevent that on two lines. */
 .oc-toc-link:hover { border: 0; color: var(--oc-foreground); }
 .oc-toc-link:is([aria-current], .is-active, :target-current) { color: var(--ocd-accent); background: none; border: 0; font-weight: 600; }
 .oc-toc-link:is([aria-current], .is-active, :target-current)::before {
@@ -316,13 +317,17 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
    break-word, not anywhere: the column stays as wide as a readable piece of the token (the build adds a break chance
    after "_", "/" and "." in table code), and only a token that still does not fit breaks mid-word. */
 :is(.oc-docs-content, .ocd-content) .oc-table-ref { max-inline-size: 100%; }
-:is(.oc-docs-content, .ocd-content) .oc-table-ref :is(td, th) { overflow-wrap: normal; hyphens: manual; }
-:is(.oc-docs-content, .ocd-content) .oc-table-ref code { white-space: normal; overflow-wrap: break-word; }
+:is(.oc-docs-content, .ocd-content) .oc-table-ref :is(td, th) { overflow-wrap: normal; hyphens: manual; text-wrap: balance; }
+/* Every table cell, caption and hint in the docs: no lone short word on the last line (pretty does not fix 2 to 4 lines). */
+:is(.oc-docs-content, .ocd-content) :is(td, th, figcaption, caption) { text-wrap: balance; }
+:is(.oc-docs-content, .ocd-content) .oc-table-ref code:not(.wrap-normal) { white-space: normal; overflow-wrap: break-word; }
 /* Inline code in running text and link lists (a long file path such as src/scss/variables/_variables_typography.scss)
    breaks inside the word when it does not fit, instead of pushing the page wider on a phone. In a table cell it is
    break-word (see above), so the column is not squeezed to one letter. */
 :is(.oc-docs-content, .ocd-content) :is(p, li, dd, figcaption) code:not(pre code) { overflow-wrap: anywhere; }
-:is(.oc-docs-content, .ocd-content) td code:not(pre code) { overflow-wrap: break-word; }
+:is(.oc-docs-content, .ocd-content) td code:not(pre code, .wrap-normal) { overflow-wrap: break-word; }
+/* A file path in the source table carries .wrap-normal (OmniaCSS utility): it breaks only at the <wbr> after each "/". */
+:is(.oc-docs-content, .ocd-content) .oc-table-ref code.wrap-normal { white-space: normal; }
 @media (max-width: 40rem) {
   :is(.oc-docs-content, .ocd-content) .oc-table-ref :is(td, th) { padding-inline: 0.5rem; }
 }

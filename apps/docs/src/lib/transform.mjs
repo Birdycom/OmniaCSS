@@ -84,7 +84,7 @@ const PAGE_FEATURES = {
   "min-max-height": ["min-height", "max-height"], "min-max-width": ["min-width", "max-width"], "size-icon": ["width", "height"],
   "box-sizing": ["box-sizing"], backgrounds: ["background", "background-clip"], flow: ["display.flow-root"], "z-index": ["z-index"],
   inset: ["inset"], types: ["position"], direction: ["flex-direction"], wrap: ["flex-wrap"], gap: ["gap"],
-  "place-content": ["place-content"], "place-items": ["place-items"], "place-self": ["place-self"], "font-family": ["font-family"],
+  "place-content": ["place-content"], "place-items": ["place-items"], "place-self": ["place-self"], "font-family": ["font-family", "css.at-rules.font-face"],
   "font-size": ["font-size"], "font-weight": ["font-weight"], "letter-spacing": ["letter-spacing"], "line-height": ["line-height"],
   "text-decoration": ["text-decoration", "text-underline-offset"], "text-transform": ["text-transform"], advanced: ["text-wrap", "hyphens"],
   families: ["font-family", "css.at-rules.font-face"], usage: ["font-family", "font-variation-settings"], "border-collapse": ["border-collapse"],
@@ -186,6 +186,7 @@ const EXTRA_FEATURES = {
   sizing: ["css.types.length.viewport_percentage_units_dynamic", "css.types.length.viewport_percentage_units_small", "css.types.length.viewport_percentage_units_large"],
   "flex-grid": ["css.properties.grid-template-columns.subgrid", "css.properties.display.contents"],
   alignment: ["css.properties.align-content"],
+  "interactivity/forms": ["css.selectors.picker", "css.selectors.checkmark", "css.selectors.picker-icon"],
 };
 
 const readCache = new Map();
@@ -355,7 +356,7 @@ export function transform(content, route = "") {
 
   const demoMarkup = [...body.querySelectorAll("oc-demo")].map((d) => d.innerHTML).join(" ");
 
-  // 0. <oc-whats-new>: the latest release and the new OmniaUI components and blocks (lib/whats-new.mjs).
+  // 0. <oc-whats-new>: the latest release and the new CSS of the newest version (lib/whats-new.mjs).
   for (const el of [...body.querySelectorAll("oc-whats-new")]) replaceWithHtml(document, el, whatsNewHtml());
   // 0a. <oc-release-notes>: every release from docs/release-history.json (lib/release-notes.mjs, /release-notes.html).
   for (const el of [...body.querySelectorAll("oc-release-notes")]) replaceWithHtml(document, el, releaseNotesHtml());
@@ -532,7 +533,7 @@ export function transform(content, route = "") {
     for (const code of sourceSection.querySelectorAll("td code")) {
       if (code.children.length || !code.textContent.includes("/")) continue;
       code.innerHTML = code.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\//g, "/<wbr>");
-      code.setAttribute("style", "overflow-wrap: normal"); // break only there, never inside the file name (beats the docs-shell anywhere)
+      code.classList.add("wrap-normal"); // break only there, never inside the file name (oc-docs-v2.css leaves .wrap-normal alone)
     }
   }
   // 3c''. "Browser support" is its own section (h2 + table) right above the source section, wherever the author or
@@ -616,7 +617,13 @@ export function transform(content, route = "") {
   // 5b. Fallback for <meta name="description">: the intro of the page, cut at a word, at most 160 characters.
   const intro = body.querySelector(".oc-hero-text, .oc-section-header__desc, .oc-section-content__desc, p");
   let description = intro ? intro.textContent.replace(/\s+/g, " ").trim() : "";
-  if (description.length > 160) description = description.slice(0, 158).replace(/\s+\S*$/, "").replace(/[,;:(]$/, "") + "…";
+  // Within 160 characters and 160 UTF-8 bytes: an arrow or ellipsis takes three bytes, so cut word by word until it fits.
+  const bytes = (s) => new TextEncoder().encode(s).length;
+  if (description.length > 160 || bytes(description) > 160) {
+    let cut = description.slice(0, 159);
+    do cut = cut.replace(/\s+\S*$/, ""); while (bytes(cut + "…") > 160 && /\s/.test(cut));
+    description = cut.replace(/[,;:(]$/, "") + "…";
+  }
 
   // 5c. Headings → ids + table of contents
   const toc = [];

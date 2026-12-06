@@ -1,6 +1,6 @@
 {
   "name": "omniacss-workspace",
-  "version": "0.17.3",
+  "version": "0.18.0",
   "private": true,
   "description": "OmniaCSS monorepo: utilities and tokens (@birdycom/omniacss), CLI (@birdycom/omniacss-cli), Tailwind migration (@birdycom/omniacss-migrate) and the CSS documentation site. Components and blocks live in the OmniaUI repo.",
   "workspaces": [
@@ -11,7 +11,8 @@
     "apps/docs"
   ],
   "scripts": {
-    "test": "npm run build && npm test -w @birdycom/omniacss-cli -w @birdycom/omniacss-migrate && npm run vscode:build && npm run build -w @birdycom/omniacss-mcp && node scripts/build-llms.mjs && npm test -w @birdycom/omniacss-mcp",
+    "test": "npm run docs:test && npm run build && npm test -w @birdycom/omniacss-cli -w @birdycom/omniacss-migrate && npm run vscode:build && npm run build -w @birdycom/omniacss-mcp && node scripts/build-llms.mjs && npm test -w @birdycom/omniacss-mcp",
+    "docs:test": "node --test apps/docs/test/*.test.mjs",
     "sass": "sass --watch src/scss/:src/css/ --source-map",
     "sass:build:colors": "sass src/scss/omnia_colors.scss src/css/oc-colors.css --source-map --embed-sources",
     "sass:build": "npm run sass:build:colors && sass src/scss/omnia_main.scss src/css/omnia_main.css --source-map --embed-sources",

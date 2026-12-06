@@ -3,7 +3,7 @@
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Padding</h2>
           <span class="oc-section-header__badge-source oc-badge-source">_spacing_padding.scss</span>
-          <span class="oc-section-header__badge-version oc-badge-version">v0.2.0</span>
+          <span class="oc-section-header__badge-version oc-badge-version">v0.1.0</span>
           <p class="oc-section-header__desc">
             Utilities for controlling the padding (inner space) of an element.
           </p>
@@ -38,7 +38,13 @@
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--pad sp-hatch-pad" aria-hidden="true"></span>padding (inside the border)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>content</span></div>
               <div class="oc-eg__panels"><div class="oc-eg__panel"><code class="oc-eg__name">.p-3</code><div class="oc-eg__note">The green band inside the border is the 3rem padding. The blue content starts after it.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-pbox--big sp-hatch-pad p-3"><div class="sp-content">content</div><span class="sp-mark sp-mark--t" style="--sp-m:3rem"><span>padding 3rem</span></span><span class="sp-mark sp-mark--b" style="--sp-m:3rem"><span>padding 3rem</span></span><span class="sp-mark sp-mark--l" style="--sp-m:3rem"><span>3rem</span></span><span class="sp-mark sp-mark--r" style="--sp-m:3rem"><span>3rem</span></span></div></div></div></div>
             </div>
-          <oc-code lang="html">&lt;div class="p-3"&gt;content&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;div class="p-3"&gt;
+  &lt;div&gt;content&lt;/div&gt;
+  &lt;span&gt;padding 3rem&lt;/span&gt;
+  &lt;span&gt;padding 3rem&lt;/span&gt;
+  &lt;span&gt;3rem&lt;/span&gt;
+  &lt;span&gt;3rem&lt;/span&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <p class="oc-section-content__desc"><strong>What it does:</strong> padding is the space <em>inside</em> an element, between its border and its content; the element's background paints through it. <strong>When to use:</strong> buttons, cards, inputs, any container whose content should not touch its edge. <strong>Gotchas:</strong> padding adds to the element's size unless <code>box-sizing: border-box</code> is on (OmniaCSS' reset sets it, see Box sizing); padding cannot be negative or <code>auto</code>; percentages are relative to the parent's <em>width</em>, even for top and bottom. See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/padding" target="_blank" rel="noopener">MDN: padding</a>.</p>
 
@@ -47,24 +53,35 @@
           <oc-demo title="p-0, p-1, p-2, p-3 (all sides)">
             <div class="oc-eg sp">
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--pad sp-hatch-pad" aria-hidden="true"></span>padding (inside the border)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>content</span></div>
-              <div class="oc-eg__panels" style="--eg-min: 16rem">
+              <div class="oc-eg__panels oc-eg__panels--min-16">
                 <div class="oc-eg__panel"><code class="oc-eg__name">.p-0</code><div class="oc-eg__note">No padding: the content touches the border.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage sp-tight"><div class="sp-pbox sp-hatch-pad p-0"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.p-1</code><div class="oc-eg__note">1rem · 16px. The everyday size for cards and panels.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage sp-tight"><div class="sp-pbox sp-hatch-pad p-1"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.p-2</code><div class="oc-eg__note">2rem · 32px. Roomy: hero blocks and empty states.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage sp-tight"><div class="sp-pbox sp-hatch-pad p-2"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.p-3</code><div class="oc-eg__note">3rem · 48px. Large: the content gets much less room.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage sp-tight"><div class="sp-pbox sp-hatch-pad p-3"><div class="sp-content">content</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="p-0"&gt;content&lt;/div&gt;
-&lt;div class="p-1"&gt;content&lt;/div&gt;
-&lt;div class="p-2"&gt;content&lt;/div&gt;
-&lt;div class="p-3"&gt;content&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-content { display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem; border-radius: 4px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+&lt;/style&gt;
+&lt;div class="p-0"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="p-1"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="p-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="p-3"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="padding-axes">One axis, one side</h3>
           <p class="oc-section-content__desc"><code>.ph-*</code> pads left and right, <code>.pv-*</code> pads top and bottom, and <code>.pt-*</code>, <code>.pr-*</code>, <code>.pb-*</code>, <code>.pl-*</code> pad one side. Look where the green band is: the other sides have none.</p>
           <oc-demo title="pt-2, pr-2, pb-2, pl-2, ph-2, pv-2">
             <div class="oc-eg sp">
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--pad sp-hatch-pad" aria-hidden="true"></span>padding (inside the border)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>content</span></div>
-              <div class="oc-eg__panels" style="--eg-min: 14rem">
+              <div class="oc-eg__panels oc-eg__panels--min-14">
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pt-2</code><div class="oc-eg__note">2rem · 32px. Top only.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad pt-2"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pr-2</code><div class="oc-eg__note">2rem · 32px. Right only.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad pr-2"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pb-2</code><div class="oc-eg__note">2rem · 32px. Bottom only.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad pb-2"><div class="sp-content">content</div></div></div></div>
@@ -73,40 +90,74 @@
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pv-2</code><div class="oc-eg__note">2rem · 32px. Top and bottom (vertical).</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad pv-2"><div class="sp-content">content</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div class="pt-2"&gt;content&lt;/div&gt;
-&lt;div class="pr-2"&gt;content&lt;/div&gt;
-&lt;div class="pb-2"&gt;content&lt;/div&gt;
-&lt;div class="pl-2"&gt;content&lt;/div&gt;
-&lt;div class="ph-2"&gt;content&lt;/div&gt;
-&lt;div class="pv-2"&gt;content&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-content { display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem; border-radius: 4px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+&lt;/style&gt;
+&lt;div class="pt-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pr-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pb-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pl-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ph-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pv-2"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="padding-logical">Start and end: logical padding</h3>
           <p class="oc-section-content__desc"><code>.p-inline-start-*</code> pads the side where a line of text <em>starts</em>. In a left-to-right page that is the left; in a right-to-left page (Arabic, Hebrew) it flips to the right by itself. Both boxes below have the same class.</p>
           <oc-demo title="p-inline-start-3 in ltr and rtl">
             <div class="oc-eg sp">
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--pad sp-hatch-pad" aria-hidden="true"></span>padding (inside the border)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>content</span></div>
-              <div class="oc-eg__panels" style="--eg-min: 18rem">
+              <div class="oc-eg__panels oc-eg__panels--min-18">
                 <div class="oc-eg__panel"><code class="oc-eg__name">dir="ltr"</code><div class="oc-eg__note">3rem · 48px. Left to right: the padding is on the left.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad p-inline-start-3" dir="ltr"><div class="sp-content">content</div></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">dir="rtl"</code><div class="oc-eg__note">3rem · 48px. Right to left: the same class puts it on the right.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-pbox sp-hatch-pad p-inline-start-3" dir="rtl"><div class="sp-content">content</div></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;div dir="ltr" class="p-inline-start-3"&gt;content&lt;/div&gt;
-&lt;div dir="rtl" class="p-inline-start-3"&gt;content&lt;/div&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-content { display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem; border-radius: 4px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
+&lt;/style&gt;
+&lt;div class="p-inline-start-3" dir="ltr"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="p-inline-start-3" dir="rtl"&gt;
+  &lt;div class="sp-content"&gt;content&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="padding-buttons">In practice: buttons</h3>
           <p class="oc-section-content__desc">A button is mostly padding. The same label gets three sizes from <code>pv-*</code> and <code>ph-*</code> alone. Under each button is the same button with its padding shown in green, so you can see where the label ends and the padding begins.</p>
           <oc-demo title="pv / ph on a button">
             <div class="oc-eg sp">
               <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--pad sp-hatch-pad" aria-hidden="true"></span>padding (inside the border)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>content</span></div>
-              <div class="oc-eg__panels" style="--eg-min: 13rem">
+              <div class="oc-eg__panels oc-eg__panels--min-13">
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pv-0.5 .ph-1</code><div class="oc-eg__note">Small: 0.5rem above and below, 1rem left and right.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-btnrow"><span class="sp-btn pv-0.5 ph-1">Save</span><span class="sp-btn sp-btn--xray pv-0.5 ph-1"><span>Save</span></span></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pv-0.7 .ph-1.5</code><div class="oc-eg__note">Medium: 0.75rem above and below, 1.5rem left and right.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-btnrow"><span class="sp-btn pv-0.7 ph-1.5">Save</span><span class="sp-btn sp-btn--xray pv-0.7 ph-1.5"><span>Save</span></span></div></div></div>
                 <div class="oc-eg__panel"><code class="oc-eg__name">.pv-1 .ph-2</code><div class="oc-eg__note">Large: 1rem above and below, 2rem left and right.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-btnrow"><span class="sp-btn pv-1 ph-2">Save</span><span class="sp-btn sp-btn--xray pv-1 ph-2"><span>Save</span></span></div></div></div>
               </div>
             </div>
-          <oc-code lang="html">&lt;button class="pv-0.5 ph-1"&gt;Save&lt;/button&gt;   &lt;!-- 0.5rem / 1rem --&gt;
-&lt;button class="pv-0.7 ph-1.5"&gt;Save&lt;/button&gt; &lt;!-- 0.75rem / 1.5rem --&gt;
-&lt;button class="pv-1 ph-2"&gt;Save&lt;/button&gt;     &lt;!-- 1rem / 2rem --&gt;</oc-code></oc-demo>
+          <oc-code lang="html">&lt;style&gt;
+  .sp-btnrow { display: grid; justify-items: center; align-content: center; gap: 1rem; padding-block: 0.5rem; }
+&lt;/style&gt;
+&lt;div class="sp-btnrow"&gt;
+  &lt;span class="pv-0.5 ph-1"&gt;Save&lt;/span&gt;
+  &lt;span class="pv-0.5 ph-1"&gt;&lt;span&gt;Save&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="sp-btnrow"&gt;
+  &lt;span class="pv-0.7 ph-1.5"&gt;Save&lt;/span&gt;
+  &lt;span class="pv-0.7 ph-1.5"&gt;&lt;span&gt;Save&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="sp-btnrow"&gt;
+  &lt;span class="pv-1 ph-2"&gt;Save&lt;/span&gt;
+  &lt;span class="pv-1 ph-2"&gt;&lt;span&gt;Save&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
         </div>
       </section>
