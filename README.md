@@ -232,7 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
-| `0.18.1` | 2026-12-08 | No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes |
+| `0.18.1` | 2026-12-07 | No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes |
 | `0.18.0` | 2026-12-06 | Overlays inside dialogs, CSS variants for media, states, dialogs and container styles, text-contrast and theme color utilities, rich text editor, sortable list, QR codes, blocks without demo content, React and Vue for every Pro block |
 | `0.17.3` | 2026-11-24 | Contact-form volgt --oc-block-gap, lange woorden in display-titels, break-words |
 | `0.17.2` | 2026-11-23 | Header-combobox, dropdown radio, DataTable bulkActions, Button asChild |
