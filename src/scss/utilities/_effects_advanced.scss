@@ -25,17 +25,17 @@
 /* Glow: colored light around the element (uses the shadow color, default Omnia blue). 0.18.0: a ring, a near halo and
    a wide one, so the glow is clearly visible on a dark surface (it was a faint 32px blur at 60%). */
 $_glow-c: var(--oc-shadow-color, var(--color-vividblue-80));
-$_glow: 0 0 0 1px oklch(from #{$_glow-c} l c h / 0.7), 0 0 0.75rem 0.125rem oklch(from #{$_glow-c} l c h / 0.8), 0 0 2.5rem 0.5rem oklch(from #{$_glow-c} l c h / 0.45);
+$_glow: 0 0 0 1px oklab(from #{$_glow-c} l a b / 0.7), 0 0 0.75rem 0.125rem oklab(from #{$_glow-c} l a b / 0.8), 0 0 2.5rem 0.5rem oklab(from #{$_glow-c} l a b / 0.45);
 .shadow-glow { box-shadow: $_glow; }
 .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px oc-sh(0.18, 0.75), 0 4px 6px -4px oc-sh(0.14, 0.65) + $oc-shadow-edge-hi; }
 /* Neon: three layers of light in the shadow color (default Omnia sky cyan; change it with .drop-shadow-{color}) */
 $_neon: var(--oc-shadow-color, var(--color-skycyan-50));
-.shadow-neon { box-shadow: 0 0 0.6rem $_neon, 0 0 2.5rem $_neon, 0 0 5rem oklch(from #{$_neon} l c h / 0.5); }
+.shadow-neon { box-shadow: 0 0 0.6rem $_neon, 0 0 2.5rem $_neon, 0 0 5rem oklab(from #{$_neon} l a b / 0.5); }
 /* State variants of glow and neon (hover:, focus:, active:, focus-visible:), so a glow can fade in on hover and on
    keyboard focus with classes only. 0.18.0: hover:shadow-neon and focus-visible:shadow-glow / -neon were missing. */
 @each $state, $pseudo in ('hover': ':hover', 'focus': ':focus', 'active': ':active', 'focus-visible': ':focus-visible') {
   .#{$state}\:shadow-glow#{$pseudo} { box-shadow: $_glow; }
-  .#{$state}\:shadow-neon#{$pseudo} { box-shadow: 0 0 0.6rem $_neon, 0 0 2.5rem $_neon, 0 0 5rem oklch(from #{$_neon} l c h / 0.5); }
+  .#{$state}\:shadow-neon#{$pseudo} { box-shadow: 0 0 0.6rem $_neon, 0 0 2.5rem $_neon, 0 0 5rem oklab(from #{$_neon} l a b / 0.5); }
 }
 
 /* Glow border: a conic gradient runs round the border, a blurred copy of it glows behind the element.
@@ -63,12 +63,12 @@ $_neon: var(--oc-shadow-color, var(--color-skycyan-50));
 
 /* Text shadow */
 .text-shadow-none { text-shadow: none; }
-.text-shadow-sm { text-shadow: 0 1px 1px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.25); }
-.text-shadow { text-shadow: 0 1px 2px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.35); }
-.text-shadow-md { text-shadow: 0 2px 4px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.4); }
-.text-shadow-lg { text-shadow: 0 4px 8px oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.45); }
+.text-shadow-sm { text-shadow: 0 1px 1px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.25); }
+.text-shadow { text-shadow: 0 1px 2px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.35); }
+.text-shadow-md { text-shadow: 0 2px 4px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.4); }
+.text-shadow-lg { text-shadow: 0 4px 8px oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.45); }
 /* Neon text: the same three layers of light as .shadow-neon, around the letters */
-.text-shadow-neon { text-shadow: 0 0 0.3em $_neon, 0 0 1em $_neon, 0 0 2em oklch(from #{$_neon} l c h / 0.5); }
+.text-shadow-neon { text-shadow: 0 0 0.3em $_neon, 0 0 1em $_neon, 0 0 2em oklab(from #{$_neon} l a b / 0.5); }
 /* 3D / retro text: seven solid layers, one --oc-3d-step apart (1px; .text-shadow-3d-2 doubles it, also as hover:),
    plus a soft drop in the shadow color. Layer colors: --oc-3d-c1 … --oc-3d-c5 (orange to purple). */
 $_s: var(--oc-3d-step, 1px);
@@ -83,7 +83,7 @@ $_c3: var(--oc-3d-c3, var(--color-red-60));
     calc(5 * #{$_s}) calc(5 * #{$_s}) 0 $_c3,
     calc(6 * #{$_s}) calc(6 * #{$_s}) 0 var(--oc-3d-c4, var(--color-magenta-60)),
     calc(7 * #{$_s}) calc(7 * #{$_s}) 0 var(--oc-3d-c5, var(--color-purple-60)),
-    calc(8 * #{$_s}) calc(8 * #{$_s}) calc(0.5rem + 8 * #{$_s}) oklch(from var(--oc-shadow-color, var(--color-black-50)) l c h / 0.6);
+    calc(8 * #{$_s}) calc(8 * #{$_s}) calc(0.5rem + 8 * #{$_s}) oklab(from var(--oc-shadow-color, var(--color-black-50)) l a b / 0.6);
 }
 .text-shadow-3d-2 { --oc-3d-step: 2px; }
 

@@ -132,7 +132,10 @@
                 <tr><td><code>.h-dvh</code></td><td>100dvh — dynamic: follows the browser UI</td></tr>
                 <tr><td><code>.min-h-dvh</code></td><td>min-height: 100dvh</td></tr>
                 <tr><td><code>.h-screen-safe</code></td><td>100dvh minus safe-area insets</td></tr>
-                <tr><td><code>svh</code> / <code>lvh</code></td><td>Small and large viewport; use in custom CSS, e.g. <code>height: 100svh</code></td></tr>
+                <tr><td><code>.h-svh</code> / <code>.min-h-svh</code> / <code>.max-h-svh</code></td><td>100svh: the small viewport (toolbar shown)</td></tr>
+                <tr><td><code>.h-lvh</code> / <code>.min-h-lvh</code> / <code>.max-h-lvh</code></td><td>100lvh: the large viewport (toolbar hidden)</td></tr>
+                <tr><td><code>.h-{25|50|75|200|300}{svh|lvh|dvh}</code></td><td>height: n svh / lvh / dvh, e.g. .h-50svh = height: 50svh</td></tr>
+                <tr><td><code>.min-h-{25|50|75|200|300}{svh|lvh|dvh}</code></td><td>min-height: n svh / lvh / dvh, e.g. .min-h-200svh = two screens</td></tr>
               </tbody>
             </table>
           </div>
@@ -160,6 +163,18 @@
   &lt;main class="flex-1"&gt;Page content&lt;/main&gt;
   &lt;footer&gt;Always visible on mobile&lt;/footer&gt;
 &lt;/section&gt;</oc-code></oc-demo>
+
+          <h3 class="oc-section-content__title mt-8" id="viewport-steps">Parts and multiples of a screen <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">From <code>.h-25svh</code> to <code>.h-300svh</code> and <code>.min-h-25svh</code> to <code>.min-h-300svh</code> (also <code>lvh</code> and <code>dvh</code>): a half screen, or a hero that runs over two or three screens.</p>
+
+          <oc-demo title="h-25svh, h-50svh"><div class="oc-eg sz-eg sz-h--10lvh sz-c--steelblue-80"><div class="oc-eg__panels"><div class="oc-eg__panel"><code class="oc-eg__name">25svh · 50svh</code><div class="oc-eg__note">Parts of a viewport height: a quarter, a half — or 200svh for a hero over two screens.</div><div class="oc-eg__stage oc-eg__stage--plain sz">
+<div class="sz-vplot sz-vplot--plain"><div class="sz-vbar sz-vbar--wide h-25svh">25svh</div><div class="sz-vbar sz-vbar--wide h-50svh">50svh</div></div>
+</div></div></div></div><oc-code lang="html">&lt;!-- Parts and multiples of a viewport height --&gt;
+&lt;div class="h-25svh"&gt;25svh&lt;/div&gt;
+&lt;div class="h-50svh"&gt;50svh&lt;/div&gt;
+
+&lt;!-- A hero that runs over two screens --&gt;
+&lt;section class="min-h-200svh"&gt;…&lt;/section&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc"><code>stretch</code> is new; the class also sets the prefixed <code>-webkit-fill-available</code> / <code>-moz-available</code> fallbacks.</p>

@@ -84,6 +84,8 @@
 }
 /* Float: drift to --oc-float-x / -y and grow to --oc-float-scale, then back (--oc-float-duration, 6s) */
 .animate-float { animation: oc-float var(--oc-float-duration, 6s) ease-in-out infinite alternate; }
+/* 0.19.0: a calm float for a hero image or a card: 6px up and back, no drift sideways, no scale. Works on its own or next to .animate-float. */
+.animate-float--subtle { --oc-float-x: 0; --oc-float-y: -0.375rem; --oc-float-scale: 1; animation: oc-float var(--oc-float-duration, 6s) ease-in-out infinite alternate; }
 /* Typing: one step per character, then deletes again; the end border is the blinking caret. Set --oc-typing-chars
    to the number of characters and use a monospace font (the width is counted in ch). The width includes the caret
    (0.6ch border): with border-box sizing the caret took the room of the last character. */
@@ -100,7 +102,7 @@
 /* Beat: grow and fade in, shrink and fade out (loader dots; with .animate-delay-stagger they beat one after another) */
 .animate-beat { animation-name: oc-beat; animation-duration: 1s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-float, .animate-typing, .animate-wave, .animate-beat { animation: none; }
+  .animate-float, .animate-float--subtle, .animate-typing, .animate-wave, .animate-beat { animation: none; }
 }
 
 /* Transform core */

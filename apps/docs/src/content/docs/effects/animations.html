@@ -21,6 +21,7 @@
                 <tr><td><code>.animate-pulse</code></td><td>animation: oc-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite (opacity to 0.5 and back)</td></tr>
                 <tr><td><code>.animate-bounce</code></td><td>animation: oc-bounce 1s infinite (up 25% of its height and back)</td></tr>
                 <tr><td><code>.animate-float</code></td><td>animation: oc-float 6s ease-in-out infinite alternate (to translate --oc-float-x 2rem / --oc-float-y -1.5rem, scale --oc-float-scale 1.15; duration --oc-float-duration)</td></tr>
+                <tr><td><code>.animate-float--subtle</code></td><td>the oc-float animation with --oc-float-x 0, --oc-float-y -0.375rem (6px) and --oc-float-scale 1: a calm float up and back; none with prefers-reduced-motion</td></tr>
                 <tr><td><code>.animate-typing</code></td><td>width from 0 to --oc-typing-chars (20) × 1ch in steps(--oc-typing-chars), alternate over --oc-typing-duration (3.5s), plus a blinking 0.6ch end border as the caret; nowrap, overflow hidden</td></tr>
                 <tr><td><code>.animate-wave</code></td><td>animation-name: oc-wave; 1.4s ease-in-out infinite as longhands (a jump of --oc-wave-height -0.35em in --oc-wave-color, then a rest)</td></tr>
                 <tr><td><code>.animate-beat</code></td><td>animation-name: oc-beat; 1s ease-in-out infinite as longhands (scale 0.5 to 1.1 and opacity 0.4 to 1)</td></tr>
@@ -78,14 +79,18 @@
 <div class="oc-eg__panel"><code class="oc-eg__name">.animate-pulse</code><div class="oc-eg__note">The whole skeleton card pulses while it loads.</div><div class="oc-eg__stage oc-eg__stage--plain an-in"><div class="an-skeleton animate-pulse" aria-label="Loading Customer 1"><span></span><div><span></span><span></span></div></div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.animate-bounce</code><div class="oc-eg__note">The arrow bounces to say there is more below.</div><div class="oc-eg__stage oc-eg__stage--plain an-in"><div class="an-hint"><span>Scroll for more</span><span class="an-arrow animate-bounce" aria-hidden="true"></span></div></div></div>
 </div></div>
-<oc-code lang="html">&lt;button type="button" class="oc-btn"&gt;
-  &lt;span class="btn-spinner animate-spin" aria-hidden="true"&gt;&lt;/span&gt;Saving…
-&lt;/button&gt;
+<oc-code lang="html">&lt;div&gt;
+  &lt;button type="button" class="oc-btn"&gt;
+    &lt;span class="btn-spinner animate-spin" aria-hidden="true"&gt;&lt;/span&gt;Saving…
+  &lt;/button&gt;
+&lt;/div&gt;
 
-&lt;button type="button" class="oc-btn oc-btn--outline relative"&gt;Inbox
-  &lt;span class="badge" aria-hidden="true"&gt;&lt;span class="animate-ping"&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
-&lt;/button&gt;
-&lt;span class="text-balance"&gt;1 new message from Customer 1&lt;/span&gt;
+&lt;div&gt;
+  &lt;button type="button" class="oc-btn oc-btn--outline relative"&gt;Inbox
+    &lt;span class="badge" aria-hidden="true"&gt;&lt;span class="animate-ping"&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;span class="text-balance"&gt;1 new message from Customer 1&lt;/span&gt;
+&lt;/div&gt;
 
 &lt;div class="skeleton animate-pulse" aria-label="Loading Customer 1"&gt;
   &lt;span&gt;&lt;/span&gt;
@@ -147,5 +152,16 @@
   .an-dots { gap: 0.5rem; }
   .an-dots i { background: light-dark(var(--color-indigo-60), var(--color-mediumpurple-10)); }
 &lt;/style&gt;</oc-code></oc-demo>
+
+          <h3 class="oc-section-content__title mt-8" id="float-subtle">A subtle float <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc">A calm 6px float up and back, without scale, that stops for people who ask for reduced motion.</p>
+          <oc-demo title="animate-float, animate-float--subtle">
+<div class="oc-eg"><div class="oc-eg__panels oc-eg__panels--min-17">
+<div class="oc-eg__panel"><code class="oc-eg__name">.animate-float</code><div class="oc-eg__note">Drifts up and to the right, grows a little, and back.</div><div class="oc-eg__stage oc-eg__stage--plain an-in"><span class="block w-5 h-5 round-full bg-teal-70 animate-float"></span></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.animate-float--subtle</code><div class="oc-eg__note">Floats 6px up and back, no sideways drift, no scale.</div><div class="oc-eg__stage oc-eg__stage--plain an-in"><span class="block w-5 h-5 round-full bg-teal-70 animate-float--subtle"></span></div></div>
+</div></div>
+<oc-code lang="html">&lt;span class="block w-5 h-5 round-full bg-teal-70 animate-float"&gt;&lt;/span&gt;
+
+&lt;span class="block w-5 h-5 round-full bg-teal-70 animate-float--subtle"&gt;&lt;/span&gt;</oc-code></oc-demo>
         </div>
       </section>
