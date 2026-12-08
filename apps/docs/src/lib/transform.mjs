@@ -15,7 +15,7 @@
 // Browser support blocks written anywhere in the page are collected and moved there; pages without one get one
 // derived from what they document, and pages without a source footer get a generated one.
 //
-// Map: parse -> demos -> code blocks -> browser support + source footer -> compat -> expandable tables -> headings -> serialize
+// Map: parse -> demos -> code blocks -> browser support + source footer -> compat -> expandable tables -> page actions -> headings -> serialize
 
 import { parseHTML } from "linkedom";
 import { codeBlock, dedent } from "./highlight.mjs";
@@ -438,6 +438,18 @@ export function transform(content, route = "") {
   // 2b. OmniaUI component and block pages: add "Framework wrappers" and the source footer when the page has none,
   //     from the files that exist (React, Vue, Blade, snippet, CSS part). Pro block pages are skipped (closed code).
   uiPageExtras(body, route, document);
+
+  // 2c. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
+  //     (scripts/lib/page-md.mjs: ui/**, docs/** and release-notes.html). The buttons copy the Markdown URL and a
+  //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
+  const plainRoute = route.replace(/^\//, "");
+  if (/^(ui|docs)\//.test(plainRoute) || plainRoute === "release-notes.html") {
+    const heroText = body.querySelector(".oc-hero-text");
+    const anchor = heroText || body.querySelector(".oc-hero-title, h1");
+    if (anchor && !body.querySelector(".ocd-page-actions")) {
+      anchor.insertAdjacentHTML("afterend", `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page>Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt>Copy prompt</button></div>`);
+    }
+  }
 
   // 3. Browser support + source footer.
   const parts = route.replace(/\.html$/, "").split("/");

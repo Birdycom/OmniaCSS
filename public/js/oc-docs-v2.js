@@ -1,6 +1,6 @@
 // File: public/js/oc-docs-v2.js
 // Docs v2 behaviour, shared by the OmniaCSS and OmniaUI sites (identical copy in both repos). Loaded with "defer".
-// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
+// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
 // Everything else on the docs pages (demo tabs, widths, theme switch, tabs, accordions) works without JavaScript.
 (() => {
   // ---- No hover effects while scrolling ----
@@ -58,6 +58,39 @@
       btn.textContent = "Selected";
     }
     setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("is-copied"); }, 1600);
+  });
+
+  // ---- Page as Markdown (Copy page, Copy prompt) ----
+  // The buttons sit under the page title (added by apps/site/src/lib/transform.mjs) on the pages that have a .md twin.
+  const mdUrl = () => { const p = location.pathname; return location.origin + (p.endsWith("/") ? p + "index.md" : p.replace(/\.html$/, "") + ".md"); };
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-oc-copy-page], [data-oc-copy-prompt]");
+    if (!btn) return;
+    // The label before the first click (a second click while it says "Copied" keeps the real label).
+    const original = (btn.dataset.ocLabel ??= btn.textContent);
+    const version = document.querySelector(".oc-badge-version")?.textContent.replace(/^v/, "").trim() || "";
+    const product = document.querySelector(".oc-topbar-brand")?.firstChild?.textContent.trim() || "OmniaUI";
+    let text;
+    if (btn.hasAttribute("data-oc-copy-prompt")) {
+      text = `Use the ${product} ${version} documentation in Markdown as the reference: ${mdUrl()}\nFollow the markup, class names and props exactly as written there.`;
+    } else {
+      try {
+        const res = await fetch(mdUrl());
+        if (!res.ok) throw new Error(String(res.status));
+        text = await res.text();
+      } catch {
+        btn.textContent = "Copy failed";
+        setTimeout(() => { btn.textContent = original; }, 1600);
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied";
+    } catch {
+      btn.textContent = "Copy failed";
+    }
+    setTimeout(() => { btn.textContent = original; }, 1600);
   });
 
   // ---- Search ----

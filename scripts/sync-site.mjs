@@ -1,13 +1,14 @@
 // scripts/sync-site.mjs
 // After "astro build": copy the generated pages into public/ (served by Herd) and build the site's
 // utility CSS on demand with @birdycom/omniacss — the docs use exactly the engine they document.
-// Map: copy dist HTML -> copy redirect stubs -> search index -> on-demand public/css/omnia-site.css
+// Map: copy dist HTML -> copy redirect stubs -> search index -> Markdown twins (.md, scripts/lib/page-md.mjs) -> on-demand public/css/omnia-site.css
 // Run: "npm run docs:build".
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { buildCss } from "../packages/core/src/engine.mjs";
 import { buildSearchIndex } from "./lib/search-index.mjs";
+import { isMarkdownPage, pageToMarkdown } from "./lib/page-md.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "apps/docs/dist");
@@ -35,6 +36,36 @@ const indexed = await buildSearchIndex(dist, path.join(out, "data/search-index.j
   featured: ["/docs/index.html", "/docs/colors/system.html", "/docs/functions/index.html", "/docs/selectors/index.html", "/docs/at-rules/index.html", "/docs/creative/index.html", "/docs/migrate.html"],
 });
 console.log(`[site] data/search-index.json ${indexed} pages`);
+
+// Markdown twins: the main content of every docs page as a .md file next to the HTML (agents, "Open as Markdown").
+const version = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8")).version;
+const siteUrl = "https://omniacss.eu"; // the live site, same default as siteUrl in scripts/deploy.mjs
+// Pro-only classes: in oc-blocks-pro.css but not in the free component and block sheets (the Pro sheet also styles free parts).
+const classesIn = async (file) => new Set([...(await fs.readFile(path.join(out, "css", file), "utf8").catch(() => "")).matchAll(/\.(oc-[a-z0-9_-]+)/gi)].map((m) => m[1]));
+const freeClasses = new Set([...(await classesIn("oc-components.css")), ...(await classesIn("oc-blocks.css"))]);
+const proClasses = new Set([...(await classesIn("oc-blocks-pro.css"))].filter((name) => !freeClasses.has(name)));
+let twins = 0;
+for await (const rel of fs.glob("**/*.html", { cwd: dist })) {
+  const posix = rel.split(path.sep).join("/");
+  const html = await fs.readFile(path.join(dist, rel), "utf8");
+  if (!isMarkdownPage(posix, html)) continue;
+  const url = siteUrl + "/" + posix.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+  const page = pageToMarkdown(html, { url, version });
+  if (!page) continue;
+  // Pro guard: a fenced code block must not show Pro markup (oc-blocks-pro classes) on the public site.
+  for (const block of page.markdown.matchAll(/```[\s\S]*?```/g)) {
+    for (const attr of block[0].matchAll(/class="([^"]*)"/g)) {
+      for (const name of attr[1].split(/\s+/)) {
+        if (proClasses.has(name)) throw new Error(`[site] ${posix}: Pro markup in the Markdown twin (${name})`);
+      }
+    }
+  }
+  const target = path.join(out, posix.replace(/\.html$/, ".md"));
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, page.markdown);
+  twins++;
+}
+console.log(`[site] ${twins} Markdown twins (.md)`);
 
 // The media-state fallback (paused:, playing: … in browsers without :paused) that the selectors page loads.
 await fs.copyFile(path.join(root, "packages/core/src/media-states.js"), path.join(out, "js/oc-media-states.js"));
