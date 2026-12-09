@@ -12,7 +12,10 @@
     "Toast: the container (ToastProvider, OcToastContainer) sits on popover=\"manual\" in the top layer, so toasts show above an open modal dialog.",
     "Events: every oc-* event of the OmniaUI scripts now carries detail.reason (why it fired), detail.source (\"user\", \"api\" or \"system\") and detail.cancel(). cancel() stops events that can really be cancelled (oc-back, oc-menu-close); on the others it does nothing and logs a console warning. Existing event names and detail keys are unchanged; the shared helper ships as @birdycom/omniaui/events.js.",
     "React and Vue dialogs and Command: onOpenChange(open, details) in React and the new open-change event in Vue say why a dialog opened or closed (details.reason \"open\", \"close\", \"escape\" or \"backdrop\"; details.source \"user\" or \"api\"). Command reports onSelect / onQueryChange (React) and select / query-change (Vue) with { reason, source } too. The second argument is optional; existing handlers keep working.",
-    "Docs sites: every docs, component, block and release-notes page has a Markdown twin at the same address with .md (for example /ui/components/button.md), and two buttons under the page title: \"Copy page\" copies that Markdown and \"Copy prompt\" copies a short instruction with the .md address and the version. OmniaUI Pro pages show only the name and description in Markdown, never Pro markup."
+    "Docs sites: every docs, component, block and release-notes page has a Markdown twin at the same address with .md (for example /ui/components/button.md), and two buttons under the page title: \"Copy page\" copies that Markdown and \"Copy prompt\" copies a short instruction with the .md address and the version. OmniaUI Pro pages show only the name and description in Markdown, never Pro markup.",
+    "API reference on every OmniaUI component page: the props of the React and Vue wrappers (type, required, default, description), Vue v-model, events and slots, the Blade @props and the DOM events, generated from packages/ui/api at build time and also in the Markdown twin. OmniaUI Pro components show only their name and description.",
+    "Docs in the npm packages: @birdycom/omniacss ships the CSS docs (docs/, llms.txt), @birdycom/omniaui the component docs, api.json and api/ and @birdycom/omniaui-blocks the block docs, so they can be read offline at the installed version; the llms.txt in a package links to these local files. Pro components and blocks are listed with name and description only.",
+    "npx omniacss agents and npx omniaui agents install the OmniaCSS or OmniaUI skill in .agents/skills (--skills-dir adds another folder) and keep one block between markers in AGENTS.md; the rest of that file and other instruction files are not touched. --remove takes both out again, --dry-run only shows what would change."
   ],
   "improved": [],
   "changed": [],
@@ -23,6 +26,7 @@
     "Glass and the site header no longer turn pink when the background token is a plain sRGB colour (colour mixing now uses oklab).",
     "Chart line: the tooltip is no longer cut off, and points no longer sit on top of its text.",
     "Combobox (icon only): typing works again after choosing with Enter or a click.",
-    "Ecosystem map (Pro): a node is no longer wider than its list item."
+    "Ecosystem map (Pro): a node is no longer wider than its list item.",
+    "Markdown twins: links to omniacss.eu and omniaui.eu use the clean addresses (no .html), and inline code that contains a backtick no longer breaks the build."
   ]
 }

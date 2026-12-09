@@ -1,0 +1,185 @@
+# Effects & Motion
+
+Source: https://omniacss.eu/docs/effects/ (version 0.18.1)
+
+Reference for **opacity**, **box-shadow**, **blur**, **filters**, **backdrop filters**, **blend modes**, **transitions**, **transforms**, and **animations**.
+
+One small, real example of every page in this section. The animations run on their own; hover the Transitions tile. The links to the pages are in the table below the example.
+
+#### Every effects page at a glance
+
+HTML:
+
+```html
+<!-- Opacity -->
+<figure>
+  <div class="opacity-100"></div>
+  <code>.opacity-100</code>
+</figure>
+<figure>
+  <div class="opacity-60"></div>
+  <code>.opacity-60</code>
+</figure>
+<figure>
+  <div class="opacity-30"></div>
+  <code>.opacity-30</code>
+</figure>
+
+<!-- Box shadows -->
+<figure>
+  <div class="shadow-sm">Card</div>
+  <code>.shadow-sm</code>
+</figure>
+<figure>
+  <div class="shadow-xl">Card</div>
+  <code>.shadow-xl</code>
+</figure>
+
+<!-- Filters (on an image or any element) -->
+<figure><code>original</code></figure>
+<figure>
+  <div class="grayscale"></div>
+  <code>.grayscale</code>
+</figure>
+<figure>
+  <div class="blur-sm"></div>
+  <code>.blur-sm</code>
+</figure>
+
+<!-- Blend modes: the circles sit on a yellow and blue background -->
+<figure>
+  <div class="mix-blend-multiply"></div>
+  <code>normal · .mix-blend-multiply</code>
+</figure>
+
+<!-- Transitions -->
+<figure>
+  <div class="transition-transform duration-500 ease-spring hover:scale-110">Hover me</div>
+  <code>.hover:scale-110</code>
+</figure>
+
+<!-- Transforms -->
+<figure>
+  <div class="rotate-45"></div>
+  <code>.rotate-45</code>
+</figure>
+<figure>
+  <div class="skew-x-12"></div>
+  <code>.skew-x-12</code>
+</figure>
+<figure>
+  <div class="translate-x-4"></div>
+  <code>.translate-x-4</code>
+</figure>
+
+<!-- Animations -->
+<figure>
+  <div class="animate-spin"></div>
+  <code>.animate-spin</code>
+</figure>
+<figure>
+  <div class="animate-pulse"></div>
+  <code>.animate-pulse</code>
+</figure>
+<figure>
+  <div class="animate-bounce"></div>
+  <code>.animate-bounce</code>
+</figure>
+
+<!-- Animation properties: an arrow that follows a circle -->
+<figure>
+  <span class="offset-path-circle offset-rotate-auto offset-anchor-center animate-follow-path"></span>
+  <code>.offset-path-circle .animate-follow-path</code>
+</figure>
+```
+
+All effects classes are generated from SCSS maps and available in `omnia_main.css`.
+
+| Source File | Utilities Provided |
+| --- | --- |
+| `_effects.scss` | Opacity, box-shadow, mix-blend-mode |
+| `_effects_advanced.scss` | Backdrop filter |
+| `_filters.scss` | Blur, brightness, contrast, grayscale, etc. |
+| `_motion_transforms.scss` | Transition, transform, animation |
+
+## All pages in this section
+
+Every page of the Effects & Motion module.
+
+| Page | Covers |
+| --- | --- |
+| [Opacity](./opacity.md) | Transparency with `.opacity-{value}`. |
+| [Box Shadows](./shadows.md) | Elevation effects with `.shadow-{size}` (and text shadows). |
+| [Filters](./filters.md) | Blur, brightness, contrast, grayscale and backdrop filters. |
+| [Blend Modes](./blend.md) | `mix-blend-mode` and `background-blend-mode` utilities. |
+| [Transitions](./transitions.md) | Animate state changes with `.transition-*`, `.duration-*`, `.ease-*`, `.delay-*`. |
+| [Transforms](./transforms.md) | Scale, rotate and translate with the individual transform properties. |
+| [Animations](./animations.md) | Ready-made keyframe animations such as `.animate-spin` and `.animate-pulse`. |
+| [Animation Properties & Motion Path](./animation-properties.md) | Animation longhands, `linear()` easing, motion path and timeline longhands. |
+| [Entry Animations](../starting-style/index.md) | Animate popovers, dialogs and new rows when they appear, with `.starting-*`. |
+| [View Transitions](../view-transitions/index.md) | Morph elements between two states or two pages with `.vt-name-*`. |
+| [Scroll Animations](../scroll-animations/index.md) | Drive an animation by scrolling instead of time with `.timeline-*`. |
+
+## Generation Pattern
+
+Example of how opacity utilities are generated.
+
+```css
+// _effects.scss — opacity example
+@each $opacity-key, $opacity-val in $opacity-values {
+  .opacity-#{$opacity-key} {
+    opacity: $opacity-val;
+  }
+}
+```
+
+## Browser support
+
+Swipe the table sideways to see every browser.
+
+| Feature | Desktop | Mobile |
+| --- | --- | --- |
+| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| [`box-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-shadow) | 10◐ -webkit- 1 | 12 | 4◐ -webkit- 49 | 5.1◐ -webkit- 3 | 10.5 | 18◐ -webkit- 18 | 4◐ -webkit- 49 | 5◐ -webkit- 1 | 1.0◐ -webkit- 1.0 | 14◐ -webkit- 14 |
+| [`filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter) | 53◐ -webkit- 18 | 12◐ -webkit- 12 | 35◐ -webkit- 49 | 9.1◐ -webkit- 6 | 40◐ -webkit- 15 | 53◐ -webkit- 18 | 35◐ -webkit- 49 | 9.3◐ -webkit- 6 | 6.0◐ -webkit- 1.0 | 41◐ -webkit- 14 |
+| [`transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
+| [`mix-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode) | 41 | 79 | 32 | 8 | 28 | 41 | 32 | 8 | 4.0 | 28 |
+| [`animation-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration) | 43◐ -webkit- 3 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 4.2 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
+| [`animation-composition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-composition) | 112 | 112 | 115 | 16 | 98 | 112 | 115 | 16 | 23.0 | 75 |
+| [`animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation) | 43◐ -webkit- 3 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 3.2 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
+| [`@keyframes`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@keyframes) | 43◐ -webkit- 1 | 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
+| [`background-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-blend-mode) | 35 | 79 | 30 | 8 | 22 | 35 | 30 | 8 | 3.0 | 22 |
+| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | 76 | 79 | 103 | 18◐ -webkit- 9 | 63 | 76 | 103 | 18◐ -webkit- 9 | 12.0 | 54 |
+| [`opacity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/opacity) | 1 | 12 | 1 | 2 | 9 | 18 | 4 | 1 | 1.0 | 10.1 |
+| [`text-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-shadow) | 2 | 12 | 3.5 | 1.1 | 9.5 | 18 | 4 | 1 | 1.0 | 14 |
+| [`transform`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform) | 36◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 23◐ -webkit- 15 | 36◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 3.2 | 3.0◐ -webkit- 1.0 | 24◐ -webkit- 14 |
+| [`translate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate) | 104 | 104 | 72 | 14.1 | 90 | 104 | 79 | 14.5 | 20.0 | 71 |
+
+- Supported
+- Partial support
+- Coming: in preview / beta
+- Behind a flag
+- Not supported
+
+Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+
+## Source & Further Reading
+
+These utilities come from `_effects.scss`, `_effects_advanced.scss`, `_filters.scss`, `_motion_transforms.scss`. See [MDN: box-shadow](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-shadow), [MDN: filter](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter), [MDN: transition](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition), [MDN: mix-blend-mode](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode).
+
+### SCSS source
+
+| File | Contains |
+| --- | --- |
+| `src/scss/utilities/_effects.scss` | Classes documented on the Effects & Motion page |
+| `src/scss/utilities/_effects_advanced.scss` | Classes documented on the Effects & Motion page |
+| `src/scss/utilities/_filters.scss` | Classes documented on the Effects & Motion page |
+| `src/scss/utilities/_motion_transforms.scss` | Classes documented on the Effects & Motion page |
+
+### Compiled output
+
+Run `npm run build` to compile the SCSS; all classes end up in `public/css/omnia_main.css`.
+
+### Related pages
+
+[Opacity](./opacity.md) · [Shadows](./shadows.md) · [Filters & Backdrop](./filters.md)

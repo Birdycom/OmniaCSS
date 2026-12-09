@@ -1,0 +1,70 @@
+# Box Sizing
+
+Source: https://omniacss.eu/docs/layout/box-sizing (version 0.18.1)
+
+Control how the total width and height of an element is calculated.
+
+**What it does:** `box-sizing` sets what `width` and `height` measure. `border-box` includes padding and border (a 160px box stays 160px), `content-box` measures only the content (padding and border are added on top). **When to use:** `.box-border` is the sane default and is applied by the reset; use `.box-content` only when you deliberately want the content size fixed. **Gotchas:** mixing both in one layout makes widths hard to predict, and percentage widths plus `content-box` padding overflow their parent. See [MDN: box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing).
+
+| Class | Value |
+| --- | --- |
+| `.box-border` | border-box |
+| `.box-content` | content-box |
+
+### Same width, different total
+
+Both boxes get `width: 14rem`, `padding: 1.25rem` and a `0.5rem` border. The ruler above each box is exactly 14rem: compare the right edge of the box with the end of the ruler.
+
+#### box-border vs box-content
+
+HTML:
+
+```html
+<style>
+  .bs-ruler { inline-size: 14rem; box-sizing: border-box; border-inline: 2px solid var(--oc-foreground); background: linear-gradient(var(--oc-foreground), var(--oc-foreground)) center / 100% 2px no-repeat; text-align: center; }
+  .bs-ruler span { padding-inline: 6px; background: var(--oc-muted); color: var(--oc-foreground); font: 600 0.75rem / 1.4 ui-monospace, monospace; }
+</style>
+<div class="bs-ruler"><span>14rem</span></div>
+<div class="box-border">
+  <div>content</div>
+</div>
+<div class="bs-ruler"><span>14rem</span></div>
+<div class="box-content">
+  <div>content</div>
+</div>
+```
+
+## Browser support
+
+Swipe the table sideways to see every browser.
+
+| Feature | Desktop | Mobile |
+| --- | --- | --- |
+| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| [`box-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing) | 10◐ -webkit- 1 | 12◐ -webkit- 12 | 29◐ -webkit- 49 | 5.1◐ -webkit- 3 | 7 | 18◐ -webkit- 18 | 29◐ -webkit- 49 | 6◐ -webkit- 1 | 1.0◐ -webkit- 1.0 | 14◐ -webkit- 14 |
+
+- Supported
+- Partial support
+- Coming: in preview / beta
+- Behind a flag
+- Not supported
+
+Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+
+## Source & Further Reading
+
+These utilities come from `_display.scss`. See [MDN: box-sizing](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing).
+
+### SCSS source
+
+| File | Contains |
+| --- | --- |
+| `src/scss/utilities/_display.scss` | Classes documented on the Box Sizing page |
+
+### Compiled output
+
+Run `npm run build` to compile the SCSS; all classes end up in `public/css/omnia_main.css`.
+
+### Related pages
+
+[Overview](./index.md) · [Display](./display.md) · [Overflow](./overflow.md)

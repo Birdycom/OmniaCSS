@@ -1,0 +1,64 @@
+# Text Transform
+
+Source: https://omniacss.eu/docs/typography/text-transform (version 0.18.1)
+
+Utilities for controlling the capitalization of text.
+
+| Class | Value |
+| --- | --- |
+| `.uppercase` | text-transform: uppercase (all capitals) |
+| `.lowercase` | text-transform: lowercase (no capitals) |
+| `.capitalize` | text-transform: capitalize (first letter of each word) |
+| `.normalcase` | text-transform: none (the text as written) |
+| `.normal-case` | text-transform: none, the same as .normalcase (the Tailwind name) |
+
+### One text, five results
+
+Every row has the same HTML text: `order SHIPPED to customer 1`. Only the class changes what you see; the text itself, for example for copy and paste or search engines, stays as written.
+
+#### uppercase, lowercase, capitalize, normalcase, normal-case
+
+HTML:
+
+```html
+<p class="normalcase">order SHIPPED to customer 1</p>
+<p class="normal-case">order SHIPPED to customer 1</p>
+<p class="uppercase">order SHIPPED to customer 1</p>
+<p class="lowercase">order SHIPPED to customer 1</p>
+<p class="capitalize">order SHIPPED to customer 1</p>
+```
+
+## Browser support
+
+Swipe the table sideways to see every browser.
+
+| Feature | Desktop | Mobile |
+| --- | --- | --- |
+| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| [`text-transform`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-transform) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 11 |
+
+- Supported
+- Partial support
+- Coming: in preview / beta
+- Behind a flag
+- Not supported
+
+Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+
+## Source & Further Reading
+
+These utilities come from `_text.scss`. See [MDN: text-transform](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-transform).
+
+### SCSS source
+
+| File | Contains |
+| --- | --- |
+| `src/scss/utilities/_text.scss` | Classes documented on the Text Transform page |
+
+### Compiled output
+
+Run `npm run build` to compile the SCSS; all classes end up in `public/css/omnia_main.css`.
+
+### Related pages
+
+[Overview](./index.md) · [Text Decoration](./text-decoration.md) · [Letter Spacing](./letter-spacing.md)

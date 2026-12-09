@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { pageToMarkdown, isMarkdownPage } from "../../../scripts/lib/page-md.mjs";
+import { pageToMarkdown, isMarkdownPage, htmlToMarkdown } from "../../../scripts/lib/page-md.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -25,6 +25,20 @@ test("docs page: title, source line, code tab, class table; no sidebar or badges
   assert.ok(markdown.includes('HTML:\n\n```html\n<div class="round-4"></div>\n```'), markdown);
   assert.ok(markdown.includes("| `.round-4` | border-radius: 0.5rem |"), markdown);
   for (const bad of ["Sidebar", "v0.2.0", "PREVIEW", "Preview"]) assert.ok(!markdown.includes(bad), bad);
+});
+
+test("links in Markdown use clean URLs for our own sites; other links stay", () => {
+  const html = `<main><p><a href="/docs/editor.html#x">E</a> <a href="/docs/index.html">D</a> <a href="https://omniaui.eu/ui/components/button.html">B</a> <a href="https://example.com/a.html">X</a></p></main>`;
+  const md = htmlToMarkdown(html, { url: "https://omniacss.eu/docs/ai" });
+  assert.ok(md.includes("[E](https://omniacss.eu/docs/editor#x)"), md);
+  assert.ok(md.includes("[D](https://omniacss.eu/docs/)"), md);
+  assert.ok(md.includes("[B](https://omniaui.eu/ui/components/button)"), md);
+  assert.ok(md.includes("[X](https://example.com/a.html)"), md);
+});
+
+test("inline code with a backtick gets a double-backtick span (also in a table cell)", () => {
+  const md = htmlToMarkdown("<main><table><tr><th>Type</th></tr><tr><td><code>`${string}px`</code></td></tr></table></main>");
+  assert.ok(md.includes("| `` `${string}px` `` |"), md);
 });
 
 test("which OmniaCSS pages get a .md twin", () => {

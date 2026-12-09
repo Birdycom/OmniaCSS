@@ -2,6 +2,7 @@
 // Markdown twin of a built docs page (0.19.0): the main content of a page as clean Markdown, for "Open as Markdown",
 // "Copy page" and agents. Kept identical in OmniaCSS and OmniaUI (scripts/lib/page-md.mjs); no dependencies.
 // Map: tokenize HTML -> small element tree -> <main> -> skip chrome (nav, buttons, svg, previews, badges) -> Markdown
+// Links to our own sites get clean URLs (no .html, /index.html -> /); other links stay as they are.
 // Author: Serge Cools | Framework: OmniaCSS
 
 // Named entities we know; unknown ones are left as they are.
@@ -121,9 +122,23 @@ function isSkipped(el) {
 
 // --- inline rendering -----------------------------------------------------
 
+// Links to our own sites count as internal, also when written with the full address.
+const OWN = /^https?:\/\/(omniacss|omniaui)\.(test|eu)(\/|$)/i;
+
+/** Clean URL for our own sites: "/a/index.html" -> "/a/", "/a.html" -> "/a"; query and hash stay; google<hex>.html stays. */
+function cleanOwnUrl(abs) {
+  if (!OWN.test(abs)) return abs;
+  const cut = abs.search(/[?#]/);
+  const [file, rest] = cut < 0 ? [abs, ""] : [abs.slice(0, cut), abs.slice(cut)];
+  if (!file.endsWith(".html")) return abs;
+  if (/(^|\/)google[0-9a-f]+\.html$/.test(file)) return abs;
+  if (file.endsWith("/index.html")) return file.slice(0, -"index.html".length) + rest;
+  return file.slice(0, -".html".length) + rest;
+}
+
 function absUrl(href, url) {
   try {
-    return new URL(href, url || undefined).href;
+    return cleanOwnUrl(new URL(href, url || undefined).href);
   } catch {
     return href;
   }
@@ -139,7 +154,7 @@ function inlineNode(node, url) {
   if (t === "img") return image(node, url);
   if (t === "code") {
     const txt = textOf(node).replace(/\s+/g, " ");
-    return txt.includes("`") ? ` `` ${txt} `` ` : `\`${txt}\``;
+    return txt.includes("`") ? "`` " + txt + " ``" : "`" + txt + "`";
   }
   if (t === "strong" || t === "b") return `**${inline(node, url)}**`;
   if (t === "em" || t === "i") return `_${inline(node, url)}_`;
