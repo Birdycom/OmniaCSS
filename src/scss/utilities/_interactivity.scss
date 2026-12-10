@@ -141,14 +141,21 @@
 .scroll-markers-none { scroll-marker-group: none; }
 .scroll-markers-before { scroll-marker-group: before; }
 .scroll-markers-after { scroll-marker-group: after; }
+/* The markers as one tab stop with arrow-key navigation (Chrome 154+); older Chromium keeps plain link markers. */
+.scroll-markers-before-tabs { scroll-marker-group: before; }
+.scroll-markers-after-tabs { scroll-marker-group: after; }
+@supports (scroll-marker-group: after tabs) {
+  .scroll-markers-before-tabs { scroll-marker-group: before tabs; }
+  .scroll-markers-after-tabs { scroll-marker-group: after tabs; }
+}
 /* Default look of the generated dots (Omnia colors); the active one follows the scroll position. */
-:is(.scroll-markers-before, .scroll-markers-after)::scroll-marker-group {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs)::scroll-marker-group {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
   padding: 0.6rem;
 }
-:is(.scroll-markers-before, .scroll-markers-after) > *::scroll-marker {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs) > *::scroll-marker {
   content: "";
   display: block;
   inline-size: 0.7rem;
@@ -156,7 +163,7 @@
   border-radius: 50%;
   background: oklab(from var(--color-mistblue-80) l a b / 0.6);
 }
-:is(.scroll-markers-before, .scroll-markers-after) > *::scroll-marker:target-current {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs) > *::scroll-marker:target-current {
   background: var(--color-vividblue-80);
 }
 

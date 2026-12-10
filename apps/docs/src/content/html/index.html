@@ -1,0 +1,287 @@
+<!--oc-page {"title": "OmniaCSS - What is new in HTML", "description": "New and upcoming HTML features from 2025 and 2026 (focusgroup, text-scale, responsive iframes, out-of-order streaming, setHTML, HTML in canvas, customizable select, popover and dialog), with status, browser support and what OmniaCSS and OmniaUI do with them.", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": []}-->
+<section class="oc-docs-section" id="html">
+        <div class="oc-section-header">
+          <h2 class="oc-section-header__title">What is new in HTML</h2>
+          <span class="oc-section-header__badge-version oc-badge-version">v0.19.0</span>
+          <p class="oc-section-header__desc font-clamp-0.8">
+            HTML moves as fast as CSS. This page lists the HTML features that shipped or are on their way in 2025 and 2026, each with a short example, its status and a browser table from MDN's data. <strong>Experimental</strong> means: one engine so far, often behind an origin trial or still changing; use it as a progressive enhancement. Versions marked <em>unconfirmed</em> are not in MDN's data yet.
+          </p>
+        </div>
+
+        <div class="oc-section-content">
+          <h3 class="oc-section-content__title" id="focusgroup">focusgroup: arrow keys in a group, without script</h3>
+          <p class="oc-section-content__desc">The <code>focusgroup</code> attribute turns a group of buttons or links into one tab stop: Tab enters the group, the arrow keys move inside it. The value names the pattern (<code>toolbar</code>, <code>tablist</code>, <code>radiogroup</code>, <code>listbox</code>, <code>menu</code>, <code>menubar</code>) and can take modifiers: <code>inline</code> or <code>block</code> (which arrow keys), <code>wrap</code> / <code>nowrap</code> (jump from the last item to the first) and <code>nomemory</code> (always start at the first item instead of the last one used). <code>focusgroupstart</code> marks the item that gets focus first.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 150 · not in Firefox or Safari yet. Browsers without it keep normal Tab order, so the group still works.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> No class needed: it is an attribute. Style the focused item with the <code>focus-visible:</code> variant.</p>
+          <oc-demo title="focusgroup toolbar (live)">
+<div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="focusgroup">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser has no <code>focusgroup</code>: Tab stops on every button and the arrow keys do nothing.</p>
+</div>
+<p class="mb-1">Click Bold, then use the arrow keys; Tab leaves the toolbar in one step.</p>
+<div role="toolbar" aria-label="Text" focusgroup="toolbar wrap" class="flex flex-wrap gap-0.5">
+  <button type="button" class="oc-btn oc-btn--secondary" focusgroupstart>Bold</button>
+  <button type="button" class="oc-btn oc-btn--secondary">Italic</button>
+  <button type="button" class="oc-btn oc-btn--secondary">Underline</button>
+</div>
+</oc-demo>
+          <oc-compat features="html.global_attributes.focusgroup html.global_attributes.focusgroupstart"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="text-scale">&lt;meta name="text-scale"&gt;: follow the text size of the system</h3>
+          <p class="oc-section-content__desc">With <code>&lt;meta name="text-scale" content="scale"&gt;</code> the page follows the text size people set in their operating system or browser, also on phones. It only helps when your sizes are relative: use <code>rem</code> and <code>em</code>, and never set a fixed pixel <code>font-size</code> on <code>:root</code>.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 146 · not in Firefox or Safari yet. Other browsers ignore the meta.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> OmniaCSS sizes text and spacing in <code>rem</code>, so it scales along; leave the root font size alone.</p>
+          <oc-demo title="text-scale (simulated)">
+<p class="mb-1"><span class="oc-badge oc-badge--secondary">Simulated</span> A meta tag works on the whole page, so this example shows the effect side by side: the same card at the default text size and at a system text size of 150 %.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-1">
+  <div class="oc-card p-1">
+    <p class="oc-card-description">System text size 100 %</p>
+    <p>Order 1 for Customer 1 is packed.</p>
+  </div>
+  <div class="oc-card p-1">
+    <p class="oc-card-description">System text size 150 %</p>
+    <p class="font-1.5">Order 1 for Customer 1 is packed.</p>
+  </div>
+</div>
+</oc-demo>
+          <oc-code lang="html">&lt;head&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;meta name="text-scale" content="scale"&gt;
+&lt;/head&gt;</oc-code>
+          <oc-compat features="html.elements.meta.name.text-scale"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="responsive-iframes">Responsive iframes: frame-sizing</h3>
+          <p class="oc-section-content__desc">An <code>&lt;iframe&gt;</code> can take the height (or width) of the page inside it with the CSS property <code>frame-sizing</code>, so no script has to measure and resize it. The embedded page has to allow it with <code>&lt;meta name="responsive-embedded-sizing"&gt;</code>; check MDN for the values of its <code>content</code> attribute before you rely on them.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 154 according to MDN's data (in our test with Chrome 158 the frame did not resize yet) · not in Firefox or Safari yet. Other browsers keep the height you set.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> <code>.frame-sizing-content-height</code>, <code>.frame-sizing-content-width</code>, <code>.frame-sizing-content-block-size</code>, <code>.frame-sizing-content-inline-size</code> and <code>.frame-sizing-auto</code>, behind <code>@supports</code>; see <a href="/docs/experimental-css/index.html#axis-lock-frame">Newest CSS</a>.</p>
+          <oc-demo title="frame-sizing-content-height (not confirmed yet)">
+<div class="oc-alert oc-alert--info mb-1" role="status">
+  <p class="oc-alert-description"><b>Not confirmed yet.</b> In our test Chrome 158 knows <code>frame-sizing</code> but still kept this frame at its default height of 150px; the property may still need a flag or a later version. Without it the frame keeps 150px and scrolls.</p>
+</div>
+<iframe class="frame-sizing-content-height w-full border border-solid border-gray-30 round-2" title="Order status of Order 1" srcdoc="<meta name='responsive-embedded-sizing'><p>Order 1 for Customer 1</p><p>Packed on Monday.</p><p>Shipped on Tuesday.</p><p>Out for delivery on Wednesday.</p><p>Delivered on Thursday.</p>"></iframe>
+</oc-demo>
+          <oc-code lang="html">&lt;!-- The page that embeds --&gt;
+&lt;iframe src="https://company1.example/order-status" title="Order status" class="frame-sizing-content-height w-full h-12"&gt;&lt;/iframe&gt;
+
+&lt;!-- In the embedded page --&gt;
+&lt;meta name="responsive-embedded-sizing"&gt;</oc-code>
+          <oc-compat features="css.properties.frame-sizing html.elements.meta.name.responsive-embedded-sizing"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="streaming">Out-of-order streaming: &lt;template for&gt;</h3>
+          <p class="oc-section-content__desc">A server can send the slow parts of a page later in the same response: the page marks the place with a <code>&lt;?marker name="…"&gt;</code> processing instruction, and a <code>&lt;template for="…"&gt;</code> further down fills it in when its data is ready. No client-side script is needed to move the content into place. The exact syntax may still change.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · <code>&lt;template for&gt;</code> Chrome 150 · the <code>&lt;?marker&gt;</code> syntax: version unconfirmed · not in Firefox or Safari yet.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add: OmniaCSS styles the content the same way, wherever it arrives from.</p>
+          <oc-demo title="Out-of-order streaming (simulated)">
+<p class="mb-1"><span class="oc-badge oc-badge--secondary">Simulated</span> Streaming happens while a page loads, so this example shows the two moments side by side: the first part of the response, and the page after the <code>&lt;template for="orders"&gt;</code> has arrived.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-1">
+  <div class="oc-card p-1">
+    <p class="oc-card-description">First part of the response</p>
+    <h4>Your orders</h4>
+    <ul>
+      <li class="oc-card-description">Waiting for the data…</li>
+    </ul>
+  </div>
+  <div class="oc-card p-1">
+    <p class="oc-card-description">After the template arrived</p>
+    <h4>Your orders</h4>
+    <ul>
+      <li>Order 1 · Customer 1</li>
+      <li>Order 2 · Customer 1</li>
+    </ul>
+  </div>
+</div>
+</oc-demo>
+          <p class="oc-section-content__desc">The markup the server sends:</p>
+          <oc-code lang="html">&lt;h2&gt;Your orders&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;?marker name="orders"&gt;
+&lt;/ul&gt;
+
+&lt;!-- later in the same response, when the data is ready --&gt;
+&lt;template for="orders"&gt;
+  &lt;li&gt;Order 1 · Customer 1&lt;/li&gt;
+  &lt;li&gt;Order 2 · Customer 1&lt;/li&gt;
+&lt;/template&gt;</oc-code>
+          <oc-compat features="html.elements.template.for"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="html-methods">setHTML() and the new insertion methods</h3>
+          <p class="oc-section-content__desc"><code>element.setHTML(html)</code> inserts HTML <em>and sanitizes it</em>: scripts and event handlers are dropped, so text from a form or an API can go in without a library. <code>setHTMLUnsafe()</code> does not sanitize (and also parses declarative shadow roots). New in 2026 are positional versions, such as <code>beforeHTML()</code>, <code>afterHTML()</code>, <code>prependHTML()</code>, <code>appendHTML()</code> and <code>replaceWithHTML()</code>, each with an <code>…Unsafe()</code> twin, plus streaming versions such as <code>streamHTML()</code> that insert HTML while it is still arriving.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> <code>setHTMLUnsafe()</code>: Baseline (Chrome 124, Firefox 123, Safari 26). <code>setHTML()</code>: Chrome 146, Firefox 148, not in Safari yet. Positional methods: experimental, Chrome 157. <code>streamHTML()</code>: experimental, Chrome 148.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add; prefer <code>setHTML()</code> over <code>innerHTML</code> for text you did not write yourself.</p>
+          <oc-demo title="setHTML() (live)">
+<div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="sethtml">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser has no <code>setHTML()</code>: the button only says so and inserts nothing.</p>
+</div>
+<p class="mb-1">Text from a form: <code data-sethtml-source>&lt;b&gt;Thanks&lt;/b&gt; from Customer 1&lt;script&gt;alert(1)&lt;/script&gt;</code></p>
+<button type="button" class="oc-btn oc-btn--secondary" data-sethtml-run>Insert with setHTML()</button>
+<div class="oc-card p-1 mt-1" data-sethtml-target>Nothing inserted yet.</div>
+<p class="mt-0.5 oc-card-description" data-sethtml-result></p>
+</oc-demo>
+          <p class="oc-section-content__desc">The script behind the button, and the other methods:</p>
+          <oc-code lang="js">const source = document.querySelector("[data-sethtml-source]").textContent;
+const target = document.querySelector("[data-sethtml-target]");
+if ("setHTML" in Element.prototype) target.setHTML(source);   // sanitized: &lt;b&gt; stays, &lt;script&gt; and onclick are dropped
+
+const list = document.querySelector("#orders");
+if ("appendHTML" in Element.prototype) list.appendHTML("&lt;li&gt;Order 3 · Customer 1&lt;/li&gt;");</oc-code>
+          <oc-compat features="api.Element.setHTML api.Element.setHTMLUnsafe api.Element.beforeHTML api.Element.appendHTML api.Element.streamHTML"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="html-in-canvas">HTML in canvas</h3>
+          <p class="oc-section-content__desc">A <code>&lt;canvas&gt;</code> can draw real HTML elements, so text, forms and layout from the DOM can be used in a canvas or WebGL scene while staying accessible and interactive. The elements sit inside the canvas, which opts in with an attribute, and the 2D context draws them with <code>drawElementImage()</code>. The API is still being designed: check the latest Chrome documentation before you build on it.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 157 (<code>content</code> attribute on <code>&lt;canvas&gt;</code> and <code>drawElementImage()</code>) · not in Firefox or Safari yet.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add yet; OmniaCSS classes style the elements inside the canvas like any other HTML.</p>
+          <oc-demo title="HTML in canvas (simulated)">
+<p class="mb-1"><span class="oc-badge oc-badge--secondary">Simulated</span> The API is still changing, so this is no live canvas: the card stands for the 600 × 300 canvas and holds the form it would draw. In a supporting browser the form stays focusable and can be filled in, also inside the drawing.</p>
+<div class="oc-card p-1" role="group" aria-label="Canvas of 600 by 300 (simulated)">
+  <form>
+    <label class="oc-field-label" for="canvas-email">Email</label>
+    <div class="flex flex-wrap gap-0.5">
+      <input class="oc-input" id="canvas-email" type="email" value="info@company1.example">
+      <button type="button" class="oc-btn">Sign up</button>
+    </div>
+  </form>
+</div>
+</oc-demo>
+          <p class="oc-section-content__desc">The markup in a supporting browser:</p>
+          <oc-code lang="html">&lt;canvas content="drawable" width="600" height="300"&gt;
+  &lt;form id="signup"&gt;
+    &lt;label&gt;Email &lt;input type="email" value="info@company1.example"&gt;&lt;/label&gt;
+    &lt;button&gt;Sign up&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/canvas&gt;</oc-code>
+          <oc-compat features="html.elements.canvas.content api.CanvasRenderingContext2D.drawElementImage"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="select">Customizable select</h3>
+          <p class="oc-section-content__desc">With <code>appearance: base-select</code> a <code>&lt;select&gt;</code> can be styled completely, including the open list (<code>::picker(select)</code>), the arrow (<code>::picker-icon</code>), the check mark (<code>::checkmark</code>) and rich content in the options; <code>&lt;selectedcontent&gt;</code> shows a copy of the chosen option in the button. It stays a real form field. In 2026 the same works on a list box (<code>multiple</code> or <code>size</code> above 1).</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> <code>appearance: base-select</code>: Chrome 135, Firefox 149, Safari 27. <code>&lt;selectedcontent&gt;</code>: Chrome 135, Safari 27, not in Firefox yet.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> <code>.appearance-base-select</code> and the variants <code>picker:</code>, <code>picker-icon:</code> and <code>checkmark:</code>; see <a href="/docs/interactivity/forms.html#base-select">Form controls</a>.</p>
+          <oc-demo title="Customizable select (live)" size="tall">
+<div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="css:(appearance: base-select)">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not know <code>appearance: base-select</code>: it shows its own select, which still works.</p>
+</div>
+<div class="oc-field">
+  <label class="oc-field-label" for="html-shipping">Shipping</label>
+  <select id="html-shipping" class="oc-select appearance-base-select picker:rounded-lg *:checkmark:text-green-60" data-rich-select></select>
+  <template data-rich-select-content>
+    <button><selectedcontent></selectedcontent></button>
+    <option value="standard" selected>Standard, 3 to 5 days</option>
+    <option value="express">Express, next working day</option>
+  </template>
+</div>
+<oc-code lang="html">&lt;div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="css:(appearance: base-select)"&gt;
+  &lt;p class="oc-alert-description"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser does not know &lt;code&gt;appearance: base-select&lt;/code&gt;: it shows its own select, which still works.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="oc-field"&gt;
+  &lt;label class="oc-field-label" for="html-shipping"&gt;Shipping&lt;/label&gt;
+  &lt;select id="html-shipping" class="oc-select appearance-base-select picker:rounded-lg *:checkmark:text-green-60"&gt;
+    &lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;
+    &lt;option value="standard" selected&gt;Standard, 3 to 5 days&lt;/option&gt;
+    &lt;option value="express"&gt;Express, next working day&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</oc-code>
+</oc-demo>
+          <oc-compat features="css.properties.appearance.base-select html.elements.selectedcontent"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="popover-dialog">Popover, invoker commands and dialog</h3>
+          <p class="oc-section-content__desc">Open and close things without script. <code>popover</code> puts an element in the top layer; <code>popover="hint"</code> is for tooltips that do not close other popovers. <code>commandfor</code> + <code>command</code> on a button open a dialog (<code>show-modal</code>), close it (<code>close</code>) or toggle a popover (<code>toggle-popover</code>). <code>interestfor</code> shows a popover on hover or focus. <code>closedby="any"</code> on a dialog lets a click on the backdrop or Escape close it, and <code>dialog.requestClose()</code> closes it while still firing the cancel event.</p>
+          <p class="oc-section-content__desc"><strong>Status:</strong> <code>popover</code>: Baseline (Chrome 114, Firefox 125, Safari 17). <code>popover="hint"</code>: Chrome 151, Firefox 153, Safari in preview. <code>command</code> / <code>commandfor</code>: Chrome 135, Firefox 144, Safari 26.2. <code>interestfor</code>: experimental, Chrome 142. <code>closedby</code>: Chrome 134, Firefox 141, Safari in preview. <code>requestClose()</code>: Chrome 134, Firefox 139, Safari 18.4.</p>
+          <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Variants <code>open:</code>, <code>popover-open:</code>, <code>modal:</code> and <code>backdrop:</code>; <code>.interest-delay-*</code> on the <a href="/docs/experimental-css/index.html">Newest CSS</a> page; OmniaUI's dialog, popover and tooltip components.</p>
+          <oc-demo title="Invoker commands, closedby and popover (live)">
+<div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="command">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser has no invoker commands: "Delete Order 1" does nothing. The popover button works in every current browser.</p>
+</div>
+<div class="flex flex-wrap gap-0.5">
+  <button type="button" class="oc-btn oc-btn--destructive" commandfor="html-confirm" command="show-modal">Delete Order 1</button>
+  <button type="button" class="oc-btn oc-btn--secondary" popovertarget="html-shipping-info">Shipping info</button>
+</div>
+<div class="oc-popover" id="html-shipping-info" popover>Standard shipping takes 3 to 5 working days.</div>
+<dialog class="oc-modal backdrop:overscroll-contain" id="html-confirm" closedby="any" aria-labelledby="html-confirm-title">
+  <div class="oc-modal-content">
+    <div class="oc-modal-header">
+      <h2 class="oc-modal-title" id="html-confirm-title">Delete Order 1?</h2>
+      <p class="oc-modal-description">Order 1 of Customer 1 is removed. Escape or a click on the backdrop closes this dialog too.</p>
+    </div>
+    <div class="oc-modal-footer">
+      <button type="button" class="oc-btn oc-btn--outline" commandfor="html-confirm" command="close">Cancel</button>
+      <button type="button" class="oc-btn oc-btn--destructive" commandfor="html-confirm" command="close">Delete</button>
+    </div>
+  </div>
+</dialog>
+</oc-demo>
+          <oc-compat features="html.global_attributes.popover html.global_attributes.popover.hint html.elements.button.commandfor html.elements.button.interestfor html.elements.dialog.closedby api.HTMLDialogElement.requestClose"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="more">More recent HTML</h3>
+          <p class="oc-section-content__desc">Smaller additions that are already in two or three engines:</p>
+          <ul class="oc-section-content__desc">
+            <li><code>&lt;details name="…"&gt;</code>: details with the same name form an exclusive accordion, only one open at a time (Chrome 120, Firefox 130, Safari 17.2).</li>
+            <li><code>&lt;img sizes="auto"&gt;</code>: a lazy-loaded image picks its <code>srcset</code> candidate from its real layout size (Chrome 126, Firefox 150, Safari 27).</li>
+            <li><code>element.moveBefore()</code>: moves an element without resetting its state (focus, a playing video, an iframe) (Chrome 133, Firefox 144, not in Safari yet).</li>
+          </ul>
+          <oc-demo title="details name: exclusive accordion (live)">
+<div class="oc-alert oc-alert--info mb-1" role="status" data-feature-note="detailsname">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser ignores <code>name</code> on <code>&lt;details&gt;</code>: both items can be open at the same time.</p>
+</div>
+<div class="oc-accordion">
+  <details class="oc-accordion-item" name="html-faq" open>
+    <summary class="oc-accordion-trigger">When does Order 1 ship?</summary>
+    <div class="oc-accordion-content"><p>On Monday, from the warehouse of Company 1.</p></div>
+  </details>
+  <details class="oc-accordion-item" name="html-faq">
+    <summary class="oc-accordion-trigger">Can Customer 1 return it?</summary>
+    <div class="oc-accordion-content"><p>Yes, within 30 days. Opening this item closes the other one.</p></div>
+  </details>
+</div>
+</oc-demo>
+          <p class="oc-section-content__desc"><code>&lt;img sizes="auto"&gt;</code> and <code>moveBefore()</code> change nothing you can see in a still example, so they have no preview here.</p>
+          <oc-compat features="html.elements.details.name html.elements.img.sizes.auto api.Element.moveBefore"></oc-compat>
+
+          <h3 class="oc-section-content__title mt-10" id="platform-apis">Platform APIs (not HTML or CSS)</h3>
+          <p class="oc-section-content__desc">A few script APIs from the same year, for reference. OmniaCSS has no classes for them, and they show nothing on screen by themselves, so this section has no preview.</p>
+          <div class="oc-expandable-table">
+            <table class="oc-table-ref">
+              <thead><tr><th class="w-perc-1/3">API</th><th>What it does</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><code>element.pseudo("::before")</code></td><td>Returns an object for a pseudo-element, so script can listen to its events (with <code>event.pseudoTarget</code>).</td><td>Experimental · Chrome 149</td></tr>
+                <tr><td><code>AnimationEvent.animation</code></td><td>The <code>Animation</code> object behind an animation event.</td><td>Chrome 151, Firefox 152, Safari 27</td></tr>
+                <tr><td><code>OpaqueRange</code></td><td>A range over the text inside an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code>, for example to highlight it with <code>CSS.highlights</code>.</td><td>Experimental · Chromium 152 (unconfirmed)</td></tr>
+              </tbody>
+            </table>
+            <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
+              <button type="button" class="oc-btn oc-btn--secondary oc-expandable-table__trigger" aria-expanded="false">Show more</button>
+            </div>
+          </div>
+          <oc-compat features="api.Element.pseudo api.AnimationEvent.animation"></oc-compat>
+        </div>
+      </section>
+
+<script>
+  // Hides each "Not in this browser yet" note when the browser has the feature ("css:" = a CSS.supports() check),
+  // and runs the setHTML() example.
+  const featureChecks = {
+    focusgroup: () => "focusGroup" in HTMLElement.prototype,
+    sethtml: () => "setHTML" in Element.prototype,
+    command: () => "command" in HTMLButtonElement.prototype,
+    detailsname: () => "name" in HTMLDetailsElement.prototype,
+  };
+  document.querySelectorAll("[data-feature-note]").forEach((note) => {
+    const key = note.dataset.featureNote;
+    const has = key.startsWith("css:") ? CSS.supports(key.slice(4)) : featureChecks[key]?.();
+    if (has) note.hidden = true;
+  });
+  // Docs only: the build tool of this site cannot write a <button> inside a <select>, so the content of the select
+  // waits in a <template> and is moved in here. In your own HTML you write it directly in the <select>.
+  for (const select of document.querySelectorAll("select[data-rich-select]")) {
+    const content = select.parentElement.querySelector("template[data-rich-select-content]");
+    if (content) select.append(content.content.cloneNode(true));
+  }
+  document.querySelector("[data-sethtml-run]")?.addEventListener("click", () => {
+    const source = document.querySelector("[data-sethtml-source]").textContent;
+    const target = document.querySelector("[data-sethtml-target]");
+    const result = document.querySelector("[data-sethtml-result]");
+    if (!("setHTML" in Element.prototype)) {
+      result.textContent = "setHTML() is not available in this browser, so nothing was inserted.";
+      return;
+    }
+    target.setHTML(source);
+    result.textContent = `Inserted: <b> kept (${target.querySelectorAll("b").length}), <script> dropped (${target.querySelectorAll("script").length} left).`;
+  });
+</script>

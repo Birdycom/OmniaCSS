@@ -135,6 +135,44 @@ HTML:
 </div>
 ```
 
+#### Overscroll on a dialog backdrop
+
+Since Chrome 144 `overscroll-behavior` also works on boxes that do not scroll themselves, such as the backdrop of a modal dialog: with `backdrop:overscroll-contain` (and `backdrop:overflow-hidden`) a wheel or swipe on the backdrop no longer scrolls the page behind the dialog. Older browsers ignore it; lock the page scroll there as before.
+
+#### backdrop:overscroll-contain on a modal dialog
+
+HTML:
+
+```html
+<button type="button" class="oc-btn oc-btn--destructive" commandfor="overscroll-dialog" command="show-modal">Delete Order 1</button>
+<dialog class="oc-modal backdrop:overflow-hidden backdrop:overscroll-contain" id="overscroll-dialog" closedby="any" aria-labelledby="overscroll-dialog-title">
+  <div class="oc-modal-content">
+    <div class="oc-modal-header">
+      <h2 class="oc-modal-title" id="overscroll-dialog-title">Delete Order 1?</h2>
+      <p class="oc-modal-description">Order 1 of Customer 1 is removed. Try to scroll on the backdrop first.</p>
+    </div>
+    <div class="oc-modal-footer">
+      <button type="button" class="oc-btn oc-btn--outline" commandfor="overscroll-dialog" command="close">Cancel</button>
+      <button type="button" class="oc-btn oc-btn--destructive" commandfor="overscroll-dialog" command="close">Delete</button>
+    </div>
+  </div>
+</dialog>
+```
+
+Without OmniaUI's modal:
+
+```html
+<dialog class="backdrop:overflow-hidden backdrop:overscroll-contain">
+  <p>Delete Order 1 of Customer 1?</p>
+  <form method="dialog"><button>Cancel</button></form>
+</dialog>
+
+<!-- the same in CSS -->
+<style>
+  dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+</style>
+```
+
 ## Browser support
 
 Swipe the table sideways to see every browser.
@@ -144,6 +182,10 @@ Swipe the table sideways to see every browser.
 | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | [`overflow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 14 |
 | [`overflow-clip-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin) | 90 | 90 | 102 | No | 76 | 90 | 102 | No | 15.0 | 64 |
+| [`dialog`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog) | 37 | 79 | 98 | 15.4 | 24 | 37 | 98 | 15.4 | 3.0 | 24 |
+| `button command` | 135 | 135 | 144 | 26.2 | 120 | 135 | 144 | 26.2 | 29.0 | 89 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
 
 - Supported
 - Partial support
@@ -155,7 +197,7 @@ Version = first release with support. Hover a cell for notes. Data: [MDN browser
 
 ## Source & Further Reading
 
-These utilities come from `_overflow.scss`. See [MDN: overflow](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow), [MDN: overflow-clip-margin](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin).
+These utilities come from `_overflow.scss`. See [MDN: overflow](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow), [MDN: overflow-clip-margin](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin), [MDN: dialog](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog), [MDN: light-dark()](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark).
 
 ### SCSS source
 

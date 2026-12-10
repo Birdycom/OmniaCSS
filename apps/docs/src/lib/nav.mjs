@@ -6,9 +6,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { REPO } from "./site.mjs";
 
-// Only the CSS docs have a sidebar here; the components/blocks/icons navs moved to the OmniaUI site.
+// The CSS docs and the HTML page have a sidebar here; the components/blocks/icons navs moved to the OmniaUI site.
 const NAV_FILES = {
   docs: "oc-docs-nav.json",
+  html: "oc-html-nav.json",
 };
 const cache = {};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

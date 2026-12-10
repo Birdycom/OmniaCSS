@@ -440,10 +440,10 @@ export function transform(content, route = "") {
   uiPageExtras(body, route, document);
 
   // 2c. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
-  //     (scripts/lib/page-md.mjs: ui/**, docs/** and release-notes.html). The buttons copy the Markdown URL and a
+  //     (scripts/lib/page-md.mjs: ui/**, docs/**, html/** and release-notes.html). The buttons copy the Markdown URL and a
   //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
   const plainRoute = route.replace(/^\//, "");
-  if (/^(ui|docs)\//.test(plainRoute) || plainRoute === "release-notes.html") {
+  if (/^(ui|docs|html)\//.test(plainRoute) || plainRoute === "release-notes.html") {
     const heroText = body.querySelector(".oc-hero-text");
     const anchor = heroText || body.querySelector(".oc-hero-title, h1");
     if (anchor && !body.querySelector(".ocd-page-actions")) {

@@ -99,6 +99,8 @@ Generates a group of navigation dots for a scroll container. Each child gets a `
 | `.scroll-markers-none` | scroll-marker-group: none |
 | `.scroll-markers-before` | scroll-marker-group: before |
 | `.scroll-markers-after` | scroll-marker-group: after |
+| `.scroll-markers-before-tabs` | scroll-marker-group: before tabs (fallback: before) |
+| `.scroll-markers-after-tabs` | scroll-marker-group: after tabs (fallback: after) |
 
 #### CSS-only carousel with scroll markers (dots appear in Chrome 135+)
 
@@ -117,6 +119,37 @@ HTML:
   <div class="snap-start"><b>Slide 5</b><span>5 of 5</span></div>
 </div>
 <!-- the look of the dots: .oc-carousel::scroll-marker { … } (site CSS of these docs) -->
+```
+
+#### Markers as tabs
+
+`scroll-marker-group` takes a second keyword since Chrome 154: `links` (the default, every marker is a link) or `tabs` (the group is one tab stop and the arrow keys move between markers, like a tab list). Chromium 135 to 153 reject the whole declaration with `tabs`, so write the plain value first as a fallback. `.scroll-markers-before-tabs` and `.scroll-markers-after-tabs` do that for you: plain markers everywhere, tabs behind `@supports`.
+
+#### scroll-markers-after-tabs (Chrome 154+)
+
+HTML:
+
+```html
+<div class="sup-note sup-note--tabs">
+  <b>Not in this browser yet.</b>
+  Your browser does not know the <code>tabs</code> keyword: the dots stay links with one Tab stop each, or there are no dots at all.
+</div>
+<div class="snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after-tabs oc-carousel">
+  <div class="snap-start"><b>Slide 1</b><span>1 of 5</span></div>
+  <div class="snap-start"><b>Slide 2</b><span>2 of 5</span></div>
+  <div class="snap-start"><b>Slide 3</b><span>3 of 5</span></div>
+  <div class="snap-start"><b>Slide 4</b><span>4 of 5</span></div>
+  <div class="snap-start"><b>Slide 5</b><span>5 of 5</span></div>
+</div>
+```
+
+The same in plain CSS:
+
+```css
+.carousel {
+  scroll-marker-group: before;      /* Chromium 135–153 */
+  scroll-marker-group: before tabs; /* Chrome 154+: the markers behave as tabs */
+}
 ```
 
 ### Touch Action

@@ -2,7 +2,7 @@
 // What the MCP tools know about OmniaCSS: the class index (same as the editor extension), OmniaUI component classes,
 // OmniaUI components and blocks with their HTML, variants, color tokens, Tailwind conversion
 // (@birdycom/omniacss-migrate) and the docs pages on omniacss.eu and omniaui.eu.
-// Map: load() -> lookup / search / variants / tokens / tailwind / listComponents / getComponent / searchDocs / readDocs
+// Map: load() -> lookup / search / variants / tokens / tailwind / listComponents / getComponent / componentApi / searchDocs / readDocs / readDocsMd
 // Author: Serge Cools | Framework: OmniaCSS
 
 import fs from "node:fs";
@@ -10,6 +10,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { AgentDocs } from "./agent-docs.mjs";
 
 const require = createRequire(import.meta.url);
 export const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
@@ -30,7 +31,7 @@ export async function load({ dist = DIST, project = process.cwd() } = {}) {
   const components = loadComponents([project], dist);
   const pages = (file, site) => JSON.parse(fs.readFileSync(path.join(dist, file), "utf8")).map((p) => ({ ...p, site }));
   const docs = [...pages("search-index.json", SITE), ...pages("search-index-ui.json", UI_SITE)];
-  return new Knowledge({ omnia, components, docs, theme: await loadTheme(omnia.index.version), ui: loadUi(dist, project) });
+  return new Knowledge({ omnia, components, docs, theme: await loadTheme(omnia.index.version), ui: loadUi(dist, project), agent: AgentDocs.fromDist(dist) });
 }
 
 /** OmniaUI packages whose components the project may have installed: these replace the bundled copy. */
@@ -118,12 +119,13 @@ async function loadTheme(version) {
 }
 
 export class Knowledge {
-  constructor({ omnia, components, docs, theme = {}, ui = { items: [], installed: {} } }) {
+  constructor({ omnia, components, docs, theme = {}, ui = { items: [], installed: {} }, agent = new AgentDocs() }) {
     this.omnia = omnia;
     this.components = components;
     this.docs = docs;
     this.theme = theme;
     this.ui = ui;
+    this.agent = agent;
     this.version = omnia.index.version;
   }
 
@@ -201,6 +203,12 @@ export class Knowledge {
       html: item.html,
     };
   }
+
+  /** Props, events, v-model and slots of one component in React, Vue and Blade (Pro: name and description only). */
+  componentApi(name, options) { return this.agent.componentApi(name, options); }
+
+  /** One docs page as Markdown from the bundled docs; without a path the list of pages. */
+  readDocsMd(path, options) { return this.agent.readMd(path, options); }
 
   /** Per token: known or not, the CSS it produces, or the closest correct name. */
   lookup(tokens) {

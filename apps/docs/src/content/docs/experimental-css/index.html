@@ -1,4 +1,4 @@
-<!--oc-page {"title": "OmniaCSS Docs - Newest CSS", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    /* One slide wide, so every slide (also the last one) can snap. */\n    .ex-carousel { display: flex; gap: 1rem; box-sizing: border-box; inline-size: min(calc(100% - 6.5rem), 40rem); margin: 0 auto; padding: 0.5rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); }\n    .ex-slide { flex: 0 0 100%; box-sizing: border-box; display: grid; align-content: end; min-block-size: 12rem; gap: 0.35rem; padding: 1.5rem; border-radius: 12px; scroll-snap-align: center; color: var(--color-white-50); font-size: 1.1rem; background: var(--a); }\n    .ex-slide b { font-size: 1.6rem; }\n    .ex-slide:nth-child(5n+1) { --a: var(--color-vividblue-90); }\n    .ex-slide:nth-child(5n+2) { --a: var(--color-teal-70); }\n    .ex-slide:nth-child(5n+3) { --a: var(--color-chocolate-80); }\n    .ex-slide:nth-child(5n+4) { --a: var(--color-purple-60); }\n    .ex-slide:nth-child(5n+5) { --a: var(--color-forestgreen-60); }\n    .ex-carousel::scroll-button(inline-end), .ex-carousel::scroll-button(inline-start) { content: \"›\" / \"Next\"; display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--oc-border); border-radius: 50%; background: var(--oc-card); color: var(--oc-foreground); font-size: 1.5rem; cursor: pointer; }\n    .ex-carousel::scroll-button(inline-start) { content: \"‹\" / \"Previous\"; }\n    .ex-carousel::scroll-button(inline-end):disabled, .ex-carousel::scroll-button(inline-start):disabled { opacity: 0.35; cursor: default; }\n    .ex-fs { inline-size: 100%; max-inline-size: 22rem; padding: 0.5rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 10px; background: var(--oc-card); color: var(--oc-foreground); font: inherit; resize: none; }\n    .ex-gap { inline-size: 100%; box-sizing: border-box; padding: 1.5rem; color: var(--oc-foreground); }\n  /* The arrows sit next to the carousel, at half its height (anchor positioning), not on the slides. */\n    .ex-carousel { anchor-name: --ex-carousel; }\n    .ex-carousel::scroll-button(inline-start), .ex-carousel::scroll-button(inline-end) { position: absolute; position-anchor: --ex-carousel; top: anchor(center); translate: 0 -50%; }\n    .ex-carousel::scroll-button(inline-start) { right: calc(anchor(left) + 0.6rem); }\n    .ex-carousel::scroll-button(inline-end) { left: calc(anchor(right) + 0.6rem); }\n  \n  \n    .ex-gap > div { display: grid; gap: 0.2rem; text-align: center; padding-block: 0.5rem; }\n    .ex-gap b { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; }\n    .ex-gap span { font-size: 0.95rem; }\n    /* Phone: less padding and a smaller label, so Customers stays inside its column instead of crossing the line. */\n    @media (max-width: 30rem) { .ex-gap { padding: 0.75rem 0.25rem; } .ex-gap span { font-size: 0.75rem; } }\n    .ex-input { box-sizing: border-box; inline-size: 100%; padding: 0.9rem 1rem; border: 2px solid var(--oc-border); border-radius: 10px; background: var(--oc-background); color: var(--oc-foreground); font-family: var(--oc-font-mono, monospace); font-size: 1.1rem; caret-color: var(--color-red-70); }\n    .ex-shape { display: grid; place-content: center; text-align: center; min-block-size: 9rem; box-sizing: border-box; block-size: 100%; padding: 1rem; color: var(--color-white-50); font-size: 1.15rem; font-weight: 700; }\n    .ex-shape small { font-weight: 400; font-size: 0.85rem; }\n    .ex-under { display: grid; align-content: center; gap: 1rem; min-block-size: 9rem; font-size: 1.6rem; font-weight: 600; text-decoration-thickness: 3px; text-decoration-color: var(--color-red-70); }\n  \n    /* The carousel sits in its own block wrapper, so the row of dots (a box the browser adds after the scroller) lands under it. */\n    .ex-wrap { inline-size: 100%; }\n    .ex-carousel::scroll-marker-group { display: flex; gap: 0.6rem; justify-content: center; padding: 0.9rem; }\n    .ex-slide::scroll-marker { content: \"\"; display: block; inline-size: 0.85rem; block-size: 0.85rem; border-radius: 50%; background: var(--oc-muted-foreground); cursor: pointer; }\n    .ex-slide::scroll-marker:target-current { background: var(--color-vividblue-90); }\n      /* Gap decoration variants */\n    .ex-mini { color: var(--oc-foreground); }\n    .ex-mini > div { display: grid; place-items: center; min-block-size: 3rem; font-weight: 700; font-size: 1.1rem; }\n    .ex-cols { column-gap: 1.5rem; color: var(--oc-foreground); font-size: 0.9rem; line-height: 1.5; }\n    /* interactivity + interest */\n    .ex-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; inline-size: 100%; box-sizing: border-box; }\n    .ex-form .ex-input { flex: 1 1 10rem; inline-size: auto; min-inline-size: 0; max-inline-size: 100%; }\n    .ex-tipstage { display: grid; place-items: center; min-block-size: 7rem; }\n    .ex-tip { position-area: top; margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n    /* scroll-initial-target */\n    .ex-days { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: 0.5rem; }\n    .ex-day { flex: 0 0 7rem; display: grid; place-items: center; min-block-size: 4.5rem; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); color: var(--oc-foreground); font-weight: 600; scroll-snap-align: start; }\n    .ex-day.scroll-initial-target-nearest { background: var(--color-teal-70); border-color: transparent; color: var(--color-white-50); }\n    /* text-fit, decoration-inset, object-view-box */\n    .ex-fit { box-sizing: border-box; inline-size: 100%; padding: 0.5rem 0.75rem; border: 2px dashed var(--oc-border-strong); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 800; line-height: 1.15; }\n    .ex-fit-big { font-size: 2.25rem; }\n    .ex-ulstage { display: grid; place-items: center; min-block-size: 7rem; }\n    .ex-ul { font-size: 2.75rem; font-weight: 600; color: var(--oc-foreground); text-decoration-thickness: 4px; text-decoration-color: var(--color-red-70); text-underline-offset: 0.15em; }\n    .ex-imgstage { display: grid; place-items: center; }\n    .ex-img { display: block; inline-size: 100%; max-inline-size: 16rem; block-size: auto; aspect-ratio: 1; border-radius: 10px; }\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (rule: 1px solid) { .sup-note--rule { display: none; } }\n    @supports (caret-shape: block) { .sup-note--caret { display: none; } }\n    @supports (interactivity: inert) { .sup-note--interactivity { display: none; } }\n    @supports selector(:interest-source) { .sup-note--interest { display: none; } }\n    @supports selector(::scroll-marker) { .sup-note--marker { display: none; } }\n    @supports (scroll-initial-target: nearest) { .sup-note--initial { display: none; } }\n    @supports (corner-shape: bevel) { .sup-note--corner { display: none; } }\n    @supports (text-fit: grow) { .sup-note--fit { display: none; } }\n    @supports (object-view-box: inset(10%)) { .sup-note--ovb { display: none; } }\n    /* Without text-fit the 2.25rem lines would run out of the box: let them wrap at a smaller size instead. */\n    @supports not (text-fit: grow) { .ex-fit .ex-fit-big { font-size: 1.5rem; white-space: normal; } }\n  </style>"]}-->
+<!--oc-page {"title": "OmniaCSS Docs - Newest CSS", "layout": "sidebar", "shell": "docs", "shellClass": "oc-docs-shell", "bodyClass": "", "head": ["<style>\n    /* One slide wide, so every slide (also the last one) can snap. */\n    .ex-carousel { display: flex; gap: 1rem; box-sizing: border-box; inline-size: min(calc(100% - 6.5rem), 40rem); margin: 0 auto; padding: 0.5rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--oc-border); border-radius: 12px; background: var(--oc-background); }\n    .ex-slide { flex: 0 0 100%; box-sizing: border-box; display: grid; align-content: end; min-block-size: 12rem; gap: 0.35rem; padding: 1.5rem; border-radius: 12px; scroll-snap-align: center; color: var(--color-white-50); font-size: 1.1rem; background: var(--a); }\n    .ex-slide b { font-size: 1.6rem; }\n    .ex-slide:nth-child(5n+1) { --a: var(--color-vividblue-90); }\n    .ex-slide:nth-child(5n+2) { --a: var(--color-teal-70); }\n    .ex-slide:nth-child(5n+3) { --a: var(--color-chocolate-80); }\n    .ex-slide:nth-child(5n+4) { --a: var(--color-purple-60); }\n    .ex-slide:nth-child(5n+5) { --a: var(--color-forestgreen-60); }\n    .ex-carousel::scroll-button(inline-end), .ex-carousel::scroll-button(inline-start) { content: \"›\" / \"Next\"; display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--oc-border); border-radius: 50%; background: var(--oc-card); color: var(--oc-foreground); font-size: 1.5rem; cursor: pointer; }\n    .ex-carousel::scroll-button(inline-start) { content: \"‹\" / \"Previous\"; }\n    .ex-carousel::scroll-button(inline-end):disabled, .ex-carousel::scroll-button(inline-start):disabled { opacity: 0.35; cursor: default; }\n    .ex-fs { inline-size: 100%; max-inline-size: 22rem; padding: 0.5rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 10px; background: var(--oc-card); color: var(--oc-foreground); font: inherit; resize: none; }\n    .ex-gap { inline-size: 100%; box-sizing: border-box; padding: 1.5rem; color: var(--oc-foreground); }\n  /* The arrows sit next to the carousel, at half its height (anchor positioning), not on the slides. */\n    .ex-carousel { anchor-name: --ex-carousel; }\n    .ex-carousel::scroll-button(inline-start), .ex-carousel::scroll-button(inline-end) { position: absolute; position-anchor: --ex-carousel; top: anchor(center); translate: 0 -50%; }\n    .ex-carousel::scroll-button(inline-start) { right: calc(anchor(left) + 0.6rem); }\n    .ex-carousel::scroll-button(inline-end) { left: calc(anchor(right) + 0.6rem); }\n  \n  \n    .ex-gap > div { display: grid; gap: 0.2rem; text-align: center; padding-block: 0.5rem; }\n    .ex-gap b { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; }\n    .ex-gap span { font-size: 0.95rem; }\n    /* Phone: less padding and a smaller label, so Customers stays inside its column instead of crossing the line. */\n    @media (max-width: 30rem) { .ex-gap { padding: 0.75rem 0.25rem; } .ex-gap span { font-size: 0.75rem; } }\n    .ex-input { box-sizing: border-box; inline-size: 100%; padding: 0.9rem 1rem; border: 2px solid var(--oc-border); border-radius: 10px; background: var(--oc-background); color: var(--oc-foreground); font-family: var(--oc-font-mono, monospace); font-size: 1.1rem; caret-color: var(--color-red-70); }\n    .ex-shape { display: grid; place-content: center; text-align: center; min-block-size: 9rem; box-sizing: border-box; block-size: 100%; padding: 1rem; color: var(--color-white-50); font-size: 1.15rem; font-weight: 700; }\n    .ex-shape small { font-weight: 400; font-size: 0.85rem; }\n    .ex-under { display: grid; align-content: center; gap: 1rem; min-block-size: 9rem; font-size: 1.6rem; font-weight: 600; text-decoration-thickness: 3px; text-decoration-color: var(--color-red-70); }\n  \n    /* The carousel sits in its own block wrapper, so the row of dots (a box the browser adds after the scroller) lands under it. */\n    .ex-wrap { inline-size: 100%; }\n    .ex-carousel::scroll-marker-group { display: flex; gap: 0.6rem; justify-content: center; padding: 0.9rem; }\n    .ex-slide::scroll-marker { content: \"\"; display: block; inline-size: 0.85rem; block-size: 0.85rem; border-radius: 50%; background: var(--oc-muted-foreground); cursor: pointer; }\n    .ex-slide::scroll-marker:target-current { background: var(--color-vividblue-90); }\n      /* Gap decoration variants */\n    .ex-mini { color: var(--oc-foreground); }\n    .ex-mini > div { display: grid; place-items: center; min-block-size: 3rem; font-weight: 700; font-size: 1.1rem; }\n    .ex-cols { column-gap: 1.5rem; color: var(--oc-foreground); font-size: 0.9rem; line-height: 1.5; }\n    /* interactivity + interest */\n    .ex-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; inline-size: 100%; box-sizing: border-box; }\n    .ex-form .ex-input { flex: 1 1 10rem; inline-size: auto; min-inline-size: 0; max-inline-size: 100%; }\n    .ex-tipstage { display: grid; place-items: center; min-block-size: 7rem; }\n    .ex-tip { position-area: top; margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--oc-border); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-size: 0.9rem; }\n    /* scroll-initial-target */\n    .ex-days { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: 0.5rem; }\n    .ex-day { flex: 0 0 7rem; display: grid; place-items: center; min-block-size: 4.5rem; border-radius: 10px; background: var(--oc-card); border: 1px solid var(--oc-border); color: var(--oc-foreground); font-weight: 600; scroll-snap-align: start; }\n    .ex-day.scroll-initial-target-nearest { background: var(--color-teal-70); border-color: transparent; color: var(--color-white-50); }\n    /* text-fit, decoration-inset, object-view-box */\n    .ex-fit { box-sizing: border-box; inline-size: 100%; padding: 0.5rem 0.75rem; border: 2px dashed var(--oc-border-strong); border-radius: 8px; background: var(--oc-card); color: var(--oc-foreground); font-weight: 800; line-height: 1.15; }\n    .ex-fit-big { font-size: 2.25rem; }\n    .ex-ulstage { display: grid; place-items: center; min-block-size: 7rem; }\n    .ex-ul { font-size: 2.75rem; font-weight: 600; color: var(--oc-foreground); text-decoration-thickness: 4px; text-decoration-color: var(--color-red-70); text-underline-offset: 0.15em; }\n    .ex-imgstage { display: grid; place-items: center; }\n    .ex-img { display: block; inline-size: 100%; max-inline-size: 16rem; block-size: auto; aspect-ratio: 1; border-radius: 10px; }\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports (rule: 1px solid) { .sup-note--rule { display: none; } }\n    @supports (caret-shape: block) { .sup-note--caret { display: none; } }\n    @supports (interactivity: inert) { .sup-note--interactivity { display: none; } }\n    @supports selector(:interest-source) { .sup-note--interest { display: none; } }\n    @supports selector(::scroll-marker) { .sup-note--marker { display: none; } }\n    @supports (scroll-initial-target: nearest) { .sup-note--initial { display: none; } }\n    @supports (corner-shape: bevel) { .sup-note--corner { display: none; } }\n    @supports (text-fit: grow) { .sup-note--fit { display: none; } }\n    @supports (object-view-box: inset(10%)) { .sup-note--ovb { display: none; } }\n    @supports (timeline-trigger: none) { .sup-note--trigger { display: none; } }\n    @supports (flex-wrap: balance) { .sup-note--balance { display: none; } }\n    @supports (border-shape: circle()) { .sup-note--shape { display: none; } }\n    @supports selector(::column) { .sup-note--column { display: none; } }\n  @supports (scroll-axis-lock: none) { .sup-note--axis { display: none; } }\n    /* Without text-fit the 2.25rem lines would run out of the box: let them wrap at a smaller size instead. */\n    @supports not (text-fit: grow) { .ex-fit .ex-fit-big { font-size: 1.5rem; white-space: normal; } }\n  </style>"]}-->
 <section class="oc-docs-section" id="experimental-css">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Newest CSS</h2>
@@ -25,7 +25,7 @@
                 <tr><td><code>.column-rule-break-intersection / .row-rule-break-intersection</code></td><td>column-rule-break / row-rule-break</td></tr>
                 <tr><td><code>.rule-inset-{0|2} / .column-rule-inset-2 / .row-rule-inset-2</code></td><td>rule-inset</td></tr>
                 <tr><td><code>.rule-overlap-{row|column}</code></td><td>rule-overlap</td></tr>
-                <tr><td><code>.rule-visibility-around</code></td><td>rule-visibility-items: around</td></tr>
+                <tr><td><code>.rule-visibility-{all|around|between|normal}</code></td><td>rule-visibility-items</td></tr>
                 <tr><td><code>.column-rule-solid-1</code></td><td>column-rule: 1px solid currentcolor</td></tr>
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.column-wrap-wrap / .column-height-sm</code></td><td>column-wrap / column-height</td></tr>
               </tbody>
@@ -79,7 +79,43 @@
 &lt;div class="columns-2 column-rule-solid-1"&gt;Customer 1 ordered Product 1 on Monday. The parcel left the same day and arrived on Thursday.&lt;/div&gt;</oc-code>
           <oc-code lang="css">/* Cell look only (page CSS); the lines come from the rule classes */
 .ex-mini &gt; div { display: grid; place-items: center; min-block-size: 3rem; font-weight: 700; }</oc-code></oc-demo>
-          <p class="oc-section-content__desc"><code>.rule-overlap-{row|column}</code> decides which lines lie on top where rows and columns cross; with lines of one color you cannot see it, so there is no separate example. <code>.column-wrap-wrap</code> and <code>.column-height-sm</code> let multi-column text continue in a new row of columns; they are still very new and are left out of the examples for now.</p>
+          <p class="oc-section-content__desc"><code>.rule-overlap-{row|column}</code> decides which lines lie on top where rows and columns cross; with lines of one color you cannot see it, so there is no separate example.</p>
+          <h4 class="oc-section-content__title mt-6" id="rule-visibility">Where lines show: rule-visibility-* <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc"><code>rule-visibility-items</code> decides next to which cells a line is drawn when a row is not full. <code>.rule-visibility-all</code> draws every line, also next to empty cells; <code>.rule-visibility-between</code> only between two items; <code>.rule-visibility-around</code> next to any item. Chrome 149+.</p>
+          <oc-demo title="rule-visibility-all vs. between (Chromium)">
+<div class="oc-eg"><div class="sup-note sup-note--rule"><b>Not in this browser yet.</b> Your browser does not draw gap decorations, so no panel shows lines.</div><div class="oc-eg__panels oc-eg__panels--min-15">
+<div class="oc-eg__panel"><code class="oc-eg__name">.rule-line .rule-visibility-all</code><div class="oc-eg__note">Five items, one empty cell: every line is drawn.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-all"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.rule-line .rule-visibility-between</code><div class="oc-eg__note">Only the gaps between two items get a line.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-between"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not draw gap decorations, so no panel shows lines.
+&lt;/div&gt;
+&lt;div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-all"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;
+&lt;div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-between"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;/div&gt;</oc-code></oc-demo>
+          <h4 class="oc-section-content__title mt-6" id="column-variant">Snap per column: column: <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">The <code>column:</code> variant writes <code>::column</code>: one box per column of a multi-column layout. Only scroll snapping works on it so far, which turns long text into pages you can swipe: <code>column:snap-center</code> on a scroller with <code>.snap-x</code>. <code>.column-wrap-wrap</code> and <code>.column-height-sm</code> let the columns continue in a new row instead. Chrome 135+; other browsers scroll freely.</p>
+          <oc-demo title="column:snap-center (Chromium)">
+<div class="oc-eg"><div class="sup-note sup-note--column"><b>Not in this browser yet.</b> Your browser does not know <code>::column</code>: the text scrolls freely instead of page by page.</div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.columns-2 .snap-x .overflow-x-auto · column:snap-center</code><div class="oc-eg__note">Swipe or scroll sideways: the text stops at every pair of columns.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ex-cols columns-2 h-8 overflow-x-auto snap-x column:snap-center">
+  <p>Order 1 for Customer 1 was paid on Monday and packed on Tuesday. The parcel left the warehouse the same evening.</p>
+  <p>Order 2 waits for the bank transfer. We send a reminder after seven days and cancel after thirty.</p>
+  <p>Order 3 is on its way. The parcel should arrive within two working days at the address of Company 1.</p>
+  <p>Order 4 was returned. The refund follows within five working days, on the account used for the payment.</p>
+  <p>Order 5 is a pre-order. It ships as soon as Product 1 is back in stock.</p>
+</div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not know &lt;code&gt;::column&lt;/code&gt;: the text scrolls freely instead of page by page.
+&lt;/div&gt;
+&lt;div class="ex-cols columns-2 h-8 overflow-x-auto snap-x column:snap-center"&gt;
+  &lt;p&gt;Order 1 for Customer 1 was paid on Monday and packed on Tuesday. The parcel left the warehouse the same evening.&lt;/p&gt;
+  &lt;p&gt;Order 2 waits for the bank transfer. We send a reminder after seven days and cancel after thirty.&lt;/p&gt;
+  &lt;p&gt;Order 3 is on its way. The parcel should arrive within two working days at the address of Company 1.&lt;/p&gt;
+  &lt;p&gt;Order 4 was returned. The refund follows within five working days, on the account used for the payment.&lt;/p&gt;
+  &lt;p&gt;Order 5 is a pre-order. It ships as soon as Product 1 is back in stock.&lt;/p&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
 
           <h3 class="oc-section-content__title mt-10" id="caret">Caret &amp; interactivity</h3>
@@ -332,9 +368,189 @@
 
           <p class="oc-section-content__desc">The rest of this table has no example on purpose. <code>.text-size-adjust-*</code> only acts on phone browsers; <code>.contain-intrinsic-*-auto-md</code> only matters for off-screen parts with <code>content-visibility: auto</code>; <code>.shape-image-threshold-*</code> needs a float with an image shape. <code>.decoration-skip-spaces-*</code>, <code>.font-synthesis-position-none</code>, <code>.font-width-*</code>, <code>.speak-as-*</code>, <code>.mask-border-*</code> and <code>.stroke-color-current</code> do not work in Chrome yet, so an example would show nothing.</p>
 
+          <h3 class="oc-section-content__title mt-10" id="layout-newest">Flex balance, scroll axis lock, iframes &amp; border shape</h3>
+          <p class="oc-section-content__desc">Four layout features that shipped in Chromium in 2026. Every class sits behind <code>@supports</code>, so other browsers never see it; <code>.flex-wrap-balance</code> falls back to plain <code>flex-wrap: wrap</code>.</p>
+          <div class="oc-expandable-table">
+            <table class="oc-table-ref">
+              <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td><code>.flex-wrap-balance</code></td><td>flex-wrap: balance (fallback: wrap)</td></tr>
+                <tr><td><code>.flex-wrap-reverse-balance</code></td><td>flex-wrap: wrap-reverse balance (fallback: wrap-reverse)</td></tr>
+                <tr><td><code>.flex-line-count-{2|3|4}</code></td><td>flex-line-count: 2 / 3 / 4 (minimum number of lines)</td></tr>
+                <tr><td><code>.scroll-axis-lock-{auto|none}</code></td><td>scroll-axis-lock</td></tr>
+                <tr><td><code>.frame-sizing-{auto|content-height|content-width|content-block-size|content-inline-size}</code></td><td>frame-sizing</td></tr>
+                <tr><td><code>.border-shape-{none|circle|ellipse}</code></td><td>border-shape: none / circle() / ellipse()</td></tr>
+              </tbody>
+            </table>
+            <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
+              <button type="button" class="oc-btn oc-btn--secondary oc-expandable-table__trigger" aria-expanded="false">Show more</button>
+            </div>
+          </div>
+
+          <h4 class="oc-section-content__title mt-6" id="flex-balance">Balanced flex lines <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">With <code>flex-wrap: wrap</code> the last line often holds one lonely item. <code>.flex-wrap-balance</code> spreads the items evenly over the lines, like <code>text-wrap: balance</code> does for words. Chrome 150+.</p>
+          <oc-demo title="flex-wrap vs. flex-wrap-balance (Chromium)">
+<div class="oc-eg"><div class="sup-note sup-note--balance"><b>Not in this browser yet.</b> Your browser does not balance flex lines: all three panels wrap the same way.</div><div class="oc-eg__panels oc-eg__panels--min-15">
+<div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-wrap</code><div class="oc-eg__note">Seven tags: the last line holds what is left.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="flex flex-wrap gap-0.5"><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-wrap-balance</code><div class="oc-eg__note">The same seven tags, spread evenly over the lines.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="flex flex-wrap-balance gap-0.5"><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.flex .flex-wrap-balance .flex-line-count-3</code><div class="oc-eg__note">At least three lines, the tags spread evenly over them.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="flex flex-wrap-balance flex-line-count-3 gap-0.5"><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span><span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span></div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not balance flex lines: all three panels wrap the same way.
+&lt;/div&gt;
+&lt;div class="flex flex-wrap gap-0.5"&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Orders&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Customers&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Products&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Invoices&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Returns&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Reports&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Settings&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="flex flex-wrap-balance gap-0.5"&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Orders&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Customers&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Products&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Invoices&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Returns&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Reports&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Settings&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="flex flex-wrap-balance flex-line-count-3 gap-0.5"&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Orders&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Customers&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Products&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Invoices&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Returns&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Reports&lt;/span&gt;
+  &lt;span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2"&gt;Settings&lt;/span&gt;
+&lt;/div&gt;</oc-code></oc-demo>
+
+          <h4 class="oc-section-content__title mt-6" id="border-shape">Border shape <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc"><code>border-shape</code> lets border and background follow a shape instead of the box: unlike <code>clip-path</code> the border is drawn along the shape and nothing is cut off. Chrome 147+.</p>
+          <oc-demo title="border-shape-circle (Chromium)">
+<div class="oc-eg"><div class="sup-note sup-note--shape"><b>Not in this browser yet.</b> Your browser does not know <code>border-shape</code>: the box keeps its square border.</div><div class="oc-eg__panels oc-eg__panels--min-15">
+<div class="oc-eg__panel"><code class="oc-eg__name">.border-shape-none</code><div class="oc-eg__note">A normal box with a 4px border.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ex-shape border-shape-none border-2 bg-teal-70">Customer 1</div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.border-shape-circle</code><div class="oc-eg__note">The same box: border and background follow a circle.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ex-shape border-shape-circle border-2 bg-teal-70">Customer 1</div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not know
+  &lt;code&gt;border-shape&lt;/code&gt;
+  : the box keeps its square border.
+&lt;/div&gt;
+&lt;div class="ex-shape border-shape-none border-2 bg-teal-70"&gt;Customer 1&lt;/div&gt;
+&lt;div class="ex-shape border-shape-circle border-2 bg-teal-70"&gt;Customer 1&lt;/div&gt;</oc-code></oc-demo>
+
+          <h4 class="oc-section-content__title mt-6" id="axis-lock-frame">Scroll axis lock and responsive iframes <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc"><code>.scroll-axis-lock-none</code> lets a two-way scroller (a map, a large table) move diagonally with touch or a trackpad instead of locking to the first direction (Chrome 153+). <code>.frame-sizing-content-height</code> lets an <code>&lt;iframe&gt;</code> take the height of the page inside it, so no script has to measure it (Chrome 154+). The embedded page has to allow it with <code>&lt;meta name="responsive-embedded-sizing"&gt;</code>; see MDN for the exact <code>content</code> value.</p>
+          <oc-demo title="scroll-axis-lock (Chrome 153+)">
+<div class="oc-eg"><div class="sup-note sup-note--axis"><b>Not in this browser yet.</b> Your browser does not know <code>scroll-axis-lock</code>: both boxes scroll the way your browser always does.</div><div class="oc-eg__panels oc-eg__panels--min-15">
+<div class="oc-eg__panel"><code class="oc-eg__name">.overflow-auto</code><div class="oc-eg__note">Swipe diagonally with touch or a trackpad: the box locks to the first direction.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="overflow-auto h-12" tabindex="0" aria-label="Orders, scrolls both ways"><div class="grid grid-cols-4 gap-0.5 inline-size-120"><span class="oc-card p-1">Order 1</span><span class="oc-card p-1">Order 2</span><span class="oc-card p-1">Order 3</span><span class="oc-card p-1">Order 4</span><span class="oc-card p-1">Order 5</span><span class="oc-card p-1">Order 6</span><span class="oc-card p-1">Order 7</span><span class="oc-card p-1">Order 8</span><span class="oc-card p-1">Order 9</span><span class="oc-card p-1">Order 10</span><span class="oc-card p-1">Order 11</span><span class="oc-card p-1">Order 12</span></div></div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.overflow-auto .scroll-axis-lock-none</code><div class="oc-eg__note">The same swipe moves the box diagonally, like a map.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="overflow-auto h-12 scroll-axis-lock-none" tabindex="0" aria-label="Orders, scrolls both ways without axis lock"><div class="grid grid-cols-4 gap-0.5 inline-size-120"><span class="oc-card p-1">Order 1</span><span class="oc-card p-1">Order 2</span><span class="oc-card p-1">Order 3</span><span class="oc-card p-1">Order 4</span><span class="oc-card p-1">Order 5</span><span class="oc-card p-1">Order 6</span><span class="oc-card p-1">Order 7</span><span class="oc-card p-1">Order 8</span><span class="oc-card p-1">Order 9</span><span class="oc-card p-1">Order 10</span><span class="oc-card p-1">Order 11</span><span class="oc-card p-1">Order 12</span></div></div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div class="sup-note sup-note--axis"&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not know &lt;code&gt;scroll-axis-lock&lt;/code&gt;: both boxes scroll the way your browser always does.
+&lt;/div&gt;
+&lt;!-- Locks to the first direction (default) --&gt;
+&lt;div class="overflow-auto h-12" tabindex="0" aria-label="Orders, scrolls both ways"&gt;
+  &lt;div class="grid grid-cols-4 gap-0.5 inline-size-120"&gt;
+    &lt;span class="oc-card p-1"&gt;Order 1&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 2&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 3&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 4&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 5&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 6&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 7&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 8&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 9&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 10&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 11&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 12&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- Moves diagonally --&gt;
+&lt;div class="overflow-auto h-12 scroll-axis-lock-none" tabindex="0" aria-label="Orders, scrolls both ways without axis lock"&gt;
+  &lt;div class="grid grid-cols-4 gap-0.5 inline-size-120"&gt;
+    &lt;span class="oc-card p-1"&gt;Order 1&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 2&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 3&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 4&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 5&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 6&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 7&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 8&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 9&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 10&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 11&lt;/span&gt;
+    &lt;span class="oc-card p-1"&gt;Order 12&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
+
+          <oc-demo title="frame-sizing-content-height (Chrome 154+)">
+<div class="oc-eg"><div class="sup-note sup-note--frame"><b>Not confirmed yet.</b> In our test Chrome 158 knows <code>frame-sizing</code> but still kept this frame at its default height of 150px; the property may still need a flag or a later version. Without it the frame keeps 150px and scrolls.</div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.frame-sizing-content-height</code><div class="oc-eg__note">The iframe takes the height of the page inside it; that page allows it with a meta tag.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><iframe class="frame-sizing-content-height w-full border border-solid border-gray-30 round-2" title="Order status of Order 1" srcdoc="<meta name='responsive-embedded-sizing'><p>Order 1 for Customer 1</p><p>Packed on Monday.</p><p>Shipped on Tuesday.</p><p>Out for delivery on Wednesday.</p><p>Delivered on Thursday.</p>"></iframe></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div class="sup-note sup-note--frame"&gt;
+  &lt;b&gt;Not confirmed yet.&lt;/b&gt; In our test Chrome 158 knows &lt;code&gt;frame-sizing&lt;/code&gt; but still kept this frame at its default height of 150px; the property may still need a flag or a later version. Without it the frame keeps 150px and scrolls.
+&lt;/div&gt;
+&lt;iframe class="frame-sizing-content-height w-full border border-solid border-gray-30 round-2" title="Order status of Order 1"
+  srcdoc="&lt;meta name='responsive-embedded-sizing'&gt;&lt;p&gt;Order 1 for Customer 1&lt;/p&gt;&lt;p&gt;Packed on Monday.&lt;/p&gt;&lt;p&gt;Shipped on Tuesday.&lt;/p&gt;&lt;p&gt;Out for delivery on Wednesday.&lt;/p&gt;&lt;p&gt;Delivered on Thursday.&lt;/p&gt;"&gt;&lt;/iframe&gt;</oc-code></oc-demo>
+
+          <h3 class="oc-section-content__title mt-10" id="scroll-triggers">Scroll-triggered animations</h3>
+          <p class="oc-section-content__desc">A normal, time-based animation that starts when an element scrolls into view, without JavaScript or an IntersectionObserver. <code>timeline-trigger</code> names a trigger and the part of the scroll that activates it; <code>animation-trigger</code> says what the animation does then (<code>play-forwards</code>, <code>play-backwards</code>, <code>play-once</code> …). Unlike a scroll-driven animation it does not follow the scroll position: once triggered it runs at its own speed. Experimental, Chrome 146+: every class sits behind <code>@supports (timeline-trigger: none)</code>, so other browsers show the element without animation.</p>
+          <div class="oc-expandable-table">
+            <table class="oc-table-ref">
+              <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td><code>.animate-trigger-fade-in</code></td><td>preset: fade in when fully in view, fade out when it leaves</td></tr>
+                <tr><td><code>.timeline-trigger-view</code></td><td>timeline-trigger: --oc-trigger view() entry 100% exit 0%</td></tr>
+                <tr><td><code>.timeline-trigger-none</code></td><td>timeline-trigger: none</td></tr>
+                <tr><td><code>.animate-trigger-toggle</code></td><td>animation-trigger: --oc-trigger play-forwards play-backwards</td></tr>
+                <tr><td><code>.animate-trigger-once</code></td><td>animation-trigger: --oc-trigger play-once</td></tr>
+                <tr><td><code>.animate-trigger-none</code></td><td>animation-trigger: none</td></tr>
+                <tr><td><code>.trigger-scope-{oc|all|none}</code></td><td>trigger-scope: --oc-trigger / all / none</td></tr>
+              </tbody>
+            </table>
+            <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
+              <button type="button" class="oc-btn oc-btn--secondary oc-expandable-table__trigger" aria-expanded="false">Show more</button>
+            </div>
+          </div>
+
+          <h4 class="oc-section-content__title mt-6" id="trigger-demo">Fade in on scroll, no script <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">Scroll the box: each card fades in once it is completely visible and fades out again when it leaves. With <code>prefers-reduced-motion: reduce</code> the preset does not animate.</p>
+          <oc-demo title="animate-trigger-fade-in (Chromium)">
+<div class="oc-eg"><div class="sup-note sup-note--trigger"><b>Not in this browser yet.</b> Your browser does not know scroll triggers: the cards are simply there, without animation.</div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.animate-trigger-fade-in</code><div class="oc-eg__note">Scroll inside the box.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="overflow-y-auto h-12 p-2" tabindex="0" aria-label="Scrollable trigger demo">
+  <p>Scroll down ↓</p>
+  <div class="h-8"></div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 1 · Customer 1</div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 2 · Customer 2</div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 3 · Customer 3</div>
+  <div class="h-8"></div>
+</div></div></div>
+</div></div>
+          <oc-code lang="html">&lt;div class="sup-note sup-note--trigger"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser does not know scroll triggers: the cards are simply there, without animation.&lt;/div&gt;
+&lt;div class="overflow-y-auto h-12 p-2" tabindex="0" aria-label="Scrollable trigger demo"&gt;
+  &lt;p&gt;Scroll down ↓&lt;/p&gt;
+  &lt;div class="h-8"&gt;&lt;/div&gt;
+  &lt;div class="animate-trigger-fade-in p-4 mt-4 border round-2"&gt;Order 1 · Customer 1&lt;/div&gt;
+  &lt;div class="animate-trigger-fade-in p-4 mt-4 border round-2"&gt;Order 2 · Customer 2&lt;/div&gt;
+  &lt;div class="animate-trigger-fade-in p-4 mt-4 border round-2"&gt;Order 3 · Customer 3&lt;/div&gt;
+  &lt;div class="h-8"&gt;&lt;/div&gt;
+&lt;/div&gt;</oc-code>
+          <oc-code lang="css">/* The same with your own keyframes */
+.card {
+  timeline-trigger: --t view() entry 100% exit 0%;
+  animation: my-fade 0.6s ease-out both;
+  animation-trigger: --t play-forwards play-backwards; /* after the animation shorthand */
+}</oc-code></oc-demo>
+
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc">These features are new; see per row which browsers already ship them. Unsupported browsers simply keep the default rendering.</p>
-          <oc-compat features="css.properties.rule css.properties.row-rule css.properties.column-rule-break css.properties.column-wrap css.properties.caret-shape css.properties.caret-animation css.properties.interactivity css.properties.interest-delay css.properties.scroll-initial-target css.properties.scroll-target-group css.properties.reading-order css.properties.overlay css.properties.text-size-adjust css.properties.text-fit css.properties.text-decoration-inset css.properties.object-view-box css.properties.view-transition-group css.properties.corner-top-left-shape css.properties.mask-border css.properties.font-width"></oc-compat>
+          <oc-compat features="css.properties.rule css.properties.row-rule css.properties.column-rule-break css.properties.column-wrap css.properties.caret-shape css.properties.caret-animation css.properties.interactivity css.properties.interest-delay css.properties.scroll-initial-target css.properties.scroll-target-group css.properties.reading-order css.properties.overlay css.properties.text-size-adjust css.properties.text-fit css.properties.text-decoration-inset css.properties.object-view-box css.properties.view-transition-group css.properties.corner-top-left-shape css.properties.mask-border css.properties.font-width css.properties.rule-visibility-items css.properties.flex-wrap.balance css.properties.flex-line-count css.properties.scroll-axis-lock css.properties.frame-sizing css.properties.border-shape css.properties.timeline-trigger css.properties.animation-trigger css.properties.trigger-scope css.selectors.column"></oc-compat>
         </div>
 
         <div class="oc-section-footer">

@@ -6,7 +6,7 @@ Source: https://omniacss.eu/docs/container-queries/ (version 0.18.1)
 
 ### Container type
 
-Makes an element a query container. `inline-size` is the one you need in most cases; `scroll-state` enables `@container scroll-state(...)` queries (stuck, snapped, scrollable).
+Makes an element a query container. `inline-size` is the one you need in most cases; `scroll-state` enables `@container scroll-state(...)` queries (stuck, snapped, scrollable, scrolled).
 
 | Class | CSS |
 | --- | --- |
@@ -248,6 +248,33 @@ HTML:
 </style>
 ```
 
+#### Scroll direction: scrolled-up: and scrolled-down:
+
+Put `.cq-scroll-state` on the scroller itself: `scrolled-down:` and `scrolled-up:` then style its children by the direction of the last scroll (`@container scroll-state(scrolled: bottom)` / `top`). `scrolled-left:`, `scrolled-right:` and `scrolled:` (any direction) work the same way. Typical use: hide a header while the reader scrolls down and bring it back on the way up. Chrome and Edge 144+; other browsers keep the base style.
+
+#### scrolled-up: and scrolled-down: (scroll direction)
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser does not support scroll-state queries: the label keeps saying "Not scrolled yet".
+</div>
+<div class="cqd-scroller cq-scroll-state">
+  <div class="cqd-sticky"><div class="cqd-stuck">
+    <span class="scrolled:d-none">Not scrolled yet</span>
+    <span class="d-none scrolled-down:d-inline">Scrolling down</span>
+    <span class="d-none scrolled-up:d-inline">Scrolling up</span>
+  </div></div>
+  <p>Order 1 for Customer 1 was paid on Monday and packed on Tuesday.</p>
+  <p>Order 2 waits for the bank transfer. We send a reminder after seven days.</p>
+  <p>Order 3 is on its way. The parcel should arrive within two working days.</p>
+  <p>Order 4 was returned. The refund follows within five working days.</p>
+  <p>Now scroll back up: the label changes again.</p>
+</div>
+```
+
 ### Containment
 
 Tells the browser that a subtree is independent from the rest of the page, so layout, style and paint work can be skipped or limited.
@@ -357,6 +384,7 @@ Swipe the table sideways to see every browser.
 | [`container-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-name) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
 | [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
 | `@container scroll-state_queries` | 133 | 133 | No | No | 118 | 133 | No | No | 29.0 | 88 |
+| `@container scroll-state_queries scrolled` | 144 | 144 | No | No | 128 | 144 | No | No | No | 95 |
 | `@container style_queries_for_custom_properties` | 111 | 111 | 151 | 18 | 97 | 111 | 151 | 18 | 22.0 | 75 |
 | [`contain`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain) | 52 | 79 | 69 | 15.4 | 39 | 52 | 79 | 15.4 | 6.0 | 41 |
 | [`content-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/content-visibility) | 85 | 85 | 125 | 18 | 71 | 85 | 125 | 18 | 14.0 | 60 |

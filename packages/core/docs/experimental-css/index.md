@@ -17,7 +17,7 @@ Draw lines in the gaps of grid, flex and multi-column layouts — no borders or 
 | `.column-rule-break-intersection / .row-rule-break-intersection` | column-rule-break / row-rule-break |
 | `.rule-inset-{0\|2} / .column-rule-inset-2 / .row-rule-inset-2` | rule-inset |
 | `.rule-overlap-{row\|column}` | rule-overlap |
-| `.rule-visibility-around` | rule-visibility-items: around |
+| `.rule-visibility-{all\|around\|between\|normal}` | rule-visibility-items |
 | `.column-rule-solid-1` | column-rule: 1px solid currentcolor |
 | `.column-wrap-wrap / .column-height-sm` | column-wrap / column-height |
 
@@ -69,7 +69,46 @@ CSS:
 .ex-mini > div { display: grid; place-items: center; min-block-size: 3rem; font-weight: 700; }
 ```
 
-`.rule-overlap-{row|column}` decides which lines lie on top where rows and columns cross; with lines of one color you cannot see it, so there is no separate example. `.column-wrap-wrap` and `.column-height-sm` let multi-column text continue in a new row of columns; they are still very new and are left out of the examples for now.
+`.rule-overlap-{row|column}` decides which lines lie on top where rows and columns cross; with lines of one color you cannot see it, so there is no separate example.
+
+#### Where lines show: rule-visibility-*
+
+`rule-visibility-items` decides next to which cells a line is drawn when a row is not full. `.rule-visibility-all` draws every line, also next to empty cells; `.rule-visibility-between` only between two items; `.rule-visibility-around` next to any item. Chrome 149+.
+
+#### rule-visibility-all vs. between (Chromium)
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser does not draw gap decorations, so no panel shows lines.
+</div>
+<div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-all"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+<div class="ex-mini grid grid-cols-3 gap-1 rule-line rule-visibility-between"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+```
+
+#### Snap per column: column:
+
+The `column:` variant writes `::column`: one box per column of a multi-column layout. Only scroll snapping works on it so far, which turns long text into pages you can swipe: `column:snap-center` on a scroller with `.snap-x`. `.column-wrap-wrap` and `.column-height-sm` let the columns continue in a new row instead. Chrome 135+; other browsers scroll freely.
+
+#### column:snap-center (Chromium)
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser does not know <code>::column</code>: the text scrolls freely instead of page by page.
+</div>
+<div class="ex-cols columns-2 h-8 overflow-x-auto snap-x column:snap-center">
+  <p>Order 1 for Customer 1 was paid on Monday and packed on Tuesday. The parcel left the warehouse the same evening.</p>
+  <p>Order 2 waits for the bank transfer. We send a reminder after seven days and cancel after thirty.</p>
+  <p>Order 3 is on its way. The parcel should arrive within two working days at the address of Company 1.</p>
+  <p>Order 4 was returned. The refund follows within five working days, on the account used for the payment.</p>
+  <p>Order 5 is a pre-order. It ships as soon as Product 1 is back in stock.</p>
+</div>
+```
 
 ### Caret & interactivity
 
@@ -344,6 +383,186 @@ CSS:
 
 The rest of this table has no example on purpose. `.text-size-adjust-*` only acts on phone browsers; `.contain-intrinsic-*-auto-md` only matters for off-screen parts with `content-visibility: auto`; `.shape-image-threshold-*` needs a float with an image shape. `.decoration-skip-spaces-*`, `.font-synthesis-position-none`, `.font-width-*`, `.speak-as-*`, `.mask-border-*` and `.stroke-color-current` do not work in Chrome yet, so an example would show nothing.
 
+### Flex balance, scroll axis lock, iframes & border shape
+
+Four layout features that shipped in Chromium in 2026. Every class sits behind `@supports`, so other browsers never see it; `.flex-wrap-balance` falls back to plain `flex-wrap: wrap`.
+
+| Class | CSS |
+| --- | --- |
+| `.flex-wrap-balance` | flex-wrap: balance (fallback: wrap) |
+| `.flex-wrap-reverse-balance` | flex-wrap: wrap-reverse balance (fallback: wrap-reverse) |
+| `.flex-line-count-{2\|3\|4}` | flex-line-count: 2 / 3 / 4 (minimum number of lines) |
+| `.scroll-axis-lock-{auto\|none}` | scroll-axis-lock |
+| `.frame-sizing-{auto\|content-height\|content-width\|content-block-size\|content-inline-size}` | frame-sizing |
+| `.border-shape-{none\|circle\|ellipse}` | border-shape: none / circle() / ellipse() |
+
+#### Balanced flex lines
+
+With `flex-wrap: wrap` the last line often holds one lonely item. `.flex-wrap-balance` spreads the items evenly over the lines, like `text-wrap: balance` does for words. Chrome 150+.
+
+#### flex-wrap vs. flex-wrap-balance (Chromium)
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser does not balance flex lines: all three panels wrap the same way.
+</div>
+<div class="flex flex-wrap gap-0.5">
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+</div>
+<div class="flex flex-wrap-balance gap-0.5">
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+</div>
+<div class="flex flex-wrap-balance flex-line-count-3 gap-0.5">
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
+  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+</div>
+```
+
+#### Border shape
+
+`border-shape` lets border and background follow a shape instead of the box: unlike `clip-path` the border is drawn along the shape and nothing is cut off. Chrome 147+.
+
+#### border-shape-circle (Chromium)
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser does not know
+  <code>border-shape</code>
+  : the box keeps its square border.
+</div>
+<div class="ex-shape border-shape-none border-2 bg-teal-70">Customer 1</div>
+<div class="ex-shape border-shape-circle border-2 bg-teal-70">Customer 1</div>
+```
+
+#### Scroll axis lock and responsive iframes
+
+`.scroll-axis-lock-none` lets a two-way scroller (a map, a large table) move diagonally with touch or a trackpad instead of locking to the first direction (Chrome 153+). `.frame-sizing-content-height` lets an `<iframe>` take the height of the page inside it, so no script has to measure it (Chrome 154+). The embedded page has to allow it with `<meta name="responsive-embedded-sizing">`; see MDN for the exact `content` value.
+
+#### scroll-axis-lock (Chrome 153+)
+
+HTML:
+
+```html
+<div class="sup-note sup-note--axis">
+  <b>Not in this browser yet.</b>
+  Your browser does not know <code>scroll-axis-lock</code>: both boxes scroll the way your browser always does.
+</div>
+<!-- Locks to the first direction (default) -->
+<div class="overflow-auto h-12" tabindex="0" aria-label="Orders, scrolls both ways">
+  <div class="grid grid-cols-4 gap-0.5 inline-size-120">
+    <span class="oc-card p-1">Order 1</span>
+    <span class="oc-card p-1">Order 2</span>
+    <span class="oc-card p-1">Order 3</span>
+    <span class="oc-card p-1">Order 4</span>
+    <span class="oc-card p-1">Order 5</span>
+    <span class="oc-card p-1">Order 6</span>
+    <span class="oc-card p-1">Order 7</span>
+    <span class="oc-card p-1">Order 8</span>
+    <span class="oc-card p-1">Order 9</span>
+    <span class="oc-card p-1">Order 10</span>
+    <span class="oc-card p-1">Order 11</span>
+    <span class="oc-card p-1">Order 12</span>
+  </div>
+</div>
+<!-- Moves diagonally -->
+<div class="overflow-auto h-12 scroll-axis-lock-none" tabindex="0" aria-label="Orders, scrolls both ways without axis lock">
+  <div class="grid grid-cols-4 gap-0.5 inline-size-120">
+    <span class="oc-card p-1">Order 1</span>
+    <span class="oc-card p-1">Order 2</span>
+    <span class="oc-card p-1">Order 3</span>
+    <span class="oc-card p-1">Order 4</span>
+    <span class="oc-card p-1">Order 5</span>
+    <span class="oc-card p-1">Order 6</span>
+    <span class="oc-card p-1">Order 7</span>
+    <span class="oc-card p-1">Order 8</span>
+    <span class="oc-card p-1">Order 9</span>
+    <span class="oc-card p-1">Order 10</span>
+    <span class="oc-card p-1">Order 11</span>
+    <span class="oc-card p-1">Order 12</span>
+  </div>
+</div>
+```
+
+#### frame-sizing-content-height (Chrome 154+)
+
+HTML:
+
+```html
+<div class="sup-note sup-note--frame">
+  <b>Not confirmed yet.</b> In our test Chrome 158 knows <code>frame-sizing</code> but still kept this frame at its default height of 150px; the property may still need a flag or a later version. Without it the frame keeps 150px and scrolls.
+</div>
+<iframe class="frame-sizing-content-height w-full border border-solid border-gray-30 round-2" title="Order status of Order 1"
+  srcdoc="<meta name='responsive-embedded-sizing'><p>Order 1 for Customer 1</p><p>Packed on Monday.</p><p>Shipped on Tuesday.</p><p>Out for delivery on Wednesday.</p><p>Delivered on Thursday.</p>"></iframe>
+```
+
+### Scroll-triggered animations
+
+A normal, time-based animation that starts when an element scrolls into view, without JavaScript or an IntersectionObserver. `timeline-trigger` names a trigger and the part of the scroll that activates it; `animation-trigger` says what the animation does then (`play-forwards`, `play-backwards`, `play-once` …). Unlike a scroll-driven animation it does not follow the scroll position: once triggered it runs at its own speed. Experimental, Chrome 146+: every class sits behind `@supports (timeline-trigger: none)`, so other browsers show the element without animation.
+
+| Class | CSS |
+| --- | --- |
+| `.animate-trigger-fade-in` | preset: fade in when fully in view, fade out when it leaves |
+| `.timeline-trigger-view` | timeline-trigger: --oc-trigger view() entry 100% exit 0% |
+| `.timeline-trigger-none` | timeline-trigger: none |
+| `.animate-trigger-toggle` | animation-trigger: --oc-trigger play-forwards play-backwards |
+| `.animate-trigger-once` | animation-trigger: --oc-trigger play-once |
+| `.animate-trigger-none` | animation-trigger: none |
+| `.trigger-scope-{oc\|all\|none}` | trigger-scope: --oc-trigger / all / none |
+
+#### Fade in on scroll, no script
+
+Scroll the box: each card fades in once it is completely visible and fades out again when it leaves. With `prefers-reduced-motion: reduce` the preset does not animate.
+
+#### animate-trigger-fade-in (Chromium)
+
+HTML:
+
+```html
+<div class="sup-note sup-note--trigger"><b>Not in this browser yet.</b> Your browser does not know scroll triggers: the cards are simply there, without animation.</div>
+<div class="overflow-y-auto h-12 p-2" tabindex="0" aria-label="Scrollable trigger demo">
+  <p>Scroll down ↓</p>
+  <div class="h-8"></div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 1 · Customer 1</div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 2 · Customer 2</div>
+  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 3 · Customer 3</div>
+  <div class="h-8"></div>
+</div>
+```
+
+CSS:
+
+```css
+/* The same with your own keyframes */
+.card {
+  timeline-trigger: --t view() entry 100% exit 0%;
+  animation: my-fade 0.6s ease-out both;
+  animation-trigger: --t play-forwards play-backwards; /* after the animation shorthand */
+}
+```
+
 ## Browser support
 
 These features are new; see per row which browsers already ship them. Unsupported browsers simply keep the default rendering.
@@ -373,6 +592,16 @@ Swipe the table sideways to see every browser.
 | [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | 139 | 139 | Preview | Preview | 123 | 139 | No | No | 30.0 | 91 |
 | [`mask-border`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border) | 1 | 79 | No | 17.2◐ 3.1 | 15 | 18 | No | 17.2◐ 2 | 1.0 | 14 |
 | [`font-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width) | No | No | 155 | 18.4 | No | No | 155 | 18.4 | No | No |
+| [`rule-visibility-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule-visibility-items) | 149 | 149 | No | No | 133 | 149 | No | No | No | 100 |
+| `flex-wrap: balance` | 150 | 150 | No | No | 134 | 150 | No | No | No | 101 |
+| [`flex-line-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-line-count) | 150 | 150 | No | No | 134 | 150 | No | No | No | 101 |
+| `scroll-axis-lock` | 153 | No | No | No | 137 | No | No | No | No | No |
+| [`frame-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/frame-sizing) | 154 | 154 | No | No | 138 | 154 | No | No | No | 103 |
+| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
+| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
+| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
+| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
+| [`::column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::column) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
 
 - Supported
 - Partial support

@@ -401,9 +401,9 @@ export function pageToMarkdown(html, { url, version } = {}) {
   return { title, markdown: tidy(markdown) };
 }
 
-/** True for pages that get a Markdown twin: docs/**, ui/** and release-notes.html, never redirects/noindex. */
+/** True for pages that get a Markdown twin: docs/**, ui/**, html/** and release-notes.html, never redirects/noindex. */
 export function isMarkdownPage(rel, html) {
-  const ok = /^(docs|ui)\//.test(rel) || rel === "release-notes.html";
+  const ok = /^(docs|ui|html)\//.test(rel) || rel === "release-notes.html";
   if (!ok) return false;
   if (/http-equiv\s*=\s*["']?refresh/i.test(html)) return false;
   if (/<meta[^>]+name\s*=\s*["']robots["'][^>]+content\s*=\s*["'][^"']*noindex/i.test(html)) return false;

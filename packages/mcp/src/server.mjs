@@ -2,7 +2,8 @@
 // The OmniaCSS MCP server: lets an AI assistant check, look up and search OmniaCSS classes instead of guessing them.
 // Every tool is read-only; only read_docs goes on the network (omniacss.eu and omniaui.eu pages, nothing else).
 // Map: createServer(knowledge) -> tools (getting_started, lookup_classes, search_utilities, list_variants,
-//      color_tokens, convert_tailwind, list_components, get_component, search_docs, read_docs) + the guide as a resource
+//      color_tokens, convert_tailwind, list_components, get_component, get_component_api, search_docs, read_docs,
+//      read_docs_md) + the guide as a resource
 // Author: Serge Cools | Framework: OmniaCSS
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -30,6 +31,7 @@ scroll-driven animations, light-dark(), OKLCH colors, logical properties). Docs:
 - Components (buttons, cards, modals …) and page blocks come from OmniaUI (separate packages @birdycom/omniaui and
   @birdycom/omniaui-blocks) and use the oc- prefix (oc-btn, oc-card). Before writing a component yourself, look it
   up with list_components and take its reference markup from get_component.
+- For the props, events and slots of a component in React, Vue or Blade use get_component_api; read_docs_md reads any docs page as Markdown, offline.
 
 ## Install
 CDN (prototyping, full build):
@@ -185,6 +187,21 @@ export function createServer(kb, { name = "omniacss", version = kb.version } = {
     return text(`${JSON.stringify(meta, null, 2)}\n\n\`\`\`html\n${html}\n\`\`\``);
   });
 
+  server.registerTool("get_component_api", {
+    title: "Component API",
+    description: "The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade (types, required, defaults), " +
+      'from the API of this OmniaUI version. Accepts the docs name ("accordion") or a code name ("OcAccordionItem", "x-oc::accordion"). ' +
+      "Pass framework for one flavour only. OmniaUI Pro components give their name and description only.",
+    inputSchema: {
+      name: z.string().min(1).describe('e.g. "accordion", "Accordion" or "OcAlertDialog"'),
+      framework: z.enum(["react", "vue", "blade"]).optional().describe("Only this flavour"),
+    },
+    annotations: READ_ONLY,
+  }, async ({ name, framework }) => {
+    const r = kb.componentApi(name, { framework });
+    return r.error ? fail(r.error) : text(r);
+  });
+
   server.registerTool("search_docs", {
     title: "Search the docs",
     description: `Find documentation pages and sections on ${SITE} (utilities, CSS features) and ${UI_SITE} (components, blocks) by topic, ` +
@@ -216,6 +233,24 @@ export function createServer(kb, { name = "omniacss", version = kb.version } = {
     } catch (e) {
       return fail(e.message);
     }
+  });
+
+  server.registerTool("read_docs_md", {
+    title: "Read a docs page as Markdown",
+    description: "Read one OmniaCSS, OmniaUI or OmniaUI blocks docs page as Markdown from the docs bundled with this server " +
+      '(this version, offline, no network). Pass a path like "omniaui/components/modal.md", "omniacss/spacing/padding.md", ' +
+      '"@birdycom/omniaui/docs/components/modal.md" or a site address ("https://omniaui.eu/ui/components/modal"); without a path ' +
+      "you get the list of pages. Paths outside the docs are refused; OmniaUI Pro pages give their name and description only.",
+    inputSchema: {
+      path: z.string().optional().describe('e.g. "omniaui/components/modal.md", "omniacss/spacing/padding.md" or a site address'),
+      max_chars: z.number().int().min(1000).max(200000).default(30000),
+    },
+    annotations: READ_ONLY,
+  }, async ({ path, max_chars }) => {
+    const r = kb.readDocsMd(path, { maxChars: max_chars });
+    if (r.error) return fail(r.error);
+    if (r.pages) return text(r);
+    return text(`${r.path} (${r.version})\n\n${r.text}`);
   });
 
   return server;

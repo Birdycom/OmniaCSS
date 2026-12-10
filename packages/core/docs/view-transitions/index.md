@@ -172,6 +172,68 @@ Style the transition itself with these pseudo-elements. `*.slide` targets every 
 @include vt.view-transition-navigation;
 ```
 
+#### Which link started the navigation: navigation-source:
+
+The `navigation-source:` variant writes `:navigation-source`: it matches the link, button or form that started the current navigation. Give only the clicked card's photo a `view-transition-name`, so a list of many cards can morph the right photo into the detail page without script. Experimental: Chrome 156+; other browsers ignore the rule and use the normal cross-fade.
+
+#### navigation-source: (simulated)
+
+HTML:
+
+```html
+<div class="grid grid-cols-3 gap-0.5">
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"></span>Product 1</a>
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"></span>Product 2</a>
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"></span>Product 3</a>
+</div>
+```
+
+With real pages and photos:
+
+```html
+<!-- List page: only the photo inside the clicked link gets the name -->
+<a href="/products/1" class="group">
+  <img src="product-1.jpg" alt="Product 1" class="group-navigation-source:vt-name-hero">
+  Product 1
+</a>
+
+<!-- The same idea in plain CSS -->
+<style>
+  @view-transition { navigation: auto; }
+  :navigation-source img { view-transition-name: hero; }
+</style>
+```
+
+#### Element-scoped view transitions
+
+`element.startViewTransition()` runs a transition inside one element instead of the whole document, so two parts of a page can animate at the same time and the rest of the page stays clickable. Nested transitions get `view-transition-scope: all` automatically; `.vt-scope-all` sets it by hand. Chrome 147+. Check first with `'startViewTransition' in Element.prototype`.
+
+#### Element-scoped view transition: list.startViewTransition()
+
+HTML:
+
+```html
+<div class="oc-alert oc-alert--info mb-1" role="status" id="vt-scoped-note">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser has no <code>element.startViewTransition()</code>: the list changes order at once, without animation.</p>
+</div>
+<button type="button" class="oc-btn oc-btn--secondary mb-1" id="vt-scoped-move">Move the last order to the top</button>
+<ul id="vt-scoped-list" class="vt-scope-all grid gap-0.5 list-none p-inline-start-0">
+  <li class="vt-name-auto oc-card p-0.5">Order 1 · Customer 1</li>
+  <li class="vt-name-auto oc-card p-0.5">Order 2 · Customer 1</li>
+  <li class="vt-name-auto oc-card p-0.5">Order 3 · Customer 1</li>
+</ul>
+<script>
+  const list = document.getElementById("vt-scoped-list");
+  const scoped = "startViewTransition" in Element.prototype;
+  if (scoped) document.getElementById("vt-scoped-note").hidden = true;
+  document.getElementById("vt-scoped-move").addEventListener("click", () => {
+    const change = () => list.prepend(list.lastElementChild);
+    if (scoped) list.startViewTransition(change);
+    else change();
+  });
+</script>
+```
+
 ## Browser support
 
 Without support the DOM update happens instantly, without animation — view transitions are a progressive enhancement.
@@ -186,6 +248,9 @@ Swipe the table sideways to see every browser.
 | [`@view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@view-transition) | 126 | 126 | No | 18.2 | 112 | 126 | No | 18.2 | 28.0 | 83 |
 | [`::view-transition-old()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-old) | 109 | 109 | 144 | 18 | 95 | 109 | 144 | 18 | 21.0 | 74 |
 | [`::view-transition-new()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-new) | 109 | 109 | 144 | 18 | 95 | 109 | 144 | 18 | 21.0 | 74 |
+| `:navigation-source` | 156 | 156 | No | No | 140 | 156 | No | No | No | No |
+| [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
+| [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
 
 - Supported
 - Partial support

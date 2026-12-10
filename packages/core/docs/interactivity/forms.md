@@ -227,6 +227,30 @@ HTML:
 </label>
 ```
 
+#### A customizable list box
+
+`appearance: base-select` now also works on a select that shows its options in the page: one with `multiple` or a `size` above 1. The options stay a real form field (keyboard, form submit, screen readers) and `checkmark:` styles the check mark of every chosen option. New in Chromium in 2026 (version not confirmed yet); other browsers show the normal list box.
+
+#### appearance-base-select on select multiple
+
+HTML:
+
+```html
+<div>
+  <b>Not in this browser yet.</b>
+  Your browser shows the normal list box. It still works; only the styling is missing.
+</div>
+<label>
+  <span class="oc-label">Products</span>
+  <select class="appearance-base-select *:checkmark:text-green-60" multiple size="4" name="products">
+    <option value="1" selected>Product 1</option>
+    <option value="2">Product 2</option>
+    <option value="3" selected>Product 3</option>
+    <option value="4">Product 4</option>
+  </select>
+</label>
+```
+
 ## Browser support
 
 Swipe the table sideways to see every browser.

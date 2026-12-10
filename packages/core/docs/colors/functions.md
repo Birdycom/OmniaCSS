@@ -135,6 +135,52 @@ CSS:
 .cf-dark { color-scheme: dark; }      /* force one area */
 ```
 
+#### light-dark() with images
+
+`light-dark()` now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet; browsers without it drop the declaration, so put a plain one first.
+
+#### light-dark() with gradients
+
+HTML:
+
+```html
+<div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the plain fallback gradient.</p>
+</div>
+<div class="ld-panel scheme-light p-1 round-2">Customer 1</div>
+<div class="ld-panel scheme-dark p-1 round-2">Customer 1</div>
+
+<style>
+  .ld-panel {
+    color: light-dark(var(--color-black-40), var(--color-white-2));
+    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
+    background-image: light-dark(
+      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+      linear-gradient(var(--color-black-40), var(--color-black-20))
+    );
+  }
+</style>
+
+<script>
+  if (CSS.supports("background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))")) document.getElementById("ld-image-note").hidden = true;
+</script>
+```
+
+With photos:
+
+```css
+.hero {
+  background-image: url("hero-light.jpg");                                   /* fallback */
+  background-image: light-dark(url("hero-light.jpg"), url("hero-dark.jpg"));
+}
+.panel {
+  background-image: light-dark(
+    linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+    linear-gradient(var(--color-black-40), var(--color-black-20))
+  );
+}
+```
+
 ### contrast-color(): readable text on any background
 
 `contrast-color(bg)` returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support. The named classes `.text-contrast-{color}-{step}` do not ask the browser (0.18.0): their black or white is computed per Omnia color at build time, because on mid tones (red-60, magenta-80) Firefox and WebKit picked the weaker one (4.40:1). `.text-contrast` on a background of your own still uses `contrast-color()`.

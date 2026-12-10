@@ -28,8 +28,8 @@ after(() => client?.close());
 test("lists the tools and the guide, with instructions", async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [
-    "color_tokens", "convert_tailwind", "get_component", "getting_started", "list_components", "list_variants", "lookup_classes",
-    "read_docs", "search_docs", "search_utilities",
+    "color_tokens", "convert_tailwind", "get_component", "get_component_api", "getting_started", "list_components", "list_variants",
+    "lookup_classes", "read_docs", "read_docs_md", "search_docs", "search_utilities",
   ]);
   assert.ok(tools.every((t) => t.annotations?.readOnlyHint));
   const { resources } = await client.listResources();
@@ -218,4 +218,38 @@ test("read_docs reads only omniacss.eu, and one section when asked", async () =>
 test("sectionOf follows nested sections", () => {
   const html = '<section id="s"><section><p>in</p></section><p>still</p></section><p>out</p>';
   assert.equal(htmlToText(sectionOf(html, "s")), "in\n\nstill");
+});
+
+test("get_component_api returns the props per framework (when the API is bundled)", async (t) => {
+  const all = await call("get_component_api", { name: "accordion" });
+  if (all.error && /not bundled/.test(all.text)) return t.skip("the component API is not bundled yet (OmniaUI before 0.19.0 on npm)");
+  assert.equal(all.error, false);
+  assert.equal(all.json.name, "accordion");
+  assert.ok(Array.isArray(all.json.react));
+  const vue = await call("get_component_api", { name: "accordion", framework: "vue" });
+  assert.ok(vue.json.vue);
+  assert.equal(vue.json.react, undefined);
+  const typo = await call("get_component_api", { name: "acordion" });
+  assert.equal(typo.error, true);
+  assert.match(typo.text, /accordion/);
+  // A Pro component gives its name and description only, no framework lists.
+  const pro = await call("get_component_api", { name: "mega-menu" });
+  if (!pro.error && pro.json.pro) {
+    assert.equal(pro.json.react, undefined);
+    assert.equal(pro.json.vue, undefined);
+    assert.equal(pro.json.blade, undefined);
+  }
+});
+
+test("read_docs_md reads the bundled Markdown docs offline (when they are bundled)", async (t) => {
+  const list = await call("read_docs_md");
+  if (list.error && /not bundled/.test(list.text)) return t.skip("the docs pages are not bundled yet (OmniaUI before 0.19.0 on npm)");
+  assert.ok(list.json.pages.includes("omniacss/ai.md"));
+  const page = await call("read_docs_md", { path: "omniacss/ai.md" });
+  assert.match(page.text, /^omniacss\/ai\.md/);
+  const outside = await call("read_docs_md", { path: "../package.json" });
+  assert.equal(outside.error, true);
+  assert.match(outside.text, /outside the docs/);
+  const pro = await call("read_docs_md", { path: "omniaui/components/mega-menu.md" });
+  if (!pro.error) assert.match(pro.text, /OmniaUI Pro/);
 });

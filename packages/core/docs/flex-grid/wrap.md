@@ -12,6 +12,8 @@ By default a flex container keeps all items on one line and shrinks them (`nowra
 | `.flex-wrap` | Wrap items onto multiple lines (standard) |
 | `.wrap` | Short alias for .flex-wrap |
 | `.flex-wrap-reverse` | Wrap items onto multiple lines in reverse order |
+| `.flex-wrap-balance` | Wrap and spread the items evenly over the lines (Chrome 150+; elsewhere plain wrap) |
+| `.flex-wrap-reverse-balance` | The same with new lines above (elsewhere plain wrap-reverse) |
 
 ### The three wrap modes
 
@@ -33,6 +35,8 @@ HTML:
   <div class="w-7">Item 1</div><div class="w-7">Item 2</div><div class="w-7">Item 3</div><div class="w-7">Item 4</div><div class="w-7">Item 5</div><div class="w-7">Item 6</div><div class="w-7">Item 7</div><div class="w-7">Item 8</div>
 </div>
 ```
+
+New in 2026: `.flex-wrap-balance` spreads the items evenly over the lines, so the last line no longer holds one lonely item. It is experimental (Chrome 150+) and falls back to plain `flex-wrap: wrap`; see the example on [Newest CSS](../experimental-css/index.md#flex-balance).
 
 ### Real use: a row of tags
 

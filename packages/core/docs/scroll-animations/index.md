@@ -178,6 +178,58 @@ HTML:
 | `.animate-range-entry` | animation-range: entry |
 | `.animate-range-exit` | animation-range: exit |
 | `.animate-range-entry-half` | animation-range: entry 0% entry 50% |
+| `.animate-range-scroll` | animation-range: scroll |
+| `.animate-range-scroll-entry` | animation-range: scroll 0% entry 0% |
+| `.animate-range-exit-scroll` | animation-range: exit 100% scroll 100% |
+
+#### The scroll range name
+
+A view timeline also knows the range `scroll`: the whole scroll range of the scroller, also before the element enters and after it left. `.animate-range-scroll-entry` runs from the top of the scroller until the element starts to enter, `.animate-range-exit-scroll` from the moment it has left until the end. Chrome uses it for "more above" and "more below" indicators in a scroller. Chrome 147+; other browsers ignore the class and keep the range of the preset.
+
+#### animate-range-scroll: one animation over the whole scroll range
+
+HTML:
+
+```html
+<div class="oc-alert oc-alert--info mb-1" role="status" id="range-scroll-note">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not know the range <code>scroll</code>: both boxes behave the same.</p>
+</div>
+
+<!-- Default range: each card fades in while it enters -->
+<div class="scroller" tabindex="0" aria-label="Scrollable demo with the default range">
+  <div class="animate-view-fade-in card"><strong>Order 1</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in card"><strong>Order 2</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in card"><strong>Order 3</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in card"><strong>Order 4</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in card"><strong>Order 5</strong><span>Customer 1</span></div>
+</div>
+
+<!-- Range scroll: one fade over the whole scroll range -->
+<div class="scroller" tabindex="0" aria-label="Scrollable demo with the scroll range">
+  <div class="animate-view-fade-in animate-range-scroll card"><strong>Order 1</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in animate-range-scroll card"><strong>Order 2</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in animate-range-scroll card"><strong>Order 3</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in animate-range-scroll card"><strong>Order 4</strong><span>Customer 1</span></div>
+  <div class="animate-view-fade-in animate-range-scroll card"><strong>Order 5</strong><span>Customer 1</span></div>
+</div>
+
+<script>
+  if (CSS.supports("animation-range: scroll")) document.getElementById("range-scroll-note").hidden = true;
+</script>
+
+<style>
+  /* The box must really scroll: view() follows the nearest scroll container */
+  .scroller { display: grid; gap: 1rem; block-size: 17rem; padding: 1rem; overflow-y: auto; }
+</style>
+```
+
+Chrome's example for scroll indicators:
+
+```css
+/* Chrome's example, with the classes in the comments */
+.indicator-before { animation-range: scroll 0% entry 0%; }   /* .animate-range-scroll-entry */
+.indicator-after  { animation-range: exit 100% scroll 100%; } /* .animate-range-exit-scroll */
+```
 
 ### Named timelines & scope
 

@@ -13,7 +13,7 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) lets an assistant
 - **No guessed classes.**The assistant looks up each class it is unsure of and gets the exact CSS, or the closest correct name for a typo (`felx`→`flex`,`hovr:`→`hover:`).
 - **The OmniaCSS scale, not Tailwind's.**In OmniaCSS`p-1`is`1rem`and`p-4`is`4rem`. The server shows the value of every class.
 - **Real OmniaUI components.**Instead of writing a modal or a pricing section from scratch, the assistant takes the reference markup of the[OmniaUI](https://omniaui.eu/)component or block, and the command that adds it as HTML, React, Vue or Blade.
-- **Read-only and local.**The server runs on your computer and never changes a file. Only`read_docs`goes on the network, and only to omniacss.eu and omniaui.eu.
+- **Read-only and local.**The server runs on your computer and never changes a file. Only`read_docs`goes on the network, and only to omniacss.eu and omniaui.eu;`read_docs_md`reads offline from the docs bundled with the server.
 - **The same index as the editor.**The class index is the one the[editor extension](./editor.md)uses. When your project has its own OmniaUI packages installed, those versions are used. OmniaUI Pro blocks are listed by name; their markup appears only when`@birdycom/omniaui-pro`is installed.
 
 ## Install
@@ -65,7 +65,9 @@ The assistant picks these itself. The server also sends a short guide on connect
 | `convert_tailwind` | Gives the native OmniaCSS class for a Tailwind class (`bg-blue-500` → `bg-vividblue-80`), or the CSS that [the migrate plugin](./migrate.md) generates for it |
 | `list_components` | Finds OmniaUI components (modal, tabs …) and blocks (pricing, hero, dashboard …) by name or description |
 | `get_component` | The reference HTML of one component or block, the packages it needs, and `npx omniaui add` for HTML, React, Vue or Blade |
+| `get_component_api` | The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade, from the API of this version. Takes the docs name or a code name (`OcAccordionItem`, `x-oc::accordion`); `framework` for one flavour |
 | `search_docs`, `read_docs` | Find pages and sections of the OmniaCSS and OmniaUI docs, and read one as text with its code examples |
+| `read_docs_md` | Reads one OmniaCSS, OmniaUI or blocks docs page as Markdown from the docs bundled with the server (this version, offline). Without a path it lists the pages; paths outside the docs are refused |
 
 ## In practice
 

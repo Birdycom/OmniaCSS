@@ -260,9 +260,88 @@
 @use 'omniacss/scss/utilities/view_transitions' as vt;
 @include vt.view-transition-navigation;</oc-code>
 
+          <h4 class="oc-section-content__title mt-6" id="navigation-source">Which link started the navigation: navigation-source: <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">The <code>navigation-source:</code> variant writes <code>:navigation-source</code>: it matches the link, button or form that started the current navigation. Give only the clicked card's photo a <code>view-transition-name</code>, so a list of many cards can morph the right photo into the detail page without script. Experimental: Chrome 156+; other browsers ignore the rule and use the normal cross-fade.</p>
+          <oc-demo title="navigation-source: (simulated)">
+<div class="oc-eg"><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.group · .group-navigation-source:vt-name-hero</code><div class="oc-eg__note">Simulated: the morph needs a navigation to another page, so these links stay on this page. On a real list page only the photo of the clicked card would morph into the detail page.</div><div class="oc-eg__stage oc-eg__stage--plain p-1">
+<div class="grid grid-cols-3 gap-0.5">
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"></span>Product 1</a>
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"></span>Product 2</a>
+  <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"></span>Product 3</a>
+</div>
+</div></div>
+</div></div>
+<oc-code lang="html">&lt;div class="grid grid-cols-3 gap-0.5"&gt;
+  &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"&gt;&lt;/span&gt;Product 1&lt;/a&gt;
+  &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"&gt;&lt;/span&gt;Product 2&lt;/a&gt;
+  &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"&gt;&lt;/span&gt;Product 3&lt;/a&gt;
+&lt;/div&gt;</oc-code></oc-demo>
+          <p class="oc-section-content__desc">With real pages and photos:</p>
+          <oc-code lang="html">&lt;!-- List page: only the photo inside the clicked link gets the name --&gt;
+&lt;a href="/products/1" class="group"&gt;
+  &lt;img src="product-1.jpg" alt="Product 1" class="group-navigation-source:vt-name-hero"&gt;
+  Product 1
+&lt;/a&gt;
+
+&lt;!-- The same idea in plain CSS --&gt;
+&lt;style&gt;
+  @view-transition { navigation: auto; }
+  :navigation-source img { view-transition-name: hero; }
+&lt;/style&gt;</oc-code>
+
+          <h4 class="oc-section-content__title mt-6" id="element-scoped">Element-scoped view transitions <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc"><code>element.startViewTransition()</code> runs a transition inside one element instead of the whole document, so two parts of a page can animate at the same time and the rest of the page stays clickable. Nested transitions get <code>view-transition-scope: all</code> automatically; <code>.vt-scope-all</code> sets it by hand. Chrome 147+. Check first with <code>'startViewTransition' in Element.prototype</code>.</p>
+          <oc-demo title="Element-scoped view transition: list.startViewTransition()">
+<div class="oc-eg"><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.vt-scope-all · .vt-name-auto</code><div class="oc-eg__note">Click the button: only the list animates, the rest of the page stays as it is and keeps working.</div><div class="oc-eg__stage oc-eg__stage--plain p-1">
+<div class="oc-alert oc-alert--info mb-1" role="status" id="vt-scoped-note">
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser has no <code>element.startViewTransition()</code>: the list changes order at once, without animation.</p>
+</div>
+<button type="button" class="oc-btn oc-btn--secondary mb-1" id="vt-scoped-move">Move the last order to the top</button>
+<ul id="vt-scoped-list" class="vt-scope-all grid gap-0.5 list-none p-inline-start-0">
+  <li class="vt-name-auto oc-card p-0.5">Order 1 · Customer 1</li>
+  <li class="vt-name-auto oc-card p-0.5">Order 2 · Customer 1</li>
+  <li class="vt-name-auto oc-card p-0.5">Order 3 · Customer 1</li>
+</ul>
+<script>
+  {
+    // Element-scoped view transition: only the list takes part; without support the change happens at once.
+    const list = document.getElementById('vt-scoped-list');
+    const scoped = 'startViewTransition' in Element.prototype;
+    if (scoped) document.getElementById('vt-scoped-note').hidden = true;
+    document.getElementById('vt-scoped-move').addEventListener('click', () => {
+      const change = () => list.prepend(list.lastElementChild);
+      if (scoped) list.startViewTransition(change);
+      else change();
+    });
+  }
+</script>
+</div></div>
+</div></div>
+<oc-code lang="html">&lt;div class="oc-alert oc-alert--info mb-1" role="status" id="vt-scoped-note"&gt;
+  &lt;p class="oc-alert-description"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser has no &lt;code&gt;element.startViewTransition()&lt;/code&gt;: the list changes order at once, without animation.&lt;/p&gt;
+&lt;/div&gt;
+&lt;button type="button" class="oc-btn oc-btn--secondary mb-1" id="vt-scoped-move"&gt;Move the last order to the top&lt;/button&gt;
+&lt;ul id="vt-scoped-list" class="vt-scope-all grid gap-0.5 list-none p-inline-start-0"&gt;
+  &lt;li class="vt-name-auto oc-card p-0.5"&gt;Order 1 · Customer 1&lt;/li&gt;
+  &lt;li class="vt-name-auto oc-card p-0.5"&gt;Order 2 · Customer 1&lt;/li&gt;
+  &lt;li class="vt-name-auto oc-card p-0.5"&gt;Order 3 · Customer 1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+  const list = document.getElementById("vt-scoped-list");
+  const scoped = "startViewTransition" in Element.prototype;
+  if (scoped) document.getElementById("vt-scoped-note").hidden = true;
+  document.getElementById("vt-scoped-move").addEventListener("click", () =&gt; {
+    const change = () =&gt; list.prepend(list.lastElementChild);
+    if (scoped) list.startViewTransition(change);
+    else change();
+  });
+&lt;/script&gt;</oc-code></oc-demo>
+
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc">Without support the DOM update happens instantly, without animation — view transitions are a progressive enhancement.</p>
-          <oc-compat features="css.properties.view-transition-name css.properties.view-transition-class css.at-rules.view-transition css.selectors.view-transition-old css.selectors.view-transition-new"></oc-compat>
+          <oc-compat features="css.properties.view-transition-name css.properties.view-transition-class css.at-rules.view-transition css.selectors.view-transition-old css.selectors.view-transition-new css.selectors.navigation-source api.Element.startViewTransition css.properties.view-transition-scope"></oc-compat>
         </div>
 
         <div class="oc-section-footer">

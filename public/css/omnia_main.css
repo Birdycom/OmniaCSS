@@ -446299,15 +446299,32 @@ select {
   scroll-marker-group: after;
 }
 
+/* The markers as one tab stop with arrow-key navigation (Chrome 154+); older Chromium keeps plain link markers. */
+.scroll-markers-before-tabs {
+  scroll-marker-group: before;
+}
+
+.scroll-markers-after-tabs {
+  scroll-marker-group: after;
+}
+
+@supports (scroll-marker-group: after tabs) {
+  .scroll-markers-before-tabs {
+    scroll-marker-group: before tabs;
+  }
+  .scroll-markers-after-tabs {
+    scroll-marker-group: after tabs;
+  }
+}
 /* Default look of the generated dots (Omnia colors); the active one follows the scroll position. */
-:is(.scroll-markers-before, .scroll-markers-after)::scroll-marker-group {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs)::scroll-marker-group {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
   padding: 0.6rem;
 }
 
-:is(.scroll-markers-before, .scroll-markers-after) > *::scroll-marker {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs) > *::scroll-marker {
   content: "";
   display: block;
   inline-size: 0.7rem;
@@ -446316,7 +446333,7 @@ select {
   background: oklab(from var(--color-mistblue-80) l a b/0.6);
 }
 
-:is(.scroll-markers-before, .scroll-markers-after) > *::scroll-marker:target-current {
+:is(.scroll-markers-before, .scroll-markers-after, .scroll-markers-before-tabs, .scroll-markers-after-tabs) > *::scroll-marker:target-current {
   background: var(--color-vividblue-80);
 }
 
@@ -448287,6 +448304,19 @@ select {
   animation-range: entry 0% entry 50%;
 }
 
+/* 0.19.0: the scroll range name (Chrome 147+): the whole scroll range, or only before the element enters / after it left */
+.animate-range-scroll {
+  animation-range: scroll;
+}
+
+.animate-range-scroll-entry {
+  animation-range: scroll 0% entry 0%;
+}
+
+.animate-range-exit-scroll {
+  animation-range: exit 100% scroll 100%;
+}
+
 /* Named scroll and view timelines */
 .scroll-timeline-oc {
   scroll-timeline: --oc-timeline block;
@@ -448313,10 +448343,46 @@ select {
   timeline-scope: none;
 }
 
+/* 0.19.0: scroll-triggered animations (experimental, Chrome 146+). A time-based animation that plays when the
+   element scrolls into view (and backwards when it leaves). Only inside @supports: other browsers show the
+   element without animation. timeline-trigger names the trigger, animation-trigger says what it does. */
+@supports (timeline-trigger: none) {
+  .timeline-trigger-view {
+    timeline-trigger: --oc-trigger view() entry 100% exit 0%;
+  }
+  .timeline-trigger-none {
+    timeline-trigger: none;
+  }
+  .animate-trigger-toggle {
+    animation-trigger: --oc-trigger play-forwards play-backwards;
+  }
+  .animate-trigger-once {
+    animation-trigger: --oc-trigger play-once;
+  }
+  .animate-trigger-none {
+    animation-trigger: none;
+  }
+  .trigger-scope-oc {
+    trigger-scope: --oc-trigger;
+  }
+  .trigger-scope-all {
+    trigger-scope: all;
+  }
+  .trigger-scope-none {
+    trigger-scope: none;
+  }
+  /* Preset: fade in once the element is fully in view, fade out again when it leaves */
+  .animate-trigger-fade-in {
+    timeline-trigger: --oc-trigger view() entry 100% exit 0%;
+    animation: oc-view-fade-in 0.6s ease-out both;
+    animation-trigger: --oc-trigger play-forwards play-backwards;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-progress,
   .animate-view-fade-in,
-  .animate-view-zoom-in {
+  .animate-view-zoom-in,
+  .animate-trigger-fade-in {
     animation: none;
   }
 }
@@ -450744,6 +450810,22 @@ select {
   margin-trim: inline;
 }
 
+.margin-trim-block-start {
+  margin-trim: block-start;
+}
+
+.margin-trim-block-end {
+  margin-trim: block-end;
+}
+
+.margin-trim-inline-start {
+  margin-trim: inline-start;
+}
+
+.margin-trim-inline-end {
+  margin-trim: inline-end;
+}
+
 /* Logical overflow axes */
 .overflow-inline-auto {
   overflow-inline: auto;
@@ -451193,6 +451275,10 @@ select {
 
 .all-revert-layer {
   all: revert-layer;
+}
+
+.all-revert-rule {
+  all: revert-rule;
 }
 
 /* Table empty cells */
@@ -457943,6 +458029,18 @@ select {
   rule-visibility-items: around;
 }
 
+/* 0.19.0: the other rule-visibility-items values (Chrome 149+) */
+@supports (rule-visibility-items: all) {
+  .rule-visibility-all {
+    rule-visibility-items: all;
+  }
+  .rule-visibility-between {
+    rule-visibility-items: between;
+  }
+  .rule-visibility-normal {
+    rule-visibility-items: normal;
+  }
+}
 /* Multi-column wrapping into rows */
 .column-wrap-wrap {
   column-wrap: wrap;
@@ -458030,6 +458128,73 @@ select {
   speak-as: digits;
 }
 
+/* 0.19.0: flex-wrap: balance spreads the items evenly over the lines (Chrome 150+).
+   Without support the classes fall back to plain wrap; flex-line-count sets the minimum number of lines. */
+.flex-wrap-balance {
+  flex-wrap: wrap;
+}
+
+.flex-wrap-reverse-balance {
+  flex-wrap: wrap-reverse;
+}
+
+@supports (flex-wrap: balance) {
+  .flex-wrap-balance {
+    flex-wrap: balance;
+  }
+  .flex-wrap-reverse-balance {
+    flex-wrap: wrap-reverse balance;
+  }
+  .flex-line-count-2 {
+    flex-line-count: 2;
+  }
+  .flex-line-count-3 {
+    flex-line-count: 3;
+  }
+  .flex-line-count-4 {
+    flex-line-count: 4;
+  }
+}
+/* 0.19.0: scroll-axis-lock — none lets a scroller move diagonally instead of locking to one axis (Chrome 153+) */
+@supports (scroll-axis-lock: none) {
+  .scroll-axis-lock-auto {
+    scroll-axis-lock: auto;
+  }
+  .scroll-axis-lock-none {
+    scroll-axis-lock: none;
+  }
+}
+/* 0.19.0: frame-sizing — an <iframe> takes the size of its content (Chrome 154+; the embedded page opts in with
+   <meta name="responsive-embedded-sizing">) */
+@supports (frame-sizing: content-height) {
+  .frame-sizing-auto {
+    frame-sizing: auto;
+  }
+  .frame-sizing-content-height {
+    frame-sizing: content-height;
+  }
+  .frame-sizing-content-width {
+    frame-sizing: content-width;
+  }
+  .frame-sizing-content-block-size {
+    frame-sizing: content-block-size;
+  }
+  .frame-sizing-content-inline-size {
+    frame-sizing: content-inline-size;
+  }
+}
+/* 0.19.0: border-shape — border and background follow a basic shape (Chrome 147+) */
+@supports (border-shape: circle()) {
+  .border-shape-none {
+    border-shape: none;
+  }
+  .border-shape-circle {
+    border-shape: circle();
+  }
+  .border-shape-ellipse {
+    border-shape: ellipse();
+  }
+}
 /* Stagger — each child waits (index - 1) × --oc-stagger before its transition or animation starts */
 .stagger-30 {
   --oc-stagger: 30ms;

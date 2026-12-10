@@ -13,7 +13,7 @@
 
         <div class="oc-section-content">
           <h3 class="oc-section-content__title" id="container-type">Container type</h3>
-          <p class="oc-section-content__desc">Makes an element a query container. <code>inline-size</code> is the one you need in most cases; <code>scroll-state</code> enables <code>@container scroll-state(...)</code> queries (stuck, snapped, scrollable).</p>
+          <p class="oc-section-content__desc">Makes an element a query container. <code>inline-size</code> is the one you need in most cases; <code>scroll-state</code> enables <code>@container scroll-state(...)</code> queries (stuck, snapped, scrollable, scrolled).</p>
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
               <thead><tr><th class="w-perc-1/3">Class</th><th>CSS</th></tr></thead>
@@ -296,6 +296,42 @@
   }
 &lt;/style&gt;</oc-code></oc-demo>
 
+          <h4 class="oc-section-content__title mt-6" id="scrolled-variant">Scroll direction: scrolled-up: and scrolled-down: <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">Put <code>.cq-scroll-state</code> on the scroller itself: <code>scrolled-down:</code> and <code>scrolled-up:</code> then style its children by the direction of the last scroll (<code>@container scroll-state(scrolled: bottom)</code> / <code>top</code>). <code>scrolled-left:</code>, <code>scrolled-right:</code> and <code>scrolled:</code> (any direction) work the same way. Typical use: hide a header while the reader scrolls down and bring it back on the way up. Chrome and Edge 144+; other browsers keep the base style.</p>
+          <oc-demo title="scrolled-up: and scrolled-down: (scroll direction)">
+            <div class="oc-eg"><div class="sup-note sup-note--sstate"><b>Not in this browser yet.</b> Your browser does not support scroll-state queries: the label keeps saying "Not scrolled yet".</div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.cq-scroll-state · scrolled-up: · scrolled-down:</code><div class="oc-eg__note">Scroll inside the box, down and then up: the label in the sticky bar follows the direction (Chrome and Edge 144+).</div><div class="oc-eg__stage oc-eg__stage--plain cqd-stage cqd-stage--flush">
+<div class="cqd-scroller cq-scroll-state">
+              <div class="cqd-sticky"><div class="cqd-stuck">
+                <span class="scrolled:d-none">Not scrolled yet</span>
+                <span class="d-none scrolled-down:d-inline">Scrolling down</span>
+                <span class="d-none scrolled-up:d-inline">Scrolling up</span>
+              </div></div>
+              <p>Order 1 for Customer 1 was paid on Monday and packed on Tuesday.</p>
+              <p>Order 2 waits for the bank transfer. We send a reminder after seven days.</p>
+              <p>Order 3 is on its way. The parcel should arrive within two working days.</p>
+              <p>Order 4 was returned. The refund follows within five working days.</p>
+              <p>Now scroll back up: the label changes again.</p>
+            </div>
+</div></div>
+            </div></div>
+          <oc-code lang="html">&lt;div&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not support scroll-state queries: the label keeps saying "Not scrolled yet".
+&lt;/div&gt;
+&lt;div class="cqd-scroller cq-scroll-state"&gt;
+  &lt;div class="cqd-sticky"&gt;&lt;div class="cqd-stuck"&gt;
+    &lt;span class="scrolled:d-none"&gt;Not scrolled yet&lt;/span&gt;
+    &lt;span class="d-none scrolled-down:d-inline"&gt;Scrolling down&lt;/span&gt;
+    &lt;span class="d-none scrolled-up:d-inline"&gt;Scrolling up&lt;/span&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;p&gt;Order 1 for Customer 1 was paid on Monday and packed on Tuesday.&lt;/p&gt;
+  &lt;p&gt;Order 2 waits for the bank transfer. We send a reminder after seven days.&lt;/p&gt;
+  &lt;p&gt;Order 3 is on its way. The parcel should arrive within two working days.&lt;/p&gt;
+  &lt;p&gt;Order 4 was returned. The refund follows within five working days.&lt;/p&gt;
+  &lt;p&gt;Now scroll back up: the label changes again.&lt;/p&gt;
+&lt;/div&gt;</oc-code></oc-demo>
+
           <h3 class="oc-section-content__title mt-10" id="containment">Containment</h3>
           <p class="oc-section-content__desc">Tells the browser that a subtree is independent from the rest of the page, so layout, style and paint work can be skipped or limited.</p>
           <div class="oc-expandable-table">
@@ -394,7 +430,7 @@
 
           <h3 class="oc-section-content__title mt-10" id="browser-support">Browser support</h3>
           <p class="oc-section-content__desc">Size container queries degrade gracefully: without support the base (mobile-first) classes stay active. Scroll-state queries are newer and are simply ignored by browsers that lack them.</p>
-          <oc-compat features="css.properties.container-type css.properties.container-type.scroll-state css.properties.container-name css.at-rules.container css.at-rules.container.scroll-state_queries css.at-rules.container.style_queries_for_custom_properties css.properties.contain css.properties.content-visibility css.properties.contain-intrinsic-size"></oc-compat>
+          <oc-compat features="css.properties.container-type css.properties.container-type.scroll-state css.properties.container-name css.at-rules.container css.at-rules.container.scroll-state_queries css.at-rules.container.scroll-state_queries.scrolled css.at-rules.container.style_queries_for_custom_properties css.properties.contain css.properties.content-visibility css.properties.contain-intrinsic-size"></oc-compat>
         </div>
 
         <div class="oc-section-footer">

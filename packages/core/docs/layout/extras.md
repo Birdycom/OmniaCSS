@@ -59,7 +59,7 @@ HTML:
 | `.grid-areas-stack` | grid-template-areas: "header" "main" "sidebar" "footer" |
 | `.grid-areas-none / .grid-template-none / .grid-none` | reset grid templates |
 | `.area-{header\|sidebar\|main\|footer\|auto\|full}` | grid-area |
-| `.margin-trim-{none\|block\|inline}` | margin-trim |
+| `.margin-trim-{none\|block\|inline\|block-start\|block-end\|inline-start\|inline-end}` | margin-trim |
 
 `.flex-flow-*` sets the direction and the wrapping in one class. The stages have a fixed height, so you see where a row wraps and a column stops.
 
@@ -79,7 +79,7 @@ HTML:
 </div>
 ```
 
-Below, the same four areas twice: once with `.grid-areas-holy-grail`, once with `.grid-areas-stack` for a phone. `.area-full` stretches an item over the whole grid, `.area-auto` and `.grid-areas-none` undo the named areas. `.margin-trim-*` is not in Chrome yet (Safari only), so it has no example here.
+Below, the same four areas twice: once with `.grid-areas-holy-grail`, once with `.grid-areas-stack` for a phone. `.area-full` stretches an item over the whole grid, `.area-auto` and `.grid-areas-none` undo the named areas. `.margin-trim-*` has its own example below.
 
 #### grid-areas-holy-grail: a page skeleton from four class names
 
@@ -112,6 +112,26 @@ HTML:
   <div class="area-sidebar bg-teal-70"><b>Sidebar</b><span>.area-sidebar</span></div>
   <div class="area-main bg-slateblue-70"><b>Main</b><span>.area-main</span></div>
   <div class="area-footer bg-chocolate-80"><b>Footer</b><span>.area-footer</span></div>
+</div>
+```
+
+#### Margin trim
+
+`margin-trim` removes the margin of the first and last child where it touches the container, so a card no longer needs `:first-child` / `:last-child` tricks. `.margin-trim-block` trims both ends, `.margin-trim-block-start` / `-block-end` / `-inline-start` / `-inline-end` trim one side. Safari 16.4+ and Chrome 155+; other browsers keep the margins, so the layout stays the same, only with more space.
+
+#### margin-trim-block-start vs. none
+
+HTML:
+
+```html
+<div class="margin-trim-none p-1 border border-solid border-gray-30 round-2">
+  <p class="mt-1">Order 1 for Customer 1 is packed.</p>
+  <p class="mt-1">The parcel leaves on Monday.</p>
+</div>
+
+<div class="margin-trim-block-start p-1 border border-solid border-gray-30 round-2">
+  <p class="mt-1">Order 1 for Customer 1 is packed.</p>
+  <p class="mt-1">The parcel leaves on Monday.</p>
 </div>
 ```
 
@@ -158,7 +178,7 @@ Safe-area padding keeps content clear of notches (add `viewport-fit=cover` to th
 | `.h-screen-safe` | height: 100dvh minus top/bottom safe areas |
 | `.zoom-{50\|75\|100\|125\|150}` | zoom: {n}% |
 | `.cq-{card\|main\|sidebar}` | container: {name} / inline-size |
-| `.all-{initial\|inherit\|unset\|revert\|revert-layer}` | all |
+| `.all-{initial\|inherit\|unset\|revert\|revert-layer\|revert-rule}` | all |
 | `.empty-cells-{show\|hide}` | empty-cells |
 | `.image-orientation-{from-image\|none}` | image-orientation |
 | `.bg-pos-x-{left\|center\|right\|0\|50\|100}` | background-position-x |
@@ -180,7 +200,7 @@ HTML:
 
 `.zoom-50`, `.zoom-100` and `.zoom-150` work the same way.
 
-`.all-*` resets every property of an element at once. Here the same styled button three times.
+`.all-*` resets every property of an element at once. `.all-revert-rule` (new in 2026) gives every property the value it would have without this rule, a step finer than `revert-layer`. Here the same styled button three times.
 
 #### all-unset, all-revert
 
