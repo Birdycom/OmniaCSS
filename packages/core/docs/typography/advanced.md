@@ -121,22 +121,19 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`text-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap) | ✓ 114 | ✓ 114 | ✓ 121 | ✓ 17.4 | ✓ 100 | ✓ 114 | ✓ 121 | ✓ 17.4 | ✓ 23.0 | ✓ 76 |
+| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | ✓ 55 (earlier ◐ -webkit- 13) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 5.1) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 18) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 4.2) | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 42 (earlier ◐ -webkit- 14) |
+| [`overflow-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-wrap) | ✓ 23 (earlier ◐ 1) | ✓ 18 (earlier ◐ 12) | ✓ 49 (earlier ◐ 3.5) | ✓ 7 (earlier ◐ 1) | ✓ 12.1 (earlier ◐ 10.5) | ✓ 25 (earlier ◐ 18) | ✓ 49 (earlier ◐ 4) | ✓ 7 (earlier ◐ 1) | ✓ 1.5 (earlier ◐ 1.0) | ✓ 12.1 (earlier ◐ 11) |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`text-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap) | 114 | 114 | 121 | 17.4 | 100 | 114 | 121 | 17.4 | 23.0 | 76 |
-| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | 55◐ -webkit- 13 | 79◐ -webkit- 79 | 43◐ -moz- 6 | 17◐ -webkit- 5.1 | 42◐ -webkit- 15 | 55◐ -webkit- 18 | 43◐ -moz- 6 | 17◐ -webkit- 4.2 | 6.0◐ -webkit- 1.0 | 42◐ -webkit- 14 |
-| [`overflow-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-wrap) | 23◐ 1 | 18◐ 12 | 49◐ 3.5 | 7◐ 1 | 12.1◐ 10.5 | 25◐ 18 | 49◐ 4 | 7◐ 1 | 1.5◐ 1.0 | 12.1◐ 11 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

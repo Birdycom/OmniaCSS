@@ -106,24 +106,21 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`display`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | ✓ 117 | ✓ 117 | ✓ 71 | ✓ 16 | ✓ 103 | ✓ 117 | ✓ 79 | ✓ 16 | ✓ 24.0 | ✓ 78 |
+| `display: contents` | ✓ 65 | ✓ 79 | ✓ 37 | ✓ 11.1 | ✓ 52 | ✓ 65 | ✓ 37 | ✓ 11.3 | ✓ 9.0 | ✓ 47 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`display`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | 117 | 117 | 71 | 16 | 103 | 117 | 79 | 16 | 24.0 | 78 |
-| `display: contents` | 65 | 79 | 37 | 11.1 | 52 | 65 | 37 | 11.3 | 9.0 | 47 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

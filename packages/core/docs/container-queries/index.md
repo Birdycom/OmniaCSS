@@ -152,11 +152,11 @@ With `.cq-name-*` a rule can target one specific ancestor. Below, the inner card
 HTML:
 
 ```html
-<aside class="cq-inline cq-name-sidebar resize-x overflow-auto">
+<div class="cq-inline cq-name-sidebar resize-x overflow-auto">   <!-- the "sidebar" container -->
   <div class="cq-inline cq-name-card">      <!-- a nearer container, 16rem wide -->
     <div class="note">I follow the sidebar, not my parent</div>
   </div>
-</aside>
+</div>
 
 <style>
   /* the named query skips the nearer "card" container and asks "sidebar" */
@@ -374,29 +374,31 @@ For queries the variants do not cover, write your own `@container` rule against 
 
 Size container queries degrade gracefully: without support the base (mobile-first) classes stay active. Scroll-state queries are newer and are simply ignored by browsers that lack them.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`container-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| `container-type: scroll-state` | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
+| [`container-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-name) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| `@container scroll-state_queries` | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
+| `@container scroll-state_queries scrolled` | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✕ | ✓ 95 |
+| `@container style_queries_for_custom_properties` | ✓ 111 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 22.0 | ✓ 75 |
+| [`contain`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain) | ✓ 52 | ✓ 79 | ✓ 69 | ✓ 15.4 | ✓ 39 | ✓ 52 | ✓ 79 | ✓ 15.4 | ✓ 6.0 | ✓ 41 |
+| [`content-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/content-visibility) | ✓ 85 | ✓ 85 | ✓ 125 | ✓ 18 | ✓ 71 | ✓ 85 | ✓ 125 | ✓ 18 | ✓ 14.0 | ✓ 60 |
+| [`contain-intrinsic-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-size) | ✓ 83 | ✓ 83 | ✓ 107 | ✓ 17 | ✓ 69 | ✓ 83 | ✓ 107 | ✓ 17 | ✓ 13.0 | ✓ 59 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`container-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| `container-type: scroll-state` | 133 | 133 | No | No | 118 | 133 | No | No | 29.0 | 88 |
-| [`container-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-name) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| `@container scroll-state_queries` | 133 | 133 | No | No | 118 | 133 | No | No | 29.0 | 88 |
-| `@container scroll-state_queries scrolled` | 144 | 144 | No | No | 128 | 144 | No | No | No | 95 |
-| `@container style_queries_for_custom_properties` | 111 | 111 | 151 | 18 | 97 | 111 | 151 | 18 | 22.0 | 75 |
-| [`contain`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain) | 52 | 79 | 69 | 15.4 | 39 | 52 | 79 | 15.4 | 6.0 | 41 |
-| [`content-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/content-visibility) | 85 | 85 | 125 | 18 | 71 | 85 | 125 | 18 | 14.0 | 60 |
-| [`contain-intrinsic-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-size) | 83 | 83 | 107 | 17 | 69 | 83 | 107 | 17 | 13.0 | 59 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- @container style_queries_for_custom_properties, Safari: The document element cannot be a container. See bug 271040.
+- @container style_queries_for_custom_properties, Safari iOS: The document element cannot be a container. See bug 271040.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

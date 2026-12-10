@@ -291,28 +291,34 @@ CSS:
 
 List and counter utilities are broadly supported; unknown list-style types fall back to `decimal`/`disc`.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`list-style-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-type) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| `list-style-type: disclosure-open` | ✓ 89 | ✓ 89 | ✓ 33 | ✓ 15 | ✓ 75 | ✓ 89 | ✓ 33 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`list-style-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-position) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`list-style-image`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-image) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`counter-reset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-reset) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3 | ✓ 9.2 | ✓ 18 | ✓ 25 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`counter-increment`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-increment) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3 | ✓ 9.2 | ✓ 18 | ✓ 25 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`counter-set`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-set) | ✓ 85 | ✓ 85 | ✓ 68 | ✓ 17.2 | ✓ 71 | ✓ 85 | ✓ 68 | ✓ 17.2 | ✓ 14.0 | ✓ 60 |
+| [`@counter-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@counter-style) | ✓ 91 | ✓ 91 | ✓ 33 | ✓ 17 | ✓ 77 | ✓ 91 | ✓ 33 | ✓ 17 | ✓ 16.0 | ✓ 64 |
+| [`::marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::marker) | ✓ 86 | ✓ 86 | ✓ 68 | ◐ 11.1 | ✓ 72 | ✓ 86 | ✓ 68 | ◐ 11.3 | ✓ 14.0 | ✓ 61 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`list-style-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-type) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| `list-style-type: disclosure-open` | 89 | 89 | 33 | 15 | 75 | 89 | 33 | 15 | 15.0 | 63 |
-| [`list-style-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-position) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 14 |
-| [`list-style-image`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-image) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`counter-reset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-reset) | 2 | 12 | 1 | 3 | 9.2 | 18 | 25 | 1 | 1.0 | 10.1 |
-| [`counter-increment`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-increment) | 2 | 12 | 1 | 3 | 9.2 | 18 | 25 | 1 | 1.0 | 10.1 |
-| [`counter-set`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-set) | 85 | 85 | 68 | 17.2 | 71 | 85 | 68 | 17.2 | 14.0 | 60 |
-| [`@counter-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@counter-style) | 91 | 91 | 33 | 17 | 77 | 91 | 33 | 17 | 16.0 | 64 |
-| [`::marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::marker) | 86 | 86 | 68 | 11.1 | 72 | 86 | 68 | 11.3 | 14.0 | 61 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- list-style-position, Safari: In Safari, if a block element is the first child of a list element declared as list-style-position: inside, then the marker box is placed on the same line as the block element.
+- list-style-position, Safari iOS: In Safari on iOS, if a block element is the first child of a list element declared as list-style-position: inside, then the marker box is placed on the same line as the block element.
+- list-style-image, Firefox: Before Firefox 86, this property did not accept an <image> type, and required the URL of an image.
+- list-style-image, Firefox Android: Before Firefox for Android 86, this property did not accept an <image> type, and required the URL of an image.
+- ::marker, Safari: partial implementation; Safari support is limited to color and font-size.
+- ::marker, Safari iOS: partial implementation; Safari on iOS support is limited to color and font-size.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

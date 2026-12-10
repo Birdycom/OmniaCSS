@@ -77,7 +77,7 @@ test("animation-range with the scroll range name", () => {
 
 test("scroll-triggered animations: only behind @supports, preset stops with reduced motion", () => {
   const b = supportsBlock(scroll, "(timeline-trigger: none)");
-  has(b, "timeline-trigger-view", "timeline-trigger: --oc-trigger view() entry 100% exit 0%");
+  has(b, "timeline-trigger-view", "timeline-trigger: --oc-trigger view() entry 0% exit 100%");
   has(b, "timeline-trigger-none", "timeline-trigger: none");
   has(b, "animate-trigger-toggle", "animation-trigger: --oc-trigger play-forwards play-backwards");
   has(b, "animate-trigger-once", "animation-trigger: --oc-trigger play-once");
@@ -87,7 +87,11 @@ test("scroll-triggered animations: only behind @supports, preset stops with redu
   has(b, "trigger-scope-none", "trigger-scope: none");
   const preset = b.match(/\.animate-trigger-fade-in\s*\{[^}]*\}/);
   assert.ok(preset, "no .animate-trigger-fade-in preset");
-  assert.match(preset[0], /timeline-trigger:\s*--oc-trigger view\(\) entry 100% exit 0%/);
+  // Regression (0.19.0 bug scan): entry 100% exit 0% never fired for an element taller than its scroller and the
+  // backwards fill ("both") kept it at opacity 0: the cover range and a forwards fill keep the content visible.
+  assert.match(preset[0], /timeline-trigger:\s*--oc-trigger view\(\) entry 0% exit 100%/);
+  assert.match(preset[0], /animation:\s*oc-view-fade-in [^;]*\bforwards\b/);
+  assert.doesNotMatch(preset[0].match(/animation:[^;]*/)[0], /\b(both|backwards)\b/, "no backwards fill: content never stays hidden");
   assert.match(preset[0], /animation:\s*oc-view-fade-in\b/);
   assert.ok(preset[0].indexOf("animation-trigger") > preset[0].indexOf("animation:"), "animation-trigger after the animation shorthand");
   // outside @supports and outside the reduced-motion block (which only switches the preset off)

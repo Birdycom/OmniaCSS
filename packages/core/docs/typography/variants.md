@@ -169,32 +169,37 @@ HTML:
 
 Unsupported font features are ignored and the default glyphs are shown.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`font-variant-caps`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-caps) | ✓ 52 | ✓ 79 | ✓ 34 | ✓ 9.1 | ✓ 39 | ✓ 52 | ✓ 34 | ✓ 9.3 | ✓ 6.0 | ✓ 41 |
+| [`font-variant-ligatures`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-ligatures) | ✓ 34 (earlier ◐ -webkit- 31) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 34 | ✓ 9.1 (earlier ◐ -webkit- 7) | ✓ 21 (earlier ◐ -webkit- 18) | ✓ 34 (earlier ◐ -webkit- 31) | ✓ 34 | ✓ 9.3 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 2.0) | ✓ 21 (earlier ◐ -webkit- 18) |
+| [`font-variant-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-position) | ✓ 117 | ✓ 117 | ✓ 34 | ✓ 9.1 | ✓ 103 | ✓ 117 | ✓ 34 | ✓ 9.3 | ✓ 24.0 | ✓ 78 |
+| [`font-variant-emoji`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-emoji) | ✓ 131 | ✓ 131 | ✓ 141 | ◷ Preview | ✓ 116 | ✓ 131 | ✓ 141 | ⚑ 17.5 | ✓ 29.0 | ✓ 87 |
+| [`font-variation-settings`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variation-settings) | ✓ 62 | ✓ 17 | ✓ 62 | ✓ 11 | ✓ 49 | ✓ 62 | ✓ 62 | ✓ 11 | ✓ 8.0 | ✓ 46 |
+| [`font-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size-adjust) | ✓ 127 | ✓ 127 | ✓ 3 | ✓ 16.4 | ✓ 113 | ✓ 127 | ✓ 4 | ✓ 16.4 | ✓ 28.0 | ✓ 84 |
+| [`hyphenate-character`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-character) | ✓ 106 (earlier ◐ -webkit- 6) | ✓ 106 (earlier ◐ -webkit- 79) | ✓ 98 | ✓ 17 (earlier ◐ -webkit- 5.1) | ✓ 92 (earlier ◐ -webkit- 15) | ✓ 106 (earlier ◐ -webkit- 18) | ✓ 98 | ✓ 17 (earlier ◐ -webkit- 5) | ✓ 20.0 (earlier ◐ -webkit- 1.0) | ✓ 72 (earlier ◐ -webkit- 14) |
+| [`hyphenate-limit-chars`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-limit-chars) | ✓ 109 | ✓ 109 | ✓ 137 | ◷ Preview | ✓ 95 | ✓ 109 | ✓ 137 | ✕ | ✓ 21.0 | ✓ 74 |
+| [`text-justify`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-justify) | ✓ 145 | ✓ 145 | ✓ 55 | ✕ | ✓ 129 | ✓ 145 | ✓ 55 | ✕ | ✕ | ✓ 96 |
+| [`-webkit-text-stroke`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/-webkit-text-stroke) | ✓ 4 | ✓ 15 | ✓ 49 | ✓ 3 | ✓ 15 | ✓ 18 | ✓ 49 | ✓ 2 | ✓ 1.0 | ✓ 14 |
+| [`ruby-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-position) | ✓ 84 (earlier ◐ -webkit- 1) | ✓ 84 (earlier ◐ -webkit- 79) | ✓ 38 | ✓ 18.2 (earlier ◐ -webkit- 7) | ✓ 70 (earlier ◐ -webkit- 15) | ✓ 84 (earlier ◐ -webkit- 18) | ✓ 38 | ✓ 18.2 (earlier ◐ -webkit- 7) | ✓ 14.0 | ✓ 60 (earlier ◐ -webkit- 14) |
+| [`ruby-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-align) | ✓ 128 | ✓ 128 | ✓ 38 | ✓ 18.2 | ✓ 114 | ✓ 128 | ✓ 38 | ✓ 18.2 | ✓ 28.0 | ✓ 85 |
+| [`math-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/math-style) | ✓ 109 | ✓ 109 | ✓ 117 | ✓ 14.1 | ✓ 95 | ✓ 109 | ✓ 117 | ✓ 14.5 | ✓ 21.0 | ✓ 74 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`font-variant-caps`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-caps) | 52 | 79 | 34 | 9.1 | 39 | 52 | 34 | 9.3 | 6.0 | 41 |
-| [`font-variant-ligatures`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-ligatures) | 34◐ -webkit- 31 | 79◐ -webkit- 79 | 34 | 9.1◐ -webkit- 7 | 21◐ -webkit- 18 | 34◐ -webkit- 31 | 34 | 9.3◐ -webkit- 7 | 2.0◐ -webkit- 2.0 | 21◐ -webkit- 18 |
-| [`font-variant-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-position) | 117 | 117 | 34 | 9.1 | 103 | 117 | 34 | 9.3 | 24.0 | 78 |
-| [`font-variant-emoji`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-emoji) | 131 | 131 | 141 | Preview | 116 | 131 | 141 | 17.5 | 29.0 | 87 |
-| [`font-variation-settings`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variation-settings) | 62 | 17 | 62 | 11 | 49 | 62 | 62 | 11 | 8.0 | 46 |
-| [`font-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size-adjust) | 127 | 127 | 3 | 16.4 | 113 | 127 | 4 | 16.4 | 28.0 | 84 |
-| [`hyphenate-character`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-character) | 106◐ -webkit- 6 | 106◐ -webkit- 79 | 98 | 17◐ -webkit- 5.1 | 92◐ -webkit- 15 | 106◐ -webkit- 18 | 98 | 17◐ -webkit- 5 | 20.0◐ -webkit- 1.0 | 72◐ -webkit- 14 |
-| [`hyphenate-limit-chars`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-limit-chars) | 109 | 109 | 137 | Preview | 95 | 109 | 137 | No | 21.0 | 74 |
-| [`text-justify`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-justify) | 145 | 145 | 55 | No | 129 | 145 | 55 | No | No | 96 |
-| [`-webkit-text-stroke`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/-webkit-text-stroke) | 4 | 15 | 49 | 3 | 15 | 18 | 49 | 2 | 1.0 | 14 |
-| [`ruby-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-position) | 84◐ -webkit- 1 | 84◐ -webkit- 79 | 38 | 18.2◐ -webkit- 7 | 70◐ -webkit- 15 | 84◐ -webkit- 18 | 38 | 18.2◐ -webkit- 7 | 14.0 | 60◐ -webkit- 14 |
-| [`ruby-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-align) | 128 | 128 | 38 | 18.2 | 114 | 128 | 38 | 18.2 | 28.0 | 85 |
-| [`math-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/math-style) | 109 | 109 | 117 | 14.1 | 95 | 109 | 117 | 14.5 | 21.0 | 74 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- font-variant-emoji, Safari iOS: behind flag CSS font-variant-emoji property
+- font-variation-settings, Safari: Requires macOS 10.13 High Sierra or later.
+- font-variation-settings, Safari iOS: Requires iOS 11 or later.
+- font-size-adjust, Firefox: Before Firefox 40, font-size-adjust: 0 was incorrectly interpreted as font-size-adjust: none (bug 1144885).
+- font-size-adjust, Firefox Android: Before Firefox for Android 40, font-size-adjust: 0 was incorrectly interpreted as font-size-adjust: none (bug 1144885).
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

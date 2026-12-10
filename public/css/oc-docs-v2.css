@@ -474,8 +474,10 @@ body:has(> .ocd-footer):not(:has(> .oc-docs-shell, > .ocd-shell, > [class*="oc-d
 @media (max-width: 760px) {
   .ocd-footer:not(.oc-theme-scope *) { gap: 1rem; font-size: 0.72rem; }
   .ocd-footer-years, .ocd-footer-name { display: none; }
-  /* More links wait to the side: the end of the row fades out. */
-  .ocd-footer:not(.oc-theme-scope *) .oc-footerbar-links { mask-image: linear-gradient(to left, transparent, #000 2rem); padding-inline-end: 1.5rem; }
+  /* More links wait to the side: the end of the row fades out over the text (not only over the end padding), so a
+     link cut by the edge reads as "scroll for more" and not as a bar that runs off the screen. Links snap to the start. */
+  .ocd-footer:not(.oc-theme-scope *) .oc-footerbar-links { mask-image: linear-gradient(to left, transparent 1rem, #000 3.5rem); padding-inline-end: 1.5rem; scroll-snap-type: x proximity; }
+  .ocd-footer:not(.oc-theme-scope *) .oc-footerbar-links > li { scroll-snap-align: start; }
 }
 
 /* ---- Search dialog (Ctrl K) --------------------------------------------------------------------- */

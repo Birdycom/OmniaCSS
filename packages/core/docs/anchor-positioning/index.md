@@ -270,28 +270,35 @@ For custom positions write your own CSS with these functions.
 
 Without anchor positioning the element keeps its normal absolute/fixed position, so place a sensible fallback position on it.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`anchor-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 27.0 | ✓ 83 |
+| [`position-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor) | ✓ 151 | ✓ 151 | ✓ 151 | ✓ 27 | ✓ 135 | ✓ 151 | ✓ 151 | ✓ 27 | ◐ 28.0 | ✓ 101 |
+| [`anchor-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-scope) | ✓ 131 | ✓ 131 | ✓ 147 | ✓ 26 | ✓ 116 | ✓ 131 | ✓ 147 | ✓ 26 | ✓ 29.0 | ✓ 87 |
+| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | ✓ 129 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 115 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 86 |
+| [`position-try-fallbacks`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-fallbacks) | ✓ 128 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 114 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 85 |
+| [`position-try-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-order) | ✓ 125 | ✓ 125 | ✓ 148 | ✓ 26 | ✓ 111 | ✓ 125 | ✓ 148 | ✓ 26 | ✓ 27.0 | ✓ 83 |
+| [`position-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-visibility) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 26.2 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 26.2 | ✓ 27.0 | ✓ 83 |
+| [`anchor-size()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/anchor-size) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 27.0 | ✓ 83 |
+| [`@position-try`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@position-try) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 27.0 | ✓ 83 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`anchor-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name) | 125 | 125 | 147 | 26 | 111 | 125 | 147 | 26 | 27.0 | 83 |
-| [`position-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor) | 151 | 151 | 151 | 27 | 135 | 151 | 151 | 27 | 28.0 | 101 |
-| [`anchor-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-scope) | 131 | 131 | 147 | 26 | 116 | 131 | 147 | 26 | 29.0 | 87 |
-| [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | 129 | 129 | 147 | 26 | 115 | 129 | 147 | 26 | 28.0 | 86 |
-| [`position-try-fallbacks`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-fallbacks) | 128 | 128 | 147 | 26 | 114 | 128 | 147 | 26 | 28.0 | 85 |
-| [`position-try-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-order) | 125 | 125 | 148 | 26 | 111 | 125 | 148 | 26 | 27.0 | 83 |
-| [`position-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-visibility) | 125 | 125 | 147 | 26.2 | 111 | 125 | 147 | 26.2 | 27.0 | 83 |
-| [`anchor-size()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/anchor-size) | 125 | 125 | 147 | 26 | 111 | 125 | 147 | 26 | 27.0 | 83 |
-| [`@position-try`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@position-try) | 125 | 125 | 147 | 26 | 111 | 125 | 147 | 26 | 27.0 | 83 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- position-anchor, Samsung Internet: partial implementation; The initial value is auto instead of normal (see bug 460415950).
+- position-area, Chrome: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Edge: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Chrome Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Samsung Internet: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
+- position-area, Opera Android: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

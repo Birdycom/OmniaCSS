@@ -361,32 +361,43 @@ No example for the last two groups: `.page-landscape` only works when printing (
 
 Inset, flex-flow, grid areas, logical properties and safe areas are broadly supported. `margin-trim` and `overflow-inline/block` are newer and ignored where unsupported.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset) | ✓ 87 | ✓ 87 | ✓ 66 | ✓ 14.1 | ✓ 73 | ✓ 87 | ✓ 66 | ✓ 14.5 | ✓ 14.0 | ✓ 62 |
+| [`min-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-inline-size) | ✓ 57 | ✓ 79 | ✓ 41 | ✓ 12.1 | ✓ 44 | ✓ 57 | ✓ 41 | ✓ 12.2 | ✓ 7.0 | ✓ 43 |
+| [`flex-flow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-flow) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 | ✓ 28 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 28 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`grid-template-areas`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-areas) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`margin-trim`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-trim) | ✓ 155 | ✓ 155 | ✕ | ✓ 16.4 | ✓ 139 | ✓ 155 | ✕ | ✓ 16.4 | ✕ | ✕ |
+| [`overflow-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-inline) | ✓ 135 | ✓ 135 | ✓ 69 | ✓ 26 | ✓ 120 | ✓ 135 | ✓ 79 | ✓ 26 | ✓ 29.0 | ✓ 89 |
+| [`overflow-clip-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin) | ◐ 90 | ◐ 90 | ✓ 102 | ✕ | ◐ 76 | ◐ 90 | ✓ 102 | ✕ | ◐ 15.0 | ◐ 64 |
+| [`overscroll-behavior-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-inline) | ✓ 144 | ✓ 144 | ✓ 150 | ◐ 16 | ✓ 128 | ✓ 144 | ✓ 150 | ◐ 16 | ◐ 12.0 | ✓ 95 |
+| [`scroll-margin-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-inline) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 15 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 15 | ✓ 10.0 | ✓ 48 |
+| [`zoom`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/zoom) | ✓ 1 | ✓ 12 | ✓ 126 | ✓ 3.1 | ✓ 15 | ✓ 18 | ✓ 126 | ✓ 3 | ✓ 1.0 | ✓ 14 |
+| [`all`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/all) | ✓ 37 | ✓ 79 | ✓ 27 | ✓ 9.1 | ✓ 24 | ✓ 37 | ✓ 27 | ✓ 9.3 | ✓ 3.0 | ✓ 24 |
+| [`mask`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask) | ✓ 120 (earlier ◐ -webkit- 1) | ✓ 120 (earlier ◐ -webkit- 79) | ✓ 53 | ✓ 15.4 (earlier ◐ -webkit- 3.1) | ✓ 106 (earlier ◐ -webkit- 15) | ✓ 120 (earlier ◐ -webkit- 18) | ✓ 53 | ✓ 15.4 (earlier ◐ -webkit- 2) | ✓ 25.0 (earlier ◐ -webkit- 1.0) | ✓ 80 (earlier ◐ -webkit- 14) |
+| [`page`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/page) | ✓ 85 | ✓ 85 | ✓ 110 | ✓ 1 | ✓ 71 | ✓ 85 | ✓ 110 | ✓ 1 | ✓ 14.0 | ✓ 60 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset) | 87 | 87 | 66 | 14.1 | 73 | 87 | 66 | 14.5 | 14.0 | 62 |
-| [`min-inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-inline-size) | 57 | 79 | 41 | 12.1 | 44 | 57 | 41 | 12.2 | 7.0 | 43 |
-| [`flex-flow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-flow) | 29◐ -webkit- 21 | 12 | 28◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 28◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`grid-template-areas`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-areas) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`margin-trim`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-trim) | 155 | 155 | No | 16.4 | 139 | 155 | No | 16.4 | No | No |
-| [`overflow-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-inline) | 135 | 135 | 69 | 26 | 120 | 135 | 79 | 26 | 29.0 | 89 |
-| [`overflow-clip-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin) | 90 | 90 | 102 | No | 76 | 90 | 102 | No | 15.0 | 64 |
-| [`overscroll-behavior-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-inline) | 144 | 144 | 150 | 16 | 128 | 144 | 150 | 16 | 12.0 | 95 |
-| [`scroll-margin-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-inline) | 69 | 79 | 68 | 15 | 56 | 69 | 68 | 15 | 10.0 | 48 |
-| [`zoom`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/zoom) | 1 | 12 | 126 | 3.1 | 15 | 18 | 126 | 3 | 1.0 | 14 |
-| [`all`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/all) | 37 | 79 | 27 | 9.1 | 24 | 37 | 27 | 9.3 | 3.0 | 24 |
-| [`mask`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask) | 120◐ -webkit- 1 | 120◐ -webkit- 79 | 53 | 15.4◐ -webkit- 3.1 | 106◐ -webkit- 15 | 120◐ -webkit- 18 | 53 | 15.4◐ -webkit- 2 | 25.0◐ -webkit- 1.0 | 80◐ -webkit- 14 |
-| [`page`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/page) | 85 | 85 | 110 | 1 | 71 | 85 | 110 | 1 | 14.0 | 60 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- overflow-clip-margin, Chrome: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overflow-clip-margin, Edge: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overflow-clip-margin, Opera: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overflow-clip-margin, Chrome Android: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overflow-clip-margin, Samsung Internet: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overflow-clip-margin, Opera Android: partial implementation; Only works when both axes are using overflow: clip. See bug 40235584.
+- overscroll-behavior-inline, Safari: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
+- overscroll-behavior-inline, Safari iOS: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
+- overscroll-behavior-inline, Samsung Internet: partial implementation; The property has no effect on scroll containers that have no scrollable overflow.
+- zoom, Firefox: Before Firefox 131, SVG elements are not zoomed properly. See bug 1905023 and bug 878346.
+- zoom, Firefox Android: Before Firefox for Android 131, SVG elements are not zoomed properly. See bug 1905023 and bug 878346.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

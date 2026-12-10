@@ -131,26 +131,23 @@ HTML:
 
 All current browsers support these properties. `text-decoration-skip-spaces` and `text-decoration-inset` are newer; browsers without them simply draw the normal line.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`text-decoration-line`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-line) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
+| [`text-decoration-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-style) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
+| [`text-decoration-thickness`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-thickness) | ✓ 89 | ✓ 89 | ✓ 70 | ✓ 12.1 | ✓ 75 | ✓ 89 | ✓ 79 | ✓ 12.2 | ✓ 15.0 | ✓ 63 |
+| [`text-decoration-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
+| [`text-underline-offset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-offset) | ✓ 87 | ✓ 87 | ✓ 70 | ✓ 12.1 | ✓ 73 | ✓ 87 | ✓ 79 | ✓ 12.2 | ✓ 14.0 | ✓ 62 |
+| [`text-underline-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-position) | ✓ 33 | ✓ 12 | ✓ 74 | ✓ 12.1 (earlier ◐ -webkit- 9) | ✓ 20 | ✓ 33 | ✓ 79 | ✓ 12.2 (earlier ◐ -webkit- 9) | ✓ 2.0 | ✓ 20 |
+| [`text-decoration-skip-ink`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-skip-ink) | ✓ 64 | ✓ 79 | ✓ 70 | ✓ 15.4 | ✓ 50 | ✓ 64 | ✓ 79 | ✓ 15.4 | ✓ 9.0 | ✓ 46 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`text-decoration-line`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-line) | 57 | 79 | 36 | 12.1◐ -webkit- 8 | 44 | 57 | 36 | 12.2◐ -webkit- 8 | 7.0 | 43 |
-| [`text-decoration-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-style) | 57 | 79 | 36 | 12.1◐ -webkit- 8 | 44 | 57 | 36 | 12.2◐ -webkit- 8 | 7.0 | 43 |
-| [`text-decoration-thickness`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-thickness) | 89 | 89 | 70 | 12.1 | 75 | 89 | 79 | 12.2 | 15.0 | 63 |
-| [`text-decoration-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color) | 57 | 79 | 36 | 12.1◐ -webkit- 8 | 44 | 57 | 36 | 12.2◐ -webkit- 8 | 7.0 | 43 |
-| [`text-underline-offset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-offset) | 87 | 87 | 70 | 12.1 | 73 | 87 | 79 | 12.2 | 14.0 | 62 |
-| [`text-underline-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-position) | 33 | 12 | 74 | 12.1◐ -webkit- 9 | 20 | 33 | 79 | 12.2◐ -webkit- 9 | 2.0 | 20 |
-| [`text-decoration-skip-ink`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-skip-ink) | 64 | 79 | 70 | 15.4 | 50 | 64 | 79 | 15.4 | 9.0 | 46 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

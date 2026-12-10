@@ -129,22 +129,24 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`flex-basis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-basis) | ✓ 29 (earlier ◐ -webkit- 22) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | ✓ 117 | ✓ 117 | ✓ 71 | ✓ 16 | ✓ 103 | ✓ 117 | ✓ 79 | ✓ 16 | ✓ 24.0 | ✓ 78 |
+| `display: contents` | ✓ 65 | ✓ 79 | ✓ 37 | ✓ 11.1 | ✓ 52 | ✓ 65 | ✓ 37 | ✓ 11.3 | ✓ 9.0 | ✓ 47 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`flex-basis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-basis) | 29◐ -webkit- 22 | 12◐ -webkit- 12 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | 117 | 117 | 71 | 16 | 103 | 117 | 79 | 16 | 24.0 | 78 |
-| `display: contents` | 65 | 79 | 37 | 11.1 | 52 | 65 | 37 | 11.3 | 9.0 | 47 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- flex-basis, Firefox: Since Firefox 28, multi-line flexbox is supported.
+- flex-basis, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

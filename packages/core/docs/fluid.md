@@ -118,24 +118,21 @@ Use the `fluid-clamp($property, $min, $preferred, $max)` mixin in your SCSS. See
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`clamp()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/clamp) | ✓ 79 | ✓ 79 | ✓ 75 | ✓ 13.1 | ✓ 66 | ✓ 79 | ✓ 79 | ✓ 13.4 | ✓ 12.0 | ✓ 57 |
+| [`min()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/min) | ✓ 79 | ✓ 79 | ✓ 75 | ✓ 11.1 | ✓ 66 | ✓ 79 | ✓ 79 | ✓ 11.3 | ✓ 12.0 | ✓ 57 |
+| [`max()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/max) | ✓ 79 | ✓ 79 | ✓ 75 | ✓ 11.1 | ✓ 66 | ✓ 79 | ✓ 79 | ✓ 11.3 | ✓ 12.0 | ✓ 57 |
+| [`font-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`clamp()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/clamp) | 79 | 79 | 75 | 13.1 | 66 | 79 | 79 | 13.4 | 12.0 | 57 |
-| [`min()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/min) | 79 | 79 | 75 | 11.1 | 66 | 79 | 79 | 11.3 | 12.0 | 57 |
-| [`max()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/max) | 79 | 79 | 75 | 11.1 | 66 | 79 | 79 | 11.3 | 12.0 | 57 |
-| [`font-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

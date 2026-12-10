@@ -226,33 +226,51 @@ HTML:
 
 Every class is a progressive enhancement: unsupported browsers ignore it and render the default typography.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`text-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box) | ✓ 133 | ✓ 133 | ✓ 154 | ✓ 18.2 | ✓ 118 | ✓ 133 | ✓ 154 | ✓ 18.2 | ✓ 29.0 | ✓ 88 |
+| [`text-wrap-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style) | ✓ 130 | ✓ 130 | ✓ 124 | ✓ 17.5 | ✓ 115 | ✓ 130 | ✓ 124 | ✓ 17.5 | ✓ 28.0 | ✓ 86 |
+| [`white-space-collapse`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/white-space-collapse) | ✓ 114 | ✓ 114 | ✓ 124 | ✓ 17.4 | ✓ 100 | ✓ 114 | ✓ 124 | ✓ 17.4 | ✓ 23.0 | ✓ 76 |
+| [`text-spacing-trim`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-spacing-trim) | ✓ 123 | ✓ 123 | ✕ | ✕ | ✓ 109 | ✓ 123 | ✕ | ✕ | ✓ 27.0 | ✓ 82 |
+| [`text-autospace`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-autospace) | ✓ 140 | ✓ 140 | ✓ 145 | ✓ 18.4 | ✓ 124 | ✓ 140 | ✓ 145 | ✓ 18.4 | ✓ 30.0 | ✓ 92 |
+| [`hanging-punctuation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hanging-punctuation) | ✕ | ✕ | ✕ | ✓ 26.5 | ✕ | ✕ | ✕ | ✓ 26.5 | ✕ | ✕ |
+| [`initial-letter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/initial-letter) | ✓ 110 | ✓ 110 | ✕ | ◐ 9 | ✓ 96 | ✓ 110 | ✕ | ◐ 9 | ✓ 21.0 | ✓ 74 |
+| [`text-emphasis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-emphasis) | ✓ 99 (earlier ◐ -webkit- 25) | ✓ 99 (earlier ◐ -webkit- 79) | ✓ 46 | ✓ 7 (earlier ◐ -webkit- 7) | ✓ 85 (earlier ◐ -webkit- 15) | ✓ 99 (earlier ◐ -webkit- 25) | ✓ 46 | ✓ 7 (earlier ◐ -webkit- 7) | ✓ 18.0 (earlier ◐ -webkit- 1.5) | ✓ 68 (earlier ◐ -webkit- 14) |
+| [`font-optical-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-optical-sizing) | ✓ 79 | ✓ 17 | ✓ 62 | ✓ 13.1 | ✓ 66 | ✓ 79 | ✓ 62 | ✓ 13.4 | ✓ 12.0 | ✓ 57 |
+| [`font-kerning`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-kerning) | ✓ 33 | ✓ 79 | ✓ 32 | ✓ 9 (earlier ◐ -webkit- 6) | ✓ 20 | ✓ 33 | ✓ 32 | ✓ 9 (earlier ◐ -webkit- 6) | ✓ 2.0 | ✓ 20 |
+| [`font-synthesis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-synthesis) | ✓ 97 | ✓ 97 | ✓ 34 | ✓ 9 | ✓ 83 | ✓ 97 | ✓ 34 | ✓ 9 | ✓ 18.0 | ✓ 68 |
+| [`font-palette`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-palette) | ✓ 101 | ✓ 101 | ✓ 107 | ✓ 15.4 | ✓ 87 | ✓ 101 | ✓ 107 | ✓ 15.4 | ✓ 19.0 | ✓ 70 |
+| [`tab-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/tab-size) | ✓ 21 | ✓ 79 | ✓ 91 (earlier ◐ -moz- 4) | ✓ 7 | ✓ 15 | ✓ 25 | ✓ 91 (earlier ◐ -moz- 4) | ✓ 7 | ✓ 1.5 | ✓ 14 |
+| `word-break: auto-phrase` | ✓ 119 | ✓ 119 | ✕ | ◷ Preview | ✓ 105 | ✓ 119 | ✕ | ✕ | ✓ 25.0 | ✓ 79 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`text-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box) | 133 | 133 | 154 | 18.2 | 118 | 133 | 154 | 18.2 | 29.0 | 88 |
-| [`text-wrap-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style) | 130 | 130 | 124 | 17.5 | 115 | 130 | 124 | 17.5 | 28.0 | 86 |
-| [`white-space-collapse`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/white-space-collapse) | 114 | 114 | 124 | 17.4 | 100 | 114 | 124 | 17.4 | 23.0 | 76 |
-| [`text-spacing-trim`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-spacing-trim) | 123 | 123 | No | No | 109 | 123 | No | No | 27.0 | 82 |
-| [`text-autospace`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-autospace) | 140 | 140 | 145 | 18.4 | 124 | 140 | 145 | 18.4 | 30.0 | 92 |
-| [`hanging-punctuation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hanging-punctuation) | No | No | No | 26.5 | No | No | No | 26.5 | No | No |
-| [`initial-letter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/initial-letter) | 110 | 110 | No | 9 | 96 | 110 | No | 9 | 21.0 | 74 |
-| [`text-emphasis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-emphasis) | 99◐ -webkit- 25 | 99◐ -webkit- 79 | 46 | 7◐ -webkit- 7 | 85◐ -webkit- 15 | 99◐ -webkit- 25 | 46 | 7◐ -webkit- 7 | 18.0◐ -webkit- 1.5 | 68◐ -webkit- 14 |
-| [`font-optical-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-optical-sizing) | 79 | 17 | 62 | 13.1 | 66 | 79 | 62 | 13.4 | 12.0 | 57 |
-| [`font-kerning`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-kerning) | 33 | 79 | 32 | 9◐ -webkit- 6 | 20 | 33 | 32 | 9◐ -webkit- 6 | 2.0 | 20 |
-| [`font-synthesis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-synthesis) | 97 | 97 | 34 | 9 | 83 | 97 | 34 | 9 | 18.0 | 68 |
-| [`font-palette`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-palette) | 101 | 101 | 107 | 15.4 | 87 | 101 | 107 | 15.4 | 19.0 | 70 |
-| [`tab-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/tab-size) | 21 | 79 | 91◐ -moz- 4 | 7 | 15 | 25 | 91◐ -moz- 4 | 7 | 1.5 | 14 |
-| `word-break: auto-phrase` | 119 | 119 | No | Preview | 105 | 119 | No | No | 25.0 | 79 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- text-autospace, Chrome: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Edge: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Firefox: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Safari: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Opera: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Chrome Android: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Firefox Android: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Safari iOS: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Samsung Internet: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- text-autospace, Opera Android: The initial value is no-autospace instead of normal (see csswg-drafts issue #12386).
+- initial-letter, Safari: with -webkit- prefix; See bug 229090 for the unprefixed property.
+- initial-letter, Safari iOS: with -webkit- prefix; See bug 229090 for the unprefixed property.; Does not support decimal values. See bug 296785.
+- word-break: auto-phrase, Chrome: In Chrome, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
+- word-break: auto-phrase, Edge: In Edge, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
+- word-break: auto-phrase, Opera: In Opera, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
+- word-break: auto-phrase, Chrome Android: In Chrome Android, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
+- word-break: auto-phrase, Samsung Internet: In Samsung Browser, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
+- word-break: auto-phrase, Opera Android: In Opera Android, this value affects text whose content language resolves to Japanese (ja) or Korean (ko). Japanese uses an ML-based phrase-breaking engine, while Korean uses ICU's non-ML phrase-breaking path. For other locales, it behaves as normal.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

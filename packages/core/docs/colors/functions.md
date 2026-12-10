@@ -268,27 +268,24 @@ OmniaCSS writes its tokens in OKLCH by default (`$DEFAULT-COLOR-TYPE-VALUE` on [
 
 Relative colors, `color-mix()`, `light-dark()` and OKLCH work in all current browsers. `alpha()` and `contrast-color()` are new: write a fallback first.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`oklch() (OKLCH color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/oklch) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 15.4 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 15.4 | ✓ 22.0 | ✓ 75 |
+| `Relative Oklch colors` | ✓ 122 | ✓ 122 | ✓ 128 | ✓ 18 | ✓ 108 | ✓ 122 | ✓ 128 | ✓ 18 | ✓ 26.0 | ✓ 81 |
+| [`alpha()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/alpha) | ✓ 152 | ✓ 152 | ✓ 155 | ✓ 27 | ✓ 136 | ✓ 152 | ✓ 155 | ✓ 27 | ✕ | ✓ 102 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`contrast-color()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/contrast-color) | ✓ 147 | ✓ 147 | ✓ 146 | ✓ 26 | ✓ 131 | ✓ 147 | ✓ 146 | ✓ 26 | ✕ | ✓ 98 |
+| [`hwb() (HWB color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/hwb) | ✓ 101 | ✓ 101 | ✓ 96 | ✓ 15 | ✓ 87 | ✓ 101 | ✓ 96 | ✓ 15 | ✓ 19.0 | ✓ 70 |
+| [`lab() (Lab color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/lab) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 15 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 15 | ✓ 22.0 | ✓ 75 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`oklch() (OKLCH color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/oklch) | 111 | 111 | 113 | 15.4 | 97 | 111 | 113 | 15.4 | 22.0 | 75 |
-| `Relative Oklch colors` | 122 | 122 | 128 | 18 | 108 | 122 | 128 | 18 | 26.0 | 81 |
-| [`alpha()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/alpha) | 152 | 152 | 155 | 27 | 136 | 152 | 155 | 27 | No | 102 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`contrast-color()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/contrast-color) | 147 | 147 | 146 | 26 | 131 | 147 | 146 | 26 | No | 98 |
-| [`hwb() (HWB color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/hwb) | 101 | 101 | 96 | 15 | 87 | 101 | 96 | 15 | 19.0 | 70 |
-| [`lab() (Lab color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/lab) | 111 | 111 | 113 | 15 | 97 | 111 | 113 | 15 | 22.0 | 75 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

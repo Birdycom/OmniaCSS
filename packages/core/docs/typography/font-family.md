@@ -154,22 +154,25 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`font-family`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-family) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`@font-face`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-face) | ✓ 1 | ✓ 12 | ✓ 3.5 | ✓ 3.1 | ✓ 10 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`@import`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@import) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`font-family`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-family) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`@font-face`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-face) | 1 | 12 | 3.5 | 3.1 | 10 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`@import`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@import) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- font-family, Firefox: Not supported on option elements. See bug 1536148.
+- font-family, Safari: Setting font-family: initial behaves like font-family: inherit. See bug 200709.
+- font-family, Safari iOS: Setting font-family: initial behaves like font-family: inherit. See bug 200709.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

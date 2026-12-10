@@ -69,28 +69,25 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`justify-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-content) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 |
+| [`align-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-items) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 16 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 16 (earlier ◐ -webkit- 14) |
+| [`place-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-items) | ✓ 59 | ✓ 79 | ✓ 45 | ✓ 11 | ✓ 46 | ✓ 59 | ✓ 45 | ✓ 11 | ✓ 7.0 | ✓ 43 |
+| [`align-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-content) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 28 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 16 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 28 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 16 (earlier ◐ -webkit- 14) |
+| [`align-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-self) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 |
+| [`justify-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-items) | ✓ 52 | ✓ 12 | ✓ 20 | ✓ 9 | ✓ 12.1 | ✓ 52 | ✓ 20 | ✓ 9 | ✓ 6.0 | ✓ 12.1 |
+| [`justify-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-self) | ✓ 57 | ✓ 16 | ✓ 45 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 45 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`place-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-content) | ✓ 59 | ✓ 79 | ✓ 45 | ✓ 9 | ✓ 46 | ✓ 59 | ✓ 45 | ✓ 9 | ✓ 7.0 | ✓ 43 |
+| [`place-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-self) | ✓ 59 | ✓ 79 | ✓ 45 | ✓ 11 | ✓ 46 | ✓ 59 | ✓ 45 | ✓ 11 | ✓ 7.0 | ✓ 43 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`justify-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-content) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1 | 29◐ -webkit- 25 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1 |
-| [`align-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-items) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 16◐ -webkit- 15 | 29◐ -webkit- 25 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 16◐ -webkit- 14 |
-| [`place-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-items) | 59 | 79 | 45 | 11 | 46 | 59 | 45 | 11 | 7.0 | 43 |
-| [`align-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-content) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 28◐ -webkit- 49 | 9◐ -webkit- 7 | 16◐ -webkit- 15 | 29◐ -webkit- 25 | 28◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 16◐ -webkit- 14 |
-| [`align-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-self) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1 | 29◐ -webkit- 25 | 20◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1 |
-| [`justify-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-items) | 52 | 12 | 20 | 9 | 12.1 | 52 | 20 | 9 | 6.0 | 12.1 |
-| [`justify-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-self) | 57 | 16 | 45 | 10.1 | 44 | 57 | 45 | 10.3 | 6.0 | 43 |
-| [`place-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-content) | 59 | 79 | 45 | 9 | 46 | 59 | 45 | 9 | 7.0 | 43 |
-| [`place-self`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-self) | 59 | 79 | 45 | 11 | 46 | 59 | 45 | 11 | 7.0 | 43 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

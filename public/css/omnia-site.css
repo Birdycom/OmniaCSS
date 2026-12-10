@@ -3099,6 +3099,10 @@ select {
   width: 2rem;  /* 32px */;
 }
 
+.w-3 {
+  width: 3rem;  /* 48px */;
+}
+
 .w-4 {
   width: 4rem;  /* 64px */;
 }
@@ -4912,6 +4916,10 @@ select {
   border-color: var(--color-teal-70);
 }
 
+.border-teal-90 {
+  border-color: var(--color-teal-90);
+}
+
 .border-blue-50 {
   border-color: var(--color-blue-50);
 }
@@ -5042,6 +5050,10 @@ select {
 
 .border-teal-70 {
   border-color: var(--color-teal-70);
+}
+
+.border-teal-90 {
+  border-color: var(--color-teal-90);
 }
 
 .outline-steelblue-50 {
@@ -10069,8 +10081,10 @@ select {
    element scrolls into view (and backwards when it leaves). Only inside @supports: other browsers show the
    element without animation. timeline-trigger names the trigger, animation-trigger says what it does. */
 @supports (timeline-trigger: none) {
+  /* entry 0% exit 100% (the whole cover range): also works for an element taller than its scroller, which is never
+     completely in view (entry 100% exit 0% never fired there). */
   .timeline-trigger-view {
-    timeline-trigger: --oc-trigger view() entry 100% exit 0%;
+    timeline-trigger: --oc-trigger view() entry 0% exit 100%;
   }
   .timeline-trigger-none {
     timeline-trigger: none;
@@ -10084,10 +10098,11 @@ select {
   .animate-trigger-none {
     animation-trigger: none;
   }
-  /* Preset: fade in once the element is fully in view, fade out again when it leaves */
+  /* Preset: fade in when the element scrolls into view, fade out again once it has left. Fill forwards, never
+     backwards: an element whose trigger does not fire stays visible instead of hidden at opacity 0. */
   .animate-trigger-fade-in {
-    timeline-trigger: --oc-trigger view() entry 100% exit 0%;
-    animation: oc-view-fade-in 0.6s ease-out both;
+    timeline-trigger: --oc-trigger view() entry 0% exit 100%;
+    animation: oc-view-fade-in 0.6s ease-out forwards;
     animation-trigger: --oc-trigger play-forwards play-backwards;
   }
 }
@@ -12031,6 +12046,9 @@ select {
   }
   .sm\:wrap {
     flex-wrap: wrap;
+  }
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .sm\:col-span-full {
     grid-column: 1/-1;

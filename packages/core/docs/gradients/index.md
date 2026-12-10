@@ -291,25 +291,29 @@ CSS:
 
 Linear and radial gradients work everywhere; conic gradients and `in oklch` interpolation need a modern browser — older ones show no background image.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`linear-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/linear-gradient) | ✓ 26 (earlier ◐ -webkit- 10) | ✓ 12 | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`radial-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/radial-gradient) | ✓ 26 (earlier ◐ -webkit- 13) | ✓ 12 | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`conic-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/conic-gradient) | ✓ 69 | ✓ 79 | ✓ 83 | ✓ 12.1 | ✓ 56 | ✓ 69 | ✓ 83 | ✓ 12.2 | ✓ 10.0 | ✓ 48 |
+| [`repeating-linear-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/repeating-linear-gradient) | ✓ 26 (earlier ◐ -webkit- 10) | ✓ 12 | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 7 (earlier ◐ -webkit- 5) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| `Interpolation color space` | ✓ 111 | ✓ 111 | ✓ 127 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 127 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| `background-clip: text` | ✓ 120 | ✓ 120 | ◐ 49 | ✓ 14 | ✓ 106 | ✓ 120 | ◐ 49 | ✓ 14 | ✓ 25.0 | ✓ 80 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`linear-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/linear-gradient) | 26◐ -webkit- 10 | 12 | 16◐ -webkit- 49 | 7◐ -webkit- 5.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 7◐ -webkit- 5 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`radial-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/radial-gradient) | 26◐ -webkit- 13 | 12 | 16◐ -webkit- 49 | 7◐ -webkit- 5.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 7◐ -webkit- 5 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`conic-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/conic-gradient) | 69 | 79 | 83 | 12.1 | 56 | 69 | 83 | 12.2 | 10.0 | 48 |
-| [`repeating-linear-gradient()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/gradient/repeating-linear-gradient) | 26◐ -webkit- 10 | 12 | 16◐ -webkit- 49 | 7◐ -webkit- 5.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 7◐ -webkit- 5 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| `Interpolation color space` | 111 | 111 | 127 | 16.2 | 97 | 111 | 127 | 16.2 | 22.0 | 75 |
-| `background-clip: text` | 120 | 120 | 49 | 14 | 106 | 120 | 49 | 14 | 25.0 | 80 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- repeating-linear-gradient(), Firefox: Before Firefox 36, gradients weren't applied on the pre-multiplied color space, leading to shades of grey unexpectedly appearing when used with transparency.
+- repeating-linear-gradient(), Firefox Android: Before Firefox for Android 36, gradients weren't applied on the pre-multiplied color space, leading to shades of grey unexpectedly appearing when used with transparency.
+- background-clip: text, Firefox: partial implementation; Does not work with background-attachment: fixed (bug 1313757), in multi-layer backgrounds with other values (bug 1481498), and in some other special cases (see bug 1656784).
+- background-clip: text, Firefox Android: partial implementation; Does not work with background-attachment: fixed (bug 1313757), in multi-layer backgrounds with other values (bug 1481498), and in some other special cases (see bug 1656784).
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

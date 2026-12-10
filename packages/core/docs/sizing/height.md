@@ -165,25 +165,28 @@ HTML:
 
 `stretch` is new; the class also sets the prefixed `-webkit-fill-available` / `-moz-available` fallbacks.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/height) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| `height: fit-content` | ✓ 46 | ✓ 79 | ✓ 94 (earlier ◐ -moz- 41) | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 33 | ✓ 46 | ✓ 94 (earlier ◐ -moz- 41) | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 5.0 | ✓ 33 |
+| `height: stretch` | ✓ 138 (earlier ◐ 28) | ✓ 138 (earlier ◐ 79) | ◐ 146 | ✓ 27 (earlier ◐ 9) | ✓ 122 (earlier ◐ 15) | ✓ 138 (earlier ◐ 28) | ◐ 146 | ✓ 27 (earlier ◐ 9) | ◐ 5.0 | ✓ 91 (earlier ◐ 15) |
+| `dvh / dvw (dynamic viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `svh / svw (small viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `lvh / lvw (large viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/height) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| `height: fit-content` | 46 | 79 | 94◐ -moz- 41 | 11◐ -webkit- 9 | 33 | 46 | 94◐ -moz- 41 | 11◐ -webkit- 9 | 5.0 | 33 |
-| `height: stretch` | 138◐ 28 | 138◐ 79 | 146 | 27◐ 9 | 122◐ 15 | 138◐ 28 | 146 | 27◐ 9 | 5.0 | 91◐ 15 |
-| `dvh / dvw (dynamic viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `svh / svw (small viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `lvh / lvw (large viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- height: stretch, Firefox: as -webkit-fill-available
+- height: stretch, Firefox Android: as -webkit-fill-available
+- height: stretch, Samsung Internet: as -webkit-fill-available
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

@@ -179,28 +179,30 @@ Physical properties and their logical equivalent, with the OmniaCSS class family
 
 Writing modes and logical properties are broadly supported; the newer `sideways-*` values fall back to the default horizontal flow.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`writing-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode) | ✓ 48 (earlier ◐ -webkit- 8) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 41 | ✓ 10.1 (earlier ◐ -webkit- 5.1) | ✓ 35 (earlier ◐ -webkit- 15) | ✓ 48 (earlier ◐ -webkit- 18) | ✓ 41 | ✓ 10.3 (earlier ◐ -webkit- 5) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 35 (earlier ◐ -webkit- 14) |
+| `writing-mode: sideways-rl` | ✓ 132 | ✓ 132 | ✓ 43 | ✓ 18.4 | ✓ 117 | ✓ 132 | ✓ 43 | ✓ 18.4 | ✓ 29.0 | ✓ 87 |
+| [`direction`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/direction) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 9.2 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`text-orientation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-orientation) | ✓ 48 (earlier ◐ -webkit- 12) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 41 | ✓ 14 (earlier ◐ -webkit- 5.1) | ✓ 35 (earlier ◐ -webkit- 15) | ✓ 48 (earlier ◐ -webkit- 18) | ✓ 41 | ✓ 14 (earlier ◐ -webkit- 5) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 35 (earlier ◐ -webkit- 14) |
+| [`unicode-bidi`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/unicode-bidi) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 1.3 | ✓ 9.2 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`inset-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-inline) | ✓ 87 | ✓ 87 | ✓ 63 | ✓ 14.1 | ✓ 73 | ✓ 87 | ✓ 63 | ✓ 14.5 | ✓ 14.0 | ✓ 62 |
+| [`inset-block`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-block) | ✓ 87 | ✓ 87 | ✓ 63 | ✓ 14.1 | ✓ 73 | ✓ 87 | ✓ 63 | ✓ 14.5 | ✓ 14.0 | ✓ 62 |
+| [`inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inline-size) | ✓ 57 (earlier ◐ 8) | ✓ 79 (earlier ◐ 79) | ✓ 41 | ✓ 12.1 (earlier ◐ 5.1) | ✓ 44 (earlier ◐ 15) | ✓ 57 (earlier ◐ 18) | ✓ 41 | ✓ 12.2 (earlier ◐ 5) | ✓ 7.0 (earlier ◐ 1.0) | ✓ 43 (earlier ◐ 14) |
+| [`block-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/block-size) | ✓ 57 (earlier ◐ 8) | ✓ 79 (earlier ◐ 79) | ✓ 41 | ✓ 12.1 (earlier ◐ 5.1) | ✓ 44 (earlier ◐ 15) | ✓ 57 (earlier ◐ 18) | ✓ 41 | ✓ 12.2 (earlier ◐ 5) | ✓ 7.0 (earlier ◐ 1.0) | ✓ 43 (earlier ◐ 14) |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`writing-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode) | 48◐ -webkit- 8 | 12◐ -webkit- 12 | 41 | 10.1◐ -webkit- 5.1 | 35◐ -webkit- 15 | 48◐ -webkit- 18 | 41 | 10.3◐ -webkit- 5 | 5.0◐ -webkit- 1.0 | 35◐ -webkit- 14 |
-| `writing-mode: sideways-rl` | 132 | 132 | 43 | 18.4 | 117 | 132 | 43 | 18.4 | 29.0 | 87 |
-| [`direction`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/direction) | 2 | 12 | 1 | 1 | 9.2 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`text-orientation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-orientation) | 48◐ -webkit- 12 | 79◐ -webkit- 79 | 41 | 14◐ -webkit- 5.1 | 35◐ -webkit- 15 | 48◐ -webkit- 18 | 41 | 14◐ -webkit- 5 | 5.0◐ -webkit- 1.0 | 35◐ -webkit- 14 |
-| [`unicode-bidi`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/unicode-bidi) | 2 | 12 | 1 | 1.3 | 9.2 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`inset-inline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-inline) | 87 | 87 | 63 | 14.1 | 73 | 87 | 63 | 14.5 | 14.0 | 62 |
-| [`inset-block`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-block) | 87 | 87 | 63 | 14.1 | 73 | 87 | 63 | 14.5 | 14.0 | 62 |
-| [`inline-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inline-size) | 57◐ 8 | 79◐ 79 | 41 | 12.1◐ 5.1 | 44◐ 15 | 57◐ 18 | 41 | 12.2◐ 5 | 7.0◐ 1.0 | 43◐ 14 |
-| [`block-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/block-size) | 57◐ 8 | 79◐ 79 | 41 | 12.1◐ 5.1 | 44◐ 15 | 57◐ 18 | 41 | 12.2◐ 5 | 7.0◐ 1.0 | 43◐ 14 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- writing-mode, Firefox: Firefox 42 added support for bidirectional and RTL scripts in vertical modes.
+- writing-mode, Firefox Android: Firefox for Android 42 added support for bidirectional and RTL scripts in vertical modes.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

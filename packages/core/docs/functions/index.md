@@ -716,33 +716,35 @@ There is no live example here: on a desktop browser these values are 0 (no notch
 
 `calc()`, `min()`, `max()`, `clamp()`, the stepped, exponential and trigonometric functions work in every current browser. `progress()`, `sibling-index()` and typed `attr()` are new; `if()`, `calc-size()` and `random()` are not everywhere yet — every demo here writes a fallback first.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`calc()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc) | ✓ 26 (earlier ◐ -webkit- 19) | ✓ 12 | ✓ 16 | ✓ 7 (earlier ◐ -webkit- 6) | ✓ 15 | ✓ 28 | ✓ 16 | ✓ 7 (earlier ◐ -webkit- 6) | ✓ 1.5 | ✓ 14 |
+| [`clamp()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/clamp) | ✓ 79 | ✓ 79 | ✓ 75 | ✓ 13.1 | ✓ 66 | ✓ 79 | ✓ 79 | ✓ 13.4 | ✓ 12.0 | ✓ 57 |
+| [`progress()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/progress) | ✓ 138 | ✓ 138 | ✓ 155 | ✓ 26 | ✓ 122 | ✓ 138 | ✓ 155 | ✓ 26 | ✓ 30.0 | ✓ 91 |
+| [`round()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/round) | ✓ 125 | ✓ 125 | ✓ 118 | ✓ 15.4 | ✓ 111 | ✓ 125 | ✓ 118 | ✓ 15.4 | ✓ 27.0 | ✓ 83 |
+| [`mod()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/mod) | ✓ 125 | ✓ 125 | ✓ 118 | ✓ 15.4 | ✓ 111 | ✓ 125 | ✓ 118 | ✓ 15.4 | ✓ 27.0 | ✓ 83 |
+| [`pow()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/pow) | ✓ 120 | ✓ 120 | ✓ 118 | ✓ 15.4 | ✓ 106 | ✓ 120 | ✓ 118 | ✓ 15.4 | ✓ 25.0 | ✓ 80 |
+| [`sin()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sin) | ✓ 111 | ✓ 111 | ✓ 108 | ✓ 15.4 | ✓ 97 | ✓ 111 | ✓ 108 | ✓ 15.4 | ✓ 22.0 | ✓ 75 |
+| [`sibling-index()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-index) | ✓ 138 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 122 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 30.0 | ✓ 91 |
+| [`sibling-count()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-count) | ✓ 138 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 122 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 30.0 | ✓ 91 |
+| [`attr()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/attr) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3.1 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`if()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/if) | ✓ 137 | ✓ 137 | ✕ | ✕ | ✓ 121 | ✓ 137 | ✕ | ✕ | ✓ 30.0 | ✓ 90 |
+| [`calc-size()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc-size) | ✓ 129 | ✓ 129 | ✕ | ✕ | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
+| [`random()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/random) | ✓ 156 | ✓ 156 | ◷ Preview | ✓ 26.2 | ✓ 140 | ✓ 156 | ✕ | ✓ 26.2 | ✕ | ✕ |
+| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | ✓ 129 | ✓ 129 | ✕ | ✕ | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`calc()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc) | 26◐ -webkit- 19 | 12 | 16 | 7◐ -webkit- 6 | 15 | 28 | 16 | 7◐ -webkit- 6 | 1.5 | 14 |
-| [`clamp()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/clamp) | 79 | 79 | 75 | 13.1 | 66 | 79 | 79 | 13.4 | 12.0 | 57 |
-| [`progress()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/progress) | 138 | 138 | 155 | 26 | 122 | 138 | 155 | 26 | 30.0 | 91 |
-| [`round()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/round) | 125 | 125 | 118 | 15.4 | 111 | 125 | 118 | 15.4 | 27.0 | 83 |
-| [`mod()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/mod) | 125 | 125 | 118 | 15.4 | 111 | 125 | 118 | 15.4 | 27.0 | 83 |
-| [`pow()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/pow) | 120 | 120 | 118 | 15.4 | 106 | 120 | 118 | 15.4 | 25.0 | 80 |
-| [`sin()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sin) | 111 | 111 | 108 | 15.4 | 97 | 111 | 108 | 15.4 | 22.0 | 75 |
-| [`sibling-index()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-index) | 138 | 138 | 154 | 26.2 | 122 | 138 | 154 | 26.2 | 30.0 | 91 |
-| [`sibling-count()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-count) | 138 | 138 | 154 | 26.2 | 122 | 138 | 154 | 26.2 | 30.0 | 91 |
-| [`attr()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/attr) | 2 | 12 | 1 | 3.1 | 9 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`if()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/if) | 137 | 137 | No | No | 121 | 137 | No | No | 30.0 | 90 |
-| [`calc-size()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc-size) | 129 | 129 | No | No | 115 | 129 | No | No | 28.0 | 86 |
-| [`random()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/random) | 156 | 156 | Preview | 26.2 | 140 | 156 | No | 26.2 | No | No |
-| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | 129 | 129 | No | No | 115 | 129 | No | No | 28.0 | 86 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- calc(), Firefox: Before Firefox 59 calc() is not supported in rgb() and other color functions.; Before Firefox 57 calc(1*2*3) is not parsed successfully.; Firefox 57 increased the number of places calc() could substitute another value. See bug 1350857.
+- calc(), Firefox Android: Before Firefox for Android 59 calc() is not supported in rgb() and other color functions.; Before Firefox for Android 57 calc(1*2*3) is not parsed successfully.; Firefox for Android 57 increased the number of places calc() could substitute another value. See bug 1350857.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

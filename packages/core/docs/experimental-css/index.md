@@ -409,32 +409,23 @@ HTML:
   <b>Not in this browser yet.</b>
   Your browser does not balance flex lines: all three panels wrap the same way.
 </div>
-<div class="flex flex-wrap gap-0.5">
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+<div class="flex flex-wrap gap-0.5 w-12">
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q1</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q2</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q3</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q4</span>
 </div>
-<div class="flex flex-wrap-balance gap-0.5">
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+<div class="flex flex-wrap-balance gap-0.5 w-12">
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q1</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q2</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q3</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q4</span>
 </div>
-<div class="flex flex-wrap-balance flex-line-count-3 gap-0.5">
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Orders</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Customers</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Products</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Invoices</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Returns</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Reports</span>
-  <span class="p-block-0.3 p-inline-0.8 border border-solid border-gray-30 round-2">Settings</span>
+<div class="flex flex-wrap-balance flex-line-count-3 gap-0.5 w-12">
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q1</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q2</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q3</span>
+  <span class="w-3 p-block-0.3 text-center border border-solid border-gray-30 round-2">Q4</span>
 </div>
 ```
 
@@ -453,8 +444,8 @@ HTML:
   <code>border-shape</code>
   : the box keeps its square border.
 </div>
-<div class="ex-shape border-shape-none border-2 bg-teal-70">Customer 1</div>
-<div class="ex-shape border-shape-circle border-2 bg-teal-70">Customer 1</div>
+<div class="ex-shape border-shape-none border-2 border-solid border-teal-90 bg-teal-70">Customer 1</div>
+<div class="ex-shape border-shape-circle border-2 border-solid border-teal-90 bg-teal-70">Customer 1</div>
 ```
 
 #### Scroll axis lock and responsive iframes
@@ -524,8 +515,8 @@ A normal, time-based animation that starts when an element scrolls into view, wi
 
 | Class | CSS |
 | --- | --- |
-| `.animate-trigger-fade-in` | preset: fade in when fully in view, fade out when it leaves |
-| `.timeline-trigger-view` | timeline-trigger: --oc-trigger view() entry 100% exit 0% |
+| `.animate-trigger-fade-in` | preset: fade in when it scrolls into view, fade out once it has left |
+| `.timeline-trigger-view` | timeline-trigger: --oc-trigger view() entry 0% exit 100% |
 | `.timeline-trigger-none` | timeline-trigger: none |
 | `.animate-trigger-toggle` | animation-trigger: --oc-trigger play-forwards play-backwards |
 | `.animate-trigger-once` | animation-trigger: --oc-trigger play-once |
@@ -534,7 +525,7 @@ A normal, time-based animation that starts when an element scrolls into view, wi
 
 #### Fade in on scroll, no script
 
-Scroll the box: each card fades in once it is completely visible and fades out again when it leaves. With `prefers-reduced-motion: reduce` the preset does not animate.
+Scroll the box: each card fades in as it scrolls into view and fades out again once it has left. With `prefers-reduced-motion: reduce` the preset does not animate.
 
 #### animate-trigger-fade-in (Chromium)
 
@@ -545,9 +536,9 @@ HTML:
 <div class="overflow-y-auto h-12 p-2" tabindex="0" aria-label="Scrollable trigger demo">
   <p>Scroll down ↓</p>
   <div class="h-8"></div>
-  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 1 · Customer 1</div>
-  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 2 · Customer 2</div>
-  <div class="animate-trigger-fade-in p-4 mt-4 border round-2">Order 3 · Customer 3</div>
+  <div class="animate-trigger-fade-in p-1 mt-1 border round-2">Order 1 · Customer 1</div>
+  <div class="animate-trigger-fade-in p-1 mt-1 border round-2">Order 2 · Customer 2</div>
+  <div class="animate-trigger-fade-in p-1 mt-1 border round-2">Order 3 · Customer 3</div>
   <div class="h-8"></div>
 </div>
 ```
@@ -557,8 +548,8 @@ CSS:
 ```css
 /* The same with your own keyframes */
 .card {
-  timeline-trigger: --t view() entry 100% exit 0%;
-  animation: my-fade 0.6s ease-out both;
+  timeline-trigger: --t view() entry 0% exit 100%;
+  animation: my-fade 0.6s ease-out forwards; /* no backwards fill: never stuck invisible */
   animation-trigger: --t play-forwards play-backwards; /* after the animation shorthand */
 }
 ```
@@ -567,49 +558,57 @@ CSS:
 
 These features are new; see per row which browsers already ship them. Unsupported browsers simply keep the default rendering.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`row-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`column-rule-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-break) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`column-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap) | ✓ 145 | ✓ 145 | ✕ | ✕ | ✓ 129 | ✓ 145 | ✕ | ✕ | ✕ | ✓ 96 |
+| [`caret-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✕ | ✓ 95 |
+| [`caret-animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-animation) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`interactivity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interactivity) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`interest-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`scroll-initial-target`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-initial-target) | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
+| [`scroll-target-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-target-group) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`reading-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/reading-order) | ✓ 137 | ✓ 137 | ✕ | ✕ | ✓ 121 | ✓ 137 | ✕ | ✕ | ✓ 30.0 | ✓ 90 |
+| [`overlay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overlay) | ✓ 117 | ✓ 117 | ✕ | ✕ | ✓ 103 | ✓ 117 | ✕ | ✕ | ✓ 24.0 | ✓ 78 |
+| [`text-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-size-adjust) | ✓ 54 | ✓ 79 | ✕ | ✕ | ✓ 41 | ✓ 54 | ◐ 49 | ◐ 1 | ✓ 6.0 | ✓ 41 |
+| [`text-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-fit) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ◷ Preview | ✕ | ✓ 157 | ✓ 146 | ✕ | ✕ | ✕ |
+| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ◷ Preview | ✓ 90 | ✓ 104 | ✕ | ✕ | ✓ 20.0 | ✓ 71 |
+| `view-transition-group` | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`mask-border`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border) | ◐ 1 | ◐ 79 | ✕ | ✓ 17.2 (earlier ◐ 3.1) | ◐ 15 | ◐ 18 | ✕ | ✓ 17.2 (earlier ◐ 2) | ◐ 1.0 | ◐ 14 |
+| [`font-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width) | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ |
+| [`rule-visibility-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule-visibility-items) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| `flex-wrap: balance` | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`flex-line-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-line-count) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| `scroll-axis-lock` | ✓ 153 | ✕ | ✕ | ✕ | ✓ 137 | ✕ | ✕ | ✕ | ✕ | ✕ |
+| [`frame-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/frame-sizing) | ✓ 154 | ✓ 154 | ✕ | ✕ | ✓ 138 | ✓ 154 | ✕ | ✕ | ✕ | ✓ 103 |
+| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
+| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
+| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
+| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
+| [`::column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::column) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule) | 149 | 149 | No | No | 133 | 149 | No | No | No | 100 |
-| [`row-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-rule) | 149 | 149 | No | No | 133 | 149 | No | No | No | 100 |
-| [`column-rule-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-break) | 149 | 149 | No | No | 133 | 149 | No | No | No | 100 |
-| [`column-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap) | 145 | 145 | No | No | 129 | 145 | No | No | No | 96 |
-| [`caret-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape) | 144 | 144 | No | No | 128 | 144 | No | No | No | 95 |
-| [`caret-animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-animation) | 140 | 140 | No | No | 124 | 140 | No | No | 30.0 | 92 |
-| [`interactivity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interactivity) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`interest-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay) | 142 | 142 | No | No | 126 | 142 | No | No | 30.0 | 93 |
-| [`scroll-initial-target`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-initial-target) | 133 | 133 | No | No | 118 | 133 | No | No | 29.0 | 88 |
-| [`scroll-target-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-target-group) | 140 | 140 | No | No | 124 | 140 | No | No | 30.0 | 92 |
-| [`reading-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/reading-order) | 137 | 137 | No | No | 121 | 137 | No | No | 30.0 | 90 |
-| [`overlay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overlay) | 117 | 117 | No | No | 103 | 117 | No | No | 24.0 | 78 |
-| [`text-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-size-adjust) | 54 | 79 | No | No | 41 | 54 | 49 | 1 | 6.0 | 41 |
-| [`text-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-fit) | 150 | 150 | No | No | 134 | 150 | No | No | No | 101 |
-| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | 157 | 157 | 146 | Preview | No | 157 | 146 | No | No | No |
-| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | 104 | 104 | No | Preview | 90 | 104 | No | No | 20.0 | 71 |
-| `view-transition-group` | 140 | 140 | No | No | 124 | 140 | No | No | 30.0 | 92 |
-| [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | 139 | 139 | Preview | Preview | 123 | 139 | No | No | 30.0 | 91 |
-| [`mask-border`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border) | 1 | 79 | No | 17.2◐ 3.1 | 15 | 18 | No | 17.2◐ 2 | 1.0 | 14 |
-| [`font-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width) | No | No | 155 | 18.4 | No | No | 155 | 18.4 | No | No |
-| [`rule-visibility-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule-visibility-items) | 149 | 149 | No | No | 133 | 149 | No | No | No | 100 |
-| `flex-wrap: balance` | 150 | 150 | No | No | 134 | 150 | No | No | No | 101 |
-| [`flex-line-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-line-count) | 150 | 150 | No | No | 134 | 150 | No | No | No | 101 |
-| `scroll-axis-lock` | 153 | No | No | No | 137 | No | No | No | No | No |
-| [`frame-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/frame-sizing) | 154 | 154 | No | No | 138 | 154 | No | No | No | 103 |
-| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
-| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
-| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
-| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | 146 | 146 | No | No | 130 | 146 | No | No | No | 97 |
-| [`::column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::column) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- text-size-adjust, Firefox Android: with -webkit- prefix
+- text-size-adjust, Safari iOS: with -webkit- prefix
+- mask-border, Chrome: as -webkit-mask-box-image
+- mask-border, Edge: as -webkit-mask-box-image
+- mask-border, Opera: as -webkit-mask-box-image
+- mask-border, Chrome Android: as -webkit-mask-box-image
+- mask-border, Samsung Internet: as -webkit-mask-box-image
+- mask-border, Opera Android: as -webkit-mask-box-image
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

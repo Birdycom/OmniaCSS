@@ -200,26 +200,32 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`flex-grow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-grow) | ✓ 29 (earlier ◐ -webkit- 22) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`flex-shrink`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-shrink) | ✓ 29 (earlier ◐ -webkit- 22) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 8) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 8) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`flex`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | ✓ 117 | ✓ 117 | ✓ 71 | ✓ 16 | ✓ 103 | ✓ 117 | ✓ 79 | ✓ 16 | ✓ 24.0 | ✓ 78 |
+| `display: contents` | ✓ 65 | ✓ 79 | ✓ 37 | ✓ 11.1 | ✓ 52 | ✓ 65 | ✓ 37 | ✓ 11.3 | ✓ 9.0 | ✓ 47 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`flex-grow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-grow) | 29◐ -webkit- 22 | 12◐ -webkit- 12 | 20 | 9◐ -webkit- 7 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 20 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`flex-shrink`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-shrink) | 29◐ -webkit- 22 | 12◐ -webkit- 12 | 20◐ -webkit- 49 | 9◐ -webkit- 8 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 20◐ -webkit- 49 | 9◐ -webkit- 8 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`flex`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1 | 29◐ -webkit- 25 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | 117 | 117 | 71 | 16 | 103 | 117 | 79 | 16 | 24.0 | 78 |
-| `display: contents` | 65 | 79 | 37 | 11.1 | 52 | 65 | 37 | 11.3 | 9.0 | 47 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- flex-grow, Firefox: Since Firefox 28, multi-line flexbox is supported.
+- flex-grow, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.
+- flex-shrink, Firefox: Since Firefox 28, multi-line flexbox is supported.; Before Firefox 32, Firefox wasn't able to animate values starting or stopping at 0.
+- flex-shrink, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.; Before Firefox for Android 32, Firefox for Android wasn't able to animate values starting or stopping at 0.
+- flex, Firefox: Since Firefox 28, multi-line flexbox is supported.; Before Firefox 32, Firefox wasn't able to animate values starting or stopping at 0.; Until Firefox 61, flex items that are sized according to their content are sized using fit-content, not max-content.
+- flex, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.; Before Firefox for Android 32, Firefox for Android wasn't able to animate values starting or stopping at 0.; Until Firefox for Android 61, flex items that are sized according to their content are sized using fit-content, not max-content.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

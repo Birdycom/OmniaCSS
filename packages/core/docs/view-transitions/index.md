@@ -181,7 +181,7 @@ The `navigation-source:` variant writes `:navigation-source`: it matches the lin
 HTML:
 
 ```html
-<div class="grid grid-cols-3 gap-0.5">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-0.5">
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"></span>Product 1</a>
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"></span>Product 2</a>
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"></span>Product 3</a>
@@ -226,10 +226,16 @@ HTML:
   const list = document.getElementById("vt-scoped-list");
   const scoped = "startViewTransition" in Element.prototype;
   if (scoped) document.getElementById("vt-scoped-note").hidden = true;
+  let running = false;
   document.getElementById("vt-scoped-move").addEventListener("click", () => {
     const change = () => list.prepend(list.lastElementChild);
-    if (scoped) list.startViewTransition(change);
-    else change();
+    if (!scoped) return change();
+    if (running) return; // one transition at a time: a second one would skip the first
+    running = true;
+    const transition = list.startViewTransition(change);
+    // A skipped transition rejects ready and finished: catch them, the list has changed anyway.
+    transition.ready.catch(() => {});
+    transition.finished.catch(() => {}).finally(() => { running = false; });
   });
 </script>
 ```
@@ -238,27 +244,24 @@ HTML:
 
 Without support the DOM update happens instantly, without animation — view transitions are a progressive enhancement.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`view-transition-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name) | ✓ 111 | ✓ 111 | ✓ 144 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 144 | ✓ 18 | ✓ 22.0 | ✓ 75 |
+| [`view-transition-class`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-class) | ✓ 125 | ✓ 125 | ✓ 144 | ✓ 18.2 | ✓ 111 | ✓ 125 | ✓ 144 | ✓ 18.2 | ✓ 27.0 | ✓ 83 |
+| [`@view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@view-transition) | ✓ 126 | ✓ 126 | ✕ | ✓ 18.2 | ✓ 112 | ✓ 126 | ✕ | ✓ 18.2 | ✓ 28.0 | ✓ 83 |
+| [`::view-transition-old()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-old) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
+| [`::view-transition-new()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-new) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
+| `:navigation-source` | ✓ 156 | ✓ 156 | ✕ | ✕ | ✓ 140 | ✓ 156 | ✕ | ✕ | ✕ | ✕ |
+| [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
+| [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`view-transition-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name) | 111 | 111 | 144 | 18 | 97 | 111 | 144 | 18 | 22.0 | 75 |
-| [`view-transition-class`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-class) | 125 | 125 | 144 | 18.2 | 111 | 125 | 144 | 18.2 | 27.0 | 83 |
-| [`@view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@view-transition) | 126 | 126 | No | 18.2 | 112 | 126 | No | 18.2 | 28.0 | 83 |
-| [`::view-transition-old()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-old) | 109 | 109 | 144 | 18 | 95 | 109 | 144 | 18 | 21.0 | 74 |
-| [`::view-transition-new()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-new) | 109 | 109 | 144 | 18 | 95 | 109 | 144 | 18 | 21.0 | 74 |
-| `:navigation-source` | 156 | 156 | No | No | 140 | 156 | No | No | No | No |
-| [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
-| [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | 147 | 147 | No | No | 131 | 147 | No | No | No | 98 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

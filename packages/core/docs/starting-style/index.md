@@ -205,24 +205,28 @@ HTML:
 
 Without support elements appear instantly (no entry animation) and `<details>` opens without animating — the content always stays usable.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`@starting-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style) | ✓ 117 | ✓ 117 | ✓ 129 | ✓ 17.5 | ✓ 103 | ✓ 117 | ✓ 129 | ✓ 17.5 | ✓ 24.0 | ✓ 78 |
+| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | ✓ 117 | ✓ 117 | ◐ 129 | ✓ 17.4 | ✓ 103 | ✓ 117 | ◐ 129 | ✓ 17.4 | ✓ 24.0 | ✓ 78 |
+| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | ✓ 129 | ✓ 129 | ✕ | ✕ | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
+| [`::details-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::details-content) | ✓ 131 | ✓ 131 | ✓ 143 | ✓ 18.4 | ✓ 116 | ✓ 131 | ✓ 143 | ✓ 18.4 | ✓ 29.0 | ✓ 87 |
+| [`:popover-open`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:popover-open) | ✓ 114 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 100 | ✓ 114 | ✓ 125 | ✓ 17 | ✓ 23.0 | ✓ 76 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`@starting-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style) | 117 | 117 | 129 | 17.5 | 103 | 117 | 129 | 17.5 | 24.0 | 78 |
-| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | 117 | 117 | 129 | 17.4 | 103 | 117 | 129 | 17.4 | 24.0 | 78 |
-| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | 129 | 129 | No | No | 115 | 129 | No | No | 28.0 | 86 |
-| [`::details-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::details-content) | 131 | 131 | 143 | 18.4 | 116 | 131 | 143 | 18.4 | 29.0 | 87 |
-| [`:popover-open`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:popover-open) | 114 | 114 | 125 | 17 | 100 | 114 | 125 | 17 | 23.0 | 76 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- transition-behavior, Firefox: partial implementation; Transitioning the display property with allow-discrete, a common use case for this property, is not supported. For further details, see subfeatures and bug 1882408.
+- transition-behavior, Firefox Android: partial implementation; Transitioning the display property with allow-discrete, a common use case for this property, is not supported. For further details, see subfeatures and bug 1882408.
+- ::details-content, Safari: Does not support chaining pseudo-elements after ::details-content. See bug 283446.
+- ::details-content, Safari iOS: Does not support chaining pseudo-elements after ::details-content. See bug 283446.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

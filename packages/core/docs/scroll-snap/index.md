@@ -141,27 +141,24 @@ HTML:
 
 Scroll snapping works everywhere. Scroll buttons, markers and `scroll-state()` queries are Chromium-only for now; other browsers simply show a snapping row without controls.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | ✓ 69 | ✓ 79 | ✓ 99 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 10.0 | ✓ 48 |
+| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 11 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 | ✓ 10.0 | ✓ 48 |
+| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | ✓ 75 | ✓ 79 | ✓ 103 | ✓ 15 | ✓ 62 | ✓ 75 | ✓ 103 | ✓ 15 | ✓ 11.0 | ✓ 54 |
+| [`scroll-padding`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 14.1 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 14.5 | ✓ 10.0 | ✓ 48 |
+| [`::scroll-button()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-button) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`::scroll-marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-marker) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| `@container scroll-state_queries` | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | 69 | 79 | 99 | 11◐ -webkit- 9 | 56 | 69 | 68 | 11◐ -webkit- 9 | 10.0 | 48 |
-| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | 69 | 79 | 68 | 11 | 56 | 69 | 68 | 11 | 10.0 | 48 |
-| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | 75 | 79 | 103 | 15 | 62 | 75 | 103 | 15 | 11.0 | 54 |
-| [`scroll-padding`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding) | 69 | 79 | 68 | 14.1 | 56 | 69 | 68 | 14.5 | 10.0 | 48 |
-| [`::scroll-button()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-button) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`::scroll-marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-marker) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| `@container scroll-state_queries` | 133 | 133 | No | No | 118 | 133 | No | No | 29.0 | 88 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

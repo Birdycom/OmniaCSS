@@ -253,6 +253,9 @@ function isBlock(el) {
 /** Render a list element; items joined with single newlines, nested lists indented 2 spaces per level. */
 function renderList(el, url, depth) {
   const ordered = el.tag === "ol";
+  // Browser-support legend: on the page its symbols (✓ ◐ ◷ ⚑ ✕) are aria-hidden, but in Markdown they are the key to
+  // the table, so each item keeps its symbol and its words.
+  const legend = hasClass(el, "oc-compat__legend");
   let n = 0;
   const lines = [];
   for (const li of el.children) {
@@ -260,6 +263,10 @@ function renderList(el, url, depth) {
     n++;
     const marker = ordered ? `${n}. ` : "- ";
     const pad = "  ".repeat(depth);
+    if (legend) {
+      lines.push(`${pad}${marker}${textOf(li).replace(/\s+/g, " ").trim()}`);
+      continue;
+    }
     const inlineParts = [];
     const nested = [];
     for (const c of li.children) {
@@ -276,17 +283,75 @@ function renderList(el, url, depth) {
   return lines.join("\n");
 }
 
-/** Render a table as GFM: first row (thead or first tr) is the header. */
+/**
+ * Render a table as GFM with one header row. The rows of <thead> (or else the first row) are the header; rowspan and
+ * colspan are laid out on a grid, so a two-row header ("Feature" over two rows, "Desktop"/"Mobile" over the browser
+ * names) becomes one row with the deepest label per column, and every row has as many cells as the header.
+ */
 function renderTable(table, url) {
   const rows = findAll(table, (e) => e.tag === "tr");
-  const lines = [];
-  rows.forEach((tr, i) => {
-    const cells = tr.children.filter((c) => c.tag && (c.tag === "td" || c.tag === "th"));
-    const vals = cells.map((c) => inlineText(c, url).replace(/\|/g, "\\|"));
-    lines.push(`| ${vals.join(" | ")} |`);
-    if (i === 0) lines.push(`| ${cells.map(() => "---").join(" | ")} |`);
+  if (!rows.length) return "";
+  const span = (c, name) => Math.max(1, Math.min(1000, parseInt(c.attrs[name], 10) || 1));
+  const grid = rows.map(() => []);
+  const notes = [];
+  rows.forEach((tr, r) => {
+    let col = 0;
+    for (const c of tr.children.filter((x) => x.tag === "td" || x.tag === "th")) {
+      while (grid[r][col] !== undefined) col++;
+      const text = (hasClass(c, "oc-compat__cell") ? compatCell(c, tr, notes) : inlineText(c, url)).replace(/\|/g, "\\|");
+      const rs = Math.min(span(c, "rowspan"), rows.length - r);
+      const cs = span(c, "colspan");
+      for (let dr = 0; dr < rs; dr++) {
+        for (let dc = 0; dc < cs; dc++) grid[r + dr][col + dc] = { text: dc === 0 ? text : "", carried: dr > 0 };
+      }
+      col += cs;
+    }
   });
+  const inHead = (tr) => {
+    for (let p = tr.__parent; p && p !== table; p = p.__parent) if (p.tag === "thead") return true;
+    return false;
+  };
+  let headCount = rows.filter(inHead).length;
+  if (!headCount || headCount >= rows.length) headCount = 1;
+  const width = Math.max(...grid.map((row) => row.length));
+  const cell = (r, i) => grid[r][i] ?? { text: "", carried: false };
+  const header = [];
+  for (let i = 0; i < width; i++) {
+    let text = "";
+    for (let r = 0; r < headCount; r++) if (cell(r, i).text) text = cell(r, i).text;
+    header.push(text);
+  }
+  const line = (vals) => `| ${vals.join(" | ")} |`;
+  const lines = [line(header), line(header.map(() => "---"))];
+  for (let r = headCount; r < rows.length; r++) {
+    lines.push(line(Array.from({ length: width }, (_, i) => (cell(r, i).carried ? "" : cell(r, i).text))));
+  }
+  if (notes.length) lines.push("", "Notes:", "", ...notes.map((n) => `- ${n}`));
   return lines.join("\n");
+}
+
+/**
+ * One browser-support cell: its symbol (✓ ◐ ◷ ⚑ ✕) is aria-hidden on the page, but in Markdown it is the only sign
+ * of partial support, a flag or a preview, so it goes before the version ("◐ 28.0", "✓ 120", "✕"). The notes of the
+ * cell's tooltip go into `notes`, a short list under the table ("anchor-name, Samsung Internet: …").
+ */
+function compatCell(c, tr, notes) {
+  const part = (name) => textOf(find(c, (e) => hasClass(e, name))).replace(/\s+/g, " ").trim();
+  const icon = part("oc-compat__icon");
+  const version = part("oc-compat__version");
+  const earlier = part("oc-compat__earlier");
+  let out = [icon, version === "No" ? "" : version].filter(Boolean).join(" ");
+  if (earlier) out += ` (earlier ${earlier})`;
+  const tip = decodeEntities(c.attrs["data-tooltip"] || "");
+  const at = tip.indexOf(" — ");
+  const said = at < 0 ? [] : tip.slice(at + 3).split("; ").filter((n) => n && !n.startsWith("earlier: "));
+  if (said.length) {
+    const head = tr.children.find((x) => x.tag === "th");
+    const feature = textOf(find(head || c, (e) => e.tag === "code") || head || c).replace(/\s+/g, " ").trim();
+    const browser = tip.slice(0, tip.indexOf(":")).trim();
+    notes.push(`${feature}, ${browser}: ${said.join("; ")}`.replace(/\|/g, "\\|"));
+  }
+  return out;
 }
 
 /** Render a blockquote: every line prefixed with "> ". */
@@ -306,6 +371,9 @@ function renderBlock(el, url) {
   }
   if (el.tag === "ul" || el.tag === "ol") return renderList(el, url, 0);
   if (el.tag === "table") return renderTable(el, url);
+  // There is no hover in Markdown: the notes of the cells stand under the table, so the hover hint goes; the swipe hint is
+  // only for the narrow screen (a Markdown table has no sideways scroll), so it goes too.
+  if (hasClass(el, "oc-compat__source")) return inlineText(el, url).replace(/ ?Hover a cell for notes\./, "").replace(/ ?Swipe the table sideways to see every browser\./, "").trim();
   if (el.tag === "blockquote") return renderQuote(el, url);
   if (el.tag === "pre") return fenced(el, url);
   if (el.tag === "hr") return "---";

@@ -70,33 +70,44 @@ Both `.w-6`, different shape: `.aspect-16` is 16 : 9, `.aspect-1` is a square.
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/height) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | ✓ 88 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 74 | ✓ 88 | ✓ 89 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| [`container-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
+| `height: fit-content` | ✓ 46 | ✓ 79 | ✓ 94 (earlier ◐ -moz- 41) | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 33 | ✓ 46 | ✓ 94 (earlier ◐ -moz- 41) | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 5.0 | ✓ 33 |
+| [`min-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-height) | ✓ 1 | ✓ 12 | ✓ 3 | ✓ 1.3 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`max-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-height) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1.3 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`min-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`max-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 4 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`width: fit-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/fit-content) | ✓ 46 (earlier ◐ -webkit- 22) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 94 (earlier ◐ -moz- 3) | ✓ 11 (earlier ◐ -webkit- 7) | ✓ 33 (earlier ◐ -webkit- 15) | ✓ 46 (earlier ◐ -webkit- 25) | ✓ 94 (earlier ◐ -moz- 4) | ✓ 11 (earlier ◐ -webkit- 7) | ✓ 5.0 (earlier ◐ -webkit- 1.5) | ✓ 33 (earlier ◐ -webkit- 14) |
+| `dvh / dvw (dynamic viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `svh / svw (small viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `lvh / lvw (large viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/height) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`aspect-ratio`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio) | 88 | 88 | 89 | 15 | 74 | 88 | 89 | 15 | 15.0 | 63 |
-| [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| [`container-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type) | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
-| `height: fit-content` | 46 | 79 | 94◐ -moz- 41 | 11◐ -webkit- 9 | 33 | 46 | 94◐ -moz- 41 | 11◐ -webkit- 9 | 5.0 | 33 |
-| [`min-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-height) | 1 | 12 | 3 | 1.3 | 4 | 18 | 4 | 1 | 1.0 | 14 |
-| [`max-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-height) | 1 | 12 | 1 | 1.3 | 7 | 18 | 4 | 1 | 1.0 | 14 |
-| [`min-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-width) | 1 | 12 | 1 | 1 | 4 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`max-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-width) | 1 | 12 | 1 | 1 | 4 | 18 | 4 | 1 | 1.0 | 14 |
-| [`width: fit-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/fit-content) | 46◐ -webkit- 22 | 79◐ -webkit- 79 | 94◐ -moz- 3 | 11◐ -webkit- 7 | 33◐ -webkit- 15 | 46◐ -webkit- 25 | 94◐ -moz- 4 | 11◐ -webkit- 7 | 5.0◐ -webkit- 1.5 | 33◐ -webkit- 14 |
-| `dvh / dvw (dynamic viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `svh / svw (small viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `lvh / lvw (large viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- min-height, Firefox: CSS 2.1 leaves the behavior of min-height with table undefined. Firefox supports applying min-height to table elements.
+- min-height, Opera: CSS 2.1 leaves the behavior of min-height with table undefined. Opera supports applying min-height to table elements.
+- min-height, Firefox Android: CSS 2.1 leaves the behavior of min-height with table undefined. Firefox for Android supports applying min-height to table elements.
+- max-height, Firefox: CSS 2.1 leaves the behavior of max-height with table undefined. Firefox supports applying max-height to table elements.
+- max-height, Opera: CSS 2.1 leaves the behavior of max-height with table undefined. Opera supports applying max-height to table elements.
+- min-width, Firefox: CSS 2.1 leaves the behavior of min-width with table undefined. Firefox supports applying min-width to table elements.
+- min-width, Opera: CSS 2.1 leaves the behavior of min-width with table undefined. Opera supports applying min-width to table elements.
+- min-width, Firefox Android: CSS 2.1 leaves the behavior of min-width with table undefined. Firefox for Android supports applying min-width to table elements.
+- max-width, Firefox: CSS 2.1 leaves the behavior of max-width with table undefined. Firefox supports applying max-width to table elements.
+- max-width, Opera: CSS 2.1 leaves the behavior of max-width with table undefined. Opera supports applying max-width to table elements.
+- max-width, Firefox Android: CSS 2.1 leaves the behavior of max-width with table undefined. Firefox for Android supports applying max-width to table elements.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

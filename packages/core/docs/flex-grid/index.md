@@ -178,35 +178,42 @@ Connect with other layout systems.
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `display: flex` | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 16 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 20 | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 16 (earlier ◐ -webkit- 14) |
+| `display: grid` | ✓ 57 | ✓ 16 (earlier ◐ -ms- 12) | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 7.0 | ✓ 43 |
+| [`flex-basis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-basis) | ✓ 29 (earlier ◐ -webkit- 22) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`flex-direction`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-direction) | ✓ 29 (earlier ◐ -webkit- 21) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 29 (earlier ◐ -webkit- 25) | ✓ 22 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 7) | ✓ 2.0 (earlier ◐ -webkit- 1.5) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`display`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`column-gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-gap) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 3 | ✓ 11.1 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 11.1 |
+| [`grid-column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-column) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`column-span`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-span) | ✓ 50 (earlier ◐ -webkit- 6) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 71 | ✓ 9 (earlier ◐ -webkit- 5.1) | ✓ 37 (earlier ◐ -webkit- 15) | ✓ 50 (earlier ◐ -webkit- 18) | ✓ 79 | ✓ 9 (earlier ◐ -webkit- 5) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 37 (earlier ◐ -webkit- 14) |
+| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-auto-flow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-flow) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-auto-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-columns) | ✓ 57 | ✓ 16 | ✓ 70 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 79 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-template-rows`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-rows) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-row`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-row) | ✓ 57 | ✓ 16 | ✓ 52 | ✓ 10.1 | ✓ 44 | ✓ 57 | ✓ 52 | ✓ 10.3 | ✓ 6.0 | ✓ 43 |
+| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | ✓ 117 | ✓ 117 | ✓ 71 | ✓ 16 | ✓ 103 | ✓ 117 | ✓ 79 | ✓ 16 | ✓ 24.0 | ✓ 78 |
+| `display: contents` | ✓ 65 | ✓ 79 | ✓ 37 | ✓ 11.1 | ✓ 52 | ✓ 65 | ✓ 37 | ✓ 11.3 | ✓ 9.0 | ✓ 47 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| `display: flex` | 29◐ -webkit- 21 | 12 | 20 | 9◐ -webkit- 7 | 16◐ -webkit- 15 | 29◐ -webkit- 25 | 20 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 16◐ -webkit- 14 |
-| `display: grid` | 57 | 16◐ -ms- 12 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 7.0 | 43 |
-| [`flex-basis`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-basis) | 29◐ -webkit- 22 | 12◐ -webkit- 12 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`flex-direction`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-direction) | 29◐ -webkit- 21 | 12◐ -webkit- 12 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 12.1◐ -webkit- 15 | 29◐ -webkit- 25 | 22◐ -webkit- 49 | 9◐ -webkit- 7 | 2.0◐ -webkit- 1.5 | 12.1◐ -webkit- 14 |
-| [`display`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`column-gap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-gap) | 1 | 12 | 1.5 | 3 | 11.1 | 18 | 4 | 2 | 1.0 | 11.1 |
-| [`grid-column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-column) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`column-span`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-span) | 50◐ -webkit- 6 | 12◐ -webkit- 12 | 71 | 9◐ -webkit- 5.1 | 37◐ -webkit- 15 | 50◐ -webkit- 18 | 79 | 9◐ -webkit- 5 | 5.0◐ -webkit- 1.0 | 37◐ -webkit- 14 |
-| [`grid-template-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`grid-auto-flow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-flow) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`grid-auto-columns`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-columns) | 57 | 16 | 70 | 10.1 | 44 | 57 | 79 | 10.3 | 6.0 | 43 |
-| [`grid-template-rows`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-rows) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`grid-row`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-row) | 57 | 16 | 52 | 10.1 | 44 | 57 | 52 | 10.3 | 6.0 | 43 |
-| [`grid-template-columns: subgrid`](https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid) | 117 | 117 | 71 | 16 | 103 | 117 | 79 | 16 | 24.0 | 78 |
-| `display: contents` | 65 | 79 | 37 | 11.1 | 52 | 65 | 37 | 11.3 | 9.0 | 47 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- display: flex, Firefox: Firefox 28 added multi-line flexbox support.
+- display: flex, Firefox Android: Firefox for Android 28 added multi-line flexbox support.
+- display: grid, Samsung Internet: Samsung Browser added this earlier than the corresponding Chrome version would indicate.
+- flex-basis, Firefox: Since Firefox 28, multi-line flexbox is supported.
+- flex-basis, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.
+- flex-direction, Firefox: Since Firefox 28, multi-line flexbox is supported.
+- flex-direction, Firefox Android: Since Firefox for Android 28, multi-line flexbox is supported.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

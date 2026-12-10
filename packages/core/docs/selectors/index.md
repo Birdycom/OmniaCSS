@@ -261,36 +261,37 @@ HTML:
 
 All selectors on this page work in current browsers, except the media states. `:user-valid`/`:user-invalid` need Chrome 119, Firefox 88, Safari 16.5; `:has()` Chrome 105, Firefox 121, Safari 15.4; `:state()` Chrome 125, Firefox 126, Safari 17.4. The media states (`:playing`, `:paused` …) are native in Safari 15.4, Firefox 150 and Chrome/Edge 158 (too new for the table below); in older Chrome and Edge the optional `media-states.js` fallback makes the same classes work.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`:target`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:target) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1.3 | ✓ 9.5 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`:focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | ✓ 86 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 72 | ✓ 86 | ✓ 85 (earlier ◐ 4) | ✓ 15.4 | ✓ 14.0 | ✓ 61 |
+| [`:user-valid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-valid) | ✓ 119 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 105 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 25.0 | ✓ 79 |
+| [`:user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | ✓ 119 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 105 | ✓ 119 | ✓ 88 (earlier ◐ 4) | ✓ 16.5 | ✓ 25.0 | ✓ 79 |
+| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| [`:is()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:is) | ✓ 88 (earlier ◐ 12) | ✓ 88 (earlier ◐ 79) | ✓ 78 (earlier ◐ 4) | ✓ 14 (earlier ◐ 9) | ✓ 74 (earlier ◐ 15) | ✓ 88 (earlier ◐ 18) | ✓ 79 (earlier ◐ 4) | ✓ 14 (earlier ◐ 9) | ✓ 15.0 (earlier ◐ 1.0) | ✓ 63 (earlier ◐ 14) |
+| [`:where()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:where) | ✓ 88 | ✓ 88 | ✓ 78 | ✓ 14 | ✓ 74 | ✓ 88 | ✓ 79 | ✓ 14 | ✓ 15.0 | ✓ 63 |
+| `of <selector> syntax` | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 9 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 9 | ✓ 22.0 | ✓ 75 |
+| [`Nesting selector (&)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Nesting_selector) | ✓ 120 | ✓ 120 | ✓ 117 | ✓ 17.2 | ✓ 106 | ✓ 120 | ✓ 117 | ✓ 17.2 | ✓ 25.0 | ✓ 80 |
+| [`::file-selector-button`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::file-selector-button) | ✓ 89 (earlier ◐ 1) | ✓ 89 (earlier ◐ 79) | ✓ 82 | ✓ 14.1 (earlier ◐ 3) | ✓ 75 (earlier ◐ 15) | ✓ 89 (earlier ◐ 18) | ✓ 82 | ✓ 14.5 (earlier ◐ 1) | ✓ 15.0 (earlier ◐ 1.0) | ✓ 63 (earlier ◐ 14) |
+| [`:playing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`:paused`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:paused) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`:muted`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:muted) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`Custom state pseudo-class selector (:state())`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:state) | ✓ 125 | ✓ 125 | ✓ 126 | ✓ 17.4 | ✓ 111 | ✓ 125 | ✓ 126 | ✓ 17.4 | ✓ 27.0 | ✓ 83 |
+| [`:modal`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:modal) | ✓ 105 | ✓ 105 | ✓ 103 | ✓ 15.6 | ✓ 91 | ✓ 105 | ✓ 103 | ✓ 15.6 | ✓ 20.0 | ✓ 72 |
+| [`:fullscreen`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:fullscreen) | ✓ 71 (earlier ◐ 15) | ✓ 12 | ✓ 64 (earlier ◐ 9) | ✓ 16.4 (earlier ◐ 6) | ✓ 58 (earlier ◐ 15) | ✓ 71 (earlier ◐ 18) | ✓ 64 (earlier ◐ 9) | ◐ 16.4 | ✓ 10.0 (earlier ◐ 1.0) | ✓ 50 (earlier ◐ 14) |
+| [`:picture-in-picture`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:picture-in-picture) | ✓ 110 | ✓ 110 | ✓ 153 | ✓ 13.1 | ✓ 96 | ✓ 110 | ✕ | ✓ 13.4 | ✓ 21.0 | ✓ 74 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`:target`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:target) | 1 | 12 | 1 | 1.3 | 9.5 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`:focus-visible`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible) | 86 | 86 | 85◐ 4 | 15.4 | 72 | 86 | 85◐ 4 | 15.4 | 14.0 | 61 |
-| [`:user-valid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-valid) | 119 | 119 | 88◐ 4 | 16.5 | 105 | 119 | 88◐ 4 | 16.5 | 25.0 | 79 |
-| [`:user-invalid`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid) | 119 | 119 | 88◐ 4 | 16.5 | 105 | 119 | 88◐ 4 | 16.5 | 25.0 | 79 |
-| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
-| [`:is()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:is) | 88◐ 12 | 88◐ 79 | 78◐ 4 | 14◐ 9 | 74◐ 15 | 88◐ 18 | 79◐ 4 | 14◐ 9 | 15.0◐ 1.0 | 63◐ 14 |
-| [`:where()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:where) | 88 | 88 | 78 | 14 | 74 | 88 | 79 | 14 | 15.0 | 63 |
-| `of <selector> syntax` | 111 | 111 | 113 | 9 | 97 | 111 | 113 | 9 | 22.0 | 75 |
-| [`Nesting selector (&)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Nesting_selector) | 120 | 120 | 117 | 17.2 | 106 | 120 | 117 | 17.2 | 25.0 | 80 |
-| [`::file-selector-button`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::file-selector-button) | 89◐ 1 | 89◐ 79 | 82 | 14.1◐ 3 | 75◐ 15 | 89◐ 18 | 82 | 14.5◐ 1 | 15.0◐ 1.0 | 63◐ 14 |
-| [`:playing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing) | No | No | 150 | 15.4 | No | No | 150 | 15.4 | No | No |
-| [`:paused`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:paused) | No | No | 150 | 15.4 | No | No | 150 | 15.4 | No | No |
-| [`:muted`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:muted) | No | No | 150 | 15.4 | No | No | 150 | 15.4 | No | No |
-| [`Custom state pseudo-class selector (:state())`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:state) | 125 | 125 | 126 | 17.4 | 111 | 125 | 126 | 17.4 | 27.0 | 83 |
-| [`:modal`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:modal) | 105 | 105 | 103 | 15.6 | 91 | 105 | 103 | 15.6 | 20.0 | 72 |
-| [`:fullscreen`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:fullscreen) | 71◐ 15 | 12 | 64◐ 9 | 16.4◐ 6 | 58◐ 15 | 71◐ 18 | 64◐ 9 | 16.4 | 10.0◐ 1.0 | 50◐ 14 |
-| [`:picture-in-picture`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:picture-in-picture) | 110 | 110 | 153 | 13.1 | 96 | 110 | No | 13.4 | 21.0 | 74 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- :fullscreen, Safari iOS: partial implementation; Only available on iPad, not on iPhone.; Shows an overlay button which can not be disabled. Swiping down exits fullscreen mode, making it unsuitable for some use cases like games.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

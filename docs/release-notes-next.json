@@ -25,11 +25,14 @@
     "Scroll-triggered animations (experimental, Chrome 146+): the preset .animate-trigger-fade-in and the parts .timeline-trigger-*, .animate-trigger-* and .trigger-scope-*, only behind @supports; the preset stops with prefers-reduced-motion.",
     "Docs: a new HTML page in the top menu of omniacss.eu and omniaui.eu with what is new in HTML in 2025 and 2026 (focusgroup, the text-scale meta, responsive iframes, out-of-order streaming, setHTML and the new insertion methods, HTML in canvas, customizable select, popover, invoker commands and dialog closedby), each with its status and a browser table.",
     "Docs: notes on overscroll-behavior on a dialog backdrop, scroll markers as tabs, light-dark() with images, a customizable list box (select multiple) and element-scoped view transitions.",
-    "Agent bridge (agent.js): AI agents in the browser read a snapshot of the controls a page opts in with data-agent / data-agent-id and use them with act() (click, fill, select, toggle) through the real components. Password fields and data-agent-secret never show their value, data-agent-hidden hides an element, data-agent-confirm asks in an Omnia dialog first, links and forms to another origin are refused, and oc-agent-read / oc-agent-action / oc-agent-done (source \"agent\") let the page log or cancel everything. React and Vue: useAgentBridge(). New docs page \"AI agents\" with a live snapshot demo.",
+    "Agent bridge (agent.js): AI agents in the browser read a snapshot of the controls a page opts in with data-agent / data-agent-id and use them with act() (click, fill, select, toggle) through the real components. Password fields (also autocomplete current-password / new-password) and data-agent-secret never show their value, data-agent-hidden hides an element (also inside a text), readonly fields, file fields, disabled options and closed details or popovers are left alone, data-agent-confirm asks in an Omnia dialog first, links and forms to another origin (also through formaction) are refused, and oc-agent-read / oc-agent-action / oc-agent-done (source \"agent\") let the page log or cancel everything. React and Vue: useAgentBridge(). New docs page \"AI agents\" with a live snapshot demo.",
     "WebMCP (experimental, opt-in): initAgentBridge({ webmcp: true }) registers the tools omniaui_snapshot, omniaui_query and omniaui_act with document.modelContext where the browser offers WebMCP; elsewhere it does nothing.",
     "Scroll markers as tabs: .scroll-markers-before-tabs and .scroll-markers-after-tabs (scroll-marker-group: before tabs behind @supports, plain before/after as fallback)."
   ],
-  "improved": [],
+  "improved": [
+    "Blade toast container: new popover prop puts the container in the top layer, above an open modal dialog, with clickable toasts.",
+    "Card grid: inside a narrow query container (for example a sidebar with .cq-inline on a wide screen) a one-column grid gives every card its own height, as on a phone."
+  ],
   "changed": [],
   "fixed": [
     "Inputs and selects derive their default padding from --oc-control-md, so a theme that changes the control scale moves fields with the buttons.",
@@ -39,6 +42,13 @@
     "Chart line: the tooltip is no longer cut off, and points no longer sit on top of its text.",
     "Combobox (icon only): typing works again after choosing with Enter or a click.",
     "Ecosystem map (Pro): a node is no longer wider than its list item.",
-    "Markdown twins: links to omniacss.eu and omniaui.eu use the clean addresses (no .html), and inline code that contains a backtick no longer breaks the build."
+    "Markdown twins: links to omniacss.eu and omniaui.eu use the clean addresses (no .html), and inline code that contains a backtick no longer breaks the build.",
+    "Site footer bar on a phone: the link row fades out over the text and snaps link by link, so a cut-off link no longer looks like a bar running off the screen.",
+    "Container queries docs: the HTML tab of the named-container demo shows the same elements as the preview.",
+    "Toast: above an open modal dialog the toasts are clickable again (dismiss, action). A modal dialog makes everything outside it inert, so the container now moves into the modal dialog opened last (also with nested dialogs) and follows every dialog that opens or closes (React, Vue, Livewire toast-stack, Blade toast container with popover, docs example).",
+    "Migrate: class names that start with a digit (2xl:, 3xl:) were written with a doubled backslash in the generated selector, so they never matched; they now use the correct escape.",
+    "Select: .oc-select together with .appearance-base-select stayed a classic select, because .oc-select (appearance: none) loads after the utilities with the same weight; the pair now gets appearance: base-select, the one-row layout and the picker icon where the browser supports it.",
+    "Docs sites: Escape closes the menu on a narrow screen (omniacss.eu and omniaui.eu).",
+    "omniaui.eu: on the Pro page the top menu no longer marks Blocks as the current page."
   ]
 }

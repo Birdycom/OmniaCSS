@@ -296,29 +296,26 @@ HTML:
 
 SVG presentation properties are broadly supported; `shape-rendering` and `alignment-baseline` differ slightly between engines.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`fill`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill) | ✓ 1 | ✓ ≤ 15 | ✓ 3 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`stroke-dasharray`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dasharray) | ✓ 1 | ✓ ≤ 15 | ✓ 1.5 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`stroke-linecap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linecap) | ✓ 1 | ✓ ≤ 15 | ✓ 1.5 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`paint-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/paint-order) | ✓ 123 | ✓ 123 | ✓ 60 | ✓ 11 | ✓ 109 | ✓ 123 | ✓ 60 | ✓ 11 | ✓ 27.0 | ✓ 82 |
+| [`vector-effect`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/vector-effect) | ✓ 6 | ✓ 79 | ✓ 15 | ✓ 5.1 | ✓ 15 | ✓ 18 | ✓ 15 | ✓ 5 | ✓ 1.0 | ✓ 14 |
+| [`text-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-anchor) | ✓ 1 | ✓ ≤ 14 | ✓ 3 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`dominant-baseline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dominant-baseline) | ✓ 1 | ✓ 79 | ✓ 1 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`r`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/r) | ✓ 43 | ✓ 79 | ✓ 69 | ✓ 9 | ✓ 30 | ✓ 43 | ✓ 79 | ✓ 9 | ✓ 4.0 | ✓ 30 |
+| [`shape-rendering`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-rendering) | ✓ 1 | ✓ 79 | ✓ 3 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
+| [`baseline-shift`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/baseline-shift) | ✓ 1 | ✓ 79 | ✓ 149 | ✓ 4 | ✓ 15 | ✓ 18 | ✓ 149 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`fill`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill) | 1 | ≤ 15 | 3 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`stroke-dasharray`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dasharray) | 1 | ≤ 15 | 1.5 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`stroke-linecap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linecap) | 1 | ≤ 15 | 1.5 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`paint-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/paint-order) | 123 | 123 | 60 | 11 | 109 | 123 | 60 | 11 | 27.0 | 82 |
-| [`vector-effect`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/vector-effect) | 6 | 79 | 15 | 5.1 | 15 | 18 | 15 | 5 | 1.0 | 14 |
-| [`text-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-anchor) | 1 | ≤ 14 | 3 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`dominant-baseline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dominant-baseline) | 1 | 79 | 1 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`r`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/r) | 43 | 79 | 69 | 9 | 30 | 43 | 79 | 9 | 4.0 | 30 |
-| [`shape-rendering`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-rendering) | 1 | 79 | 3 | 4 | 15 | 18 | 4 | 3.2 | 1.0 | 14 |
-| [`baseline-shift`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/baseline-shift) | 1 | 79 | 149 | 4 | 15 | 18 | 149 | 3.2 | 1.0 | 14 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

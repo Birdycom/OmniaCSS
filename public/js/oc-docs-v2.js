@@ -1,6 +1,6 @@
 // File: public/js/oc-docs-v2.js
 // Docs v2 behaviour, shared by the OmniaCSS and OmniaUI sites (identical copy in both repos). Loaded with "defer".
-// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
+// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> Escape closes the mobile menu -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
 // Everything else on the docs pages (demo tabs, widths, theme switch, tabs, accordions) works without JavaScript.
 (() => {
   // ---- No hover effects while scrolling ----
@@ -91,6 +91,19 @@
       btn.textContent = "Copy failed";
     }
     setTimeout(() => { btn.textContent = original; }, 1600);
+  });
+
+  // ---- Escape closes the mobile menu ----
+  // On a narrow screen the menu is a checkbox (#ocd-nav-toggle, works without JavaScript). Escape unchecks it, unless a
+  // dialog has the focus (that dialog closes first). Focus that sat in the closed menu goes back to the menu toggle.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const toggle = document.getElementById("ocd-nav-toggle");
+    if (!toggle || !toggle.checked || (e.target.closest && e.target.closest("dialog"))) return;
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+    const focused = document.activeElement;
+    if (focused && focused !== document.body && focused !== toggle && focused.checkVisibility && !focused.checkVisibility()) toggle.focus({ preventScroll: true });
   });
 
   // ---- Search ----

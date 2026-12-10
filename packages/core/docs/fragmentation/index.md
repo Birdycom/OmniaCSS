@@ -123,25 +123,27 @@ HTML:
 
 Break, orphans and widows are hints: browsers that do not support a value use their default breaking. Autoprefixer adds the `-webkit-` prefix for box-decoration-break.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`break-before`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-before) | ✓ 50 | ✓ 12 | ✓ 65 | ✓ 10 | ✓ 37 | ✓ 50 | ✓ 65 | ✓ 10 | ✓ 5.0 | ✓ 37 |
+| [`break-after`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-after) | ✓ 50 | ✓ 12 | ✓ 65 | ✓ 10 | ✓ 37 | ✓ 50 | ✓ 65 | ✓ 10 | ✓ 5.0 | ✓ 37 |
+| [`break-inside`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-inside) | ✓ 50 | ✓ 12 | ✓ 65 | ✓ 10 | ✓ 37 | ✓ 50 | ✓ 65 | ✓ 10 | ✓ 5.0 | ✓ 37 |
+| [`orphans`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/orphans) | ✓ 25 | ✓ 12 | ✕ | ✓ 1.3 | ✓ 9.2 | ✓ 25 | ✕ | ✓ 1 | ✓ 1.5 | ✓ 14 |
+| [`widows`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/widows) | ✓ 25 | ✓ 12 | ✕ | ✓ 1.3 | ✓ 9.2 | ✓ 25 | ✕ | ✓ 1 | ✓ 1.5 | ✓ 14 |
+| [`box-decoration-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-decoration-break) | ✓ 130 (earlier ◐ -webkit- 22) | ✓ 130 (earlier ◐ -webkit- 79) | ✓ 32 | ◐ 7 | ✓ 115 (earlier ◐ -webkit- 15) | ✓ 130 (earlier ◐ -webkit- 25) | ✓ 32 | ◐ 7 | ✓ 28.0 (earlier ◐ -webkit- 1.5) | ✓ 86 (earlier ◐ -webkit- 14) |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`break-before`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-before) | 50 | 12 | 65 | 10 | 37 | 50 | 65 | 10 | 5.0 | 37 |
-| [`break-after`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-after) | 50 | 12 | 65 | 10 | 37 | 50 | 65 | 10 | 5.0 | 37 |
-| [`break-inside`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-inside) | 50 | 12 | 65 | 10 | 37 | 50 | 65 | 10 | 5.0 | 37 |
-| [`orphans`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/orphans) | 25 | 12 | No | 1.3 | 9.2 | 25 | No | 1 | 1.5 | 14 |
-| [`widows`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/widows) | 25 | 12 | No | 1.3 | 9.2 | 25 | No | 1 | 1.5 | 14 |
-| [`box-decoration-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-decoration-break) | 130◐ -webkit- 22 | 130◐ -webkit- 79 | 32 | 7 | 115◐ -webkit- 15 | 130◐ -webkit- 25 | 32 | 7 | 28.0◐ -webkit- 1.5 | 86◐ -webkit- 14 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- box-decoration-break, Safari: with -webkit- prefix; This property is only supported for inline elements.
+- box-decoration-break, Safari iOS: with -webkit- prefix; This property is only supported for inline elements.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

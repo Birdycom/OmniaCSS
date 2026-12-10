@@ -263,24 +263,21 @@ HTML:
 
 Multi-column layout is broadly supported; without support content simply flows in a single column.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`column-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-count) | ✓ 50 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 52 | ✓ 9 (earlier ◐ -webkit- 3) | ✓ 37 (earlier ◐ -webkit- 15) | ✓ 50 (earlier ◐ -webkit- 18) | ✓ 52 | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 37 (earlier ◐ -webkit- 14) |
+| [`column-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-width) | ✓ 50 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 50 | ✓ 9 (earlier ◐ -webkit- 3) | ✓ 11.1 (earlier ◐ -webkit- 15) | ✓ 50 (earlier ◐ -webkit- 18) | ✓ 50 (earlier ◐ -moz- 4) | ✓ 9 (earlier ◐ -webkit- 1) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 11.1 (earlier ◐ -webkit- 15) |
+| [`column-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule) | ✓ 50 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 52 | ✓ 9 (earlier ◐ -webkit- 3) | ✓ 11.1 (earlier ◐ -webkit- 15) | ✓ 50 (earlier ◐ -webkit- 18) | ✓ 52 (earlier ◐ -moz- 4) | ✓ 9 (earlier ◐ -webkit- 1) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 11.1 (earlier ◐ -webkit- 14) |
+| [`column-span`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-span) | ✓ 50 (earlier ◐ -webkit- 6) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 71 | ✓ 9 (earlier ◐ -webkit- 5.1) | ✓ 37 (earlier ◐ -webkit- 15) | ✓ 50 (earlier ◐ -webkit- 18) | ✓ 79 | ✓ 9 (earlier ◐ -webkit- 5) | ✓ 5.0 (earlier ◐ -webkit- 1.0) | ✓ 37 (earlier ◐ -webkit- 14) |
+| [`column-fill`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-fill) | ✓ 50 | ✓ 12 | ✓ 52 | ✓ 9 (earlier ◐ -webkit- 8) | ✓ 37 | ✓ 50 | ✓ 52 | ✓ 9 (earlier ◐ -webkit- 8) | ✓ 5.0 | ✓ 37 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`column-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-count) | 50◐ -webkit- 1 | 12◐ -webkit- 12 | 52 | 9◐ -webkit- 3 | 37◐ -webkit- 15 | 50◐ -webkit- 18 | 52 | 9◐ -webkit- 2 | 5.0◐ -webkit- 1.0 | 37◐ -webkit- 14 |
-| [`column-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-width) | 50◐ -webkit- 1 | 12◐ -webkit- 12 | 50 | 9◐ -webkit- 3 | 11.1◐ -webkit- 15 | 50◐ -webkit- 18 | 50◐ -moz- 4 | 9◐ -webkit- 1 | 5.0◐ -webkit- 1.0 | 11.1◐ -webkit- 15 |
-| [`column-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule) | 50◐ -webkit- 1 | 12◐ -webkit- 12 | 52 | 9◐ -webkit- 3 | 11.1◐ -webkit- 15 | 50◐ -webkit- 18 | 52◐ -moz- 4 | 9◐ -webkit- 1 | 5.0◐ -webkit- 1.0 | 11.1◐ -webkit- 14 |
-| [`column-span`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-span) | 50◐ -webkit- 6 | 12◐ -webkit- 12 | 71 | 9◐ -webkit- 5.1 | 37◐ -webkit- 15 | 50◐ -webkit- 18 | 79 | 9◐ -webkit- 5 | 5.0◐ -webkit- 1.0 | 37◐ -webkit- 14 |
-| [`column-fill`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-fill) | 50 | 12 | 52 | 9◐ -webkit- 8 | 37 | 50 | 52 | 9◐ -webkit- 8 | 5.0 | 37 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

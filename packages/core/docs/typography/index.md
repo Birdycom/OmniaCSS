@@ -120,33 +120,40 @@ Weight 800
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`font-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`line-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/line-height) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`text-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap) | ✓ 114 | ✓ 114 | ✓ 121 | ✓ 17.4 | ✓ 100 | ✓ 114 | ✓ 121 | ✓ 17.4 | ✓ 23.0 | ✓ 76 |
+| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | ✓ 55 (earlier ◐ -webkit- 13) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 5.1) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 18) | ✓ 43 (earlier ◐ -moz- 6) | ✓ 17 (earlier ◐ -webkit- 4.2) | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 42 (earlier ◐ -webkit- 14) |
+| [`font-family`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-family) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`@font-face`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-face) | ✓ 1 | ✓ 12 | ✓ 3.5 | ✓ 3.1 | ✓ 10 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
+| [`font-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-style) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`font-weight`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-weight) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`font-variation-settings`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variation-settings) | ✓ 62 | ✓ 17 | ✓ 62 | ✓ 11 | ✓ 49 | ✓ 62 | ✓ 62 | ✓ 11 | ✓ 8.0 | ✓ 46 |
+| [`@import`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@import) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`letter-spacing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/letter-spacing) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`text-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box) | ✓ 133 | ✓ 133 | ✓ 154 | ✓ 18.2 | ✓ 118 | ✓ 133 | ✓ 154 | ✓ 18.2 | ✓ 29.0 | ✓ 88 |
+| [`text-wrap-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style) | ✓ 130 | ✓ 130 | ✓ 124 | ✓ 17.5 | ✓ 115 | ✓ 130 | ✓ 124 | ✓ 17.5 | ✓ 28.0 | ✓ 86 |
+| [`text-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-align) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`font-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`line-height`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/line-height) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`text-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap) | 114 | 114 | 121 | 17.4 | 100 | 114 | 121 | 17.4 | 23.0 | 76 |
-| [`hyphens`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens) | 55◐ -webkit- 13 | 79◐ -webkit- 79 | 43◐ -moz- 6 | 17◐ -webkit- 5.1 | 42◐ -webkit- 15 | 55◐ -webkit- 18 | 43◐ -moz- 6 | 17◐ -webkit- 4.2 | 6.0◐ -webkit- 1.0 | 42◐ -webkit- 14 |
-| [`font-family`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-family) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`@font-face`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-face) | 1 | 12 | 3.5 | 3.1 | 10 | 18 | 4 | 2 | 1.0 | 10.1 |
-| [`font-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-style) | 1 | 12 | 1 | 1 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`font-weight`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-weight) | 2 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`font-variation-settings`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variation-settings) | 62 | 17 | 62 | 11 | 49 | 62 | 62 | 11 | 8.0 | 46 |
-| [`@import`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@import) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`letter-spacing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/letter-spacing) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`text-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box) | 133 | 133 | 154 | 18.2 | 118 | 133 | 154 | 18.2 | 29.0 | 88 |
-| [`text-wrap-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style) | 130 | 130 | 124 | 17.5 | 115 | 130 | 124 | 17.5 | 28.0 | 86 |
-| [`text-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-align) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- font-family, Firefox: Not supported on option elements. See bug 1536148.
+- font-family, Safari: Setting font-family: initial behaves like font-family: inherit. See bug 200709.
+- font-family, Safari iOS: Setting font-family: initial behaves like font-family: inherit. See bug 200709.
+- font-style, Firefox: Before Firefox 44, oblique was not distinguished from italic.
+- font-style, Firefox Android: Before Firefox for Android 44, oblique was not distinguished from italic.
+- font-variation-settings, Safari: Requires macOS 10.13 High Sierra or later.
+- font-variation-settings, Safari iOS: Requires iOS 11 or later.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

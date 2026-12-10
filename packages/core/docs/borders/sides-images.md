@@ -223,25 +223,35 @@ HTML:
 
 Per-side and logical borders and border-image are broadly supported.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`border-top-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-style) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 9.2 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`border-inline-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start) | ✓ 69 | ✓ 79 | ✓ 41 | ✓ 12.1 | ✓ 56 | ✓ 69 | ✓ 41 | ✓ 12.2 | ✓ 10.0 | ✓ 48 |
+| [`border-block`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block) | ✓ 87 | ✓ 87 | ✓ 66 | ✓ 14.1 | ✓ 73 | ✓ 87 | ✓ 66 | ✓ 14.5 | ✓ 14.0 | ✓ 62 |
+| [`border-start-start-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-start-start-radius) | ✓ 89 | ✓ 89 | ✓ 66 | ✓ 15 | ✓ 75 | ✓ 89 | ✓ 66 | ✓ 15 | ✓ 15.0 | ✓ 63 |
+| [`border-image`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image) | ✓ 16 (earlier ◐ -webkit- 7) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 15 (earlier ◐ -moz- 3.5) | ✓ 6 (earlier ◐ -webkit- 3) | ✓ 11 | ✓ 18 (earlier ◐ -webkit- 18) | ✓ 15 (earlier ◐ -moz- 4) | ✓ 6 (earlier ◐ -webkit- 2) | ✓ 1.0 (earlier ◐ -webkit- 1.0) | ✓ 11 |
+| [`border-image-repeat`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image-repeat) | ✓ 15 | ✓ 12 | ✓ 15 | ✓ 6 | ✓ 15 | ✓ 18 | ✓ 15 | ✓ 9.3 | ✓ 1.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`border-top-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-style) | 1 | 12 | 1 | 1 | 9.2 | 18 | 4 | 1 | 1.0 | 14 |
-| [`border-inline-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start) | 69 | 79 | 41 | 12.1 | 56 | 69 | 41 | 12.2 | 10.0 | 48 |
-| [`border-block`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block) | 87 | 87 | 66 | 14.1 | 73 | 87 | 66 | 14.5 | 14.0 | 62 |
-| [`border-start-start-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-start-start-radius) | 89 | 89 | 66 | 15 | 75 | 89 | 66 | 15 | 15.0 | 63 |
-| [`border-image`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image) | 16◐ -webkit- 7 | 12◐ -webkit- 12 | 15◐ -moz- 3.5 | 6◐ -webkit- 3 | 11 | 18◐ -webkit- 18 | 15◐ -moz- 4 | 6◐ -webkit- 2 | 1.0◐ -webkit- 1.0 | 11 |
-| [`border-image-repeat`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image-repeat) | 15 | 12 | 15 | 6 | 15 | 18 | 15 | 9.3 | 1.0 | 14 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- border-top-style, Firefox: Before Firefox 50, border styles of rounded corners (with border-radius) were always rendered as if border-top-style was solid. This has been fixed in Firefox 50.
+- border-top-style, Firefox Android: Before Firefox for Android 50, border styles of rounded corners (with border-radius) were always rendered as if border-top-style was solid. This has been fixed in Firefox for Android 50.
+- border-image, Chrome: Before Chrome 112, a border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
+- border-image, Edge: Before Edge 112, a border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
+- border-image, Firefox: Small SVGs are incorrectly stretched, because percentages in border-image-slice are computed to integers instead of floats (bug 1284797).; Until Firefox 47, SVGs without viewport were not sliced correctly (bug 619500).; From Firefox 48 until Firefox 49, SVGs without viewport are displayed the same as SVGs with viewport, but if the slices are not exactly 50%, they are incorrectly stretched (bug 1264809).; Until Firefox 57, an issue persisted for SVGs without viewport when e10s was disabled (bug 1290782).
+- border-image, Opera: Before Opera 98, a border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
+- border-image, Chrome Android: Before Chrome Android 112, a border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
+- border-image, Firefox Android: Small SVGs are incorrectly stretched, because percentages in border-image-slice are computed to integers instead of floats (bug 1284797).; Until Firefox for Android 47, SVGs without viewport were not sliced correctly (bug 619500).; From Firefox for Android 48 until Firefox for Android 49, SVGs without viewport are displayed the same as SVGs with viewport, but if the slices are not exactly 50%, they are incorrectly stretched (bug 1264809).; Until Firefox for Android 57, an issue persisted for SVGs without viewport when e10s was disabled (bug 1290782).
+- border-image, Samsung Internet: Before Samsung Browser 23.0, a border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
+- border-image, Opera Android: A border image's absolute or percentage length width may not take precedence over a narrower border-width (bug 40541033).
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

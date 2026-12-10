@@ -176,25 +176,28 @@ Viewport widths: `.w-screen` is `100vw` and includes the scrollbar, which causes
 
 `stretch` is new; the class also sets the prefixed `-webkit-fill-available` / `-moz-available` fallbacks.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`width: fit-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/fit-content) | ✓ 46 (earlier ◐ -webkit- 22) | ✓ 79 (earlier ◐ -webkit- 79) | ✓ 94 (earlier ◐ -moz- 3) | ✓ 11 (earlier ◐ -webkit- 7) | ✓ 33 (earlier ◐ -webkit- 15) | ✓ 46 (earlier ◐ -webkit- 25) | ✓ 94 (earlier ◐ -moz- 4) | ✓ 11 (earlier ◐ -webkit- 7) | ✓ 5.0 (earlier ◐ -webkit- 1.5) | ✓ 33 (earlier ◐ -webkit- 14) |
+| `width: stretch` | ✓ 138 (earlier ◐ 22) | ✓ 138 (earlier ◐ 79) | ◐ 146 | ✓ 27 (earlier ◐ 7) | ✓ 122 (earlier ◐ 15) | ✓ 138 (earlier ◐ 25) | ◐ 146 | ✓ 27 (earlier ◐ 7) | ◐ 5.0 | ✓ 91 (earlier ◐ 14) |
+| `dvh / dvw (dynamic viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `svh / svw (small viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `lvh / lvw (large viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/width) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`width: fit-content`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/fit-content) | 46◐ -webkit- 22 | 79◐ -webkit- 79 | 94◐ -moz- 3 | 11◐ -webkit- 7 | 33◐ -webkit- 15 | 46◐ -webkit- 25 | 94◐ -moz- 4 | 11◐ -webkit- 7 | 5.0◐ -webkit- 1.5 | 33◐ -webkit- 14 |
-| `width: stretch` | 138◐ 22 | 138◐ 79 | 146 | 27◐ 7 | 122◐ 15 | 138◐ 25 | 146 | 27◐ 7 | 5.0 | 91◐ 14 |
-| `dvh / dvw (dynamic viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `svh / svw (small viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `lvh / lvw (large viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- width: stretch, Firefox: as -webkit-fill-available
+- width: stretch, Firefox Android: as -webkit-fill-available
+- width: stretch, Samsung Internet: as -webkit-fill-available
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

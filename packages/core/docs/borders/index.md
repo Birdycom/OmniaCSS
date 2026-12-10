@@ -112,32 +112,48 @@ Other corner shapes for a radius: `.corner-scoop`, `.corner-bevel`, `.corner-not
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`border-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius) | ✓ 4 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 4 | ✓ 5 (earlier ◐ -webkit- 3) | ✓ 10.5 | ✓ 18 | ✓ 4 | ✓ 4.2 (earlier ◐ -webkit- 1) | ✓ 1.0 | ✓ 11 |
+| [`border-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`outline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline) | ✓ 94 | ✓ 94 | ✓ 88 | ✓ 16.4 | ✓ 80 | ✓ 94 | ✓ 88 | ✓ 16.4 | ✓ 1.0 | ✓ 10.1 |
+| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`border-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-color) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`border-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 3 | ✓ 1.0 | ✓ 10.1 |
+| [`border-bottom-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`outline-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-color) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`outline-offset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-offset) | ✓ 1 | ✓ 15 | ✓ 1.5 | ✓ 1.2 | ✓ 9.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`outline-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-style) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`outline-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`border-top-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-style) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 9.2 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`border-inline-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start) | ✓ 69 | ✓ 79 | ✓ 41 | ✓ 12.1 | ✓ 56 | ✓ 69 | ✓ 41 | ✓ 12.2 | ✓ 10.0 | ✓ 48 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`border-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius) | 4◐ -webkit- 1 | 12◐ -webkit- 12 | 4 | 5◐ -webkit- 3 | 10.5 | 18 | 4 | 4.2◐ -webkit- 1 | 1.0 | 11 |
-| [`border-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 14 |
-| [`outline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline) | 94 | 94 | 88 | 16.4 | 80 | 94 | 88 | 16.4 | 1.0 | 10.1 |
-| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | 139 | 139 | Preview | Preview | 123 | 139 | No | No | 30.0 | 91 |
-| [`border-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-color) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`border-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-width) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 3 | 1.0 | 10.1 |
-| [`border-bottom-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-width) | 1 | 12 | 1 | 1 | 3.5 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`outline-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-color) | 1 | 12 | 1.5 | 1.2 | 7 | 18 | 4 | 1 | 1.0 | 14 |
-| [`outline-offset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-offset) | 1 | 15 | 1.5 | 1.2 | 9.5 | 18 | 4 | 1 | 1.0 | 14 |
-| [`outline-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-style) | 1 | 12 | 1.5 | 1.2 | 7 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`outline-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width) | 1 | 12 | 1.5 | 1.2 | 7 | 18 | 4 | 1 | 1.0 | 14 |
-| [`border-top-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-style) | 1 | 12 | 1 | 1 | 9.2 | 18 | 4 | 1 | 1.0 | 14 |
-| [`border-inline-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start) | 69 | 79 | 41 | 12.1 | 56 | 69 | 41 | 12.2 | 10.0 | 48 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- border-radius, Chrome: Chrome ignores border-radius on <select> elements unless -webkit-appearance is overridden to an appropriate value.
+- border-radius, Firefox: Before Firefox 50, border styles of rounded corners (with border-radius) were always rendered as if border-style was solid. This has been fixed in Firefox 50.; To conform to the CSS3 standard, Firefox 4 changes the handling of <percentage> values to match the specification. You can specify an ellipse as a border on an arbitrary sized element with border-radius: 50%;. Firefox 4 also makes rounded corners clip content and images if overflow: visible is not set.
+- border-radius, Safari: Safari ignores border-radius on <select> elements unless -webkit-appearance is overridden to an appropriate value.
+- border-radius, Opera: Before Opera 11.60, replaced elements with border-radius do not have rounded corners.
+- border-radius, Firefox Android: Before Firefox 50, border styles of rounded corners (with border-radius) were always rendered as if border-style was solid. This has been fixed in Firefox 50.
+- border-radius, Safari iOS: Safari ignores border-radius on <select> elements unless -webkit-appearance is overridden to an appropriate value.
+- border-style, Firefox: Before Firefox 50, border styles of rounded corners were always rendered as if border-style was solid. This has been fixed in Firefox 50.
+- border-style, Firefox Android: Before Firefox for Android 50, border styles of rounded corners were always rendered as if border-style was solid. This has been fixed in Firefox for Android 50.
+- outline-offset, Firefox: Before Firefox 88, an outline does not follow the shape of border-radius.
+- outline-offset, Firefox Android: Before Firefox for Android 88, an outline does not follow the shape of border-radius.
+- outline-style, Firefox: Before Firefox 88, an outline does not follow the shape of border-radius.
+- outline-style, Firefox Android: Before Firefox for Android 88, an outline does not follow the shape of border-radius.
+- outline-width, Firefox: Before Firefox 88, an outline does not follow the shape of border-radius.
+- outline-width, Firefox Android: Before Firefox for Android 88, an outline does not follow the shape of border-radius.
+- border-top-style, Firefox: Before Firefox 50, border styles of rounded corners (with border-radius) were always rendered as if border-top-style was solid. This has been fixed in Firefox 50.
+- border-top-style, Firefox Android: Before Firefox for Android 50, border styles of rounded corners (with border-radius) were always rendered as if border-top-style was solid. This has been fixed in Firefox for Android 50.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

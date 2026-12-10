@@ -432,21 +432,23 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter) | ✓ 53 (earlier ◐ -webkit- 18) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 35 (earlier ◐ -webkit- 49) | ✓ 9.1 (earlier ◐ -webkit- 6) | ✓ 40 (earlier ◐ -webkit- 15) | ✓ 53 (earlier ◐ -webkit- 18) | ✓ 35 (earlier ◐ -webkit- 49) | ✓ 9.3 (earlier ◐ -webkit- 6) | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 41 (earlier ◐ -webkit- 14) |
+| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | ✓ 76 | ✓ 79 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 63 | ✓ 76 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 12.0 | ✓ 54 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter) | 53◐ -webkit- 18 | 12◐ -webkit- 12 | 35◐ -webkit- 49 | 9.1◐ -webkit- 6 | 40◐ -webkit- 15 | 53◐ -webkit- 18 | 35◐ -webkit- 49 | 9.3◐ -webkit- 6 | 6.0◐ -webkit- 1.0 | 41◐ -webkit- 14 |
-| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | 76 | 79 | 103 | 18◐ -webkit- 9 | 63 | 76 | 103 | 18◐ -webkit- 9 | 12.0 | 54 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- backdrop-filter, Firefox: Before Firefox 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
+- backdrop-filter, Firefox Android: Before Firefox for Android 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

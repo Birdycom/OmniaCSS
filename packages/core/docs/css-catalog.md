@@ -175,18 +175,24 @@ Where every CSS module of the [MDN CSS reference](https://developer.mozilla.org/
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`box-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing) | ✓ 10 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 29 (earlier ◐ -webkit- 49) | ✓ 5.1 (earlier ◐ -webkit- 3) | ✓ 7 | ✓ 18 (earlier ◐ -webkit- 18) | ✓ 29 (earlier ◐ -webkit- 49) | ✓ 6 (earlier ◐ -webkit- 1) | ✓ 1.0 (earlier ◐ -webkit- 1.0) | ✓ 14 (earlier ◐ -webkit- 14) |
+| [`outline-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`box-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing) | 10◐ -webkit- 1 | 12◐ -webkit- 12 | 29◐ -webkit- 49 | 5.1◐ -webkit- 3 | 7 | 18◐ -webkit- 18 | 29◐ -webkit- 49 | 6◐ -webkit- 1 | 1.0◐ -webkit- 1.0 | 14◐ -webkit- 14 |
-| [`outline-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width) | 1 | 12 | 1.5 | 1.2 | 7 | 18 | 4 | 1 | 1.0 | 14 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- box-sizing, Chrome: box-sizing is not respected when the height is calculated from window.getComputedStyle().
+- box-sizing, Chrome Android: box-sizing is not respected when the height is calculated from window.getComputedStyle().
+- box-sizing, Samsung Internet: box-sizing is not respected when the height is calculated from window.getComputedStyle().
+- box-sizing, Opera Android: box-sizing is not respected when the height is calculated from window.getComputedStyle().
+- outline-width, Firefox: Before Firefox 88, an outline does not follow the shape of border-radius.
+- outline-width, Firefox Android: Before Firefox for Android 88, an outline does not follow the shape of border-radius.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).

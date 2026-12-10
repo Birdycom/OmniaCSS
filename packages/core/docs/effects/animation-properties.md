@@ -419,28 +419,29 @@ Longhands of the scroll-driven animation shorthands on the [Scroll animations](.
 
 Animation longhands and the rotate property are broadly supported; `linear()` easing and `animation-composition` need a recent browser, older ones fall back to linear timing.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`animation-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration) | ✓ 43 (earlier ◐ -webkit- 3) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 30 (earlier ◐ -webkit- 15) | ✓ 43 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4.2) | ✓ 4.0 (earlier ◐ -webkit- 1.0) | ✓ 30 (earlier ◐ -webkit- 14) |
+| [`animation-composition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-composition) | ✓ 112 | ✓ 112 | ✓ 115 | ✓ 16 | ✓ 98 | ✓ 112 | ✓ 115 | ✓ 16 | ✓ 23.0 | ✓ 75 |
+| [`linear()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/easing-function/linear) | ✓ 113 | ✓ 113 | ✓ 112 | ✓ 17.2 | ✓ 99 | ✓ 113 | ✓ 112 | ✓ 17.2 | ✓ 23.0 | ✓ 76 |
+| [`offset-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-path) | ✓ 55 (earlier ◐ 46) | ✓ 79 (earlier ◐ 79) | ✓ 72 | ✓ 15.4 | ✓ 45 (earlier ◐ 32) | ✓ 55 (earlier ◐ 46) | ✓ 79 | ✓ 15.4 | ✓ 6.0 (earlier ◐ 5.0) | ✓ 43 (earlier ◐ 32) |
+| [`offset-distance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-distance) | ✓ 55 (earlier ◐ 46) | ✓ 79 (earlier ◐ 79) | ✓ 72 | ✓ 16 | ✓ 42 (earlier ◐ 33) | ✓ 55 (earlier ◐ 46) | ✓ 79 | ✓ 16 | ✓ 6.0 (earlier ◐ 5.0) | ✓ 42 (earlier ◐ 33) |
+| [`offset-rotate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-rotate) | ✓ 56 (earlier ◐ 55) | ✓ 79 (earlier ◐ 79) | ✓ 72 | ✓ 16 | ✓ 43 (earlier ◐ 42) | ✓ 56 (earlier ◐ 55) | ✓ 79 | ✓ 16 | ✓ 6.0 (earlier ◐ 6.0) | ✓ 43 (earlier ◐ 42) |
+| [`rotate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rotate) | ✓ 104 | ✓ 104 | ✓ 72 | ✓ 14.1 | ✓ 90 | ✓ 104 | ✓ 79 | ✓ 14.5 | ✓ 20.0 | ✓ 71 |
+| [`transform-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-box) | ✓ 64 | ✓ 79 | ✓ 55 | ✓ 11 | ✓ 51 | ✓ 64 | ✓ 55 | ✓ 11 | ✓ 9.0 | ✓ 47 |
+| [`animation-range-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-range-start) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`animation-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration) | 43◐ -webkit- 3 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 4.2 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
-| [`animation-composition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-composition) | 112 | 112 | 115 | 16 | 98 | 112 | 115 | 16 | 23.0 | 75 |
-| [`linear()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/easing-function/linear) | 113 | 113 | 112 | 17.2 | 99 | 113 | 112 | 17.2 | 23.0 | 76 |
-| [`offset-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-path) | 55◐ 46 | 79◐ 79 | 72 | 15.4 | 45◐ 32 | 55◐ 46 | 79 | 15.4 | 6.0◐ 5.0 | 43◐ 32 |
-| [`offset-distance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-distance) | 55◐ 46 | 79◐ 79 | 72 | 16 | 42◐ 33 | 55◐ 46 | 79 | 16 | 6.0◐ 5.0 | 42◐ 33 |
-| [`offset-rotate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-rotate) | 56◐ 55 | 79◐ 79 | 72 | 16 | 43◐ 42 | 56◐ 55 | 79 | 16 | 6.0◐ 6.0 | 43◐ 42 |
-| [`rotate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rotate) | 104 | 104 | 72 | 14.1 | 90 | 104 | 79 | 14.5 | 20.0 | 71 |
-| [`transform-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-box) | 64 | 79 | 55 | 11 | 51 | 64 | 55 | 11 | 9.0 | 47 |
-| [`animation-range-start`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-range-start) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- offset-path, Samsung Internet: path() is the only value type supported.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

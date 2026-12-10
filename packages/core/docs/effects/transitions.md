@@ -237,27 +237,31 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`transition-timing-function`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-timing-function) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | ✓ 117 | ✓ 117 | ◐ 129 | ✓ 17.4 | ✓ 103 | ✓ 117 | ◐ 129 | ✓ 17.4 | ✓ 24.0 | ✓ 78 |
+| [`transition-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-property) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`transition-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-duration) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`transition-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-delay) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`transition-timing-function`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-timing-function) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`transition-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-behavior) | 117 | 117 | 129 | 17.4 | 103 | 117 | 129 | 17.4 | 24.0 | 78 |
-| [`transition-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-property) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`transition-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-duration) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`transition-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-delay) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- transition, Firefox: Before Firefox 57, transitions do not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (see bug 726550).; Before Firefox 57, cancelling a filling animation (for example, with animation-fill-mode: forwards set) can trigger a transition set on the same element, although only once (see bug 1192592 and these test cases for more information).; Before Firefox 57, the background-position property can't be transitioned between two values containing different numbers of <position> values, for example background-position: 10px 10px; and background-position: 20px 20px, 30px 30px; (see bug 1390446).
+- transition, Firefox Android: Before Firefox for Android 57, transitions do not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (see bug 726550).; Before Firefox for Android 57, cancelling a filling animation (for example, with animation-fill-mode: forwards set) can trigger a transition set on the same element, although only once (see bug 1192592 and these test cases for more information).; Before Firefox for Android 57, the background-position property can't be transitioned between two values containing different numbers of <position> values, for example background-position: 10px 10px; and background-position: 20px 20px, 30px 30px; (see bug 1390446).
+- transition-behavior, Firefox: partial implementation; Transitioning the display property with allow-discrete, a common use case for this property, is not supported. For further details, see subfeatures and bug 1882408.
+- transition-behavior, Firefox Android: partial implementation; Transitioning the display property with allow-discrete, a common use case for this property, is not supported. For further details, see subfeatures and bug 1882408.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

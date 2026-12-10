@@ -265,14 +265,14 @@
           <oc-demo title="navigation-source: (simulated)">
 <div class="oc-eg"><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.group · .group-navigation-source:vt-name-hero</code><div class="oc-eg__note">Simulated: the morph needs a navigation to another page, so these links stay on this page. On a real list page only the photo of the clicked card would morph into the detail page.</div><div class="oc-eg__stage oc-eg__stage--plain p-1">
-<div class="grid grid-cols-3 gap-0.5">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-0.5">
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"></span>Product 1</a>
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"></span>Product 2</a>
   <a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"><span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"></span>Product 3</a>
 </div>
 </div></div>
 </div></div>
-<oc-code lang="html">&lt;div class="grid grid-cols-3 gap-0.5"&gt;
+<oc-code lang="html">&lt;div class="grid grid-cols-1 sm:grid-cols-3 gap-0.5"&gt;
   &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 1"&gt;&lt;/span&gt;Product 1&lt;/a&gt;
   &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 2"&gt;&lt;/span&gt;Product 2&lt;/a&gt;
   &lt;a href="#navigation-source" class="group oc-card p-0.5 grid gap-0.5"&gt;&lt;span class="group-navigation-source:vt-name-hero bg-teal-70 h-4 round-2" role="img" aria-label="Photo of Product 3"&gt;&lt;/span&gt;Product 3&lt;/a&gt;
@@ -310,10 +310,16 @@
     const list = document.getElementById('vt-scoped-list');
     const scoped = 'startViewTransition' in Element.prototype;
     if (scoped) document.getElementById('vt-scoped-note').hidden = true;
+    let running = false;
     document.getElementById('vt-scoped-move').addEventListener('click', () => {
       const change = () => list.prepend(list.lastElementChild);
-      if (scoped) list.startViewTransition(change);
-      else change();
+      if (!scoped) return change();
+      if (running) return; // one transition at a time: a second one would skip the first
+      running = true;
+      const transition = list.startViewTransition(change);
+      // A skipped transition rejects ready and finished: catch them, the list has changed anyway.
+      transition.ready.catch(() => {});
+      transition.finished.catch(() => {}).finally(() => { running = false; });
     });
   }
 </script>
@@ -332,10 +338,16 @@
   const list = document.getElementById("vt-scoped-list");
   const scoped = "startViewTransition" in Element.prototype;
   if (scoped) document.getElementById("vt-scoped-note").hidden = true;
+  let running = false;
   document.getElementById("vt-scoped-move").addEventListener("click", () =&gt; {
     const change = () =&gt; list.prepend(list.lastElementChild);
-    if (scoped) list.startViewTransition(change);
-    else change();
+    if (!scoped) return change();
+    if (running) return; // one transition at a time: a second one would skip the first
+    running = true;
+    const transition = list.startViewTransition(change);
+    // A skipped transition rejects ready and finished: catch them, the list has changed anyway.
+    transition.ready.catch(() =&gt; {});
+    transition.finished.catch(() =&gt; {}).finally(() =&gt; { running = false; });
   });
 &lt;/script&gt;</oc-code></oc-demo>
 

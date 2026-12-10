@@ -135,33 +135,51 @@ Example of how opacity utilities are generated.
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`box-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-shadow) | ✓ 10 (earlier ◐ -webkit- 1) | ✓ 12 | ✓ 4 (earlier ◐ -webkit- 49) | ✓ 5.1 (earlier ◐ -webkit- 3) | ✓ 10.5 | ✓ 18 (earlier ◐ -webkit- 18) | ✓ 4 (earlier ◐ -webkit- 49) | ✓ 5 (earlier ◐ -webkit- 1) | ✓ 1.0 (earlier ◐ -webkit- 1.0) | ✓ 14 (earlier ◐ -webkit- 14) |
+| [`filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter) | ✓ 53 (earlier ◐ -webkit- 18) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 35 (earlier ◐ -webkit- 49) | ✓ 9.1 (earlier ◐ -webkit- 6) | ✓ 40 (earlier ◐ -webkit- 15) | ✓ 53 (earlier ◐ -webkit- 18) | ✓ 35 (earlier ◐ -webkit- 49) | ✓ 9.3 (earlier ◐ -webkit- 6) | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 41 (earlier ◐ -webkit- 14) |
+| [`transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition) | ✓ 26 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 12.1 (earlier ◐ -webkit- 15) | ✓ 26 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 2) | ✓ 1.5 (earlier ◐ -webkit- 1.0) | ✓ 12.1 (earlier ◐ -webkit- 14) |
+| [`mix-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode) | ✓ 41 | ✓ 79 | ✓ 32 | ✓ 8 | ✓ 28 | ✓ 41 | ✓ 32 | ✓ 8 | ✓ 4.0 | ✓ 28 |
+| [`animation-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration) | ✓ 43 (earlier ◐ -webkit- 3) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 30 (earlier ◐ -webkit- 15) | ✓ 43 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4.2) | ✓ 4.0 (earlier ◐ -webkit- 1.0) | ✓ 30 (earlier ◐ -webkit- 14) |
+| [`animation-composition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-composition) | ✓ 112 | ✓ 112 | ✓ 115 | ✓ 16 | ✓ 98 | ✓ 112 | ✓ 115 | ✓ 16 | ✓ 23.0 | ✓ 75 |
+| [`animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation) | ✓ 43 (earlier ◐ -webkit- 3) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 30 (earlier ◐ -webkit- 15) | ✓ 43 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.2) | ✓ 4.0 (earlier ◐ -webkit- 1.0) | ✓ 30 (earlier ◐ -webkit- 14) |
+| [`@keyframes`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@keyframes) | ✓ 43 (earlier ◐ -webkit- 1) | ✓ 12 | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 30 (earlier ◐ -webkit- 15) | ✓ 43 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 4) | ✓ 4.0 (earlier ◐ -webkit- 1.0) | ✓ 30 (earlier ◐ -webkit- 14) |
+| [`background-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-blend-mode) | ✓ 35 | ✓ 79 | ✓ 30 | ✓ 8 | ✓ 22 | ✓ 35 | ✓ 30 | ✓ 8 | ✓ 3.0 | ✓ 22 |
+| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | ✓ 76 | ✓ 79 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 63 | ✓ 76 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 12.0 | ✓ 54 |
+| [`opacity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/opacity) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 2 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
+| [`text-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-shadow) | ✓ 2 | ✓ 12 | ✓ 3.5 | ✓ 1.1 | ✓ 9.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
+| [`transform`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform) | ✓ 36 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.1) | ✓ 23 (earlier ◐ -webkit- 15) | ✓ 36 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 9 (earlier ◐ -webkit- 3.2) | ✓ 3.0 (earlier ◐ -webkit- 1.0) | ✓ 24 (earlier ◐ -webkit- 14) |
+| [`translate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate) | ✓ 104 | ✓ 104 | ✓ 72 | ✓ 14.1 | ✓ 90 | ✓ 104 | ✓ 79 | ✓ 14.5 | ✓ 20.0 | ✓ 71 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`box-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-shadow) | 10◐ -webkit- 1 | 12 | 4◐ -webkit- 49 | 5.1◐ -webkit- 3 | 10.5 | 18◐ -webkit- 18 | 4◐ -webkit- 49 | 5◐ -webkit- 1 | 1.0◐ -webkit- 1.0 | 14◐ -webkit- 14 |
-| [`filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter) | 53◐ -webkit- 18 | 12◐ -webkit- 12 | 35◐ -webkit- 49 | 9.1◐ -webkit- 6 | 40◐ -webkit- 15 | 53◐ -webkit- 18 | 35◐ -webkit- 49 | 9.3◐ -webkit- 6 | 6.0◐ -webkit- 1.0 | 41◐ -webkit- 14 |
-| [`transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition) | 26◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 12.1◐ -webkit- 15 | 26◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 2 | 1.5◐ -webkit- 1.0 | 12.1◐ -webkit- 14 |
-| [`mix-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode) | 41 | 79 | 32 | 8 | 28 | 41 | 32 | 8 | 4.0 | 28 |
-| [`animation-duration`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration) | 43◐ -webkit- 3 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 4.2 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
-| [`animation-composition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-composition) | 112 | 112 | 115 | 16 | 98 | 112 | 115 | 16 | 23.0 | 75 |
-| [`animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation) | 43◐ -webkit- 3 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 3.2 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
-| [`@keyframes`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@keyframes) | 43◐ -webkit- 1 | 12 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 30◐ -webkit- 15 | 43◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 4 | 4.0◐ -webkit- 1.0 | 30◐ -webkit- 14 |
-| [`background-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-blend-mode) | 35 | 79 | 30 | 8 | 22 | 35 | 30 | 8 | 3.0 | 22 |
-| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | 76 | 79 | 103 | 18◐ -webkit- 9 | 63 | 76 | 103 | 18◐ -webkit- 9 | 12.0 | 54 |
-| [`opacity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/opacity) | 1 | 12 | 1 | 2 | 9 | 18 | 4 | 1 | 1.0 | 10.1 |
-| [`text-shadow`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-shadow) | 2 | 12 | 3.5 | 1.1 | 9.5 | 18 | 4 | 1 | 1.0 | 14 |
-| [`transform`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform) | 36◐ -webkit- 1 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 9◐ -webkit- 3.1 | 23◐ -webkit- 15 | 36◐ -webkit- 18 | 16◐ -webkit- 49 | 9◐ -webkit- 3.2 | 3.0◐ -webkit- 1.0 | 24◐ -webkit- 14 |
-| [`translate`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate) | 104 | 104 | 72 | 14.1 | 90 | 104 | 79 | 14.5 | 20.0 | 71 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- box-shadow, Chrome: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Firefox: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Safari: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Opera: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Chrome Android: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Firefox Android: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Safari iOS: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Samsung Internet: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- box-shadow, Opera Android: Shadows affect layout in this browser. For example, if you cast an outer shadow to a box with a width of 100%, then you'll see a scrollbar.
+- transition, Firefox: Before Firefox 57, transitions do not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (see bug 726550).; Before Firefox 57, cancelling a filling animation (for example, with animation-fill-mode: forwards set) can trigger a transition set on the same element, although only once (see bug 1192592 and these test cases for more information).; Before Firefox 57, the background-position property can't be transitioned between two values containing different numbers of <position> values, for example background-position: 10px 10px; and background-position: 20px 20px, 30px 30px; (see bug 1390446).
+- transition, Firefox Android: Before Firefox for Android 57, transitions do not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (see bug 726550).; Before Firefox for Android 57, cancelling a filling animation (for example, with animation-fill-mode: forwards set) can trigger a transition set on the same element, although only once (see bug 1192592 and these test cases for more information).; Before Firefox for Android 57, the background-position property can't be transitioned between two values containing different numbers of <position> values, for example background-position: 10px 10px; and background-position: 20px 20px, 30px 30px; (see bug 1390446).
+- backdrop-filter, Firefox: Before Firefox 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
+- backdrop-filter, Firefox Android: Before Firefox for Android 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
+- text-shadow, Firefox: Firefox versions before 57 have a bug whereby transitions will not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (bug 726550).; From Firefox 4, the blur radius is capped at 300 for performance reasons.; Firefox theoretically supports infinite text-shadows (don't try it).; If the <color> value is unspecified, then Firefox uses the value of the element's color property.
+- text-shadow, Safari: In Safari, any shadows that do not explicitly specify a color are transparent.; Safari 1.1 to 3.2 only supports one text-shadow (displays the first shadow of a comma-separated list and ignores the rest). Safari 4.0 (WebKit 528) and later support multiple text-shadows.
+- text-shadow, Opera: Opera supports a maximum of 6-9 text-shadows for performance reasons. The blur radius is limited to 100px.; Opera 9.5 to 10.1 adheres to the old, reverse painting order (in CSS2, the first specified shadow is on the bottom).
+- text-shadow, Firefox Android: Firefox for Android versions before 57 have a bug whereby transitions will not work when transitioning from a text-shadow with a color specified to a text-shadow without a color specified (bug 726550).; From Firefox for Android 4, the blur radius is capped at 300 for performance reasons.; Firefox for Android theoretically supports infinite text-shadows (don't try it).; If the <color> value is unspecified, then Firefox for Android uses the value of the element's color property.
+- text-shadow, Safari iOS: In Safari, any shadows that do not explicitly specify a color are transparent.; Safari iOS 1 and 2 only support one text-shadow (displays the first shadow of a comma-separated list and ignores the rest). Safari iOS 3 (WebKit 528) and later support multiple text-shadows.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

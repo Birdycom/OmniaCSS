@@ -222,28 +222,29 @@ CSS:
 
 `lh`, `rlh`, `cap`, `ic`, the small/large/dynamic viewport units and container units work in all current browsers.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `lh unit` | ✓ 109 | ✓ 109 | ✓ 120 | ✓ 16.4 | ✓ 95 | ✓ 109 | ✓ 120 | ✓ 16.4 | ✓ 21.0 | ✓ 74 |
+| `rlh unit` | ✓ 111 | ✓ 111 | ✓ 120 | ✓ 16.4 | ✓ 97 | ✓ 111 | ✓ 120 | ✓ 16.4 | ✓ 22.0 | ✓ 75 |
+| `cap unit` | ✓ 118 | ✓ 118 | ✓ 97 | ✓ 17.2 | ✓ 104 | ✓ 118 | ✓ 97 | ✓ 17.2 | ✓ 25.0 | ✓ 79 |
+| `ic unit` | ✓ 106 | ✓ 106 | ✓ 97 | ✓ 15.4 | ✓ 92 | ✓ 106 | ✓ 97 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
+| `ch unit` | ✓ 27 | ✓ 12 | ✓ 1 | ✓ 7 | ✓ 15 | ✓ 27 | ✓ 4 | ✓ 7 | ✓ 1.5 | ✓ 15 |
+| `svh / svw (small viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `lvh / lvw (large viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `dvh / dvw (dynamic viewport units)` | ✓ 108 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 94 | ✓ 108 | ✓ 101 | ✓ 15.4 | ✓ 21.0 | ✓ 73 |
+| `Container query length units cqw, cqh, cqi, cqb, cqmin, cqmax` | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| `lh unit` | 109 | 109 | 120 | 16.4 | 95 | 109 | 120 | 16.4 | 21.0 | 74 |
-| `rlh unit` | 111 | 111 | 120 | 16.4 | 97 | 111 | 120 | 16.4 | 22.0 | 75 |
-| `cap unit` | 118 | 118 | 97 | 17.2 | 104 | 118 | 97 | 17.2 | 25.0 | 79 |
-| `ic unit` | 106 | 106 | 97 | 15.4 | 92 | 106 | 97 | 15.4 | 20.0 | 72 |
-| `ch unit` | 27 | 12 | 1 | 7 | 15 | 27 | 4 | 7 | 1.5 | 15 |
-| `svh / svw (small viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `lvh / lvw (large viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `dvh / dvw (dynamic viewport units)` | 108 | 108 | 101 | 15.4 | 94 | 108 | 101 | 15.4 | 21.0 | 73 |
-| `Container query length units cqw, cqh, cqi, cqb, cqmin, cqmax` | 105 | 105 | 110 | 16 | 91 | 105 | 110 | 16 | 20.0 | 72 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- ch unit, Firefox: From Firefox 1 to Firefox 3, ch was the width of the M character.; From Firefox 1 to Firefox 3, ch did not work with border-width and outline-width CSS properties.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

@@ -165,24 +165,26 @@ CSS:
 
 Custom properties and `var()` work everywhere. `@property` is in all current browsers; style queries on variables are new in Firefox.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`custom-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/--*) | ✓ 49 | ✓ 15 | ✓ 31 | ✓ 9.1 | ✓ 36 | ✓ 49 | ✓ 31 | ✓ 9.3 | ✓ 5.0 | ✓ 36 |
+| [`var()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/var) | ✓ 49 | ✓ 15 | ✓ 31 | ✓ 9.1 | ✓ 36 | ✓ 49 | ✓ 31 | ✓ 9.3 | ✓ 5.0 | ✓ 36 |
+| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | ✓ 85 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 71 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 14.0 | ✓ 60 |
+| `@container style_queries_for_custom_properties` | ✓ 111 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 22.0 | ✓ 75 |
+| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`custom-property`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/--*) | 49 | 15 | 31 | 9.1 | 36 | 49 | 31 | 9.3 | 5.0 | 36 |
-| [`var()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/var) | 49 | 15 | 31 | 9.1 | 36 | 49 | 31 | 9.3 | 5.0 | 36 |
-| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | 85 | 85 | 128 | 16.4 | 71 | 85 | 128 | 16.4 | 14.0 | 60 |
-| `@container style_queries_for_custom_properties` | 111 | 111 | 151 | 18 | 97 | 111 | 151 | 18 | 22.0 | 75 |
-| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- @container style_queries_for_custom_properties, Safari: The document element cannot be a container. See bug 271040.
+- @container style_queries_for_custom_properties, Safari iOS: The document element cannot be a container. See bug 271040.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

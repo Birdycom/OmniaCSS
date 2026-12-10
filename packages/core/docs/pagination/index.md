@@ -206,25 +206,22 @@ For printed pages, `@page` margin boxes add page numbers and `.break-*` utilitie
 
 Link-based pagination works everywhere. `::scroll-marker` pagination is Chromium-only for now; `@page` margin boxes need Chrome 131 or Firefox 146.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`::scroll-marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-marker) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`:target-current`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:target-current) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`@page`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@page) | ✓ 2 | ✓ 12 | ✓ 19 | ✓ 18.2 | ✓ 6 | ✓ 18 | ✓ 19 | ✓ 18.2 | ✓ 1.0 | ✓ 14 |
+| [`break-before`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-before) | ✓ 50 | ✓ 12 | ✓ 65 | ✓ 10 | ✓ 37 | ✓ 50 | ✓ 65 | ✓ 10 | ✓ 5.0 | ✓ 37 |
+| [`Attribute selector ([attr=value])`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Attribute_selectors) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 3 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`::scroll-marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::scroll-marker) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`:target-current`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:target-current) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`@page`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@page) | 2 | 12 | 19 | 18.2 | 6 | 18 | 19 | 18.2 | 1.0 | 14 |
-| [`break-before`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-before) | 50 | 12 | 65 | 10 | 37 | 50 | 65 | 10 | 5.0 | 37 |
-| [`Attribute selector ([attr=value])`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Attribute_selectors) | 1 | 12 | 1 | 3 | 9 | 18 | 4 | 1 | 1.0 | 14 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

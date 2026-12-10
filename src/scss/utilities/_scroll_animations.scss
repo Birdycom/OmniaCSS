@@ -80,7 +80,9 @@
    element scrolls into view (and backwards when it leaves). Only inside @supports: other browsers show the
    element without animation. timeline-trigger names the trigger, animation-trigger says what it does. */
 @supports (timeline-trigger: none) {
-  .timeline-trigger-view { timeline-trigger: --oc-trigger view() entry 100% exit 0%; }
+  /* entry 0% exit 100% (the whole cover range): also works for an element taller than its scroller, which is never
+     completely in view (entry 100% exit 0% never fired there). */
+  .timeline-trigger-view { timeline-trigger: --oc-trigger view() entry 0% exit 100%; }
   .timeline-trigger-none { timeline-trigger: none; }
   .animate-trigger-toggle { animation-trigger: --oc-trigger play-forwards play-backwards; }
   .animate-trigger-once { animation-trigger: --oc-trigger play-once; }
@@ -88,10 +90,11 @@
   .trigger-scope-oc { trigger-scope: --oc-trigger; }
   .trigger-scope-all { trigger-scope: all; }
   .trigger-scope-none { trigger-scope: none; }
-  /* Preset: fade in once the element is fully in view, fade out again when it leaves */
+  /* Preset: fade in when the element scrolls into view, fade out again once it has left. Fill forwards, never
+     backwards: an element whose trigger does not fire stays visible instead of hidden at opacity 0. */
   .animate-trigger-fade-in {
-    timeline-trigger: --oc-trigger view() entry 100% exit 0%;
-    animation: oc-view-fade-in 0.6s ease-out both;
+    timeline-trigger: --oc-trigger view() entry 0% exit 100%;
+    animation: oc-view-fade-in 0.6s ease-out forwards;
     animation-trigger: --oc-trigger play-forwards play-backwards;
   }
 }

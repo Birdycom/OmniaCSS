@@ -186,29 +186,30 @@ No live demo for these four: scroll anchoring only shows while content is loaded
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`scroll-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-behavior) | ✓ 61 | ✓ 79 | ✓ 36 | ✓ 15.4 | ✓ 48 | ✓ 61 | ✓ 36 | ✓ 15.4 | ✓ 8.0 | ✓ 45 |
+| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 11 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 | ✓ 10.0 | ✓ 48 |
+| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | ✓ 75 | ✓ 79 | ✓ 103 | ✓ 15 | ✓ 62 | ✓ 75 | ✓ 103 | ✓ 15 | ✓ 11.0 | ✓ 54 |
+| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | ✓ 69 | ✓ 79 | ✓ 99 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 10.0 | ✓ 48 |
+| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`touch-action`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/touch-action) | ✓ 36 | ✓ 12 | ✓ 52 | ✓ 13 | ✓ 23 | ✓ 36 | ✓ 52 | ✓ 9.3 | ✓ 3.0 | ✓ 24 |
+| [`overflow-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-anchor) | ✓ 56 | ✓ 79 | ✓ 66 | ✓ 27 | ✓ 43 | ✓ 56 | ✓ 66 | ✓ 27 | ✓ 6.0 | ✓ 43 |
+| [`print-color-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/print-color-adjust) | ✓ 136 (earlier ◐ -webkit- 17) | ✓ 136 (earlier ◐ -webkit- 79) | ✓ 97 (earlier ◐ 48) | ✓ 15.4 (earlier ◐ -webkit- 6) | ✓ 121 (earlier ◐ -webkit- 15) | ✓ 136 (earlier ◐ -webkit- 18) | ✓ 97 (earlier ◐ 48) | ✓ 15.4 (earlier ◐ -webkit- 6) | ✓ 29.0 (earlier ◐ -webkit- 1.0) | ✓ 90 (earlier ◐ -webkit- 14) |
+| [`scrollbar-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-color) | ✓ 121 | ✓ 121 | ✓ 64 | ✓ 26.2 | ✓ 107 | ✓ 121 | ✓ 64 | ✓ 26.2 | ✓ 25.0 | ✓ 81 |
+| [`scrollbar-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-width) | ✓ 121 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 107 | ✓ 121 | ✓ 64 | ✓ 18.2 | ✓ 25.0 | ✓ 81 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`scroll-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-behavior) | 61 | 79 | 36 | 15.4 | 48 | 61 | 36 | 15.4 | 8.0 | 45 |
-| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | 69 | 79 | 68 | 11 | 56 | 69 | 68 | 11 | 10.0 | 48 |
-| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | 75 | 79 | 103 | 15 | 62 | 75 | 103 | 15 | 11.0 | 54 |
-| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | 69 | 79 | 99 | 11◐ -webkit- 9 | 56 | 69 | 68 | 11◐ -webkit- 9 | 10.0 | 48 |
-| [`scroll-marker-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group) | 135 | 135 | No | No | 120 | 135 | No | No | 29.0 | 89 |
-| [`touch-action`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/touch-action) | 36 | 12 | 52 | 13 | 23 | 36 | 52 | 9.3 | 3.0 | 24 |
-| [`overflow-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-anchor) | 56 | 79 | 66 | 27 | 43 | 56 | 66 | 27 | 6.0 | 43 |
-| [`print-color-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/print-color-adjust) | 136◐ -webkit- 17 | 136◐ -webkit- 79 | 97◐ 48 | 15.4◐ -webkit- 6 | 121◐ -webkit- 15 | 136◐ -webkit- 18 | 97◐ 48 | 15.4◐ -webkit- 6 | 29.0◐ -webkit- 1.0 | 90◐ -webkit- 14 |
-| [`scrollbar-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-color) | 121 | 121 | 64 | 26.2 | 107 | 121 | 64 | 26.2 | 25.0 | 81 |
-| [`scrollbar-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-width) | 121 | 121 | 64 | 18.2 | 107 | 121 | 64 | 18.2 | 25.0 | 81 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- touch-action, Firefox: Not applicable to Firefox platforms that support neither pointer nor touch events.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

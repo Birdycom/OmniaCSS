@@ -296,26 +296,23 @@ Combine an existing animation with a timeline and range.
 
 Presets are wrapped in `@supports (animation-timeline: scroll())`: browsers without support show the content without animation.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`animation-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`animation-timeline: scroll`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline/scroll) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`animation-timeline: view`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline/view) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`animation-range`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-range) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`scroll-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-timeline) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`view-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-timeline) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`timeline-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-scope) | ✓ 116 | ✓ 116 | ✓ 159 | ✓ 26 | ✓ 102 | ✓ 116 | ✓ 159 | ✓ 26 | ✓ 24.0 | ✓ 78 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`animation-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`animation-timeline: scroll`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline/scroll) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`animation-timeline: view`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline/view) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`animation-range`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-range) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`scroll-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-timeline) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`view-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-timeline) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`timeline-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-scope) | 116 | 116 | 159 | 26 | 102 | 116 | 159 | 26 | 24.0 | 78 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

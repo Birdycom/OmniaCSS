@@ -273,28 +273,32 @@ HTML:
 
 Everything here works in current browsers. Without scroll-driven animations (Firefox) the reading bar shows full width and stands still; without `sibling-index()` (Firefox) every letter and dot starts at the same moment.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | ✓ 85 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 71 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 14.0 | ✓ 60 |
+| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | ✓ 76 | ✓ 79 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 63 | ✓ 76 | ✓ 103 | ✓ 18 (earlier ◐ -webkit- 9) | ✓ 12.0 | ✓ 54 |
+| [`backface-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backface-visibility) | ✓ 36 (earlier ◐ -webkit- 12) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 15.4 (earlier ◐ -webkit- 5.1) | ✓ 23 (earlier ◐ -webkit- 15) | ✓ 36 (earlier ◐ -webkit- 18) | ✓ 16 (earlier ◐ -webkit- 49) | ✓ 15.4 (earlier ◐ -webkit- 5) | ✓ 3.0 (earlier ◐ -webkit- 1.0) | ✓ 24 (earlier ◐ -webkit- 14) |
+| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | ✓ 55 (earlier ◐ -webkit- 23) | ✓ 79 | ✓ 3.5 | ✓ 9.1 (earlier ◐ -webkit- 7) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 25) | ✓ 4 | ✓ 9.3 (earlier ◐ -webkit- 7) | ✓ 6.0 (earlier ◐ -webkit- 1.5) | ✓ 42 (earlier ◐ -webkit- 14) |
+| `background-clip: text` | ✓ 120 | ✓ 120 | ◐ 49 | ✓ 14 | ✓ 106 | ✓ 120 | ◐ 49 | ✓ 14 | ✓ 25.0 | ✓ 80 |
+| [`animation-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline) | ✓ 115 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 101 | ✓ 115 | ✓ 159 | ✓ 26 | ✓ 23.0 | ✓ 77 |
+| [`sibling-index()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-index) | ✓ 138 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 122 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 30.0 | ✓ 91 |
+| [`mask`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask) | ✓ 120 (earlier ◐ -webkit- 1) | ✓ 120 (earlier ◐ -webkit- 79) | ✓ 53 | ✓ 15.4 (earlier ◐ -webkit- 3.1) | ✓ 106 (earlier ◐ -webkit- 15) | ✓ 120 (earlier ◐ -webkit- 18) | ✓ 53 | ✓ 15.4 (earlier ◐ -webkit- 2) | ✓ 25.0 (earlier ◐ -webkit- 1.0) | ✓ 80 (earlier ◐ -webkit- 14) |
+| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | ✓ 105 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 91 | ✓ 105 | ✓ 121 | ✓ 15.4 | ✓ 20.0 | ✓ 72 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | 85 | 85 | 128 | 16.4 | 71 | 85 | 128 | 16.4 | 14.0 | 60 |
-| [`backdrop-filter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter) | 76 | 79 | 103 | 18◐ -webkit- 9 | 63 | 76 | 103 | 18◐ -webkit- 9 | 12.0 | 54 |
-| [`backface-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backface-visibility) | 36◐ -webkit- 12 | 12◐ -webkit- 12 | 16◐ -webkit- 49 | 15.4◐ -webkit- 5.1 | 23◐ -webkit- 15 | 36◐ -webkit- 18 | 16◐ -webkit- 49 | 15.4◐ -webkit- 5 | 3.0◐ -webkit- 1.0 | 24◐ -webkit- 14 |
-| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | 55◐ -webkit- 23 | 79 | 3.5 | 9.1◐ -webkit- 7 | 42◐ -webkit- 15 | 55◐ -webkit- 25 | 4 | 9.3◐ -webkit- 7 | 6.0◐ -webkit- 1.5 | 42◐ -webkit- 14 |
-| `background-clip: text` | 120 | 120 | 49 | 14 | 106 | 120 | 49 | 14 | 25.0 | 80 |
-| [`animation-timeline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline) | 115 | 115 | 159 | 26 | 101 | 115 | 159 | 26 | 23.0 | 77 |
-| [`sibling-index()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-index) | 138 | 138 | 154 | 26.2 | 122 | 138 | 154 | 26.2 | 30.0 | 91 |
-| [`mask`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask) | 120◐ -webkit- 1 | 120◐ -webkit- 79 | 53 | 15.4◐ -webkit- 3.1 | 106◐ -webkit- 15 | 120◐ -webkit- 18 | 53 | 15.4◐ -webkit- 2 | 25.0◐ -webkit- 1.0 | 80◐ -webkit- 14 |
-| [`:has()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has) | 105 | 105 | 121 | 15.4 | 91 | 105 | 121 | 15.4 | 20.0 | 72 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- backdrop-filter, Firefox: Before Firefox 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
+- backdrop-filter, Firefox Android: Before Firefox for Android 123, the property was not supported on systems with unknown GPU vendor (see bug 1868737).
+- background-clip: text, Firefox: partial implementation; Does not work with background-attachment: fixed (bug 1313757), in multi-layer backgrounds with other values (bug 1481498), and in some other special cases (see bug 1656784).
+- background-clip: text, Firefox Android: partial implementation; Does not work with background-attachment: fixed (bug 1313757), in multi-layer backgrounds with other values (bug 1481498), and in some other special cases (see bug 1656784).
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

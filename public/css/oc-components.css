@@ -4780,6 +4780,12 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-card-grid--gap-0\.75 { --oc-card-gap: 0.75rem; }
 .oc-card-grid--gap-1 { --oc-card-gap: 1rem; }
 @media (min-width: 1280px) { .oc-card-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 0.19.0: in a query container (e.g. .cq-inline) narrower than two wide cards and the gap, the screen width no longer
+   forces three columns: the grid follows the container again. Without a container around the grid nothing changes. */
+@container (width < 65.5rem) {
+  .oc-card-grid--wide:not(.oc-card-grid--fit) { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); }
+  .oc-card-grid--wide.oc-card-grid--fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-card-min, 17rem)), 1fr)); }
+}
 /* 0.19.0: one column (a phone): every card follows its own content (auto rows); 1fr there made every card as high as the
    tallest card of the whole grid. From the width where two cards fit next to each other (two times the narrowest card,
    the gap and the page padding) the rows are 1fr again, so cards stay equally high across rows. --subgrid and --bands
@@ -4793,6 +4799,18 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 @media (width < 39.5rem) { .oc-card-grid--min-18:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
 @media (width < 43.5rem) { .oc-card-grid--min-20:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
 @media (width < 67.5rem) { .oc-card-grid--wide:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+/* 0.19.0: the same in a narrow column on a wide screen (a sidebar or pane): inside a query container (container-type:
+   inline-size, e.g. .cq-inline on the sidebar) the grid follows the width of that container: two cards and the gap.
+   Without a container around the grid these rules never match, so nothing changes for other pages. */
+@container (width < 35.25rem) { .oc-card-grid:not([class*="oc-card-grid--min-"], .oc-card-grid--wide, .oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 25.25rem) { .oc-card-grid--min-12:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 27.25rem) { .oc-card-grid--min-13:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 29.25rem) { .oc-card-grid--min-14:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 31.25rem) { .oc-card-grid--min-15:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 33.25rem) { .oc-card-grid--min-16:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 37.25rem) { .oc-card-grid--min-18:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 41.25rem) { .oc-card-grid--min-20:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
+@container (width < 65.5rem) { .oc-card-grid--wide:not(.oc-card-grid--subgrid, .oc-card-grid--bands) { grid-auto-rows: auto; } }
 /* --subgrid (0.18.0): the cards share the rows of the grid (subgrid), so the same part of every card in a row starts on
    the same line: titles, a tagline under a title of one or two lines, descriptions, prices, buttons and footers. Works for
    any card: each direct child of a card takes one row. The grid counts the parts of its fullest card (up to 10; hidden
@@ -6281,13 +6299,19 @@ dialog.oc-drawer[open] .oc-drawer-content {
    Add .oc-select--custom where `appearance: base-select` exists to also style the picker popup (rounded, themed, checkmark).
    =================================================================== */
 @supports (appearance: base-select) {
+  /* .oc-select with the utility .appearance-base-select: .oc-select sets appearance: none and loads after the
+     utilities, so with the same specificity it won; the pair (two classes) keeps base-select and the one-row layout. */
   .oc-select--custom,
+  .oc-select.appearance-base-select,
   .oc-select--custom::picker(select) { appearance: base-select; }
   /* One row like the closed .oc-select: text left, icon right, full width of the field
      (display: block put the icon on a second line and base-select shrank to the text). */
-  .oc-select--custom { display: flex; align-items: center; gap: 0.5rem; inline-size: 100%; field-sizing: fixed; background-image: none; padding-inline-end: 0.75rem; }
-  .oc-select--custom::picker-icon { margin-inline-start: auto; color: var(--oc-muted-foreground); transition: rotate var(--oc-transition-fast); }
-  .oc-select--custom:open::picker-icon { rotate: 180deg; }
+  .oc-select--custom,
+  .oc-select.appearance-base-select { display: flex; align-items: center; gap: 0.5rem; inline-size: 100%; field-sizing: fixed; background-image: none; padding-inline-end: 0.75rem; }
+  .oc-select--custom::picker-icon,
+  .oc-select.appearance-base-select::picker-icon { margin-inline-start: auto; color: var(--oc-muted-foreground); transition: rotate var(--oc-transition-fast); }
+  .oc-select--custom:open::picker-icon,
+  .oc-select.appearance-base-select:open::picker-icon { rotate: 180deg; }
   .oc-select--custom::picker(select) {
     padding: 4px;
     margin-block: 4px;

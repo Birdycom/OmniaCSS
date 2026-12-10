@@ -93,22 +93,26 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`cursor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/cursor) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 95 | ✓ 13.4 | ✓ 1.0 | ✓ 14 |
+| [`user-select`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select) | ✓ 54 (earlier ◐ -webkit- 1) | ✓ 79 (earlier ◐ -webkit- 12) | ✓ 69 (earlier ◐ -webkit- 49) | ◐ 3 | ✓ 41 (earlier ◐ -webkit- 15) | ✓ 54 (earlier ◐ -webkit- 18) | ✓ 79 (earlier ◐ -webkit- 49) | ◐ 3 | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 41 (earlier ◐ -webkit- 14) |
+| [`pointer-events`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/pointer-events) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 4 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`cursor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/cursor) | 1 | 12 | 1 | 1.2 | 7 | 18 | 95 | 13.4 | 1.0 | 14 |
-| [`user-select`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select) | 54◐ -webkit- 1 | 79◐ -webkit- 12 | 69◐ -webkit- 49 | 3 | 41◐ -webkit- 15 | 54◐ -webkit- 18 | 79◐ -webkit- 49 | 3 | 6.0◐ -webkit- 1.0 | 41◐ -webkit- 14 |
-| [`pointer-events`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/pointer-events) | 1 | 12 | 1.5 | 4 | 9 | 18 | 4 | 3.2 | 1.0 | 14 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- cursor, Firefox: Starting in Firefox 67, the maximum size allowed for custom cursors is 32x32 pixels due to cursors being misused by certain malicious sites.
+- cursor, Safari iOS: This property is only supported on iPads with an external pointing device.; Unsupported values use the default pointer as a fallback.
+- user-select, Safari: with -webkit- prefix
+- user-select, Safari iOS: with -webkit- prefix
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

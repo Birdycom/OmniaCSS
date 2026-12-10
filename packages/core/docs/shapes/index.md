@@ -312,25 +312,22 @@ HTML:
 
 Browsers without support for a shape show the element unclipped (a rectangle). The `.clip-border-*` classes rely on `drop-shadow()`, which is widely supported.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | ✓ 55 (earlier ◐ -webkit- 23) | ✓ 79 | ✓ 3.5 | ✓ 9.1 (earlier ◐ -webkit- 7) | ✓ 42 (earlier ◐ -webkit- 15) | ✓ 55 (earlier ◐ -webkit- 25) | ✓ 4 | ✓ 9.3 (earlier ◐ -webkit- 7) | ✓ 6.0 (earlier ◐ -webkit- 1.5) | ✓ 42 (earlier ◐ -webkit- 14) |
+| [`polygon()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/basic-shape/polygon) | ✓ 37 | ✓ 79 | ✓ 54 | ✓ 10.1 | ✓ 24 | ✓ 37 | ✓ 54 | ✓ 10.3 | ✓ 3.0 | ✓ 24 |
+| [`shape()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/basic-shape/shape) | ✓ 135 | ✓ 135 | ✓ 148 | ✓ 18.4 | ✓ 120 | ✓ 135 | ✓ 148 | ✓ 18.4 | ✓ 29.0 | ✓ 89 |
+| [`shape-outside`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-outside) | ✓ 37 | ✓ 79 | ✓ 62 | ✓ 10.1 | ✓ 24 | ✓ 37 | ✓ 62 | ✓ 10.3 | ✓ 3.0 | ✓ 24 |
+| [`shape-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-margin) | ✓ 37 | ✓ 79 | ✓ 62 | ✓ 10.1 (earlier ◐ -webkit- 10.1) | ✓ 24 | ✓ 37 | ✓ 62 | ✓ 10.3 | ✓ 3.0 | ✓ 24 |
+| [`drop-shadow()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/filter-function/drop-shadow) | ✓ 18 | ✓ 12 | ✓ 35 | ✓ 6 | ✓ 15 | ✓ 53 | ✓ 35 | ✓ 6 | ✓ 6.0 | ✓ 14 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`clip-path`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path) | 55◐ -webkit- 23 | 79 | 3.5 | 9.1◐ -webkit- 7 | 42◐ -webkit- 15 | 55◐ -webkit- 25 | 4 | 9.3◐ -webkit- 7 | 6.0◐ -webkit- 1.5 | 42◐ -webkit- 14 |
-| [`polygon()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/basic-shape/polygon) | 37 | 79 | 54 | 10.1 | 24 | 37 | 54 | 10.3 | 3.0 | 24 |
-| [`shape()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/basic-shape/shape) | 135 | 135 | 148 | 18.4 | 120 | 135 | 148 | 18.4 | 29.0 | 89 |
-| [`shape-outside`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-outside) | 37 | 79 | 62 | 10.1 | 24 | 37 | 62 | 10.3 | 3.0 | 24 |
-| [`shape-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/shape-margin) | 37 | 79 | 62 | 10.1◐ -webkit- 10.1 | 24 | 37 | 62 | 10.3 | 3.0 | 24 |
-| [`drop-shadow()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/filter-function/drop-shadow) | 18 | 12 | 35 | 6 | 15 | 53 | 35 | 6 | 6.0 | 14 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

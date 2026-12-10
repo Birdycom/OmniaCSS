@@ -412,29 +412,26 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`@layer`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer) | ✓ 99 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 85 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 18.0 | ✓ 68 |
+| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | ✓ 85 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 71 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 14.0 | ✓ 60 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | ✓ 69 | ✓ 79 | ✓ 99 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 (earlier ◐ -webkit- 9) | ✓ 10.0 | ✓ 48 |
+| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 11 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 11 | ✓ 10.0 | ✓ 48 |
+| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | ✓ 75 | ✓ 79 | ✓ 103 | ✓ 15 | ✓ 62 | ✓ 75 | ✓ 103 | ✓ 15 | ✓ 11.0 | ✓ 54 |
+| [`scroll-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin) | ✓ 69 | ✓ 79 | ✓ 90 | ✓ 14.1 (earlier ◐ 11) | ✓ 56 | ✓ 69 | ✓ 90 | ✓ 14.5 (earlier ◐ 11) | ✓ 10.0 | ✓ 48 |
+| [`scroll-margin-top`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-top) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 14.1 (earlier ◐ 11) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 14.5 (earlier ◐ 11) | ✓ 10.0 | ✓ 48 |
+| [`scroll-margin-left`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-left) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 14.1 (earlier ◐ 11) | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 14.5 (earlier ◐ 11) | ✓ 10.0 | ✓ 48 |
+| [`scroll-padding`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding) | ✓ 69 | ✓ 79 | ✓ 68 | ✓ 14.1 | ✓ 56 | ✓ 69 | ✓ 68 | ✓ 14.5 | ✓ 10.0 | ✓ 48 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`@layer`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer) | 99 | 99 | 97 | 15.4 | 85 | 99 | 97 | 15.4 | 18.0 | 68 |
-| [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | 85 | 85 | 128 | 16.4 | 71 | 85 | 128 | 16.4 | 14.0 | 60 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`scroll-snap-type`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type) | 69 | 79 | 99 | 11◐ -webkit- 9 | 56 | 69 | 68 | 11◐ -webkit- 9 | 10.0 | 48 |
-| [`scroll-snap-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align) | 69 | 79 | 68 | 11 | 56 | 69 | 68 | 11 | 10.0 | 48 |
-| [`scroll-snap-stop`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-stop) | 75 | 79 | 103 | 15 | 62 | 75 | 103 | 15 | 11.0 | 54 |
-| [`scroll-margin`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin) | 69 | 79 | 90 | 14.1◐ 11 | 56 | 69 | 90 | 14.5◐ 11 | 10.0 | 48 |
-| [`scroll-margin-top`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-top) | 69 | 79 | 68 | 14.1◐ 11 | 56 | 69 | 68 | 14.5◐ 11 | 10.0 | 48 |
-| [`scroll-margin-left`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-left) | 69 | 79 | 68 | 14.1◐ 11 | 56 | 69 | 68 | 14.5◐ 11 | 10.0 | 48 |
-| [`scroll-padding`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding) | 69 | 79 | 68 | 14.1 | 56 | 69 | 68 | 14.5 | 10.0 | 48 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

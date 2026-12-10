@@ -253,30 +253,36 @@ HTML:
 
 ## Browser support
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`accent-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color) | ✓ 93 | ✓ 93 | ✓ 92 | ✓ 26.2 | ◐ 79 | ◐ 93 | ✓ 92 | ✓ 26.2 | ◐ 17.0 | ◐ 66 |
+| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | ✓ 84 (earlier ◐ -webkit- 1) | ✓ 84 (earlier ◐ -webkit- 12) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 3) | ✓ 70 (earlier ◐ -webkit- 15) | ✓ 84 (earlier ◐ -webkit- 18) | ✓ 80 (earlier ◐ -webkit- 64) | ✓ 15.4 (earlier ◐ -webkit- 1) | ✓ 14.0 (earlier ◐ -webkit- 1.0) | ✓ 60 (earlier ◐ -webkit- 14) |
+| [`caret-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-color) | ✓ 57 | ✓ 79 | ✓ 53 | ✓ 11.1 | ✓ 44 | ✓ 57 | ✓ 53 | ✓ 11.3 | ✓ 7.0 | ✓ 43 |
+| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | ✓ 81 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 68 | ✓ 81 | ✓ 96 | ✓ 13 | ✓ 13.0 | ✓ 58 |
+| [`resize`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize) | ✓ 1 | ✓ 79 | ✓ 4 | ✓ 3 | ✓ 12.1 | ✓ 18 | ✕ | ✕ | ✓ 1.0 | ✓ 14 |
+| [`field-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing) | ✓ 123 | ✓ 123 | ✓ 152 | ✓ 26.2 | ✓ 109 | ✓ 123 | ✓ 152 | ✓ 26.2 | ✓ 27.0 | ✓ 82 |
+| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
+| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
+| [`::picker()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::picker) | ✓ 135 | ✓ 135 | ✕ | ✓ 27 | ✓ 120 | ✓ 135 | ✕ | ✓ 27 | ✓ 29.0 | ✓ 89 |
+| [`::checkmark`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::checkmark) | ✓ 133 | ✓ 133 | ✕ | ✓ 27 | ✓ 118 | ✓ 133 | ✕ | ✓ 27 | ✓ 29.0 | ✓ 88 |
+| [`::picker-icon`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::picker-icon) | ✓ 133 | ✓ 133 | ✕ | ✓ 27 | ✓ 118 | ✓ 133 | ✕ | ✓ 27 | ✓ 29.0 | ✓ 88 |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`accent-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color) | 93 | 93 | 92 | 26.2 | 79 | 93 | 92 | 26.2 | 17.0 | 66 |
-| [`appearance`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/appearance) | 84◐ -webkit- 1 | 84◐ -webkit- 12 | 80◐ -webkit- 64 | 15.4◐ -webkit- 3 | 70◐ -webkit- 15 | 84◐ -webkit- 18 | 80◐ -webkit- 64 | 15.4◐ -webkit- 1 | 14.0◐ -webkit- 1.0 | 60◐ -webkit- 14 |
-| [`caret-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-color) | 57 | 79 | 53 | 11.1 | 44 | 57 | 53 | 11.3 | 7.0 | 43 |
-| [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color-scheme) | 81 | 81 | 96 | 13 | 68 | 81 | 96 | 13 | 13.0 | 58 |
-| [`resize`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize) | 1 | 79 | 4 | 3 | 12.1 | 18 | No | No | 1.0 | 14 |
-| [`field-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing) | 123 | 123 | 152 | 26.2 | 109 | 123 | 152 | 26.2 | 27.0 | 82 |
-| [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | 123 | 123 | 120 | 17.5 | 109 | 123 | 120 | 17.5 | 27.0 | 82 |
-| [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | 111 | 111 | 113 | 16.2 | 97 | 111 | 113 | 16.2 | 22.0 | 75 |
-| [`::picker()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::picker) | 135 | 135 | No | 27 | 120 | 135 | No | 27 | 29.0 | 89 |
-| [`::checkmark`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::checkmark) | 133 | 133 | No | 27 | 118 | 133 | No | 27 | 29.0 | 88 |
-| [`::picker-icon`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::picker-icon) | 133 | 133 | No | 27 | 118 | 133 | No | 27 | 29.0 | 88 |
+Notes:
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
+- accent-color, Opera: Opera draws its own form controls and ignores accent-color (tested in Opera 140)
+- accent-color, Chrome Android: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- accent-color, Samsung Internet: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- accent-color, Opera Android: partial implementation; Chrome for Android does not maintain minimum contrast for legibility of the control. See bug 343503163.
+- resize, Firefox Android: The property is recognized, but has no effect. See bug 1776834.
+- resize, Safari iOS: The property is recognized, but has no effect. See bug 211994.
 
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 

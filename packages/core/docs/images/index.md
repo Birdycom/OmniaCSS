@@ -157,26 +157,23 @@ HTML:
 
 Unsupported values are ignored: the image keeps its default fit, scaling or brightness.
 
-Swipe the table sideways to see every browser.
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
+| [`object-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-position) | ✓ 32 | ✓ 79 | ✓ 36 | ✓ 10 | ✓ 19 | ✓ 32 | ✓ 36 | ✓ 10 | ✓ 2.0 | ✓ 19 |
+| [`image-rendering`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/image-rendering) | ✓ 13 | ✓ 79 | ✓ 3.6 | ✓ 6 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 6 | ✓ 1.0 | ✓ 14 |
+| `image-rendering: pixelated` | ✓ 41 | ✓ 79 | ✓ 93 | ✓ 10 | ✓ 26 | ✓ 41 | ✓ 93 | ✓ 10 | ✓ 4.0 | ✓ 26 |
+| [`dynamic-range-limit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dynamic-range-limit) | ✓ 136 | ✓ 136 | ✕ | ✓ 26 | ✓ 121 | ✓ 136 | ✕ | ✓ 26 | ✓ 29.0 | ✓ 90 |
+| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ◷ Preview | ✓ 90 | ✓ 104 | ✕ | ✕ | ✓ 20.0 | ✓ 71 |
+| [`image-set()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/image/image-set) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 89 (earlier ◐ -webkit- 90) | ✓ 17 (earlier ◐ -webkit- 17) | ✓ 99 (earlier ◐ -webkit- 99) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 89 (earlier ◐ -webkit- 90) | ✓ 17 (earlier ◐ -webkit- 17) | ✓ 23.0 (earlier ◐ -webkit- 23.0) | ✓ 76 (earlier ◐ -webkit- 76) |
 
-| Feature | Desktop | Mobile |
-| --- | --- | --- |
-| Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| [`object-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit) | 32 | 79 | 36 | 10 | 19 | 32 | 36 | 10 | 2.0 | 19 |
-| [`object-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-position) | 32 | 79 | 36 | 10 | 19 | 32 | 36 | 10 | 2.0 | 19 |
-| [`image-rendering`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/image-rendering) | 13 | 79 | 3.6 | 6 | 15 | 18 | 4 | 6 | 1.0 | 14 |
-| `image-rendering: pixelated` | 41 | 79 | 93 | 10 | 26 | 41 | 93 | 10 | 4.0 | 26 |
-| [`dynamic-range-limit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dynamic-range-limit) | 136 | 136 | No | 26 | 121 | 136 | No | 26 | 29.0 | 90 |
-| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | 104 | 104 | No | Preview | 90 | 104 | No | No | 20.0 | 71 |
-| [`image-set()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/image/image-set) | 113◐ -webkit- 113 | 113◐ -webkit- 113 | 89◐ -webkit- 90 | 17◐ -webkit- 17 | 99◐ -webkit- 99 | 113◐ -webkit- 113 | 89◐ -webkit- 90 | 17◐ -webkit- 17 | 23.0◐ -webkit- 23.0 | 76◐ -webkit- 76 |
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
 
-- Supported
-- Partial support
-- Coming: in preview / beta
-- Behind a flag
-- Not supported
-
-Version = first release with support. Hover a cell for notes. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
 
 ## Source & Further Reading
 
