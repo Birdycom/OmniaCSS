@@ -10098,8 +10098,10 @@ button.oc-block-type-picker-item {
   background: oklab(from var(--oc-version-banner-color) l a b / 0.12);
   border: 1px solid oklab(from var(--oc-version-banner-color) l a b / 0.4);
   border-radius: 999px;
-  transition: opacity var(--oc-transition-normal), translate var(--oc-transition-normal);
-  @starting-style { opacity: 0; translate: 0 -0.25rem; }
+  transition: translate var(--oc-transition-normal);
+  /* Entry: a short slide, no fade. A fade-in also ran each time a hidden parent (a tab, a dialog) showed the chip
+     again, and during it the text had too little contrast (0.19.0). */
+  @starting-style { translate: 0 -0.25rem; }
 }
 .oc-version-banner[hidden] { display: none; }
 

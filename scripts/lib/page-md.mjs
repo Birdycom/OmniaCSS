@@ -421,7 +421,7 @@ function blocksToString(children, url) {
 /** Remove trailing spaces (keep exactly two for hard breaks), collapse blank-line runs, end with one \n.
  *  Fenced code blocks are kept untouched. */
 function tidy(md) {
-  const lines = md.split("\n");
+  const lines = md.replace(/\r\n?/g, "\n").split("\n"); // LF only, also from CRLF sources
   const out = [];
   let inFence = false;
   for (const line of lines) {
@@ -460,9 +460,10 @@ export function pageToMarkdown(html, { url, version } = {}) {
   }
   let markdown = htmlToMarkdown(html, { url });
   const sourceLine = version ? `Source: ${url} (version ${version})` : `Source: ${url}`;
-  // insert the source line right after the first "# …" heading line
+  // insert the source line right after the first "# …" heading line; a kicker above the title ("00 Release notes") is dropped
   const lines = markdown.split("\n");
-  const idx = lines.findIndex((l) => /^# /.test(l));
+  let idx = lines.findIndex((l) => /^# /.test(l));
+  if (idx > 0 && !lines.slice(0, idx).some((l) => /^```/.test(l))) { lines.splice(0, idx); idx = 0; }
   if (idx >= 0) lines.splice(idx + 1, 0, "", sourceLine);
   else lines.unshift(sourceLine, "");
   markdown = lines.join("\n");

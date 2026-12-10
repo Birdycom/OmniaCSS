@@ -157,3 +157,44 @@ test("the deploy .htaccess serves the .md twins as text/markdown (local Herd ser
   const deploy = fs.readFileSync(path.join(root, "scripts/deploy.mjs"), "utf8");
   assert.ok(deploy.includes('AddType "text/markdown; charset=utf-8" .md'), "scripts/deploy.mjs .htaccess misses the .md type");
 });
+
+// QA 0.19.0 (item 11): the .md twins are LF only, and a kicker above the h1 ("00 Release notes") does not come before
+// the "# " title line.
+test("Markdown twin: LF only, even from CRLF input; the first line is the # title", () => {
+  const html = "<html><body><main>\r\n<section><p class=\"rn-kicker\"><span>00</span> Release notes</p>\r\n<h1>What changed</h1>\r\n<p>Line one</p>\r\n<pre><code>a\r\nb</code></pre></section></main></body></html>";
+  const { markdown } = pageToMarkdown(html, { url: "https://omniacss.eu/release-notes", version: "0.19.0" });
+  assert.ok(!markdown.includes("\r"), JSON.stringify(markdown));
+  assert.ok(markdown.startsWith("# What changed\n\nSource: https://omniacss.eu/release-notes (version 0.19.0)\n"), markdown);
+  assert.ok(!markdown.includes("00 Release notes"), markdown);
+});
+
+test("every generated .md twin in public/ is LF only and starts with a # title (after a build)", (t) => {
+  const dir = path.join(root, "public");
+  const files = fs.existsSync(dir) ? fs.globSync("**/*.md", { cwd: dir }).filter((f) => /^(docs|html)[\/]|^release-notes\.md$/.test(f)) : [];
+  if (!files.length) return t.skip("no site build yet");
+  const bad = [];
+  for (const f of files) {
+    const md = fs.readFileSync(path.join(dir, f), "utf8");
+    if (md.includes("\r")) bad.push(`${f}: CR`);
+    if (!md.startsWith("# ")) bad.push(`${f}: starts with ${JSON.stringify(md.slice(0, 30))}`);
+  }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} problems`);
+});
+
+// QA 0.19.0 (item 1): "Copy page" / "Copy prompt" sat only on pages with a hero; reference pages get their h1 later in
+// transform.mjs (step 5a), so the anchor was missing. Every built page with a .md twin has the actions.
+test("every built page with a .md twin has the Copy page / Copy prompt actions (after a build)", (t) => {
+  const dist = path.join(root, "apps/docs/dist");
+  if (!fs.existsSync(dist)) return t.skip("no docs build yet");
+  const missing = [];
+  let checked = 0;
+  for (const rel of fs.globSync("**/*.html", { cwd: dist })) {
+    const posix = rel.split(path.sep).join("/");
+    const html = fs.readFileSync(path.join(dist, rel), "utf8");
+    if (!isMarkdownPage(posix, html)) continue;
+    checked++;
+    if (!html.includes("ocd-page-actions")) missing.push(posix);
+  }
+  assert.ok(checked > 100, `only ${checked} pages checked`);
+  assert.deepEqual(missing.slice(0, 8), [], `${missing.length} pages without page actions`);
+});

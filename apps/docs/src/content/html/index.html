@@ -2,14 +2,13 @@
 <section class="oc-docs-section" id="html">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">What is new in HTML</h2>
-          <span class="oc-section-header__badge-version oc-badge-version">v0.19.0</span>
           <p class="oc-section-header__desc font-clamp-0.8">
             HTML moves as fast as CSS. This page lists the HTML features that shipped or are on their way in 2025 and 2026, each with a short example, its status and a browser table from MDN's data. <strong>Experimental</strong> means: one engine so far, often behind an origin trial or still changing; use it as a progressive enhancement. Versions marked <em>unconfirmed</em> are not in MDN's data yet.
           </p>
         </div>
 
         <div class="oc-section-content">
-          <h3 class="oc-section-content__title" id="focusgroup">focusgroup: arrow keys in a group, without script</h3>
+          <h3 class="oc-section-content__title" id="focusgroup">focusgroup: arrow keys in a group, without script <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">The <code>focusgroup</code> attribute turns a group of buttons or links into one tab stop: Tab enters the group, the arrow keys move inside it. The value names the pattern (<code>toolbar</code>, <code>tablist</code>, <code>radiogroup</code>, <code>listbox</code>, <code>menu</code>, <code>menubar</code>) and can take modifiers: <code>inline</code> or <code>block</code> (which arrow keys), <code>wrap</code> / <code>nowrap</code> (jump from the last item to the first) and <code>nomemory</code> (always start at the first item instead of the last one used). <code>focusgroupstart</code> marks the item that gets focus first.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 150 · not in Firefox or Safari yet. Browsers without it keep normal Tab order, so the group still works.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> No class needed: it is an attribute. Style the focused item with the <code>focus-visible:</code> variant.</p>
@@ -26,7 +25,7 @@
 </oc-demo>
           <oc-compat features="html.global_attributes.focusgroup html.global_attributes.focusgroupstart"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="text-scale">&lt;meta name="text-scale"&gt;: follow the text size of the system</h3>
+          <h3 class="oc-section-content__title mt-10" id="text-scale">&lt;meta name="text-scale"&gt;: follow the text size of the system <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">With <code>&lt;meta name="text-scale" content="scale"&gt;</code> the page follows the text size people set in their operating system or browser, also on phones. It only helps when your sizes are relative: use <code>rem</code> and <code>em</code>, and never set a fixed pixel <code>font-size</code> on <code>:root</code>.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 146 · not in Firefox or Safari yet. Other browsers ignore the meta.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> OmniaCSS sizes text and spacing in <code>rem</code>, so it scales along; leave the root font size alone.</p>
@@ -49,7 +48,7 @@
 &lt;/head&gt;</oc-code>
           <oc-compat features="html.elements.meta.name.text-scale"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="responsive-iframes">Responsive iframes: frame-sizing</h3>
+          <h3 class="oc-section-content__title mt-10" id="responsive-iframes">Responsive iframes: frame-sizing <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">An <code>&lt;iframe&gt;</code> can take the height (or width) of the page inside it with the CSS property <code>frame-sizing</code>, so no script has to measure and resize it. The embedded page has to allow it with <code>&lt;meta name="responsive-embedded-sizing"&gt;</code>; check MDN for the values of its <code>content</code> attribute before you rely on them.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 154 according to MDN's data (in our test with Chrome 158 the frame did not resize yet) · not in Firefox or Safari yet. Other browsers keep the height you set.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> <code>.frame-sizing-content-height</code>, <code>.frame-sizing-content-width</code>, <code>.frame-sizing-content-block-size</code>, <code>.frame-sizing-content-inline-size</code> and <code>.frame-sizing-auto</code>, behind <code>@supports</code>; see <a href="/docs/experimental-css/index.html#axis-lock-frame">Newest CSS</a>.</p>
@@ -66,7 +65,7 @@
 &lt;meta name="responsive-embedded-sizing"&gt;</oc-code>
           <oc-compat features="css.properties.frame-sizing html.elements.meta.name.responsive-embedded-sizing"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="streaming">Out-of-order streaming: &lt;template for&gt;</h3>
+          <h3 class="oc-section-content__title mt-10" id="streaming">Out-of-order streaming: &lt;template for&gt; <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">A server can send the slow parts of a page later in the same response: the page marks the place with a <code>&lt;?marker name="…"&gt;</code> processing instruction, and a <code>&lt;template for="…"&gt;</code> further down fills it in when its data is ready. No client-side script is needed to move the content into place. The exact syntax may still change.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · <code>&lt;template for&gt;</code> Chrome 150 · the <code>&lt;?marker&gt;</code> syntax: version unconfirmed · not in Firefox or Safari yet.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add: OmniaCSS styles the content the same way, wherever it arrives from.</p>
@@ -103,7 +102,7 @@
 &lt;/template&gt;</oc-code>
           <oc-compat features="html.elements.template.for"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="html-methods">setHTML() and the new insertion methods</h3>
+          <h3 class="oc-section-content__title mt-10" id="html-methods">setHTML() and the new insertion methods <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc"><code>element.setHTML(html)</code> inserts HTML <em>and sanitizes it</em>: scripts and event handlers are dropped, so text from a form or an API can go in without a library. <code>setHTMLUnsafe()</code> does not sanitize (and also parses declarative shadow roots). New in 2026 are positional versions, such as <code>beforeHTML()</code>, <code>afterHTML()</code>, <code>prependHTML()</code>, <code>appendHTML()</code> and <code>replaceWithHTML()</code>, each with an <code>…Unsafe()</code> twin, plus streaming versions such as <code>streamHTML()</code> that insert HTML while it is still arriving.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> <code>setHTMLUnsafe()</code>: Baseline (Chrome 124, Firefox 123, Safari 26). <code>setHTML()</code>: Chrome 146, Firefox 148, not in Safari yet. Positional methods: experimental, Chrome 157. <code>streamHTML()</code>: experimental, Chrome 148.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add; prefer <code>setHTML()</code> over <code>innerHTML</code> for text you did not write yourself.</p>
@@ -125,7 +124,7 @@ const list = document.querySelector("#orders");
 if ("appendHTML" in Element.prototype) list.appendHTML("&lt;li&gt;Order 3 · Customer 1&lt;/li&gt;");</oc-code>
           <oc-compat features="api.Element.setHTML api.Element.setHTMLUnsafe api.Element.beforeHTML api.Element.appendHTML api.Element.streamHTML"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="html-in-canvas">HTML in canvas</h3>
+          <h3 class="oc-section-content__title mt-10" id="html-in-canvas">HTML in canvas <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">A <code>&lt;canvas&gt;</code> can draw real HTML elements, so text, forms and layout from the DOM can be used in a canvas or WebGL scene while staying accessible and interactive. The elements sit inside the canvas, which opts in with an attribute, and the 2D context draws them with <code>drawElementImage()</code>. The API is still being designed: check the latest Chrome documentation before you build on it.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> Experimental · Chrome 157 (<code>content</code> attribute on <code>&lt;canvas&gt;</code> and <code>drawElementImage()</code>) · not in Firefox or Safari yet.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Nothing to add yet; OmniaCSS classes style the elements inside the canvas like any other HTML.</p>
@@ -150,7 +149,7 @@ if ("appendHTML" in Element.prototype) list.appendHTML("&lt;li&gt;Order 3 · Cus
 &lt;/canvas&gt;</oc-code>
           <oc-compat features="html.elements.canvas.content api.CanvasRenderingContext2D.drawElementImage"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="select">Customizable select</h3>
+          <h3 class="oc-section-content__title mt-10" id="select">Customizable select <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">With <code>appearance: base-select</code> a <code>&lt;select&gt;</code> can be styled completely, including the open list (<code>::picker(select)</code>), the arrow (<code>::picker-icon</code>), the check mark (<code>::checkmark</code>) and rich content in the options; <code>&lt;selectedcontent&gt;</code> shows a copy of the chosen option in the button. It stays a real form field. In 2026 the same works on a list box (<code>multiple</code> or <code>size</code> above 1).</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> <code>appearance: base-select</code>: Chrome 135, Firefox 149, Safari 27. <code>&lt;selectedcontent&gt;</code>: Chrome 135, Safari 27, not in Firefox yet.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> <code>.appearance-base-select</code> and the variants <code>picker:</code>, <code>picker-icon:</code> and <code>checkmark:</code>; see <a href="/docs/interactivity/forms.html#base-select">Form controls</a>.</p>
@@ -181,7 +180,7 @@ if ("appendHTML" in Element.prototype) list.appendHTML("&lt;li&gt;Order 3 · Cus
 </oc-demo>
           <oc-compat features="css.properties.appearance.base-select html.elements.selectedcontent"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="popover-dialog">Popover, invoker commands and dialog</h3>
+          <h3 class="oc-section-content__title mt-10" id="popover-dialog">Popover, invoker commands and dialog <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">Open and close things without script. <code>popover</code> puts an element in the top layer; <code>popover="hint"</code> is for tooltips that do not close other popovers. <code>commandfor</code> + <code>command</code> on a button open a dialog (<code>show-modal</code>), close it (<code>close</code>) or toggle a popover (<code>toggle-popover</code>). <code>interestfor</code> shows a popover on hover or focus. <code>closedby="any"</code> on a dialog lets a click on the backdrop or Escape close it, and <code>dialog.requestClose()</code> closes it while still firing the cancel event.</p>
           <p class="oc-section-content__desc"><strong>Status:</strong> <code>popover</code>: Baseline (Chrome 114, Firefox 125, Safari 17). <code>popover="hint"</code>: Chrome 151, Firefox 153, Safari in preview. <code>command</code> / <code>commandfor</code>: Chrome 135, Firefox 144, Safari 26.2. <code>interestfor</code>: experimental, Chrome 142. <code>closedby</code>: Chrome 134, Firefox 141, Safari in preview. <code>requestClose()</code>: Chrome 134, Firefox 139, Safari 18.4.</p>
           <p class="oc-section-content__desc"><strong>In OmniaCSS / OmniaUI:</strong> Variants <code>open:</code>, <code>popover-open:</code>, <code>modal:</code> and <code>backdrop:</code>; <code>.interest-delay-*</code> on the <a href="/docs/experimental-css/index.html">Newest CSS</a> page; OmniaUI's dialog, popover and tooltip components.</p>
@@ -209,7 +208,7 @@ if ("appendHTML" in Element.prototype) list.appendHTML("&lt;li&gt;Order 3 · Cus
 </oc-demo>
           <oc-compat features="html.global_attributes.popover html.global_attributes.popover.hint html.elements.button.commandfor html.elements.button.interestfor html.elements.dialog.closedby api.HTMLDialogElement.requestClose"></oc-compat>
 
-          <h3 class="oc-section-content__title mt-10" id="more">More recent HTML</h3>
+          <h3 class="oc-section-content__title mt-10" id="more">More recent HTML <span class="oc-badge-version">v0.19.0</span></h3>
           <p class="oc-section-content__desc">Smaller additions that are already in two or three engines:</p>
           <ul class="oc-section-content__desc">
             <li><code>&lt;details name="…"&gt;</code>: details with the same name form an exclusive accordion, only one open at a time (Chrome 120, Firefox 130, Safari 17.2).</li>

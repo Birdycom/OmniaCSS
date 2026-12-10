@@ -19,7 +19,8 @@ const meta = match ? JSON.parse(match[1]) : {};
 // Shared parts: <!--oc-include name--> is replaced by src/partials/name.html (the "Our story" parts on the home and /story.html).
 // Partials live outside src/content, so they never become pages of their own.
 const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/docs/src/partials", `${name}.html`), "utf8"));
-const page = transform(raw, route);
+// head: the robots and extra head tags of the page, so the "Copy page" buttons follow the same rule as the .md twins.
+const page = transform(raw, route, { head: (meta.robots ? `<meta name="robots" content="${meta.robots}">` : "") + (meta.head || []).join("\n") });
 // Old /ui/... links in the content point to the OmniaUI site now (base URL: OMNIAUI_URL in lib/site.mjs).
 const html = crossLinks(page.html);
 const toc = page.toc;

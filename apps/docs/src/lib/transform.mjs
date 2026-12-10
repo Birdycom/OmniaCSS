@@ -26,6 +26,7 @@ import { REPO, CONTENT } from "./site.mjs";
 import { whatsNewHtml } from "./whats-new.mjs";
 import { releaseNotesHtml } from "./release-notes.mjs";
 import { countOf } from "./counts.mjs";
+import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
 
@@ -350,7 +351,7 @@ function uiPageExtras(body, route, document) {
 const pageFooter = (body) => [...body.querySelectorAll(".oc-section-footer")].find((f) => !f.closest(".oc-demo"));
 const isBrowserSupportHeading = (el) => !!el && /^h[23]$/.test(el.localName) && /^browser support$/i.test(el.textContent.trim());
 
-export function transform(content, route = "") {
+export function transform(content, route = "", { head = "" } = {}) {
   const { document } = parseHTML(`<!doctype html><html><head></head><body>${content}</body></html>`);
   const body = document.body;
 
@@ -438,18 +439,6 @@ export function transform(content, route = "") {
   // 2b. OmniaUI component and block pages: add "Framework wrappers" and the source footer when the page has none,
   //     from the files that exist (React, Vue, Blade, snippet, CSS part). Pro block pages are skipped (closed code).
   uiPageExtras(body, route, document);
-
-  // 2c. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
-  //     (scripts/lib/page-md.mjs: ui/**, docs/**, html/** and release-notes.html). The buttons copy the Markdown URL and a
-  //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
-  const plainRoute = route.replace(/^\//, "");
-  if (/^(ui|docs|html)\//.test(plainRoute) || plainRoute === "release-notes.html") {
-    const heroText = body.querySelector(".oc-hero-text");
-    const anchor = heroText || body.querySelector(".oc-hero-title, h1");
-    if (anchor && !body.querySelector(".ocd-page-actions")) {
-      anchor.insertAdjacentHTML("afterend", `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page>Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt>Copy prompt</button></div>`);
-    }
-  }
 
   // 3. Browser support + source footer.
   const parts = route.replace(/\.html$/, "").split("/");
@@ -625,6 +614,25 @@ export function transform(content, route = "") {
       h1.innerHTML = first.innerHTML;
       first.replaceWith(h1);
     }
+  }
+
+  // 5a2. Page actions: "Copy page" and "Copy prompt" under the page title, on the pages that get a .md twin
+  //     (scripts/lib/page-md.mjs: ui/**, docs/**, html/** and release-notes.html). The buttons copy the Markdown URL and a
+  //     prompt that points at it (public/js/oc-docs-v2.js); data-md-skip keeps them out of the Markdown twin.
+  //     After 5a: reference pages only get their h1 there. In a section header (flex with wrap) the actions go on their
+  //     own row after the description, so they never sit between the title and its badges.
+  //     Same test as the build of the twins (isMarkdownPage): no buttons on moved (noindex) or redirect pages. head = the
+  //     robots/refresh tags of the page (ContentPage.astro). data-md-href is the twin's own path, so a folder page opened
+  //     without its trailing slash (/docs/anchor-positioning) still finds /docs/anchor-positioning/index.md.
+  const plainRoute = route.replace(/^\//, "");
+  if (isMarkdownPage(plainRoute, head) && !body.querySelector(".ocd-page-actions")) {
+    const md = "/" + plainRoute.replace(/\.html$/, ".md");
+    const actions = `<div class="oc-btn-group ocd-page-actions mt-1" role="group" aria-label="Page as Markdown" data-md-skip><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-page data-md-href="${md}">Copy page</button><button type="button" class="oc-btn oc-btn--outline oc-btn--sm" data-oc-copy-prompt data-md-href="${md}">Copy prompt</button></div>`;
+    const heroText = body.querySelector(".oc-hero-text");
+    const h1 = body.querySelector("h1");
+    const header = !heroText && h1?.closest(".oc-section-header");
+    if (header) header.insertAdjacentHTML("beforeend", `<div class="basis-full" data-md-skip>${actions}</div>`);
+    else (heroText || body.querySelector(".oc-hero-title") || h1)?.insertAdjacentHTML("afterend", actions);
   }
   // 5b. Fallback for <meta name="description">: the intro of the page, cut at a word, at most 160 characters.
   const intro = body.querySelector(".oc-hero-text, .oc-section-header__desc, .oc-section-content__desc, p");

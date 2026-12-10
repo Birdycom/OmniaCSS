@@ -153,12 +153,11 @@ From `.h-25svh` to `.h-300svh` and `.min-h-25svh` to `.min-h-300svh` (also `lvh`
 HTML:
 
 ```html
-<!-- Parts and multiples of a viewport height -->
-<div class="h-25svh">25svh</div>
-<div class="h-50svh">50svh</div>
-
-<!-- A hero that runs over two screens -->
-<section class="min-h-200svh">…</section>
+<!-- Shown at half size (.zoom-50) so both bars fit: without it, .h-50svh is half the screen height -->
+<div class="flex align-items-end justify-center gap-2">
+  <div class="grid justify-items-center gap-0.3"><div class="zoom-50"><div class="bg-teal-70 w-8 h-25svh"></div></div><span class="sz-val">.h-25svh</span></div>
+  <div class="grid justify-items-center gap-0.3"><div class="zoom-50"><div class="bg-teal-70 w-8 h-50svh"></div></div><span class="sz-val">.h-50svh</span></div>
+</div>
 ```
 
 ## Browser support

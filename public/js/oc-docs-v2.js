@@ -62,7 +62,13 @@
 
   // ---- Page as Markdown (Copy page, Copy prompt) ----
   // The buttons sit under the page title (added by apps/site/src/lib/transform.mjs) on the pages that have a .md twin.
-  const mdUrl = () => { const p = location.pathname; return location.origin + (p.endsWith("/") ? p + "index.md" : p.replace(/\.html$/, "") + ".md"); };
+  // data-md-href (set at build time) is the twin's own path: a folder page opened without its trailing slash
+  // (/docs/anchor-positioning) has its twin at .../index.md, which the address alone cannot tell.
+  const mdUrl = (btn) => {
+    if (btn?.dataset.mdHref) return new URL(btn.dataset.mdHref, location.origin).href;
+    const p = location.pathname;
+    return location.origin + (p.endsWith("/") ? p + "index.md" : p.replace(/\.html$/, "") + ".md");
+  };
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-oc-copy-page], [data-oc-copy-prompt]");
     if (!btn) return;
@@ -72,10 +78,10 @@
     const product = document.querySelector(".oc-topbar-brand")?.firstChild?.textContent.trim() || "OmniaUI";
     let text;
     if (btn.hasAttribute("data-oc-copy-prompt")) {
-      text = `Use the ${product} ${version} documentation in Markdown as the reference: ${mdUrl()}\nFollow the markup, class names and props exactly as written there.`;
+      text = `Use the ${product} ${version} documentation in Markdown as the reference: ${mdUrl(btn)}\nFollow the markup, class names and props exactly as written there.`;
     } else {
       try {
-        const res = await fetch(mdUrl());
+        const res = await fetch(mdUrl(btn));
         if (!res.ok) throw new Error(String(res.status));
         text = await res.text();
       } catch {
