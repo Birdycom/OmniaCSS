@@ -19,13 +19,19 @@ const alertDialog = {
   react: [{ component: "AlertDialog", props: [] }], vue: [{ component: "OcAlertDialog", props: [], emits: ["confirm"], models: [], slots: [] }],
   blade: { tag: "x-oc::alert-dialog", props: [] }, events: [{ name: "oc-confirm" }],
 };
+const toast = {
+  name: "toast", description: "Toast messages",
+  react: [{ component: "Toast", props: [] }], vue: [{ component: "OcToastContainer", props: [], emits: [], models: [], slots: [] }],
+  blade: { tag: "x-oc::toast", props: [{ name: "variant", default: "'info'" }], parts: [{ tag: "x-oc::toast.container", props: [{ name: "top", default: "false" }, { name: "static", default: "false" }, { name: "popover", default: "false" }] }] },
+  events: [],
+};
 const htmlOnly = { name: "aspect-ratio", description: "Aspect ratio box", react: [], vue: [], blade: null, events: [] };
 // A Pro entry that (by mistake) also sits in the component list: it must still come out as name + description only.
 const megaLeak = { name: "mega-menu", description: "Mega menu", react: [{ component: "MegaMenu", props: [{ name: "secretProp" }] }], vue: [], blade: null, events: [] };
 
 const api = {
   version: "9.9.9",
-  components: { accordion, "alert-dialog": alertDialog, "aspect-ratio": htmlOnly, "mega-menu": megaLeak },
+  components: { accordion, "alert-dialog": alertDialog, toast, "aspect-ratio": htmlOnly, "mega-menu": megaLeak },
   pro: [{ name: "mega-menu", description: "A wide header menu" }, { name: "column-menu", description: "Show or hide columns" }],
 };
 const docs = {
@@ -62,6 +68,16 @@ test("get_component_api: props, events and slots per framework", () => {
   const blade = kb.componentApi("accordion", { framework: "blade" });
   assert.equal(blade.blade.props[0].default, "false");
   assert.equal(blade.vue, undefined);
+});
+
+test("get_component_api: Blade parts with their own props (toast.container popover), found by the part tag", () => {
+  const blade = kb.componentApi("toast", { framework: "blade" });
+  const container = blade.blade.parts.find((p) => p.tag === "x-oc::toast.container");
+  assert.deepEqual(container.props.map((p) => p.name), ["top", "static", "popover"]);
+  for (const name of ["x-oc::toast.container", "<x-oc::toast.container>", "toast.container"]) {
+    assert.equal(kb.componentApi(name).name, "toast", name);
+  }
+  assert.ok(kb.componentApi("x-oc::toast.missing").error, "an unknown part is not found");
 });
 
 test("get_component_api finds a component by its code names", () => {

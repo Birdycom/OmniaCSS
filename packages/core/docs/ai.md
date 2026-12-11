@@ -65,7 +65,7 @@ The assistant picks these itself. The server also sends a short guide on connect
 | `convert_tailwind` | Gives the native OmniaCSS class for a Tailwind class (`bg-blue-500` → `bg-vividblue-80`), or the CSS that [the migrate plugin](./migrate.md) generates for it |
 | `list_components` | Finds OmniaUI components (modal, tabs …) and blocks (pricing, hero, dashboard …) by name or description |
 | `get_component` | The reference HTML of one component or block, the packages it needs, and `npx omniaui add` for HTML, React, Vue or Blade |
-| `get_component_api` | The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade, from the API of this version. Takes the docs name or a code name (`OcAccordionItem`, `x-oc::accordion`); `framework` for one flavour |
+| `get_component_api` | The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade, from the API of this version. Blade also lists the views of the component folder as parts, each with its own props (`x-oc::toast.container` with `popover`). Takes the docs name or a code name (`OcAccordionItem`, `x-oc::accordion`, `x-oc::toast.container`); `framework` for one flavour |
 | `search_docs`, `read_docs` | Find pages and sections of the OmniaCSS and OmniaUI docs, and read one as text with its code examples |
 | `read_docs_md` | Reads one OmniaCSS, OmniaUI or blocks docs page as Markdown from the docs bundled with the server (this version, offline). Without a path it lists the pages; paths outside the docs are refused |
 

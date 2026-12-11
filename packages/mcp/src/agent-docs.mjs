@@ -110,9 +110,12 @@ function findComponent(api, input, raw) {
   return kebabbed && kebabbed !== input ? get(kebabbed) || get(kebabbed.replace(/^oc-/, "")) || null : null;
 }
 
-/** A React or Vue component name matching the input, case-insensitive. */
+/** A React or Vue component name or a Blade tag (also of a Blade part, "toast.container") matching the input, case-insensitive. */
 function codeName(component, input) {
-  return !!component && [...(component.react || []), ...(component.vue || [])].some((c) => String(c.component).toLowerCase() === input);
+  if (!component) return false;
+  if ([...(component.react || []), ...(component.vue || [])].some((c) => String(c.component).toLowerCase() === input)) return true;
+  const blade = component.blade;
+  return !!blade && [blade, ...(blade.parts || [])].some((b) => String(b.tag ?? "").toLowerCase().replace(/^x-oc::/, "") === input);
 }
 
 /** "OcAlertDialog" -> "alert-dialog", "MegaMenu" -> "mega-menu". */

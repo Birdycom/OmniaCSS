@@ -190,7 +190,8 @@ export function createServer(kb, { name = "omniacss", version = kb.version } = {
   server.registerTool("get_component_api", {
     title: "Component API",
     description: "The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade (types, required, defaults), " +
-      'from the API of this OmniaUI version. Accepts the docs name ("accordion") or a code name ("OcAccordionItem", "x-oc::accordion"). ' +
+      'from the API of this OmniaUI version; Blade lists the views of the component folder as parts ("x-oc::toast.container" with popover). ' +
+      'Accepts the docs name ("accordion") or a code name ("OcAccordionItem", "x-oc::accordion", "x-oc::toast.container"). ' +
       "Pass framework for one flavour only. OmniaUI Pro components give their name and description only.",
     inputSchema: {
       name: z.string().min(1).describe('e.g. "accordion", "Accordion" or "OcAlertDialog"'),
