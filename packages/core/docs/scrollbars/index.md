@@ -303,13 +303,17 @@ Unsupported scrollbar properties are ignored and the platform's default scrollba
 | [`scrollbar-gutter`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-gutter) | ✓ 94 | ✓ 94 | ✓ 97 | ✓ 18.2 | ✓ 80 | ✓ 94 | ✓ 97 | ✓ 18.2 | ✓ 17.0 | ✓ 66 |
 | [`scrollbar-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-color) | ✓ 121 | ✓ 121 | ✓ 64 | ✓ 26.2 | ✓ 107 | ✓ 121 | ✓ 64 | ✓ 26.2 | ✓ 25.0 | ✓ 81 |
 
+Notes:
+
+- scrollbar-color, Safari: Requires macOS 26 or later.
+
 - ✓ Supported
 - ◐ Partial support
 - ◷ Coming: in preview / beta
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

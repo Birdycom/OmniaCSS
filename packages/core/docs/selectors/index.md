@@ -273,9 +273,9 @@ All selectors on this page work in current browsers, except the media states. `:
 | `of <selector> syntax` | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 9 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 9 | ✓ 22.0 | ✓ 75 |
 | [`Nesting selector (&)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Nesting_selector) | ✓ 120 | ✓ 120 | ✓ 117 | ✓ 17.2 | ✓ 106 | ✓ 120 | ✓ 117 | ✓ 17.2 | ✓ 25.0 | ✓ 80 |
 | [`::file-selector-button`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::file-selector-button) | ✓ 89 (earlier ◐ 1) | ✓ 89 (earlier ◐ 79) | ✓ 82 | ✓ 14.1 (earlier ◐ 3) | ✓ 75 (earlier ◐ 15) | ✓ 89 (earlier ◐ 18) | ✓ 82 | ✓ 14.5 (earlier ◐ 1) | ✓ 15.0 (earlier ◐ 1.0) | ✓ 63 (earlier ◐ 14) |
-| [`:playing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
-| [`:paused`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:paused) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
-| [`:muted`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:muted) | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`:playing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing) | ✓ 158 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✓ 141 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`:paused`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:paused) | ✓ 158 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✓ 141 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
+| [`:muted`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:muted) | ✓ 158 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✓ 141 | ✓ 158 | ✓ 150 | ✓ 15.4 | ✕ | ✕ |
 | [`Custom state pseudo-class selector (:state())`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:state) | ✓ 125 | ✓ 125 | ✓ 126 | ✓ 17.4 | ✓ 111 | ✓ 125 | ✓ 126 | ✓ 17.4 | ✓ 27.0 | ✓ 83 |
 | [`:modal`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:modal) | ✓ 105 | ✓ 105 | ✓ 103 | ✓ 15.6 | ✓ 91 | ✓ 105 | ✓ 103 | ✓ 15.6 | ✓ 20.0 | ✓ 72 |
 | [`:fullscreen`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:fullscreen) | ✓ 71 (earlier ◐ 15) | ✓ 12 | ✓ 64 (earlier ◐ 9) | ✓ 16.4 (earlier ◐ 6) | ✓ 58 (earlier ◐ 15) | ✓ 71 (earlier ◐ 18) | ✓ 64 (earlier ◐ 9) | ◐ 16.4 | ✓ 10.0 (earlier ◐ 1.0) | ✓ 50 (earlier ◐ 14) |
@@ -291,7 +291,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

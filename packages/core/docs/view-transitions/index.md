@@ -248,12 +248,12 @@ Without support the DOM update happens instantly, without animation — view tra
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`view-transition-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name) | ✓ 111 | ✓ 111 | ✓ 144 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 144 | ✓ 18 | ✓ 22.0 | ✓ 75 |
 | [`view-transition-class`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-class) | ✓ 125 | ✓ 125 | ✓ 144 | ✓ 18.2 | ✓ 111 | ✓ 125 | ✓ 144 | ✓ 18.2 | ✓ 27.0 | ✓ 83 |
-| [`@view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@view-transition) | ✓ 126 | ✓ 126 | ✕ | ✓ 18.2 | ✓ 112 | ✓ 126 | ✕ | ✓ 18.2 | ✓ 28.0 | ✓ 83 |
+| [`@view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@view-transition) | ✓ 126 | ✓ 126 | ✓ 162 | ✓ 18.2 | ✓ 112 | ✓ 126 | ✓ 162 | ✓ 18.2 | ✓ 28.0 | ✓ 83 |
 | [`::view-transition-old()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-old) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
 | [`::view-transition-new()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-new) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
-| `:navigation-source` | ✓ 156 | ✓ 156 | ✕ | ✕ | ✓ 140 | ✓ 156 | ✕ | ✕ | ✕ | ✕ |
-| [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
-| [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
+| `:navigation-source` | ✓ 156 | ✓ 156 | ✕ | ✕ | ✓ 140 | ✓ 156 | ✕ | ✕ | ✕ | ✓ 104 |
+| [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
+| [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
 
 - ✓ Supported
 - ◐ Partial support
@@ -261,7 +261,7 @@ Without support the DOM update happens instantly, without animation — view tra
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

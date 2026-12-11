@@ -154,7 +154,7 @@ HTML:
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
 | [`border-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius) | ✓ 4 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 4 | ✓ 5 (earlier ◐ -webkit- 3) | ✓ 10.5 | ✓ 18 | ✓ 4 | ✓ 4.2 (earlier ◐ -webkit- 1) | ✓ 1.0 | ✓ 11 |
 
 Notes:
@@ -172,7 +172,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

@@ -563,8 +563,8 @@ These features are new; see per row which browsers already ship them. Unsupporte
 | [`rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
 | [`row-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
 | [`column-rule-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-break) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
-| [`column-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap) | ✓ 145 | ✓ 145 | ✕ | ✕ | ✓ 129 | ✓ 145 | ✕ | ✕ | ✕ | ✓ 96 |
-| [`caret-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✕ | ✓ 95 |
+| [`column-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap) | ✓ 145 | ✓ 145 | ✕ | ✕ | ✓ 129 | ✓ 145 | ✕ | ✕ | ✓ 31.0 | ✓ 96 |
+| [`caret-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✓ 31.0 | ✓ 95 |
 | [`caret-animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-animation) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
 | [`interactivity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interactivity) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
 | [`interest-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
@@ -574,21 +574,21 @@ These features are new; see per row which browsers already ship them. Unsupporte
 | [`overlay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overlay) | ✓ 117 | ✓ 117 | ✕ | ✕ | ✓ 103 | ✓ 117 | ✕ | ✕ | ✓ 24.0 | ✓ 78 |
 | [`text-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-size-adjust) | ✓ 54 | ✓ 79 | ✕ | ✕ | ✓ 41 | ✓ 54 | ◐ 49 | ◐ 1 | ✓ 6.0 | ✓ 41 |
 | [`text-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-fit) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ◷ Preview | ✕ | ✓ 157 | ✓ 146 | ✕ | ✕ | ✕ |
-| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ◷ Preview | ✓ 90 | ✓ 104 | ✕ | ✕ | ✓ 20.0 | ✓ 71 |
+| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✓ 140 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✕ | ✕ |
+| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 90 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 20.0 | ✓ 71 |
 | `view-transition-group` | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
-| [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
 | [`mask-border`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border) | ◐ 1 | ◐ 79 | ✕ | ✓ 17.2 (earlier ◐ 3.1) | ◐ 15 | ◐ 18 | ✕ | ✓ 17.2 (earlier ◐ 2) | ◐ 1.0 | ◐ 14 |
 | [`font-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width) | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ |
 | [`rule-visibility-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule-visibility-items) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
 | `flex-wrap: balance` | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
 | [`flex-line-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-line-count) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| `scroll-axis-lock` | ✓ 153 | ✕ | ✕ | ✕ | ✓ 137 | ✕ | ✕ | ✕ | ✕ | ✕ |
+| `scroll-axis-lock` | ✓ 153 | ✓ 153 | ✕ | ✕ | ✓ 137 | ✓ 153 | ✕ | ✕ | ✕ | ✓ 103 |
 | [`frame-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/frame-sizing) | ✓ 154 | ✓ 154 | ✕ | ✕ | ✓ 138 | ✓ 154 | ✕ | ✕ | ✕ | ✓ 103 |
-| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✕ | ✓ 98 |
-| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
-| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
-| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✕ | ✓ 97 |
+| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
+| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
+| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
+| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
 | [`::column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::column) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
 
 Notes:
@@ -608,7 +608,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

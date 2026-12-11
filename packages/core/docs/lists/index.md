@@ -301,7 +301,7 @@ List and counter utilities are broadly supported; unknown list-style types fall 
 | [`counter-increment`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-increment) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3 | ✓ 9.2 | ✓ 18 | ✓ 25 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 | [`counter-set`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-set) | ✓ 85 | ✓ 85 | ✓ 68 | ✓ 17.2 | ✓ 71 | ✓ 85 | ✓ 68 | ✓ 17.2 | ✓ 14.0 | ✓ 60 |
 | [`@counter-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@counter-style) | ✓ 91 | ✓ 91 | ✓ 33 | ✓ 17 | ✓ 77 | ✓ 91 | ✓ 33 | ✓ 17 | ✓ 16.0 | ✓ 64 |
-| [`::marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::marker) | ✓ 86 | ✓ 86 | ✓ 68 | ◐ 11.1 | ✓ 72 | ✓ 86 | ✓ 68 | ◐ 11.3 | ✓ 14.0 | ✓ 61 |
+| [`::marker`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::marker) | ✓ 86 | ✓ 86 | ✓ 68 | ✓ 27.3 | ✓ 72 | ✓ 86 | ✓ 68 | ✓ 27.3 | ✓ 14.0 | ✓ 61 |
 
 Notes:
 
@@ -309,8 +309,6 @@ Notes:
 - list-style-position, Safari iOS: In Safari on iOS, if a block element is the first child of a list element declared as list-style-position: inside, then the marker box is placed on the same line as the block element.
 - list-style-image, Firefox: Before Firefox 86, this property did not accept an <image> type, and required the URL of an image.
 - list-style-image, Firefox Android: Before Firefox for Android 86, this property did not accept an <image> type, and required the URL of an image.
-- ::marker, Safari: partial implementation; Safari support is limited to color and font-size.
-- ::marker, Safari iOS: partial implementation; Safari on iOS support is limited to color and font-size.
 
 - ✓ Supported
 - ◐ Partial support
@@ -318,7 +316,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

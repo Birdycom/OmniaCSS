@@ -2255,6 +2255,11 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
   color: var(--oc-table-text-soft);
 }
 .oc-table-ref code { color: var(--oc-table-code); font-size: 0.8rem; }
+/* On a phone the first column of a two-column ref table (Blade prop / default, event / arguments) takes half the
+   width, so tables stacked under each other line up whatever their longest name; a longer name still widens it. */
+@media (max-width: 40rem) {
+  .oc-table-ref th:first-child:nth-last-child(2) { width: 50%; }
+}
 
 /* ===================================================================
    OC-EXPANDABLE-TABLE

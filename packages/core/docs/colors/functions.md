@@ -275,7 +275,7 @@ Relative colors, `color-mix()`, `light-dark()` and OKLCH work in all current bro
 | [`alpha()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/alpha) | ✓ 152 | ✓ 152 | ✓ 155 | ✓ 27 | ✓ 136 | ✓ 152 | ✓ 155 | ✓ 27 | ✕ | ✓ 102 |
 | [`color-mix()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 16.2 | ✓ 22.0 | ✓ 75 |
 | [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/light-dark) | ✓ 123 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 109 | ✓ 123 | ✓ 120 | ✓ 17.5 | ✓ 27.0 | ✓ 82 |
-| [`contrast-color()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/contrast-color) | ✓ 147 | ✓ 147 | ✓ 146 | ✓ 26 | ✓ 131 | ✓ 147 | ✓ 146 | ✓ 26 | ✕ | ✓ 98 |
+| [`contrast-color()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/contrast-color) | ✓ 147 | ✓ 147 | ✓ 146 | ✓ 26 | ✓ 131 | ✓ 147 | ✓ 146 | ✓ 26 | ✓ 31.0 | ✓ 98 |
 | [`hwb() (HWB color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/hwb) | ✓ 101 | ✓ 101 | ✓ 96 | ✓ 15 | ✓ 87 | ✓ 101 | ✓ 96 | ✓ 15 | ✓ 19.0 | ✓ 70 |
 | [`lab() (Lab color model)`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/lab) | ✓ 111 | ✓ 111 | ✓ 113 | ✓ 15 | ✓ 97 | ✓ 111 | ✓ 113 | ✓ 15 | ✓ 22.0 | ✓ 75 |
 
@@ -285,7 +285,7 @@ Relative colors, `color-mix()`, `light-dark()` and OKLCH work in all current bro
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

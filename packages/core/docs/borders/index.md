@@ -117,7 +117,7 @@ Other corner shapes for a radius: `.corner-scoop`, `.corner-bevel`, `.corner-not
 | [`border-radius`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius) | ✓ 4 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 4 | ✓ 5 (earlier ◐ -webkit- 3) | ✓ 10.5 | ✓ 18 | ✓ 4 | ✓ 4.2 (earlier ◐ -webkit- 1) | ✓ 1.0 | ✓ 11 |
 | [`border-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 14 |
 | [`outline`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline) | ✓ 94 | ✓ 94 | ✓ 88 | ✓ 16.4 | ✓ 80 | ✓ 94 | ✓ 88 | ✓ 16.4 | ✓ 1.0 | ✓ 10.1 |
-| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`corner-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
 | [`border-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-color) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 | [`border-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 3 | ✓ 1.0 | ✓ 10.1 |
 | [`border-bottom-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-width) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
@@ -153,7 +153,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

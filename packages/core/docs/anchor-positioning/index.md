@@ -273,7 +273,7 @@ Without anchor positioning the element keeps its normal absolute/fixed position,
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`anchor-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 26 | ✓ 27.0 | ✓ 83 |
-| [`position-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor) | ✓ 151 | ✓ 151 | ✓ 151 | ✓ 27 | ✓ 135 | ✓ 151 | ✓ 151 | ✓ 27 | ◐ 28.0 | ✓ 101 |
+| [`position-anchor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor) | ✓ 151 | ✓ 151 | ✓ 151 | ✓ 27 | ✓ 135 | ✓ 151 | ✓ 151 | ✓ 27 | ◐ 31.0 | ✓ 101 |
 | [`anchor-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-scope) | ✓ 131 | ✓ 131 | ✓ 147 | ✓ 26 | ✓ 116 | ✓ 131 | ✓ 147 | ✓ 26 | ✓ 29.0 | ✓ 87 |
 | [`position-area`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area) | ✓ 129 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 115 | ✓ 129 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 86 |
 | [`position-try-fallbacks`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-fallbacks) | ✓ 128 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 114 | ✓ 128 | ✓ 147 | ✓ 26 | ✓ 28.0 | ✓ 85 |
@@ -284,7 +284,7 @@ Without anchor positioning the element keeps its normal absolute/fixed position,
 
 Notes:
 
-- position-anchor, Samsung Internet: partial implementation; The initial value is auto instead of normal (see bug 460415950).
+- position-anchor, Samsung Internet: partial implementation; The initial value is none instead of normal (see bug 501399489).
 - position-area, Chrome: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
 - position-area, Edge: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
 - position-area, Opera: The position-area property changes the position of absolutely positioned elements that do not find an anchor. See bug 388575663.
@@ -298,7 +298,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

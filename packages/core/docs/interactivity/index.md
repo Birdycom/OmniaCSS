@@ -60,7 +60,7 @@ Unsupported values are ignored and the browser keeps its default behaviour, so t
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`cursor`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/cursor) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1.2 | ✓ 7 | ✓ 18 | ✓ 95 | ✓ 13.4 | ✓ 1.0 | ✓ 14 |
-| [`user-select`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select) | ✓ 54 (earlier ◐ -webkit- 1) | ✓ 79 (earlier ◐ -webkit- 12) | ✓ 69 (earlier ◐ -webkit- 49) | ◐ 3 | ✓ 41 (earlier ◐ -webkit- 15) | ✓ 54 (earlier ◐ -webkit- 18) | ✓ 79 (earlier ◐ -webkit- 49) | ◐ 3 | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 41 (earlier ◐ -webkit- 14) |
+| [`user-select`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select) | ✓ 54 (earlier ◐ -webkit- 1) | ✓ 79 (earlier ◐ -webkit- 12) | ✓ 69 (earlier ◐ -webkit- 49) | ✓ 27.3 (earlier ◐ -webkit- 3) | ✓ 41 (earlier ◐ -webkit- 15) | ✓ 54 (earlier ◐ -webkit- 18) | ✓ 79 (earlier ◐ -webkit- 49) | ◐ 3 | ✓ 6.0 (earlier ◐ -webkit- 1.0) | ✓ 41 (earlier ◐ -webkit- 14) |
 | [`pointer-events`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/pointer-events) | ✓ 1 | ✓ 12 | ✓ 1.5 | ✓ 4 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 3.2 | ✓ 1.0 | ✓ 14 |
 | [`resize`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize) | ✓ 1 | ✓ 79 | ✓ 4 | ✓ 3 | ✓ 12.1 | ✓ 18 | ✕ | ✕ | ✓ 1.0 | ✓ 14 |
 | [`scroll-behavior`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-behavior) | ✓ 61 | ✓ 79 | ✓ 36 | ✓ 15.4 | ✓ 48 | ✓ 61 | ✓ 36 | ✓ 15.4 | ✓ 8.0 | ✓ 45 |
@@ -82,7 +82,6 @@ Notes:
 
 - cursor, Firefox: Starting in Firefox 67, the maximum size allowed for custom cursors is 32x32 pixels due to cursors being misused by certain malicious sites.
 - cursor, Safari iOS: This property is only supported on iPads with an external pointing device.; Unsupported values use the default pointer as a fallback.
-- user-select, Safari: with -webkit- prefix
 - user-select, Safari iOS: with -webkit- prefix
 - resize, Firefox Android: The property is recognized, but has no effect. See bug 1776834.
 - resize, Safari iOS: The property is recognized, but has no effect. See bug 211994.
@@ -99,7 +98,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

@@ -164,8 +164,12 @@ Unsupported values are ignored: the image keeps its default fit, scaling or brig
 | [`image-rendering`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/image-rendering) | ✓ 13 | ✓ 79 | ✓ 3.6 | ✓ 6 | ✓ 15 | ✓ 18 | ✓ 4 | ✓ 6 | ✓ 1.0 | ✓ 14 |
 | `image-rendering: pixelated` | ✓ 41 | ✓ 79 | ✓ 93 | ✓ 10 | ✓ 26 | ✓ 41 | ✓ 93 | ✓ 10 | ✓ 4.0 | ✓ 26 |
 | [`dynamic-range-limit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dynamic-range-limit) | ✓ 136 | ✓ 136 | ✕ | ✓ 26 | ✓ 121 | ✓ 136 | ✕ | ✓ 26 | ✓ 29.0 | ✓ 90 |
-| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ◷ Preview | ✓ 90 | ✓ 104 | ✕ | ✕ | ✓ 20.0 | ✓ 71 |
+| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 90 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 20.0 | ✓ 71 |
 | [`image-set()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/image/image-set) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 89 (earlier ◐ -webkit- 90) | ✓ 17 (earlier ◐ -webkit- 17) | ✓ 99 (earlier ◐ -webkit- 99) | ✓ 113 (earlier ◐ -webkit- 113) | ✓ 89 (earlier ◐ -webkit- 90) | ✓ 17 (earlier ◐ -webkit- 17) | ✓ 23.0 (earlier ◐ -webkit- 23.0) | ✓ 76 (earlier ◐ -webkit- 76) |
+
+Notes:
+
+- dynamic-range-limit, Safari: Requires macOS 26 or later.
 
 - ✓ Supported
 - ◐ Partial support
@@ -173,7 +177,7 @@ Unsupported values are ignored: the image keeps its default fit, scaling or brig
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

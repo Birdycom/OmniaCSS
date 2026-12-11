@@ -728,10 +728,10 @@ There is no live example here: on a desktop browser these values are 0 (no notch
 | [`sibling-index()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-index) | ✓ 138 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 122 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 30.0 | ✓ 91 |
 | [`sibling-count()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/sibling-count) | ✓ 138 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 122 | ✓ 138 | ✓ 154 | ✓ 26.2 | ✓ 30.0 | ✓ 91 |
 | [`attr()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/attr) | ✓ 2 | ✓ 12 | ✓ 1 | ✓ 3.1 | ✓ 9 | ✓ 18 | ✓ 4 | ✓ 2 | ✓ 1.0 | ✓ 10.1 |
-| [`if()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/if) | ✓ 137 | ✓ 137 | ✕ | ✕ | ✓ 121 | ✓ 137 | ✕ | ✕ | ✓ 30.0 | ✓ 90 |
+| [`if()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/if) | ✓ 137 | ✓ 137 | ✕ | ✓ 27.3 | ✓ 121 | ✓ 137 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 90 |
 | [`calc-size()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc-size) | ✓ 129 | ✓ 129 | ✕ | ✕ | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
-| [`random()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/random) | ✓ 156 | ✓ 156 | ◷ Preview | ✓ 26.2 | ✓ 140 | ✓ 156 | ✕ | ✓ 26.2 | ✕ | ✕ |
-| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | ✓ 129 | ✓ 129 | ✕ | ✕ | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
+| [`random()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/random) | ✓ 156 | ✓ 156 | ✓ 161 | ✓ 26.2 | ✓ 140 | ✓ 156 | ✓ 161 | ✓ 26.2 | ✕ | ✓ 104 |
+| [`interpolate-size`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size) | ✓ 129 | ✓ 129 | ✕ | ◷ Preview | ✓ 115 | ✓ 129 | ✕ | ✕ | ✓ 28.0 | ✓ 86 |
 
 Notes:
 
@@ -744,7 +744,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

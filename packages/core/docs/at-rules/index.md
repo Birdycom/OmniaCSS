@@ -281,18 +281,20 @@ svg|a { fill: currentColor; }
 | [`@supports`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@supports) | ✓ 28 | ✓ 12 | ✓ 22 | ✓ 9 | ✓ 12.1 | ✓ 28 | ✓ 22 | ✓ 9 | ✓ 1.5 | ✓ 12.1 |
 | `@supports selector` | ✓ 83 | ✓ 83 | ✓ 69 | ✓ 14.1 | ✓ 69 | ✓ 83 | ✓ 79 | ✓ 14.5 | ✓ 13.0 | ✕ |
 | `@supports font-tech` | ✓ 108 | ✓ 108 | ✓ 106 | ✓ 17 | ✓ 94 | ✓ 108 | ✓ 106 | ✓ 17 | ✓ 21.0 | ✓ 73 |
-| `@supports at-rule` | ✓ 148 | ✓ 148 | ✓ 157 | ◷ Preview | ✓ 132 | ✓ 148 | ✓ 157 | ✕ | ✕ | ✓ 99 |
+| `@supports at-rule` | ✓ 148 | ✓ 148 | ✓ 157 | ✓ 27.3 | ✓ 132 | ✓ 148 | ✓ 157 | ✓ 27.3 | ✓ 31.0 | ✓ 99 |
 | [`@layer`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer) | ✓ 99 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 85 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 18.0 | ✓ 68 |
 | [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | ✓ 85 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 71 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 14.0 | ✓ 60 |
 | [`@scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope) | ✓ 118 | ✓ 118 | ✓ 146 | ✓ 26.4 | ✓ 104 | ✓ 118 | ✓ 146 | ✓ 26.4 | ✓ 25.0 | ✓ 79 |
 | `@container style_queries_for_custom_properties` | ✓ 111 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 22.0 | ✓ 75 |
-| [`@function`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@function) | ✓ 139 | ✓ 139 | ✕ | ◷ Preview | ✓ 123 | ✓ 139 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`@function`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@function) | ✓ 139 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
 | [`@custom-media`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@custom-media) | ✕ | ✕ | ⚑ 148 | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | [`@page`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@page) | ✓ 2 | ✓ 12 | ✓ 19 | ✓ 18.2 | ✓ 6 | ✓ 18 | ✓ 19 | ✓ 18.2 | ✓ 1.0 | ✓ 14 |
 | [`@font-palette-values`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-palette-values) | ✓ 101 | ✓ 101 | ✓ 107 | ✓ 15.4 | ✓ 87 | ✓ 101 | ✓ 107 | ✓ 15.4 | ✓ 19.0 | ✓ 70 |
 
 Notes:
 
+- @scope, Safari: Before Safari 27, CSS rules within @scope are not applied to elements slotted into a shadow tree when the scoping root is outside the shadow host. See bug 307238.
+- @scope, Safari iOS: Before Safari on iOS 27, CSS rules within @scope are not applied to elements slotted into a shadow tree when the scoping root is outside the shadow host. See bug 307238.
 - @container style_queries_for_custom_properties, Safari: The document element cannot be a container. See bug 271040.
 - @container style_queries_for_custom_properties, Safari iOS: The document element cannot be a container. See bug 271040.
 - @custom-media, Firefox: behind flag layout.css.custom-media.enabled
@@ -303,7 +305,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

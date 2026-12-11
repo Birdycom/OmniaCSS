@@ -381,7 +381,7 @@ Size container queries degrade gracefully: without support the base (mobile-firs
 | [`container-name`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-name) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
 | [`@container`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container) | ✓ 105 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 91 | ✓ 105 | ✓ 110 | ✓ 16 | ✓ 20.0 | ✓ 72 |
 | `@container scroll-state_queries` | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
-| `@container scroll-state_queries scrolled` | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✕ | ✓ 95 |
+| `@container scroll-state_queries scrolled` | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✓ 31.0 | ✓ 95 |
 | `@container style_queries_for_custom_properties` | ✓ 111 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 22.0 | ✓ 75 |
 | [`contain`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain) | ✓ 52 | ✓ 79 | ✓ 69 | ✓ 15.4 | ✓ 39 | ✓ 52 | ✓ 79 | ✓ 15.4 | ✓ 6.0 | ✓ 41 |
 | [`content-visibility`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/content-visibility) | ✓ 85 | ✓ 85 | ✓ 125 | ✓ 18 | ✓ 71 | ✓ 85 | ✓ 125 | ✓ 18 | ✓ 14.0 | ✓ 60 |
@@ -398,7 +398,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

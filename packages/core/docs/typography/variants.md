@@ -178,8 +178,8 @@ Unsupported font features are ignored and the default glyphs are shown.
 | [`font-variation-settings`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variation-settings) | ✓ 62 | ✓ 17 | ✓ 62 | ✓ 11 | ✓ 49 | ✓ 62 | ✓ 62 | ✓ 11 | ✓ 8.0 | ✓ 46 |
 | [`font-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size-adjust) | ✓ 127 | ✓ 127 | ✓ 3 | ✓ 16.4 | ✓ 113 | ✓ 127 | ✓ 4 | ✓ 16.4 | ✓ 28.0 | ✓ 84 |
 | [`hyphenate-character`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-character) | ✓ 106 (earlier ◐ -webkit- 6) | ✓ 106 (earlier ◐ -webkit- 79) | ✓ 98 | ✓ 17 (earlier ◐ -webkit- 5.1) | ✓ 92 (earlier ◐ -webkit- 15) | ✓ 106 (earlier ◐ -webkit- 18) | ✓ 98 | ✓ 17 (earlier ◐ -webkit- 5) | ✓ 20.0 (earlier ◐ -webkit- 1.0) | ✓ 72 (earlier ◐ -webkit- 14) |
-| [`hyphenate-limit-chars`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-limit-chars) | ✓ 109 | ✓ 109 | ✓ 137 | ◷ Preview | ✓ 95 | ✓ 109 | ✓ 137 | ✕ | ✓ 21.0 | ✓ 74 |
-| [`text-justify`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-justify) | ✓ 145 | ✓ 145 | ✓ 55 | ✕ | ✓ 129 | ✓ 145 | ✓ 55 | ✕ | ✕ | ✓ 96 |
+| [`hyphenate-limit-chars`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-limit-chars) | ✓ 109 | ✓ 109 | ✓ 137 | ✓ 27.3 | ✓ 95 | ✓ 109 | ✓ 137 | ✓ 27.3 | ✓ 21.0 | ✓ 74 |
+| [`text-justify`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-justify) | ✓ 145 | ✓ 145 | ✓ 55 | ✕ | ✓ 129 | ✓ 145 | ✓ 55 | ✕ | ✓ 31.0 | ✓ 96 |
 | [`-webkit-text-stroke`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/-webkit-text-stroke) | ✓ 4 | ✓ 15 | ✓ 49 | ✓ 3 | ✓ 15 | ✓ 18 | ✓ 49 | ✓ 2 | ✓ 1.0 | ✓ 14 |
 | [`ruby-position`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-position) | ✓ 84 (earlier ◐ -webkit- 1) | ✓ 84 (earlier ◐ -webkit- 79) | ✓ 38 | ✓ 18.2 (earlier ◐ -webkit- 7) | ✓ 70 (earlier ◐ -webkit- 15) | ✓ 84 (earlier ◐ -webkit- 18) | ✓ 38 | ✓ 18.2 (earlier ◐ -webkit- 7) | ✓ 14.0 | ✓ 60 (earlier ◐ -webkit- 14) |
 | [`ruby-align`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-align) | ✓ 128 | ✓ 128 | ✓ 38 | ✓ 18.2 | ✓ 114 | ✓ 128 | ✓ 38 | ✓ 18.2 | ✓ 28.0 | ✓ 85 |
@@ -199,7 +199,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.7 (2026-10-22).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
 
 ## Source & Further Reading
 

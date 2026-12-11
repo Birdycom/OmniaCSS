@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.19.0
+
+- The new utilities of OmniaCSS 0.19.0: negative margins (`-m-*`, `-mt-*`, `-mr-*`, `-mb-*`, `-ml-*`, `-mh-*`, `-mv-*`
+  from 0.1 to 5), the viewport heights 25, 50, 75, 200 and 300 in `dvh`, `svh` and `lvh` (`h-*` and `min-h-*`),
+  `font-mono`, `normal-case` (also with `hover:`, `focus:` and `active:`) and `animate-float--subtle` with
+  `--oc-float-x`, `--oc-float-y` and `--oc-float-scale`.
+- The newer CSS features of 0.19.0: `border-shape-*`, `flex-line-count-*`, `flex-wrap-balance`,
+  `flex-wrap-reverse-balance`, `frame-sizing-*`, `margin-trim-*`, `rule-visibility-*`, `scroll-axis-lock-*`,
+  `scroll-markers-before-tabs` / `-after-tabs`, `animate-trigger-*`, `timeline-trigger-*`, `trigger-scope-*`,
+  `animate-range-scroll*` and `all-revert-rule`.
+- OmniaUI classes of 0.19.0: `oc-display--xl` and `oc-hero-media--sticky`.
+
+## 0.18.1
+
+- OmniaUI classes and tokens of 0.18.1: the small field sizes `oc-input--sm` and `oc-select--sm`, the screenshot frame
+  `oc-shot`, `oc-topbar-strip`, the text parts `oc-feature-card__text`, `oc-link-card__text` and `oc-tint-card__text`,
+  the shared control heights (`--oc-control-xs` to `--oc-control-lg`, `--oc-control-line`), `--oc-on-muted-foreground`
+  and `--oc-footer-bottom-ink`.
+
 ## 0.18.0
 
 - Completions and hover CSS for the OmniaUI additions of 0.18.0 for overlays in a dialog: `oc-card--bare`,
