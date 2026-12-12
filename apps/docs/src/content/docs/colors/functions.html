@@ -145,20 +145,29 @@
 .cf-dark { color-scheme: dark; }      /* force one area */</oc-code></oc-demo>
 
           <h4 class="oc-section-content__title mt-6" id="light-dark-images">light-dark() with images <span class="oc-badge-version">v0.19.0</span></h4>
-          <p class="oc-section-content__desc"><code>light-dark()</code> now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet; browsers without it drop the declaration, so put a plain one first.</p>
+          <p class="oc-section-content__desc"><code>light-dark()</code> now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet. Put a plain declaration first, and the image form inside <code>@supports</code> when it holds a <code>var()</code>: a browser cannot check such a declaration until it computes it, so it would keep it and lose the fallback. Here the fallback is the same gradient built from <code>light-dark()</code> colour stops.</p>
           <oc-demo title="light-dark() with gradients">
-<div class="oc-eg"><div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note"><p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the plain fallback gradient.</p></div><div class="oc-eg__panels">
+<div class="oc-eg"><div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note"><p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the fallback, the same gradient from <code>light-dark()</code> colour stops.</p></div><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.scheme-light</code><div class="oc-eg__note">The light gradient of light-dark().</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ld-panel scheme-light p-1 round-2">Customer 1</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.scheme-dark</code><div class="oc-eg__note">The same class: the dark gradient.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ld-panel scheme-dark p-1 round-2">Customer 1</div></div></div>
 </div></div>
 <style>
   .ld-panel {
     color: light-dark(var(--color-black-40), var(--color-white-2));
-    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
-    background-image: light-dark(
-      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
-      linear-gradient(var(--color-black-40), var(--color-black-20))
+    /* fallback: the same gradient from light-dark() colour stops */
+    background-image: linear-gradient(
+      light-dark(var(--color-white-2), var(--color-black-40)),
+      light-dark(var(--color-mistblue-20), var(--color-black-20))
     );
+  }
+  /* behind @supports: with a var() inside, an older browser would keep the declaration and drop the fallback */
+  @supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+    .ld-panel {
+      background-image: light-dark(
+        linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+        linear-gradient(var(--color-black-40), var(--color-black-20))
+      );
+    }
   }
 </style>
 <script>
@@ -166,7 +175,7 @@
   if (CSS.supports("background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))")) document.getElementById("ld-image-note").hidden = true;
 </script>
 <oc-code lang="html">&lt;div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note"&gt;
-  &lt;p class="oc-alert-description"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser does not take images in &lt;code&gt;light-dark()&lt;/code&gt;: both panels show the plain fallback gradient.&lt;/p&gt;
+  &lt;p class="oc-alert-description"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser does not take images in &lt;code&gt;light-dark()&lt;/code&gt;: both panels show the fallback, the same gradient from &lt;code&gt;light-dark()&lt;/code&gt; colour stops.&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class="ld-panel scheme-light p-1 round-2"&gt;Customer 1&lt;/div&gt;
 &lt;div class="ld-panel scheme-dark p-1 round-2"&gt;Customer 1&lt;/div&gt;
@@ -174,11 +183,20 @@
 &lt;style&gt;
   .ld-panel {
     color: light-dark(var(--color-black-40), var(--color-white-2));
-    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
-    background-image: light-dark(
-      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
-      linear-gradient(var(--color-black-40), var(--color-black-20))
+    /* fallback: the same gradient from light-dark() colour stops */
+    background-image: linear-gradient(
+      light-dark(var(--color-white-2), var(--color-black-40)),
+      light-dark(var(--color-mistblue-20), var(--color-black-20))
     );
+  }
+  /* behind @supports: with a var() inside, an older browser would keep the declaration and drop the fallback */
+  @supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+    .ld-panel {
+      background-image: light-dark(
+        linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+        linear-gradient(var(--color-black-40), var(--color-black-20))
+      );
+    }
   }
 &lt;/style&gt;
 
@@ -196,6 +214,7 @@
     linear-gradient(var(--color-black-40), var(--color-black-20))
   );
 }</oc-code>
+          <p class="oc-section-content__desc">The same gradient as a button: <a href="/ui/components/button.html#soft-gradient"><code>.oc-btn--soft</code></a> in OmniaUI, with hover, focus, disabled and loading states, every size, and a tone, a module colour or <code>--oc-btn-tone</code> for other colours.</p>
 
           <h3 class="oc-section-content__title mt-10" id="contrast-color">contrast-color(): readable text on any background</h3>
           <p class="oc-section-content__desc"><code>contrast-color(bg)</code> returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support. The named classes <code>.text-contrast-{color}-{step}</code> do not ask the browser (0.18.0): their black or white is computed per Omnia color at build time, because on mid tones (red-60, magenta-80) Firefox and WebKit picked the weaker one (4.40:1). <code>.text-contrast</code> on a background of your own still uses <code>contrast-color()</code>.</p>

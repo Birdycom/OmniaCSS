@@ -137,7 +137,7 @@ CSS:
 
 #### light-dark() with images
 
-`light-dark()` now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet; browsers without it drop the declaration, so put a plain one first.
+`light-dark()` now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet. Put a plain declaration first, and the image form inside `@supports` when it holds a `var()`: a browser cannot check such a declaration until it computes it, so it would keep it and lose the fallback. Here the fallback is the same gradient built from `light-dark()` colour stops.
 
 #### light-dark() with gradients
 
@@ -145,7 +145,7 @@ HTML:
 
 ```html
 <div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note">
-  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the plain fallback gradient.</p>
+  <p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the fallback, the same gradient from <code>light-dark()</code> colour stops.</p>
 </div>
 <div class="ld-panel scheme-light p-1 round-2">Customer 1</div>
 <div class="ld-panel scheme-dark p-1 round-2">Customer 1</div>
@@ -153,11 +153,20 @@ HTML:
 <style>
   .ld-panel {
     color: light-dark(var(--color-black-40), var(--color-white-2));
-    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
-    background-image: light-dark(
-      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
-      linear-gradient(var(--color-black-40), var(--color-black-20))
+    /* fallback: the same gradient from light-dark() colour stops */
+    background-image: linear-gradient(
+      light-dark(var(--color-white-2), var(--color-black-40)),
+      light-dark(var(--color-mistblue-20), var(--color-black-20))
     );
+  }
+  /* behind @supports: with a var() inside, an older browser would keep the declaration and drop the fallback */
+  @supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+    .ld-panel {
+      background-image: light-dark(
+        linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+        linear-gradient(var(--color-black-40), var(--color-black-20))
+      );
+    }
   }
 </style>
 
@@ -180,6 +189,8 @@ With photos:
   );
 }
 ```
+
+The same gradient as a button: [`.oc-btn--soft`](https://omniaui.eu/ui/components/button#soft-gradient) in OmniaUI, with hover, focus, disabled and loading states, every size, and a tone, a module colour or `--oc-btn-tone` for other colours.
 
 ### contrast-color(): readable text on any background
 

@@ -284,6 +284,8 @@ HTML:
 </style>
 ```
 
+Components follow the scheme of their area too: the soft gradient button [`.oc-btn--soft`](https://omniaui.eu/ui/components/button#soft-gradient) in OmniaUI shows its light gradient inside `.scheme-light` and its dark one inside `.scheme-dark` (see also [`light-dark()` with images](./colors/functions.md#light-dark-images)).
+
 ## Will Change
 
 Hint the browser about upcoming changes for GPU optimization.

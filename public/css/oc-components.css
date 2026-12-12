@@ -433,7 +433,7 @@ flex-direction: column;
 .oc-btn:not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain, .oc-btn--toggle,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="bg-"]
 )):hover {
   background-color: color-mix(in oklab, var(--oc-module, var(--oc-primary)) var(--oc-btn-hover-mix, 100%), var(--oc-btn-hover-tint, var(--oc-foreground)));
@@ -593,14 +593,15 @@ flex-direction: column;
 .oc-btn > iconify-icon { font-size: 1.15em; flex-shrink: 0; }
 
 /* Soft — tinted background in a tone, for row actions (edit, view, delete …) and quiet secondary actions.
-   --soft-primary | --soft-success | --soft-warning | --soft-destructive | --soft-info */
-.oc-btn[class*="oc-btn--soft-"] {
+   --soft-primary | --soft-success | --soft-warning | --soft-destructive | --soft-info
+   Next to .oc-btn--soft (0.19.0) a tone class only gives its colour to the gradient (the :where() adds no specificity). */
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)) {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.12), oklab(from var(--oc-btn-tone) l a b / 0.22));
   /* Light mode: never lighter than L 0.45, so the label reads at 4.5:1 on its own tint (warning, success). */
   color: light-dark(oklab(from var(--oc-btn-tone) min(l, 0.45) a b), var(--oc-btn-tone));
   border-color: transparent;
 }
-.oc-btn[class*="oc-btn--soft-"]:hover {
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.2), oklab(from var(--oc-btn-tone) l a b / 0.32));
   opacity: 1;
 }
@@ -609,6 +610,57 @@ flex-direction: column;
 .oc-btn--soft-warning { --oc-btn-tone: var(--oc-warning); }
 .oc-btn--soft-destructive { --oc-btn-tone: var(--oc-destructive); }
 .oc-btn--soft-info { --oc-btn-tone: var(--oc-info, light-dark(var(--color-deepskyblue-70), var(--color-skyblue-50))); }
+
+/* Soft (0.19.0) — a calm vertical gradient with a thin edge, no glow and no lift. Without a tone it is neutral: white-2 to
+   mistblue-20 in light mode, black-40 to black-20 in dark mode.
+   Colour, from the quickest to the most by hand:
+   - a tone class next to it: .oc-btn--soft-primary | -success | -warning | -destructive | -info (React/Vue/Blade: tone);
+   - a module colour on the button: data-module="green" (module prop: blue, green, purple, gold, cyan, pink, red, orange,
+     teal, slate or your own name);
+   - one variable, your own colour: --oc-btn-tone (e.g. var(--color-purple-60)). Both ends of the gradient, the edge and
+     the label are mixed from it per theme; the label stays at 4.5:1 or more, also pressed (light: the deep end at L 0.85 or more, the label at L 0.38 at most, dark: L 0.9 at least, chroma capped so the
+     colour stays inside sRGB and is not clipped to a lighter or darker one);
+   - two variables, your own ends: --oc-btn-soft-from / --oc-btn-soft-to, each best a light-dark() pair; then
+     --oc-btn-soft-ink (label) and --oc-btn-soft-edge are yours to check too.
+   The --oc-btn-soft-tint-* values hold var(--oc-btn-tone) without a fallback: without a tone they are invalid and the
+   var() chains below fall back to the neutral tokens.
+   Base: one gradient whose stops are light-dark() colours (every browser with light-dark()). Where light-dark() also takes
+   images, a light-dark() of two gradients replaces it inside @supports: a var() in that declaration would otherwise make
+   it invalid at computed time in older browsers and wipe out the fallback. Both give the same picture.
+   Hover and pressed mix the ends 8% / 14% towards the label colour: deeper in light mode, lighter in dark mode. */
+.oc-btn--soft {
+  --oc-btn-soft-tint-lf: color-mix(in oklab, var(--oc-btn-tone) 8%, var(--color-white-2));
+  --oc-btn-soft-tint-lt: oklch(from color-mix(in oklab, var(--oc-btn-tone) 24%, var(--color-white-2)) max(l, 0.85) c h);
+  --oc-btn-soft-tint-df: color-mix(in oklab, var(--oc-btn-tone) 14%, var(--color-black-40));
+  --oc-btn-soft-tint-dt: color-mix(in oklab, var(--oc-btn-tone) 24%, var(--color-black-30));
+  --oc-btn-soft-tint-edge: light-dark(color-mix(in oklab, var(--oc-btn-tone) 40%, var(--color-white-2)), color-mix(in oklab, var(--oc-btn-tone) 45%, var(--color-black-30)));
+  --oc-btn-soft-tint-ink: light-dark(oklch(from var(--oc-btn-tone) min(l, 0.38) min(c, 0.11) h), oklch(from var(--oc-btn-tone) max(l, 0.9) min(c, 0.05) h));
+  --oc-btn-soft-lf: var(--oc-btn-soft-from, var(--oc-btn-soft-tint-lf, var(--color-white-2)));
+  --oc-btn-soft-lt: var(--oc-btn-soft-to, var(--oc-btn-soft-tint-lt, var(--color-mistblue-20)));
+  --oc-btn-soft-df: var(--oc-btn-soft-from, var(--oc-btn-soft-tint-df, var(--color-black-40)));
+  --oc-btn-soft-dt: var(--oc-btn-soft-to, var(--oc-btn-soft-tint-dt, var(--color-black-20)));
+  --oc-btn-soft-fg: var(--oc-btn-soft-ink, var(--oc-btn-soft-tint-ink, light-dark(var(--color-black-40), var(--color-white-2))));
+  --oc-btn-soft-shade: 0%;
+  border-color: var(--oc-btn-soft-edge, var(--oc-btn-soft-tint-edge, light-dark(var(--color-mistblue-40), var(--color-black-10))));
+  /* border-box: the gradient also runs under the 1px edge, so no stripe of the other end shows at the sides. */
+  background: linear-gradient(
+    color-mix(in oklab, light-dark(var(--oc-btn-soft-lf), var(--oc-btn-soft-df)), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)),
+    color-mix(in oklab, light-dark(var(--oc-btn-soft-lt), var(--oc-btn-soft-dt)), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade))
+  ) border-box;
+  color: var(--oc-btn-soft-fg);
+}
+@supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+  .oc-btn--soft {
+    background-image: light-dark(
+      linear-gradient(color-mix(in oklab, var(--oc-btn-soft-lf), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)), color-mix(in oklab, var(--oc-btn-soft-lt), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade))),
+      linear-gradient(color-mix(in oklab, var(--oc-btn-soft-df), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)), color-mix(in oklab, var(--oc-btn-soft-dt), var(--oc-btn-soft-fg) var(--oc-btn-soft-shade)))
+    );
+  }
+}
+.oc-btn--soft:hover,
+.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; opacity: 1; }
+.oc-btn--soft:active,
+.oc-btn--soft[aria-pressed="true"] { --oc-btn-soft-shade: 14%; }
 
 /* Plain — only the icon: no surface, no padding; muted until hovered (menus, toolbars, inline actions). */
 .oc-btn--plain {
@@ -4541,10 +4593,12 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
    by hand. Add .oc-btn--pill for round ends.
    0.18.1: both ends of the fill are capped at a lightness of 0.5 (oklch), so white text keeps at least 4.5:1 on any accent
    and in dark mode too (a light brand color gave 2.3:1, the glow call to action 3.7:1). A dark accent stays as it is.
+   0.19.0: the end is 0.1 darker than the start (and leans further towards --oc-accent-to): with both ends at 0.5 most
+   accents gave two equal ends and the gradient looked like a flat fill. White text: the start is the lightest point.
    --oc-btn-gradient-from / --oc-btn-gradient-to set the ends by hand (then --oc-btn-gradient-ink is yours to check). */
 .oc-btn--gradient {
   --oc-btn-gradient-from: oklab(from var(--oc-accent-from) min(l, 0.5) a b);
-  --oc-btn-gradient-to: oklab(from color-mix(in oklch, var(--oc-accent-from) 72%, var(--oc-accent-to)) min(l, 0.5) a b);
+  --oc-btn-gradient-to: oklab(from color-mix(in oklch, var(--oc-accent-from) 45%, var(--oc-accent-to)) calc(min(l, 0.5) - 0.1) a b);
   border-color: transparent;
   /* border-box: the gradient also runs under the transparent 1px border of .oc-btn; from the padding box it would
      repeat in that border and show a thin stripe of the other end's color on both sides. */
@@ -4555,13 +4609,8 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
   .oc-btn--gradient { color: var(--oc-btn-gradient-ink, contrast-color(var(--oc-btn-gradient-from))); }
 }
 .oc-btn--gradient:hover { filter: brightness(0.93); opacity: 1; }
-/* Glass button: the quiet companion of the gradient button, a soft translucent surface with a clear edge. */
-.oc-btn--glass {
-  border-color: var(--oc-border-strong);
-  background: var(--oc-surface);
-  color: var(--oc-foreground);
-}
-.oc-btn--glass:hover { background: var(--oc-surface-strong); }
+/* Glass button (.oc-btn--glass): 0.19.0 draws the same glass as the liquid sheet and the glass bar, from the shared
+   --oc-liquid-* tokens in parts/media-glass-liquid.css (one place to tune it). */
 
 /* Link with an arrow that moves on hover */
 .oc-link-arrow {
@@ -8199,7 +8248,7 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="bg-"]
 )) {
   background: var(--oc-module, var(--oc-primary));
@@ -8207,7 +8256,7 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info,
   [class*="text-"]
 )) {
   color: var(--oc-module-fg, var(--oc-primary-foreground));
@@ -8215,13 +8264,17 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 :where(.oc-btn:where([data-module], [data-module] *):not(:where(
   .oc-btn--secondary, .oc-btn--outline, .oc-btn--ghost, .oc-btn--link, .oc-btn--destructive, .oc-btn--success,
   .oc-btn--gradient, .oc-btn--glass, .oc-btn--neon, .oc-btn--plain,
-  .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
+  .oc-btn--soft, .oc-btn--soft-primary, .oc-btn--soft-success, .oc-btn--soft-warning, .oc-btn--soft-destructive, .oc-btn--soft-info
 ))):not(x-oc-btn):not(y-oc-btn) {
   background: var(--oc-module, var(--oc-primary));
   color: var(--oc-module-fg, var(--oc-primary-foreground));
 }
 .oc-btn--link:where([data-module], [data-module] *) { color: var(--oc-module, var(--oc-primary)); }
 .oc-btn--soft-primary:where([data-module], [data-module] *) { --oc-btn-tone: var(--oc-module, var(--oc-primary)); }
+/* Soft gradient (0.19.0): only with data-module on the button itself (module prop); inside a module area the neutral
+   gradient keeps its own look. A tone class (--soft-success and so on) next to it still wins;
+   only --soft-primary follows the module (rule above), as primary does everywhere else. */
+.oc-btn--soft:where([data-module]):not(:where([class*="oc-btn--soft-"])) { --oc-btn-tone: var(--oc-module, var(--oc-primary)); }
 
 /* Badge: only a badge that carries data-module itself (solid) or variant="module" (soft tint, module text). */
 .oc-badge[data-module]:not(:where(
@@ -14672,26 +14725,46 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 
 /* parts/media-glass-liquid.css */
 /* File: packages/ui/src/parts/media-glass-liquid.css
-   Map: liquid sheet (.oc-glass--liquid: clear tint, strong blur + saturation, inner light, specular rim) -> menu bar
-   (.oc-glass-bar: items with icon and label, the current one in a raised bubble) -> icon-only and round button -> fallbacks
+   Map: shared tokens (one glass for sheet, bar, header and button) -> liquid sheet (.oc-glass--liquid: tint, strong blur
+   + saturation, inner light, specular rim) -> glass button (.oc-btn--glass) -> menu bar (.oc-glass-bar: items with icon
+   and label, the current one in a raised bubble) -> icon-only and round button -> fallbacks
    Liquid glass in the style of recent desktop and phone systems, in CSS only: the backdrop is blurred and brightened,
    the edge catches light. Put it over a photo or colourful content; on a plain page it looks like a soft card.
    With glass-lens.js in Chromium the liquid sheet and the bar get the lens too (see media-glass.css). */
 
+/* 0.19.0: one glass. The liquid sheet, the menu bar, the glass site header and the glass button (.oc-btn--glass) all
+   draw the same glass from these tokens; tune the effect here (or on any parent). Before, the bar had a denser tint than
+   the sheet and the button was a separate 4% surface without blur, so they looked like three different materials.
+   Tint under the text: dense enough that small labels (bar items, buttons) keep 4.5:1 over a busy photo; a dark tint
+   in dark mode, since light text on a lit-up colour shape did not read. */
+:root {
+  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
+  --oc-liquid-tint-hover: light-dark(oklch(100% 0 0deg / 0.74), oklch(26% 0.02 260deg / 0.66));
+  --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
+  --oc-liquid-blur: 10px;
+  --oc-liquid-boost: saturate(1.9) brightness(1.1) contrast(1.05);
+  /* The whole filter, for other glass that reads it (OmniaCSS .glass). It resolves here on :root, so tune the glass
+     with --oc-liquid-blur and --oc-liquid-boost (on :root, a parent or one sheet; --clear and --frost set the blur). */
+  --oc-liquid-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
+  --oc-liquid-shadow: 0 10px 30px -10px oklch(0% 0 0deg / 0.35);
+  --oc-liquid-inner:
+    inset 2px 2px 1px -2px oklch(100% 0 0deg / 0.95),
+    inset -2px -2px 1px -2px oklch(100% 0 0deg / 0.7),
+    inset 0 0 10px 1px oklch(100% 0 0deg / 0.22),
+    inset 0 -8px 16px -12px oklch(100% 0 0deg / 0.35);
+  --oc-liquid-rim: linear-gradient(135deg, oklch(100% 0 0deg / 1), oklch(100% 0 0deg / 0.15) 25%, oklch(100% 0 0deg / 0) 50%, oklch(100% 0 0deg / 0.15) 75%, oklch(100% 0 0deg / 0.8));
+}
+
 .oc-glass.oc-glass--liquid,
 .oc-glass--liquid,
 .oc-glass-bar,
-.oc-site-header--glass .oc-site-header__inner {
-  /* Tint under the text (2/12): dense enough that small text keeps 4.5:1 over a bright, colourful backdrop;
-     a dark tint in dark mode, since light text on a lit-up colour shape did not read. */
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.5), oklch(18% 0.02 260deg / 0.55));
-  --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
-  --oc-liquid-blur: 5px;
+.oc-site-header--glass .oc-site-header__inner,
+.oc-btn--glass {
   position: relative;
   isolation: isolate;
   background: none;
   border: 1px solid var(--oc-liquid-edge);
-  box-shadow: 0 10px 30px -10px oklch(0% 0 0deg / 0.35);
+  box-shadow: var(--oc-liquid-shadow);
 }
 /* The lens itself sits on ::after behind the content (not on the element: backdrop-filter there would trap a
    position: fixed tooltip inside). Light enters at the top left and leaves at the bottom right; a soft glow runs
@@ -14699,43 +14772,45 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 .oc-glass.oc-glass--liquid::after,
 .oc-glass--liquid::after,
 .oc-glass-bar::after,
-.oc-site-header--glass .oc-site-header__inner::after {
+.oc-site-header--glass .oc-site-header__inner::after,
+.oc-btn--glass::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   background: var(--oc-liquid-tint);
-  box-shadow:
-    inset 2px 2px 1px -2px oklch(100% 0 0deg / 0.95),
-    inset -2px -2px 1px -2px oklch(100% 0 0deg / 0.7),
-    inset 0 0 10px 1px oklch(100% 0 0deg / 0.22),
-    inset 0 -8px 16px -12px oklch(100% 0 0deg / 0.35);
-  backdrop-filter: blur(var(--oc-liquid-blur)) saturate(1.9) brightness(1.1) contrast(1.05);
+  box-shadow: var(--oc-liquid-inner);
+  -webkit-backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
+  backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost);
   pointer-events: none;
 }
-/* Specular rim: bright on the top-left and bottom-right edge, only on the border ring. */
+/* Specular rim: bright on the top-left and bottom-right edge, only on the border ring. A busy glass button keeps its
+   ::before for the spinner. */
 .oc-glass--liquid::before,
 .oc-glass-bar::before,
-.oc-site-header--glass .oc-site-header__inner::before {
+.oc-site-header--glass .oc-site-header__inner::before,
+.oc-btn--glass:not([aria-busy="true"])::before {
   content: "";
   position: absolute;
   inset: -1px;
   z-index: 1;
   padding: 1.5px;
   border-radius: inherit;
-  background: linear-gradient(135deg, oklch(100% 0 0deg / 1), oklch(100% 0 0deg / 0.15) 25%, oklch(100% 0 0deg / 0) 50%, oklch(100% 0 0deg / 0.15) 75%, oklch(100% 0 0deg / 0.8));
+  background: var(--oc-liquid-rim);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
 }
 
-/* Menu bar: a pill of items, each an icon over a short label. Small labels need a calmer backdrop than a sheet with
-   large text: in light mode the bar takes a denser white tint and a stronger blur, so icons and labels stay readable
-   over a busy photo (the dark tint is unchanged: light text on a darkened photo already reads well). */
+/* Glass button: the same glass as the bar and the sheet (tokens above), in the button shape; the label in the page
+   foreground. Hover makes the tint a little denser. Put it on a photo or a coloured band: it blurs what lies behind it. */
+.oc-btn--glass { color: var(--oc-foreground); }
+.oc-btn--glass:hover,
+.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); opacity: 1; }
+
+/* Menu bar: a pill of items, each an icon over a short label (the shared glass tokens above). */
 .oc-glass-bar {
-  --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
-  --oc-liquid-blur: 10px;
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
@@ -14790,24 +14865,26 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 
 /* Less transparency asked for, or no backdrop-filter: a solid bar that still reads as one. */
 @media (prefers-reduced-transparency: reduce) {
-  .oc-glass--liquid, .oc-glass-bar { --oc-liquid-tint: var(--oc-card); }
-  .oc-glass--liquid::after, .oc-glass-bar::after { backdrop-filter: none; }
+  :root, .oc-glass--liquid, .oc-glass-bar, .oc-btn--glass { --oc-liquid-tint: var(--oc-card); --oc-liquid-tint-hover: var(--oc-muted); }
+  .oc-glass--liquid::after, .oc-glass-bar::after, .oc-btn--glass::after { backdrop-filter: none; }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .oc-glass--liquid, .oc-glass-bar { --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.85), oklch(25% 0.02 260deg / 0.9)); }
+  :root, .oc-glass--liquid, .oc-glass-bar, .oc-btn--glass { --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.85), oklch(25% 0.02 260deg / 0.9)); }
 }
 /* Firefox (no backdrop root): the lens filter moves from ::after to the sheet itself, see media-glass.css. */
 @supports (-moz-appearance: none) {
   .oc-glass.oc-glass--liquid,
   .oc-glass--liquid,
   .oc-glass-bar,
-  .oc-site-header--glass .oc-site-header__inner { backdrop-filter: blur(var(--oc-liquid-blur)) saturate(1.9) brightness(1.1) contrast(1.05); }
+  .oc-site-header--glass .oc-site-header__inner,
+  .oc-btn--glass { backdrop-filter: blur(var(--oc-liquid-blur)) var(--oc-liquid-boost); }
   .oc-glass.oc-glass--liquid::after,
   .oc-glass--liquid::after,
   .oc-glass-bar::after,
-  .oc-site-header--glass .oc-site-header__inner::after { backdrop-filter: none; }
+  .oc-site-header--glass .oc-site-header__inner::after,
+  .oc-btn--glass::after { backdrop-filter: none; }
   @media (prefers-reduced-transparency: reduce) {
-    .oc-glass.oc-glass--liquid, .oc-glass--liquid, .oc-glass-bar, .oc-site-header--glass .oc-site-header__inner { backdrop-filter: none; }
+    .oc-glass.oc-glass--liquid, .oc-glass--liquid, .oc-glass-bar, .oc-site-header--glass .oc-site-header__inner, .oc-btn--glass { backdrop-filter: none; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -14990,11 +15067,12 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 }
 /* Lens (glass-lens.js, Chromium only): the script builds an SVG filter with a displacement map the exact size of the
    sheet and sets --oc-glass-lens: url(#oc-lens-WxH) and data-oc-lens. The middle of the map is neutral, so only the
-   edge bends what is behind it; the backdrop stays almost sharp. Other browsers (html.oc-no-lens) keep frosted glass. */
-:is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after {
+   edge bends what is behind it; the backdrop stays almost sharp. Other browsers (html.oc-no-lens) keep frosted glass.
+   0.19.0: the glass button (.oc-btn--glass) is the same glass, so it takes the lens too. */
+:is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after {
   backdrop-filter: var(--oc-glass-lens) blur(var(--oc-glass-lens-blur)) saturate(160%);
 }
-.oc-no-lens :is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after { backdrop-filter: blur(var(--oc-glass-blur)) saturate(160%); }
+.oc-no-lens :is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after { backdrop-filter: blur(var(--oc-glass-blur)) saturate(160%); }
 .oc-lens-defs { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; pointer-events: none; }
 
 /* Panel: a layer inside a sheet (a group of settings, a meter, a list): a second, lighter pane of glass with its own
@@ -15035,7 +15113,7 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
     --oc-glass-panel-strong: var(--oc-muted);
   }
   .oc-glass::after,
-  :is(.oc-glass, .oc-glass-bar)[data-oc-lens]::after { backdrop-filter: none; background-image: none; }
+  :is(.oc-glass, .oc-glass-bar, .oc-btn--glass)[data-oc-lens]::after { backdrop-filter: none; background-image: none; }
 }
 /* No backdrop-filter (older browsers, some embedded web views): an unblurred see-through sheet is unreadable, so the
    tint turns nearly solid. */

@@ -33,7 +33,7 @@
   
   <link rel="preload" href="/fonts/docs/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/docs/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/omnia-site.css?v=708cc5f162"><link rel="stylesheet" href="/css/oc-components.css?v=91ff55ad00"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=a93abaf15e"><link rel="stylesheet" href="/css/oc-blocks.css?v=5e865521bb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=25cc809374"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=ada032321a"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=5abbb8eed1">
+  <link rel="stylesheet" href="/css/omnia-site.css?v=c3042983fa"><link rel="stylesheet" href="/css/oc-components.css?v=ab73d3a6ec"><link rel="stylesheet" href="/css/oc-code-syntax.css?v=a93abaf15e"><link rel="stylesheet" href="/css/oc-blocks.css?v=5e865521bb"><link rel="stylesheet" href="/css/oc-layout-module.css?v=0a459385b4"><link rel="stylesheet" href="/css/omnia_site.css?v=25cc809374"><link rel="stylesheet" href="/css/oc-docs-shell.css?v=ada032321a"><link rel="stylesheet" href="/fonts/docs/docs-fonts.css"><link rel="stylesheet" href="/css/oc-docs-v2.css?v=5abbb8eed1">
   <!-- Optional progressive enhancement: only REMEMBERS the choice between pages (localStorage). The switch itself is CSS-only (:has + color-scheme). -->
   <script>
     // OmniaCSS and OmniaUI are different origins with their own localStorage: links to the sister site carry the choice as ?oc-theme=.
@@ -331,20 +331,29 @@
 <span class="cls">.cf-dark</span> { <span class="hl-prop">color-scheme</span>: dark; }      <span class="hl-comment">/* force one area */</span></code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div></div></div>
 
           <h4 class="oc-section-content__title mt-6" id="light-dark-images">light-dark() with images <span class="oc-badge-version">v0.19.0</span></h4>
-          <p class="oc-section-content__desc"><code>light-dark()</code> now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet; browsers without it drop the declaration, so put a plain one first.</p>
+          <p class="oc-section-content__desc"><code>light-dark()</code> now also takes images, not only colors: a different background picture or gradient per theme in one declaration. New in Chromium in 2026 and not in MDN's data yet. Put a plain declaration first, and the image form inside <code>@supports</code> when it holds a <code>var()</code>: a browser cannot check such a declaration until it computes it, so it would keep it and lose the fallback. Here the fallback is the same gradient built from <code>light-dark()</code> colour stops.</p>
           <div class="oc-demo oc-demo--v2"><div class="oc-demo__bar"><h4 class="oc-demo__title">light-dark() with gradients</h4><div class="oc-demo__tablist" role="radiogroup" aria-label="Show"><label class="oc-demo__tab"><input type="radio" name="oc-demo-5" value="preview" checked><span>Preview</span></label><label class="oc-demo__tab"><input type="radio" name="oc-demo-5" value="code-1"><span>HTML</span></label></div><div class="oc-demo__widths" role="radiogroup" aria-label="Preview width"><label class="oc-demo__width oc-tooltip" data-tooltip="Full width"><input type="radio" name="oc-demo-5-width" value="full" aria-label="Full width" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Tablet (48rem)"><input type="radio" name="oc-demo-5-width" value="tablet" aria-label="Tablet (48rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M11 18h2" /></svg></label><label class="oc-demo__width oc-tooltip" data-tooltip="Phone (24rem)"><input type="radio" name="oc-demo-5-width" value="phone" aria-label="Phone (24rem)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg></label></div></div><div class="oc-demo__preview oc-theme-scope">
-<div class="oc-eg"><div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note"><p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the plain fallback gradient.</p></div><div class="oc-eg__panels">
+<div class="oc-eg"><div class="oc-alert oc-alert--info mb-1" role="status" id="ld-image-note"><p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not take images in <code>light-dark()</code>: both panels show the fallback, the same gradient from <code>light-dark()</code> colour stops.</p></div><div class="oc-eg__panels">
 <div class="oc-eg__panel"><code class="oc-eg__name">.scheme-light</code><div class="oc-eg__note">The light gradient of light-dark().</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ld-panel scheme-light p-1 round-2">Customer 1</div></div></div>
 <div class="oc-eg__panel"><code class="oc-eg__name">.scheme-dark</code><div class="oc-eg__note">The same class: the dark gradient.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="ld-panel scheme-dark p-1 round-2">Customer 1</div></div></div>
 </div></div>
 <style>
   .ld-panel {
     color: light-dark(var(--color-black-40), var(--color-white-2));
-    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
-    background-image: light-dark(
-      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
-      linear-gradient(var(--color-black-40), var(--color-black-20))
+    /* fallback: the same gradient from light-dark() colour stops */
+    background-image: linear-gradient(
+      light-dark(var(--color-white-2), var(--color-black-40)),
+      light-dark(var(--color-mistblue-20), var(--color-black-20))
     );
+  }
+  /* behind @supports: with a var() inside, an older browser would keep the declaration and drop the fallback */
+  @supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+    .ld-panel {
+      background-image: light-dark(
+        linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+        linear-gradient(var(--color-black-40), var(--color-black-20))
+      );
+    }
   }
 </style>
 <script>
@@ -370,8 +379,17 @@
 17
 18
 19
-20</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-alert oc-alert--info mb-1"</span> <span class="hl-attr">role</span>=<span class="hl-string">"status"</span> <span class="hl-attr">id</span>=<span class="hl-string">"ld-image-note"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-alert-description"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;b</span><span class="hl-tag">&gt;</span>Not in this browser yet.<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span> Your browser does not take images in <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>light-dark()<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>: both panels show the plain fallback gradient.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29</pre><pre class="code-preview"><code><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-alert oc-alert--info mb-1"</span> <span class="hl-attr">role</span>=<span class="hl-string">"status"</span> <span class="hl-attr">id</span>=<span class="hl-string">"ld-image-note"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-string">"oc-alert-description"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;b</span><span class="hl-tag">&gt;</span>Not in this browser yet.<span class="hl-tag">&lt;/b</span><span class="hl-tag">&gt;</span> Your browser does not take images in <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>light-dark()<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>: both panels show the fallback, the same gradient from <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>light-dark()<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span> colour stops.<span class="hl-tag">&lt;/p</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"ld-panel scheme-light p-1 round-2"</span><span class="hl-tag">&gt;</span>Customer 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-string">"ld-panel scheme-dark p-1 round-2"</span><span class="hl-tag">&gt;</span>Customer 1<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
@@ -379,11 +397,20 @@
 <span class="hl-tag">&lt;style</span><span class="hl-tag">&gt;</span>
   .ld-panel {
     color: light-dark(var(--color-black-40), var(--color-white-2));
-    background-image: linear-gradient(var(--color-mistblue-20), var(--color-mistblue-40)); /* fallback */
-    background-image: light-dark(
-      linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
-      linear-gradient(var(--color-black-40), var(--color-black-20))
+    /* fallback: the same gradient from light-dark() colour stops */
+    background-image: linear-gradient(
+      light-dark(var(--color-white-2), var(--color-black-40)),
+      light-dark(var(--color-mistblue-20), var(--color-black-20))
     );
+  }
+  /* behind @supports: with a var() inside, an older browser would keep the declaration and drop the fallback */
+  @supports (background-image: light-dark(linear-gradient(white, white), linear-gradient(black, black))) {
+    .ld-panel {
+      background-image: light-dark(
+        linear-gradient(var(--color-white-2), var(--color-mistblue-20)),
+        linear-gradient(var(--color-black-40), var(--color-black-20))
+      );
+    }
   }
 <span class="hl-tag">&lt;/style</span><span class="hl-tag">&gt;</span>
 
@@ -410,6 +437,7 @@
     linear-gradient(var(<span class="hl-variable">--color-black-40</span>), var(<span class="hl-variable">--color-black-20</span>))
   );
 }</code></pre><button type="button" class="oc-code-copy" data-oc-copy="" aria-label="Copy code">Copy</button></div>
+          <p class="oc-section-content__desc">The same gradient as a button: <a href="https://omniaui.test/ui/components/button#soft-gradient"><code>.oc-btn--soft</code></a> in OmniaUI, with hover, focus, disabled and loading states, every size, and a tone, a module colour or <code>--oc-btn-tone</code> for other colours.</p>
 
           <h3 class="oc-section-content__title mt-10" id="contrast-color">contrast-color(): readable text on any background</h3>
           <p class="oc-section-content__desc"><code>contrast-color(bg)</code> returns white or black, whichever contrasts most. Keep a fixed color before it for browsers without support. The named classes <code>.text-contrast-{color}-{step}</code> do not ask the browser (0.18.0): their black or white is computed per Omnia color at build time, because on mid tones (red-60, magenta-80) Firefox and WebKit picked the weaker one (4.40:1). <code>.text-contrast</code> on a background of your own still uses <code>contrast-color()</code>.</p>

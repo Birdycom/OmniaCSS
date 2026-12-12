@@ -445201,13 +445201,15 @@ select {
 }
 
 /* Glass (frosted glass): a translucent tint, a faint edge in the same tint and a blurred, more saturated backdrop.
-   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop (blur(14px) saturate(1.4)).
+   Tune: --oc-glass-tint (white), --oc-glass-alpha (0.12), --oc-glass-backdrop. The backdrop filter is the shared glass
+   token --oc-liquid-filter (OmniaUI: the liquid sheet, the glass bar and the glass button) when it is set, otherwise
+   blur(14px) saturate(1.4). The tint stays its own: a light frost that lets a colourful band show through.
    Needs something colorful behind it; without backdrop-filter support it stays a readable tinted panel. */
 .glass {
   border: 1px solid oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/0.35);
   background-color: oklab(from var(--oc-glass-tint, var(--color-white-50)) l a b/var(--oc-glass-alpha, 0.12));
-  backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
-  -webkit-backdrop-filter: var(--oc-glass-backdrop, blur(14px) saturate(1.4));
+  backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
+  -webkit-backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
 }
 
 /* Transition property — with a default duration and easing as longhands, so .duration-*, .ease-* and .delay-* (below) override them */

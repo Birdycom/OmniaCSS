@@ -322,7 +322,7 @@ Glassmorphism effects using `.backdrop-blur-{size}` and friends.
 | `.backdrop-brightness-{50,100,125}` | brightness(0.5 / 1 / 1.25) |
 | `.backdrop-contrast-{50,100,150}` | contrast(0.5 / 1 / 1.5) |
 | `.backdrop-saturate-{0,100,150}` | saturate(0 / 1 / 1.5) |
-| `.glass` | blur(14px) saturate(1.4) (--oc-glass-backdrop), plus a white tint at 12% (--oc-glass-tint, --oc-glass-alpha) and a 1px edge in that tint |
+| `.glass` | the shared glass filter `--oc-liquid-filter` when it is set (OmniaUI: the same as the liquid glass and the glass button), else blur(14px) saturate(1.4); change it with --oc-glass-backdrop; plus a white tint at 12% (--oc-glass-tint, --oc-glass-alpha) and a 1px edge in that tint |
 | `.backdrop-grayscale` · `.backdrop-sepia` · `.backdrop-invert` (and `-0`) | grayscale(1) / sepia(1) / invert(1) |
 | `.backdrop-hue-rotate-{0,30,90,180}` | hue-rotate(…deg) |
 | `.backdrop-opacity-{0,50,100}` | opacity(0 / 0.5 / 1) |
@@ -369,7 +369,7 @@ HTML:
 
 ### Glass
 
-`.glass` is frosted glass in one class: a translucent white tint, a faint edge in the same tint and `backdrop-filter: blur(14px) saturate(1.4)`. Change the tint, its strength and the filter with three variables. Compare the left half of each picture (no glass) with the right half.
+`.glass` is frosted glass in one class: a translucent white tint, a faint edge in the same tint and a blurred, more colourful backdrop: `blur(14px) saturate(1.4)` on its own, or with OmniaUI the shared token `--oc-liquid-filter`, the same glass as the [liquid glass](https://omniaui.eu/ui/components/glass#liquid) and the [glass button](https://omniaui.eu/ui/components/button#showcase-buttons). Change the tint, its strength and the filter with three variables. Compare the left half of each picture (no glass) with the right half.
 
 #### Glass
 
