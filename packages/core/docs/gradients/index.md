@@ -195,9 +195,7 @@ Stops set custom properties, so they combine with every gradient class. `.text-g
 HTML:
 
 ```html
-<h2 class="text-gradient bg-linear-to-r from-blue to-purple">Plan your week in one place</h2>
-
-<!-- the heading above: any color as a stop, also light-dark(), through the two stop tokens in a class of your own -->
+<!-- any color as a stop, also light-dark(), through the two stop tokens in a class of your own (or the stop utilities, e.g. from-blue to-purple) -->
 <h2 class="text-gradient bg-linear-to-r gr-headline--brand">Plan your week in one place</h2>
 
 <style>

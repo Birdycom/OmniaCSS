@@ -59,7 +59,7 @@ HTML:
 
 ```html
 <section class="grid gap-1 place-center text-center min-block-size-68">
-  <h1>Company 1</h1>
+  <h2>Company 1</h2>
   <p>Customers, products and invoices in one place. Start free, upgrade when you grow.</p>
   <div class="flex wrap justify-center gap-0.5">
     <button class="oc-btn">Get started</button>
@@ -102,25 +102,3 @@ Run `npm run build` to compile the SCSS; all classes end up in `public/css/omnia
 ### Related pages
 
 [Overview](./index.md) · [Align Self](./align-self.md) · [Place Items](./place-items.md)
-
-```html
-<section class="grid gap-1 place-center text-center min-block-size-68">
-  <h1>Company 1</h1>
-  <p>Customers, products and invoices in one place. …</p>
-  <div class="flex wrap justify-center gap-0.5">
-    <button class="oc-btn">Get started</button>
-    <button class="oc-btn oc-btn--outline">See pricing</button>
-  </div>
-</section>
-```
-
-```html
-<section class="grid gap-1 place-center text-center min-block-size-68">
-  <h1>Company 1</h1>
-  <p>Customers, products and invoices in one place. …</p>
-  <div class="flex wrap justify-center gap-0.5">
-    <button class="oc-btn">Get started</button>
-    <button class="oc-btn oc-btn--outline">See pricing</button>
-  </div>
-</section>
-```

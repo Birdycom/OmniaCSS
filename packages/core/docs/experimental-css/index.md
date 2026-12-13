@@ -225,7 +225,7 @@ HTML:
 <div>
   <b>Not in this browser yet.</b>
   Your browser does not draw scroll markers or scroll buttons: there are no dots or arrows, but you can still scroll or swipe the slides.
-  <ul class="scroll-markers-after" tabindex="0" aria-label="Carousel with scroll markers">
+  <ul class="scroll-markers-after focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-royalblue-50 focus-visible:outline-offset-1" tabindex="0" aria-label="Carousel with scroll markers">
     <li><b>Product 1</b><span>24 euro a month</span></li>
     <li><b>Product 2</b><span>39 euro a month</span></li>
     <li><b>Product 3</b><span>12 euro, one-off</span></li>
@@ -506,7 +506,7 @@ HTML:
   <b>Not confirmed yet.</b> In our test Chrome 158 knows <code>frame-sizing</code> but still kept this frame at its default height of 150px; the property may still need a flag or a later version. Without it the frame keeps 150px and scrolls.
 </div>
 <iframe class="frame-sizing-content-height w-full border border-solid border-gray-30 round-2" title="Order status of Order 1"
-  srcdoc="<meta name='responsive-embedded-sizing'><p>Order 1 for Customer 1</p><p>Packed on Monday.</p><p>Shipped on Tuesday.</p><p>Out for delivery on Wednesday.</p><p>Delivered on Thursday.</p>"></iframe>
+  srcdoc="<meta name='responsive-embedded-sizing'><style>body:focus-visible{outline:2px solid royalblue;outline-offset:-2px}</style><body tabindex='0'><p>Order 1 for Customer 1</p><p>Packed on Monday.</p><p>Shipped on Tuesday.</p><p>Out for delivery on Wednesday.</p><p>Delivered on Thursday.</p>"></iframe>
 ```
 
 ### Scroll-triggered animations

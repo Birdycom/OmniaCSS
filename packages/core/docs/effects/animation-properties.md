@@ -360,6 +360,7 @@ HTML:
 ```html
 <!-- The wave path is 240 x 80 px; the other shapes scale with their box -->
 <div class="relative block-size-20 inline-size-60">
+  <svg viewBox="0 0 240 80" aria-hidden="true"><path d="M 0 40 C 40 0, 80 80, 120 40 S 200 0, 240 40" fill="none" stroke="currentColor"/></svg> <!-- the wave as a guide line (optional) -->
   <span class="arrow absolute top-0 left-0 offset-path-wave offset-rotate-auto offset-anchor-center animate-follow-path"></span>
 </div>
 <div class="relative h-8.7 w-12.5">

@@ -13,6 +13,11 @@ on:
 permissions:
   contents: read
 
+# One run per tag (or manual run per branch): a second run of the same ref cancels the one still going.
+concurrency:
+  group: omniacss-vscode-release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   publish:
     runs-on: ubuntu-latest

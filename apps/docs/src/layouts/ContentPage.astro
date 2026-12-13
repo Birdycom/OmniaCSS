@@ -16,9 +16,10 @@ const match = source.match(/^<!--oc-page (.*?)-->\r?\n?/);
 // The meta must be one line of valid JSON; otherwise the page would silently lose its layout.
 if (!match && source.startsWith("<!--oc-page")) throw new Error(`${route}: the oc-page meta must be on the first line (no raw line breaks; use \\n inside strings)`);
 const meta = match ? JSON.parse(match[1]) : {};
-// Shared parts: <!--oc-include name--> is replaced by src/partials/name.html (the "Our story" parts on the home and /story.html).
+// Shared parts: <!--oc-include name--> is replaced by src/partials/name.html (the "Our story" parts on the home and /story.html);
+// <!--oc-version-minor--> becomes the MAJOR.MINOR of package.json (VERSION in lib/site.mjs).
 // Partials live outside src/content, so they never become pages of their own.
-const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/docs/src/partials", `${name}.html`), "utf8"));
+const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/docs/src/partials", `${name}.html`), "utf8")).replace(/<!--oc-version-minor-->/g, VERSION.split(".").slice(0, 2).join("."));
 // head: the robots and extra head tags of the page, so the "Copy page" buttons follow the same rule as the .md twins.
 const page = transform(raw, route, { head: (meta.robots ? `<meta name="robots" content="${meta.robots}">` : "") + (meta.head || []).join("\n") });
 // Old /ui/... links in the content point to the OmniaUI site now (base URL: OMNIAUI_URL in lib/site.mjs).

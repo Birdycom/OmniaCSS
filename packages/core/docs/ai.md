@@ -51,6 +51,25 @@ Add the server to `.cursor/mcp.json` (Cursor), `claude_desktop_config.json` (Cla
 
 Start the server in your project folder (most clients do that by default), so the OmniaUI packages installed there are found. To keep it on your OmniaCSS version, add the version to the name: `@birdycom/omniacss-mcp@0.12`.
 
+## Skill and offline docs
+
+Also without MCP, a coding agent in your editor can work from the docs of the exact version you installed.
+
+### npx omniacss agents
+
+Installs the OmniaCSS skill in `.agents/skills/omniacss` and writes a short OmniaCSS block in `AGENTS.md`, between markers: the rest of that file and other instruction files stay untouched. Run it again after an update to refresh both.
+
+```shell
+npx omniacss agents                          # skill + AGENTS.md block
+npx omniacss agents --skills-dir .cursor/skills   # also copy the skill to another folder
+npx omniacss agents --dry-run                # show what would change
+npx omniacss agents --remove                 # remove the skill and the block
+```
+
+### Docs inside the package
+
+`@birdycom/omniacss` ships `llms.txt` and a Markdown page per docs page in `docs/`, so `node_modules/@birdycom/omniacss/llms.txt` always matches the version in your lockfile. Every page on this site also has a Markdown twin at the same address with `.md`, and the MCP tools `get_component_api` and `read_docs_md` return the same content.
+
 ## Tools
 
 The assistant picks these itself. The server also sends a short guide on connecting, so the assistant knows the OmniaCSS rules before its first call.

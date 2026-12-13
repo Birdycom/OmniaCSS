@@ -1,5 +1,5 @@
 {
-  "summary": "",
+  "summary": "Agent-ready docs and components: Markdown twins and Copy page on every docs page, API tables, docs and skills in the npm packages, two new MCP tools, an agent bridge with opt-in WebMCP and events that say why they fired. New CSS from CSS Wrapped 2026 (scroll-state variants, scroll-triggered animations, balanced flex wrap and more), a new HTML page, link tabs, a sticky hero, the soft button with colours, one shared liquid glass with a contrast edge, toasts above modal dialogs and many fixes.",
   "new": [
     "Utilities: .normal-case as a second name for .normalcase (text-transform: none), the name Tailwind uses.",
     "Utilities: .animate-float--subtle, a calm 6px float without scale for heroes and cards; it stops with prefers-reduced-motion.",
@@ -35,7 +35,9 @@
     "Blade toast container: new popover prop puts the container in the top layer, above an open modal dialog, with clickable toasts.",
     "Card grid: inside a narrow query container (for example a sidebar with .cq-inline on a wide screen) a one-column grid gives every card its own height, as on a phone."
   ],
-  "changed": [],
+  "changed": [
+    "Dependencies: security updates flagged by Dependabot (Astro 7.5.0, css-what, ws 8.23, esbuild, minimatch and glob through overrides); the json-to-scss build step is replaced by a small script of our own, so no old glob version is installed any more."
+  ],
   "fixed": [
     "Inputs and selects derive their default padding from --oc-control-md, so a theme that changes the control scale moves fields with the buttons.",
     "Topbar (React, Vue): a link without a safe href is text (span), like Blade, instead of an <a> without href.",
@@ -57,6 +59,9 @@
     "Button page: the four size cards now start their buttons on one line (they sat up to 6 px apart). Colors page: the light-dark() with images demo keeps its fallback in browsers without image support (the image form now sits behind @supports).",
     "Button: the gradient button shows its shift again (the end is now 0.1 deeper than the start and leans further towards the second accent colour; with both ends capped at lightness 0.5 most accents gave one flat colour), and the glass button is made of the same liquid glass as the glass menu bar, the liquid sheet and the glass site header: one set of --oc-liquid-* tokens (tint, blur and saturation, edge, light inside the edge, rim and shadow) instead of a separate 4% surface without blur, so it no longer looks like an outline button and its label stays readable on a photo. The bar no longer has a tint of its own. The .glass utility takes the same backdrop filter (--oc-liquid-filter) when it is set. The button page shows gradient, accents, glass on a photo and pill each in their own card.",
     "Glass: the glass button, the glass menu bar, the liquid sheet and the glass header get a thin contrast line just outside their edge (--oc-liquid-line, --oc-liquid-line-strength, 50% by default: black in light mode, white in dark mode), so the glass button keeps a visible edge on a plain or light background (4:1 on white, more in dark mode); on a photo the glass looks the same.",
-    "Button: a disabled button with aria-expanded=\"true\" stays dimmed in the soft, glass, plain, gradient and neon variants (their hover and open state no longer reset the opacity)."
+    "Button: a disabled button with aria-expanded=\"true\" stays dimmed in the soft, glass, plain, gradient and neon variants (their hover and open state no longer reset the opacity).",
+    "CLI: the omniacss and omniaui command-line scripts are shipped with LF line endings, so npx runs them on macOS and Linux also when the package was packed on Windows.",
+    "Lightbox: the full-screen viewer is no longer wider than the window (it used 100vw, which counts the scrollbar, and pushed the close button under it).",
+    "Docs: the responsive iframe and the scroll-marker carousel examples show a visible focus ring when you reach them with the keyboard."
   ]
 }

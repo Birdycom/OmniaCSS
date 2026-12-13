@@ -479,7 +479,7 @@ flex-direction: column;
   color: var(--oc-foreground);
 }
 
-.oc-btn--outline:hover {
+.oc-btn--outline:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: var(--oc-accent);
   color: var(--oc-accent-foreground);
   opacity: 1;
@@ -492,7 +492,7 @@ flex-direction: column;
   color: var(--oc-foreground);
 }
 
-.oc-btn--ghost:hover {
+.oc-btn--ghost:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: var(--oc-accent);
   color: var(--oc-accent-foreground);
   opacity: 1;
@@ -519,7 +519,7 @@ flex-direction: column;
   text-underline-offset: 4px;
 }
 
-.oc-btn--link:hover {
+.oc-btn--link:hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   text-decoration: underline;
   opacity: 1;
 }
@@ -601,7 +601,7 @@ flex-direction: column;
   color: light-dark(oklab(from var(--oc-btn-tone) min(l, 0.45) a b), var(--oc-btn-tone));
   border-color: transparent;
 }
-.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover {
+.oc-btn[class*="oc-btn--soft-"]:not(:where(.oc-btn--soft)):hover:not(:disabled, [disabled], [aria-disabled="true"]) {
   background: light-dark(oklab(from var(--oc-btn-tone) l a b / 0.2), oklab(from var(--oc-btn-tone) l a b / 0.32));
   opacity: 1;
 }
@@ -658,7 +658,8 @@ flex-direction: column;
   }
 }
 .oc-btn--soft:hover,
-.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; opacity: 1; }
+.oc-btn--soft[aria-expanded="true"] { --oc-btn-soft-shade: 8%; }
+.oc-btn--soft:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 .oc-btn--soft:active,
 .oc-btn--soft[aria-pressed="true"] { --oc-btn-soft-shade: 14%; }
 
@@ -670,7 +671,8 @@ flex-direction: column;
   color: var(--oc-muted-foreground);
 }
 .oc-btn--plain:hover,
-.oc-btn--plain[aria-expanded="true"] { color: var(--oc-primary); opacity: 1; }
+.oc-btn--plain[aria-expanded="true"] { color: var(--oc-primary); }
+.oc-btn--plain:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 
 /* Loading — aria-busy="true": a spinner in front of the label (it replaces a leading icon); not clickable. */
 .oc-btn[aria-busy="true"] { pointer-events: none; }
@@ -4608,7 +4610,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 @supports (color: contrast-color(red)) {
   .oc-btn--gradient { color: var(--oc-btn-gradient-ink, contrast-color(var(--oc-btn-gradient-from))); }
 }
-.oc-btn--gradient:hover { filter: brightness(0.93); opacity: 1; }
+.oc-btn--gradient:hover:not(:disabled, [disabled], [aria-disabled="true"]) { filter: brightness(0.93); opacity: 1; }
 /* Glass button (.oc-btn--glass): 0.19.0 draws the same glass as the liquid sheet and the glass bar, from the shared
    --oc-liquid-* tokens in parts/media-glass-liquid.css (one place to tune it). */
 
@@ -14741,6 +14743,11 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
   --oc-liquid-tint: light-dark(oklch(100% 0 0deg / 0.62), oklch(18% 0.02 260deg / 0.58));
   --oc-liquid-tint-hover: light-dark(oklch(100% 0 0deg / 0.74), oklch(26% 0.02 260deg / 0.66));
   --oc-liquid-edge: light-dark(oklch(100% 0 0deg / 0.55), oklch(100% 0 0deg / 0.22));
+  /* A contrast line around the glass, outside the white rim, so the edge still shows on a plain or light background
+     (3:1 or more against the page in light and dark). 0% hides it. The colour is mixed where the glass is drawn,
+     so a dark section and a strength on one button count. */
+  --oc-liquid-line-strength: 50%;
+  --oc-liquid-line: light-dark(oklch(0% 0 0deg), oklch(100% 0 0deg));
   --oc-liquid-blur: 10px;
   --oc-liquid-boost: saturate(1.9) brightness(1.1) contrast(1.05);
   /* The whole filter, for other glass that reads it (OmniaCSS .glass). It resolves here on :root, so tune the glass
@@ -14764,7 +14771,7 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
   isolation: isolate;
   background: none;
   border: 1px solid var(--oc-liquid-edge);
-  box-shadow: var(--oc-liquid-shadow);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oc-liquid-line) var(--oc-liquid-line-strength), transparent), var(--oc-liquid-shadow);
 }
 /* The lens itself sits on ::after behind the content (not on the element: backdrop-filter there would trap a
    position: fixed tooltip inside). Light enters at the top left and leaves at the bottom right; a soft glow runs
@@ -14807,7 +14814,8 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
    foreground. Hover makes the tint a little denser. Put it on a photo or a coloured band: it blurs what lies behind it. */
 .oc-btn--glass { color: var(--oc-foreground); }
 .oc-btn--glass:hover,
-.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); opacity: 1; }
+.oc-btn--glass[aria-expanded="true"] { --oc-liquid-tint: var(--oc-liquid-tint-hover); }
+.oc-btn--glass:is(:hover, [aria-expanded="true"]):not(:disabled, [disabled], [aria-disabled="true"]) { opacity: 1; }
 
 /* Menu bar: a pill of items, each an icon over a short label (the shared glass tokens above). */
 .oc-glass-bar {
@@ -15288,7 +15296,7 @@ a.oc-attachment-image:hover > :is(img, .oc-media-art) { filter: brightness(1.05)
 
 /* ---- The viewer: full-screen modal dialog, dark and blurred behind ---- */
 .oc-lightbox {
-  inline-size: 100vw;
+  inline-size: 100%;
   block-size: 100dvh;
   max-inline-size: none;
   max-block-size: none;
@@ -17558,7 +17566,7 @@ html.oc-fly-ready .oc-reveal--fly:not(.is-visible) {
   box-shadow: 0 0 24px oklab(from var(--oc-accent-from) l a b / 0.4);
   transition: filter var(--oc-transition-fast), box-shadow var(--oc-transition-fast);
 }
-.oc-btn--neon:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 0 32px oklab(from var(--oc-accent-from) l a b / 0.55); opacity: 1; }
+.oc-btn--neon:hover:not(:disabled, [disabled], [aria-disabled="true"]) { filter: brightness(1.08); box-shadow: 0 0 32px oklab(from var(--oc-accent-from) l a b / 0.55); opacity: 1; }
 .oc-btn--neon:disabled { color: var(--oc-muted-foreground); background: var(--oc-muted); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
