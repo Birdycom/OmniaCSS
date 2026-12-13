@@ -58,6 +58,9 @@ The build only keeps classes it finds written out in the source. Never build cla
 ## New Laravel app: starter kits
 Sign-in, two-factor, passkeys and settings, built with OmniaCSS and OmniaUI, no Tailwind (https://omniaui.eu/ui/starter-kits):
   laravel new my-app --using=birdycom/omniaui-livewire-starter-kit   # or -blade-, -react-, -vue-starter-kit
+Laravel for Rust and Laravel for Go (Inertia + React; sign-in and settings, no two-factor or passkeys) are not on
+Packagist: git clone https://github.com/Birdycom/omniaui-laravel-rust-starter-kit (or omniaui-laravel-go-starter-kit),
+then laravel key:generate, npm install, laravel migrate, laravel db:seed and laravel dev.
 
 ## Icons
 Use the OmniaCSS webicons (https://omniaui.eu/ui/webicons) through <iconify-icon icon="set:name">, never Lucide or
