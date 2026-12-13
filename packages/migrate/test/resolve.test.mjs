@@ -100,7 +100,8 @@ test("typography, borders, effects", () => {
   has("border-b-2", /border-bottom-width: 2px;/);
   has("border-red-500", /border-color: var\(--color-/);
   has("opacity-50", /opacity: 0\.5;/);
-  has("shadow-md", /--oc-shadow: [\s\S]*oklch\(from var\(--oc-shadow-color/);
+  // 0.19.0: relative shadow colours use oklab (oklch lost the hue of a near-neutral colour)
+  has("shadow-md", /--oc-shadow: [\s\S]*oklab\(from var\(--oc-shadow-color/);
   has("ring-2", /--oc-ring-shadow: 0 0 0 calc\(2px/);
   has("space-x-4", /> :not\(:first-child\) \{[\s\S]*margin-inline-start: 1rem;/);
   has("divide-y", /border-block-start-width: 1px;/);

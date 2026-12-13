@@ -51,7 +51,7 @@ const omniauiUrl = env.DEPLOY_OMNIAUI_URL || "https://omniaui.eu";
 
 // Local-only files: source maps (29 MB, devtools only) and the Herd router (Apache uses .htaccess below).
 const SKIP = [/\.map$/, /^index\.php$/];
-const TEXT = /\.(html|js|json|css|xml|txt|svg)$/;
+const TEXT = /\.(html|js|json|css|xml|txt|svg|md)$/;
 
 async function collect() {
   const files = new Map(); // remote path -> local path
@@ -95,6 +95,7 @@ Options -Indexes
 DirectorySlash Off
 AddType application/manifest+json .webmanifest
 AddType image/x-icon .ico
+AddType "text/markdown; charset=utf-8" .md
 # Unknown addresses get the "not found" page (apps/docs/src/content/404.html, noindex) with status 404.
 ErrorDocument 404 /404.html
 

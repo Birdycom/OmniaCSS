@@ -7,7 +7,14 @@ import { arb, normalizeArb } from "./values.mjs";
 
 /** Escape a string for use in a CSS class selector. */
 export function esc(s) {
-  return s.replace(/^\d/, (c) => `\\3${c} `).replace(/[^A-Za-z0-9_ -￿-]/g, (c) => `\\${c}`).replace(/^-(\d)/, "-\\3$1 ");
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (/[0-9]/.test(ch) && (i === 0 || (i === 1 && s[0] === "-"))) out += "\\3" + ch + " ";
+    else if (/[A-Za-z0-9_\-\u00A1-\uFFFF]/.test(ch)) out += ch;
+    else out += "\\" + ch;
+  }
+  return out;
 }
 
 /** Split on `sep` outside of [] and (). */

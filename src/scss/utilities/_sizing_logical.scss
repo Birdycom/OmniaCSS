@@ -65,6 +65,14 @@ $_container-sizes: (
 .h-10svh { height: 10svh; }
 .h-10lvh { height: 10lvh; }
 .h-10dvh { height: 10dvh; }
+/* 0.19.0: parts and multiples of a viewport height in each unit: .h-{n}svh, .min-h-{n}svh (and lvh, dvh) for n = 25, 50,
+   75, 200, 300. A half screen, or a hero that runs over two or three screens with sticky media. */
+@each $n in (25, 50, 75, 200, 300) {
+  @each $u in (svh, lvh, dvh) {
+    .h-#{$n}#{$u} { height: #{$n}#{$u}; }
+    .min-h-#{$n}#{$u} { min-height: #{$n}#{$u}; }
+  }
+}
 .min-w-dvw { min-width: 100dvw; }
 .max-w-dvw { max-width: 100dvw; }
 

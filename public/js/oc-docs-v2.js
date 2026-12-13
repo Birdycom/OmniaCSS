@@ -1,6 +1,6 @@
 // File: public/js/oc-docs-v2.js
 // Docs v2 behaviour, shared by the OmniaCSS and OmniaUI sites (identical copy in both repos). Loaded with "defer".
-// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
+// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> Escape closes the mobile menu -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
 // Everything else on the docs pages (demo tabs, widths, theme switch, tabs, accordions) works without JavaScript.
 (() => {
   // ---- No hover effects while scrolling ----
@@ -58,6 +58,58 @@
       btn.textContent = "Selected";
     }
     setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("is-copied"); }, 1600);
+  });
+
+  // ---- Page as Markdown (Copy page, Copy prompt) ----
+  // The buttons sit under the page title (added by apps/site/src/lib/transform.mjs) on the pages that have a .md twin.
+  // data-md-href (set at build time) is the twin's own path: a folder page opened without its trailing slash
+  // (/docs/anchor-positioning) has its twin at .../index.md, which the address alone cannot tell.
+  const mdUrl = (btn) => {
+    if (btn?.dataset.mdHref) return new URL(btn.dataset.mdHref, location.origin).href;
+    const p = location.pathname;
+    return location.origin + (p.endsWith("/") ? p + "index.md" : p.replace(/\.html$/, "") + ".md");
+  };
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-oc-copy-page], [data-oc-copy-prompt]");
+    if (!btn) return;
+    // The label before the first click (a second click while it says "Copied" keeps the real label).
+    const original = (btn.dataset.ocLabel ??= btn.textContent);
+    const version = document.querySelector(".oc-badge-version")?.textContent.replace(/^v/, "").trim() || "";
+    const product = document.querySelector(".oc-topbar-brand")?.firstChild?.textContent.trim() || "OmniaUI";
+    let text;
+    if (btn.hasAttribute("data-oc-copy-prompt")) {
+      text = `Use the ${product} ${version} documentation in Markdown as the reference: ${mdUrl(btn)}\nFollow the markup, class names and props exactly as written there.`;
+    } else {
+      try {
+        const res = await fetch(mdUrl(btn));
+        if (!res.ok) throw new Error(String(res.status));
+        text = await res.text();
+      } catch {
+        btn.textContent = "Copy failed";
+        setTimeout(() => { btn.textContent = original; }, 1600);
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied";
+    } catch {
+      btn.textContent = "Copy failed";
+    }
+    setTimeout(() => { btn.textContent = original; }, 1600);
+  });
+
+  // ---- Escape closes the mobile menu ----
+  // On a narrow screen the menu is a checkbox (#ocd-nav-toggle, works without JavaScript). Escape unchecks it, unless a
+  // dialog has the focus (that dialog closes first). Focus that sat in the closed menu goes back to the menu toggle.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const toggle = document.getElementById("ocd-nav-toggle");
+    if (!toggle || !toggle.checked || (e.target.closest && e.target.closest("dialog"))) return;
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+    const focused = document.activeElement;
+    if (focused && focused !== document.body && focused !== toggle && focused.checkVisibility && !focused.checkVisibility()) toggle.focus({ preventScroll: true });
   });
 
   // ---- Search ----

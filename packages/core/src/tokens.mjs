@@ -182,7 +182,7 @@ const cssColor = (tokens, v) => {
   let alpha = 1;
   if (v && typeof v === "object") { alpha = v.alpha ?? 1; v = v.color; }
   const ref = v.startsWith("@") ? `var(--oc-${v.slice(1)})` : `var(--color-${v})`;
-  return alpha === 1 ? ref : `oklch(from ${ref} l c h / ${alpha})`;
+  return alpha === 1 ? ref : `oklab(from ${ref} l a b / ${alpha})`;
 };
 
 /** oc-theme.css: the semantic tokens as light-dark() custom properties (the web side of the same source). */
@@ -216,7 +216,7 @@ export function toCss(semantic, version) {
   // Shadows: the color is its own light-dark() token, so the shadow follows the color-scheme without media queries.
   lines.push("", pad("/* Shadows (x y blur spread; color + alpha per mode in --oc-shadow-<name>-color) */"));
   for (const [name, s] of Object.entries(semantic.shadow)) {
-    const c = (mode) => `oklch(from var(--color-${perMode(s.color)[mode]}) l c h / ${perMode(s.alpha)[mode]})`;
+    const c = (mode) => `oklab(from var(--color-${perMode(s.color)[mode]}) l a b / ${perMode(s.alpha)[mode]})`;
     lines.push(pad(`--oc-shadow-${name}-color: light-dark(${c("light")}, ${c("dark")});`));
     lines.push(pad(`--oc-shadow-${name}: ${s.x}px ${s.y}px ${s.blur}px ${s.spread}px var(--oc-shadow-${name}-color);`));
   }

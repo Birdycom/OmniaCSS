@@ -31,6 +31,7 @@ export const OMNIAUI_URL = "https://omniaui.test";
 export const HEADER_LINKS = [
   { id: "omniaui", label: "OmniaUI", href: `${OMNIAUI_URL}/index.html` },
   { id: "docs", label: "Docs", href: "/docs/index.html" },
+  { id: "html", label: "HTML", href: "/html/index.html" },
   { id: "components", label: "Components", href: `${OMNIAUI_URL}/ui/components.html` },
   { id: "blocks", label: "Blocks", href: `${OMNIAUI_URL}/ui/blocks.html` },
   { id: "starter-kits", label: "Starter kits", href: `${OMNIAUI_URL}/ui/starter-kits.html` },
@@ -69,6 +70,7 @@ export function crossLinks(html) {
 /** Which top-level section a page belongs to (used for the header active state and the sidebar). */
 export function sectionOf(route) {
   if (route.startsWith("docs/")) return "docs";
+  if (route.startsWith("html/")) return "html";
   if (route === "story.html") return "story";
   if (route === "release-notes.html") return "release-notes";
   return "home";

@@ -79,7 +79,8 @@ export function featureLabel(key) {
   }
   if (kind === 'selectors') return `::${tail.join(' ')}`.replace(/^::(hover|focus|active|has|is|where)$/, ':$1');
   if (kind === 'types') return `${tail[tail.length - 1]}()`;
-  return tail.join(' ') || key;
+  // An interface or object without a member (api.CustomEvent, api.AbortController): its own name, never the raw key.
+  return tail.join(' ') || kind || key;
 }
 
 /** Table entry for one BCD key (null when the key does not exist). */

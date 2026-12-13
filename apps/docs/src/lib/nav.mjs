@@ -5,13 +5,31 @@
 import fs from "node:fs";
 import path from "node:path";
 import { REPO } from "./site.mjs";
+import { freshness, newestOnPages } from "./page-version.mjs";
 
-// Only the CSS docs have a sidebar here; the components/blocks/icons navs moved to the OmniaUI site.
+// The CSS docs and the HTML page have a sidebar here; the components/blocks/icons navs moved to the OmniaUI site.
 const NAV_FILES = {
   docs: "oc-docs-nav.json",
+  html: "oc-html-nav.json",
 };
 const cache = {};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+const DOCS_DIR = path.join(REPO, "apps/docs/src/content/docs");
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".html") ? [path.join(dir, d.name)] : []);
+let docsNewest;
+/** "New in vX" / "Updated in vX" badge for a docs page (same markup as the OmniaUI site sidebar), "" when neither. */
+function freshBadge(href) {
+  const rel = String(href || "").replace(/^\/?docs\//, "").replace(/#.*$/, "");
+  if (!rel || rel.startsWith("http")) return "";
+  docsNewest ??= newestOnPages(walk(DOCS_DIR).map((f) => fs.readFileSync(f, "utf8")));
+  const file = [rel, rel.endsWith("/") ? rel + "index.html" : rel + ".html"].map((r) => path.join(DOCS_DIR, r)).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+  if (!file) return "";
+  const fresh = freshness(fs.readFileSync(file, "utf8"), docsNewest);
+  if (fresh === "new") return `<span class="oc-sidebar-menu-badge ocd-nav-new oc-tooltip" data-tooltip="New in v${docsNewest}">New</span>`;
+  if (fresh === "updated") return `<span class="oc-sidebar-menu-badge ocd-nav-updated oc-tooltip" data-tooltip="Updated in v${docsNewest}">Updated</span>`;
+  return "";
+}
 
 function navData(section) {
   const file = NAV_FILES[section];
@@ -48,10 +66,10 @@ export function leftSidebar(section, route) {
         children = `<ul class="oc-sidebar-menu-sub">${item.children.map((child) => {
           const childHref = isDocs ? docsHref(child.href, folder) : child.href;
           const childActive = samePage(childHref, route) ? ' aria-current="page" data-ocd-active="true"' : "";
-          return `<li><a class="oc-sidebar-menu-button" href="${esc(childHref)}"${childActive}>${esc(child.label || "")}</a></li>`;
+          return `<li><a class="oc-sidebar-menu-button" href="${esc(childHref)}"${childActive}>${esc(child.label || "")}${isDocs ? freshBadge(folder ? `${folder}/${child.href}` : child.href) : ""}</a></li>`;
         }).join("")}</ul>`;
       }
-      return `<li><a${active.includes("class=") ? "" : ' class="oc-sidebar-menu-button"'} href="${esc(href)}"${active}>${esc(item.label)}</a>${children}</li>`;
+      return `<li><a${active.includes("class=") ? "" : ' class="oc-sidebar-menu-button"'} href="${esc(href)}"${active}>${esc(item.label)}${isDocs ? freshBadge(item.href) : ""}</a>${children}</li>`;
     }).join("");
     return `<p class="oc-sidebar-group-label">${esc(group.title)}</p><ul class="oc-sidebar-menu">${items}</ul>`;
   }).join("");

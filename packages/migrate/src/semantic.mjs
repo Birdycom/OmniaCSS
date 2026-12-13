@@ -32,7 +32,7 @@ export const SEMANTIC_NAMES = new Set(Object.keys(COLORS));
 
 const paletteValue = (v) => {
   if (typeof v === "string") return v.startsWith("@") ? semanticColor(v.slice(1)) : `var(--color-${v})`;
-  if (v && typeof v === "object" && v.color) return `oklch(from var(--color-${v.color}) l c h / ${v.alpha ?? 1})`;
+  if (v && typeof v === "object" && v.color) return `oklab(from var(--color-${v.color}) l a b / ${v.alpha ?? 1})`;
   return null;
 };
 

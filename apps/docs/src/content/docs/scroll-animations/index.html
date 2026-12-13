@@ -236,12 +236,77 @@
                 <tr><td><code>.animate-range-entry</code></td><td>animation-range: entry</td></tr>
                 <tr><td><code>.animate-range-exit</code></td><td>animation-range: exit</td></tr>
                 <tr><td><code>.animate-range-entry-half</code></td><td>animation-range: entry 0% entry 50%</td></tr>
+                <tr><td><code>.animate-range-scroll</code></td><td>animation-range: scroll</td></tr>
+                <tr><td><code>.animate-range-scroll-entry</code></td><td>animation-range: scroll 0% entry 0%</td></tr>
+                <tr><td><code>.animate-range-exit-scroll</code></td><td>animation-range: exit 100% scroll 100%</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
               <button type="button" class="oc-btn oc-btn--secondary oc-expandable-table__trigger" aria-expanded="false">Show more</button>
             </div>
           </div>
+
+          <h4 class="oc-section-content__title mt-6" id="range-scroll">The scroll range name <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc">A view timeline also knows the range <code>scroll</code>: the whole scroll range of the scroller, also before the element enters and after it left. <code>.animate-range-scroll-entry</code> runs from the top of the scroller until the element starts to enter, <code>.animate-range-exit-scroll</code> from the moment it has left until the end. Chrome uses it for "more above" and "more below" indicators in a scroller. Chrome 147+; other browsers ignore the class and keep the range of the preset.</p>
+          <oc-demo title="animate-range-scroll: one animation over the whole scroll range">
+            <div class="oc-eg"><div class="oc-alert oc-alert--info mb-1" role="status" id="range-scroll-note"><p class="oc-alert-description"><b>Not in this browser yet.</b> Your browser does not know the range <code>scroll</code>: both boxes behave the same.</p></div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.animate-view-fade-in</code><div class="oc-eg__note">Each card fades in while it enters the box.</div><div class="oc-eg__stage oc-eg__stage--plain sd-stage"><div class="sd-scroller" tabindex="0" aria-label="Scrollable demo with the default range">
+              <div class="sd-stack">
+                <div class="animate-view-fade-in oc-fx-card"><strong>Order 1</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in oc-fx-card"><strong>Order 2</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in oc-fx-card"><strong>Order 3</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in oc-fx-card"><strong>Order 4</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in oc-fx-card"><strong>Order 5</strong><span>Customer 1</span></div>
+              </div>
+            </div></div></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.animate-view-fade-in .animate-range-scroll</code><div class="oc-eg__note">At the top of the box all cards are still invisible: they fade in together while you scroll to the end.</div><div class="oc-eg__stage oc-eg__stage--plain sd-stage"><div class="sd-scroller" tabindex="0" aria-label="Scrollable demo with the scroll range">
+              <div class="sd-stack">
+                <div class="animate-view-fade-in animate-range-scroll oc-fx-card"><strong>Order 1</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in animate-range-scroll oc-fx-card"><strong>Order 2</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in animate-range-scroll oc-fx-card"><strong>Order 3</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in animate-range-scroll oc-fx-card"><strong>Order 4</strong><span>Customer 1</span></div>
+                <div class="animate-view-fade-in animate-range-scroll oc-fx-card"><strong>Order 5</strong><span>Customer 1</span></div>
+              </div>
+            </div></div></div>
+            </div></div>
+<script>
+  // Hides the note where the browser knows the scroll range.
+  if (CSS.supports("animation-range: scroll")) document.getElementById("range-scroll-note").hidden = true;
+</script>
+          <oc-code lang="html">&lt;div class="oc-alert oc-alert--info mb-1" role="status" id="range-scroll-note"&gt;
+  &lt;p class="oc-alert-description"&gt;&lt;b&gt;Not in this browser yet.&lt;/b&gt; Your browser does not know the range &lt;code&gt;scroll&lt;/code&gt;: both boxes behave the same.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Default range: each card fades in while it enters --&gt;
+&lt;div class="scroller" tabindex="0" aria-label="Scrollable demo with the default range"&gt;
+  &lt;div class="animate-view-fade-in card"&gt;&lt;strong&gt;Order 1&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in card"&gt;&lt;strong&gt;Order 2&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in card"&gt;&lt;strong&gt;Order 3&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in card"&gt;&lt;strong&gt;Order 4&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in card"&gt;&lt;strong&gt;Order 5&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Range scroll: one fade over the whole scroll range --&gt;
+&lt;div class="scroller" tabindex="0" aria-label="Scrollable demo with the scroll range"&gt;
+  &lt;div class="animate-view-fade-in animate-range-scroll card"&gt;&lt;strong&gt;Order 1&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in animate-range-scroll card"&gt;&lt;strong&gt;Order 2&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in animate-range-scroll card"&gt;&lt;strong&gt;Order 3&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in animate-range-scroll card"&gt;&lt;strong&gt;Order 4&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="animate-view-fade-in animate-range-scroll card"&gt;&lt;strong&gt;Order 5&lt;/strong&gt;&lt;span&gt;Customer 1&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  if (CSS.supports("animation-range: scroll")) document.getElementById("range-scroll-note").hidden = true;
+&lt;/script&gt;
+
+&lt;style&gt;
+  /* The box must really scroll: view() follows the nearest scroll container */
+  .scroller { display: grid; gap: 1rem; block-size: 17rem; padding: 1rem; overflow-y: auto; }
+&lt;/style&gt;</oc-code></oc-demo>
+          <p class="oc-section-content__desc">Chrome's example for scroll indicators:</p>
+          <oc-code lang="css">/* Chrome's example, with the classes in the comments */
+.indicator-before { animation-range: scroll 0% entry 0%; }   /* .animate-range-scroll-entry */
+.indicator-after  { animation-range: exit 100% scroll 100%; } /* .animate-range-exit-scroll */</oc-code>
 
           <h3 class="oc-section-content__title mt-10" id="scroll-timeline">Named timelines &amp; scope</h3>
           <p class="oc-section-content__desc">Create the named timeline <code>--oc-timeline</code> on a scroller or subject and use it elsewhere with <code>.timeline-oc</code>. <code>.timeline-scope-oc</code> on a common ancestor makes it visible to elements outside the subtree. <strong>What:</strong> a named timeline lets an element that is <em>not</em> a descendant of the scroller (a sticky header, a sidebar, a progress indicator) follow it. <strong>Gotcha:</strong> without <code>timeline-scope</code> on a shared ancestor the name is only visible to the descendants of the element that defines it, and the name must be unique inside that scope. More: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/timeline-scope" target="_blank" rel="noopener">MDN: timeline-scope</a>.</p>

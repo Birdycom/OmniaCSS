@@ -23,7 +23,7 @@ const PSEUDO_CLASS = {
   first: ":first-child", last: ":last-child", only: ":only-child", odd: ":nth-child(odd)", even: ":nth-child(even)",
   "first-of-type": ":first-of-type", "last-of-type": ":last-of-type", "only-of-type": ":only-of-type",
   open: ":is([open], :popover-open, :open)", "popover-open": ":popover-open", inert: ":is([inert], [inert] *)",
-  modal: ":modal", fullscreen: ":fullscreen", pip: ":picture-in-picture",
+  modal: ":modal", fullscreen: ":fullscreen", pip: ":picture-in-picture", "navigation-source": ":navigation-source",
 };
 /**
  * Media-element states (<audio>/<video>): :playing, :paused … (Safari 15.4+, Firefox 150+, Chrome/Edge 158+).
@@ -37,7 +37,7 @@ const MEDIA_STATE = {
 };
 /** Marker the media-states script puts on every <audio>/<video> it watches (for not-paused: and friends). */
 const MEDIA_MARKER = "[data-oc-media]";
-const STATE_ORDER = ["visited", "target", "open", "popover-open", "default", "checked", "indeterminate", "placeholder-shown", "autofill", "optional", "required", "valid", "invalid", "user-valid", "user-invalid", "in-range", "out-of-range", "read-only", "empty", "modal", "fullscreen", "pip", "paused", "playing", "seeking", "buffering", "stalled", "muted", "volume-locked", "focus-within", "hover", "focus", "focus-visible", "active", "enabled", "disabled", "inert"];
+const STATE_ORDER = ["visited", "target", "open", "popover-open", "default", "checked", "indeterminate", "placeholder-shown", "autofill", "optional", "required", "valid", "invalid", "user-valid", "user-invalid", "in-range", "out-of-range", "read-only", "empty", "modal", "fullscreen", "pip", "navigation-source", "paused", "playing", "seeking", "buffering", "stalled", "muted", "volume-locked", "focus-within", "hover", "focus", "focus-visible", "active", "enabled", "disabled", "inert"];
 const STRUCT_ORDER = ["first", "last", "only", "odd", "even", "first-of-type", "last-of-type", "only-of-type"];
 
 const PSEUDO_ELEMENT = {
@@ -45,6 +45,8 @@ const PSEUDO_ELEMENT = {
   placeholder: "::placeholder", backdrop: "::backdrop", file: "::file-selector-button", selection: "::selection", "details-content": "::details-content",
   // customizable <select> (needs appearance-base-select on the select and its picker)
   picker: "::picker(select)", checkmark: "::checkmark", "picker-icon": "::picker-icon",
+  // multi-column: one box per column (scroll-snap on columns, Chrome 135+)
+  column: "::column",
 };
 
 const MEDIA = {
@@ -56,13 +58,18 @@ const MEDIA = {
   "hover-capable": "(hover: hover)", noscript: "(scripting: none)", "auto-dark": "(prefers-color-scheme: dark)",
 };
 
-/** Scroll-state container queries (the element must sit inside a `container-scroll-state` ancestor). */
+/**
+ * Scroll-state container queries (the element must sit inside a `container-scroll-state` ancestor).
+ * `scrolled-*` matches the direction of the last scroll (scroll-state(scrolled: …), Chrome 144+); the query container is the scroller itself.
+ */
 const SCROLL_STATE = {
   stuck: "not scroll-state(stuck: none)", "stuck-top": "scroll-state(stuck: top)", "stuck-bottom": "scroll-state(stuck: bottom)",
   "stuck-left": "scroll-state(stuck: left)", "stuck-right": "scroll-state(stuck: right)",
   snapped: "not scroll-state(snapped: none)", "snapped-x": "scroll-state(snapped: x)", "snapped-y": "scroll-state(snapped: y)",
   "scrollable-top": "scroll-state(scrollable: top)", "scrollable-bottom": "scroll-state(scrollable: bottom)",
   "scrollable-left": "scroll-state(scrollable: left)", "scrollable-right": "scroll-state(scrollable: right)",
+  scrolled: "not scroll-state(scrolled: none)", "scrolled-up": "scroll-state(scrolled: top)", "scrolled-down": "scroll-state(scrolled: bottom)",
+  "scrolled-left": "scroll-state(scrolled: left)", "scrolled-right": "scroll-state(scrolled: right)",
 };
 
 const ARIA = ["busy", "checked", "disabled", "expanded", "hidden", "pressed", "readonly", "required", "selected"];

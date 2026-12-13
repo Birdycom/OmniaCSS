@@ -1,4 +1,4 @@
-<!--oc-page {"title":"OmniaCSS Docs - Interactivity: Scrolling & touch","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports selector(::scroll-marker) { .sup-note--marker { display: none; } }\n  </style>"]}-->
+<!--oc-page {"title":"OmniaCSS Docs - Interactivity: Scrolling & touch","layout":"sidebar","shell":"docs","shellClass":"oc-docs-shell","bodyClass":"","head":["<style>\n  /* Support note: shown only where the browser lacks the feature of the example (hidden by @supports below). */\n    .sup-note { display: block; padding: 0.6rem 0.85rem; border: 1px dashed var(--oc-border-strong, var(--oc-border)); border-radius: 8px; background: var(--oc-card); color: var(--oc-muted-foreground); font-size: 0.85rem; line-height: 1.45; }\n    .sup-note b { color: var(--oc-foreground); font-weight: 600; }\n  @supports selector(::scroll-marker) { .sup-note--marker { display: none; } }\n  @supports (scroll-marker-group: after tabs) { .sup-note--tabs { display: none; } }\n  </style>"]}-->
 <section class="oc-docs-section" id="scrolling">
         <div class="oc-section-header">
           <h2 class="oc-section-header__title">Scrolling &amp; touch</h2>
@@ -127,6 +127,8 @@
                 <tr><td><code>.scroll-markers-none</code></td><td>scroll-marker-group: none</td></tr>
                 <tr><td><code>.scroll-markers-before</code></td><td>scroll-marker-group: before</td></tr>
                 <tr><td><code>.scroll-markers-after</code></td><td>scroll-marker-group: after</td></tr>
+                <tr><td><code>.scroll-markers-before-tabs</code></td><td>scroll-marker-group: before tabs (fallback: before)</td></tr>
+                <tr><td><code>.scroll-markers-after-tabs</code></td><td>scroll-marker-group: after tabs (fallback: after)</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -150,6 +152,29 @@
   &lt;div class="snap-start"&gt;&lt;b&gt;Slide 5&lt;/b&gt;&lt;span&gt;5 of 5&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;!-- the look of the dots: .oc-carousel::scroll-marker { … } (site CSS of these docs) --&gt;</oc-code></oc-demo>
+
+          <h4 class="oc-section-content__title mt-6" id="scroll-markers-tabs">Markers as tabs <span class="oc-badge-version">v0.19.0</span></h4>
+          <p class="oc-section-content__desc"><code>scroll-marker-group</code> takes a second keyword since Chrome 154: <code>links</code> (the default, every marker is a link) or <code>tabs</code> (the group is one tab stop and the arrow keys move between markers, like a tab list). Chromium 135 to 153 reject the whole declaration with <code>tabs</code>, so write the plain value first as a fallback. <code>.scroll-markers-before-tabs</code> and <code>.scroll-markers-after-tabs</code> do that for you: plain markers everywhere, tabs behind <code>@supports</code>.</p>
+          <oc-demo title="scroll-markers-after-tabs (Chrome 154+)">
+            <div class="oc-eg"><div class="sup-note sup-note--tabs"><b>Not in this browser yet.</b> Your browser does not know the <code>tabs</code> keyword: the dots stay links with one Tab stop each, or there are no dots at all.</div><div class="oc-eg__panels">
+<div class="oc-eg__panel"><code class="oc-eg__name">.scroll-markers-after-tabs</code><div class="oc-eg__note">Press Tab until a dot has focus, then move with the arrow keys: the dots are one tab stop, like a tab list.</div><div class="oc-eg__stage oc-eg__stage--plain p-1"><div class="oc-carousel-wrap"><div class="snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after-tabs oc-carousel"><div class="snap-start oc-slide"><b>Slide 1</b><span>1 of 5</span></div><div class="snap-start oc-slide"><b>Slide 2</b><span>2 of 5</span></div><div class="snap-start oc-slide"><b>Slide 3</b><span>3 of 5</span></div><div class="snap-start oc-slide"><b>Slide 4</b><span>4 of 5</span></div><div class="snap-start oc-slide"><b>Slide 5</b><span>5 of 5</span></div></div></div></div></div>
+            </div></div>
+          <oc-code lang="html">&lt;div class="sup-note sup-note--tabs"&gt;
+  &lt;b&gt;Not in this browser yet.&lt;/b&gt;
+  Your browser does not know the &lt;code&gt;tabs&lt;/code&gt; keyword: the dots stay links with one Tab stop each, or there are no dots at all.
+&lt;/div&gt;
+&lt;div class="snap-x overflow-x-auto scroll-smooth scrollbar-none scroll-markers-after-tabs oc-carousel"&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 1&lt;/b&gt;&lt;span&gt;1 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 2&lt;/b&gt;&lt;span&gt;2 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 3&lt;/b&gt;&lt;span&gt;3 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 4&lt;/b&gt;&lt;span&gt;4 of 5&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="snap-start"&gt;&lt;b&gt;Slide 5&lt;/b&gt;&lt;span&gt;5 of 5&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
+          <p class="oc-section-content__desc">The same in plain CSS:</p>
+          <oc-code lang="css">.carousel {
+  scroll-marker-group: before;      /* Chromium 135–153 */
+  scroll-marker-group: before tabs; /* Chrome 154+: the markers behave as tabs */
+}</oc-code>
 
           <!-- Touch Action -->
           <h3 class="oc-section-content__title" id="touch">Touch Action</h3>

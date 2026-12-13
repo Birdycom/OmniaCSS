@@ -23,7 +23,7 @@
                 <tr class="oc-expandable-table__row-more"><td><code>.mt-auto</code> <code>.mr-auto</code> <code>.mb-auto</code> <code>.ml-auto</code></td><td>Auto on one side: push the element away (to the bottom, left, top, right)</td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.m-inline-{n}</code> <code>.m-inline-start-{n}</code> <code>.m-inline-end-{n}</code></td><td>Logical: follows the reading direction (<code>margin-inline-*</code>), also with <code>-auto</code></td></tr>
                 <tr class="oc-expandable-table__row-more"><td><code>.m-block-{n}</code> <code>.m-block-start-{n}</code> <code>.m-block-end-{n}</code></td><td>Logical: top / bottom in horizontal writing (<code>margin-block-*</code>)</td></tr>
-                <tr class="oc-expandable-table__row-more"><td>Negative margins</td><td>No classes: write them in your own CSS, for example <code>margin-top: -1rem</code></td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.-m-{n}</code> / <code>.-mt-{n}</code> … <code>.-mv-{n}</code></td><td>margin: -n (the positive step, negative), n = 0.1, 0.2, 0.3, 0.5, 1, 1.5, 2, 3, 4, 5</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -119,6 +119,26 @@
 &lt;div class="sp-mel"&gt;Company 1&lt;/div&gt;
 &lt;div class="sp-mel ml-auto"&gt;Sign in&lt;/div&gt;
 &lt;div class="sp-mel m-auto"&gt;centered both ways&lt;/div&gt;</oc-code></oc-demo>
+
+          <h3 class="oc-section-content__title mt-8" id="margin-negative">Negative margins <span class="oc-badge-version">v0.19.0</span></h3>
+          <p class="oc-section-content__desc"><code>.-mt-1</code> pulls an element 1rem up over the one before it. Every positive step has a negative twin: <code>.-m-</code>, <code>.-mt-</code>, <code>.-mr-</code>, <code>.-mb-</code>, <code>.-ml-</code>, <code>.-mh-</code> and <code>.-mv-</code> for 0.1 … 5.</p>
+          <oc-demo title="-mt-1, -ml-1">
+            <div class="oc-eg sp">
+              <div class="oc-eg__legend"><span class="oc-eg__key"><span class="sp-chip sp-chip--mar sp-hatch-mar" aria-hidden="true"></span>margin (outside the element)</span><span class="oc-eg__key"><span class="sp-chip sp-chip--el" aria-hidden="true"></span>the element</span></div>
+              <div class="oc-eg__panels oc-eg__panels--min-18">
+                <div class="oc-eg__panel"><code class="oc-eg__name">.-mt-1</code><div class="oc-eg__note">The second element is pulled 1rem up, over the first one.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-hatch-mar align-self-start"><div class="sp-mel sp-mel--sm">first</div><div class="sp-mel sp-mel--sm -mt-1">second · -mt-1</div></div></div></div>
+                <div class="oc-eg__panel"><code class="oc-eg__name">.-ml-1</code><div class="oc-eg__note">In a flex row the second element is pulled 1rem to the left, over the first one.</div><div class="oc-eg__stage oc-eg__stage--plain sp-stage"><div class="sp-track sp-track--flex sp-hatch-mar align-self-start"><div class="sp-mel sp-mel--sm">first</div><div class="sp-mel sp-mel--sm -ml-1">second · -ml-1</div></div></div></div>
+              </div>
+            </div>
+          <oc-code lang="html">&lt;div class="align-self-start"&gt;
+  &lt;div class="sp-mel"&gt;first&lt;/div&gt;
+  &lt;div class="sp-mel -mt-1"&gt;second · -mt-1&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="flex flex-col align-self-start"&gt;
+  &lt;div class="sp-mel"&gt;first&lt;/div&gt;
+  &lt;div class="sp-mel -ml-1"&gt;second · -ml-1&lt;/div&gt;
+&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title mt-8" id="margin-stack">Space between stacked items</h3>
           <p class="oc-section-content__desc">A margin on each item spaces a list, but the last item keeps its margin too. <code>gap</code> on the parent puts space <em>only between</em> the items, which is usually what you want. Gap has its own utilities on the <a href="../flex-grid/gap.html">Gap page</a>.</p>

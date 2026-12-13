@@ -25,7 +25,7 @@ const d = (prop, val) => [[prop, val]];
 // ---------------------------------------------------------------------------------------------- scales
 
 const BLACK = "var(--color-black-50)";
-const sh = (y, blur, spread, a) => `0 ${y}px ${blur}px ${spread}px oklch(from var(--oc-shadow-color, ${BLACK}) l c h / ${a})`;
+const sh = (y, blur, spread, a) => `0 ${y}px ${blur}px ${spread}px oklab(from var(--oc-shadow-color, ${BLACK}) l a b / ${a})`;
 /** Omnia's own shadow values (core dist), plus the extra steps. */
 const SHADOWS = {
   "2xs": sh(1, 0, 0, 0.05),
@@ -36,7 +36,7 @@ const SHADOWS = {
   lg: `${sh(10, 15, -3, 0.18)}, ${sh(4, 6, -4, 0.14)}`,
   xl: `${sh(20, 25, -5, 0.22)}, ${sh(8, 10, -6, 0.16)}`,
   "2xl": sh(25, 50, -12, 0.35),
-  inner: `inset 0 2px 4px 0 oklch(from var(--oc-shadow-color, ${BLACK}) l c h / 0.12)`,
+  inner: `inset 0 2px 4px 0 oklab(from var(--oc-shadow-color, ${BLACK}) l a b / 0.12)`,
 };
 // Tailwind 3 naming: shadow-sm = small, shadow = default. Tailwind 4 shifted every name one step down.
 const SHADOW_NAMES = (name, ctx) => {
@@ -578,7 +578,7 @@ H["inset-shadow"] = (u) => {
   const v = u.value || "sm"; const a = arb(v);
   if (a) return [["--oc-inset-shadow", `inset ${a.value}`], SHADOW_COMPOSE];
   const map = { "2xs": "inset 0 1px 0 0", xs: "inset 0 1px 1px 0", sm: "inset 0 2px 4px 0" };
-  if (map[v]) return [["--oc-inset-shadow", `${map[v]} oklch(from var(--oc-shadow-color, ${BLACK}) l c h / 0.1)`], SHADOW_COMPOSE];
+  if (map[v]) return [["--oc-inset-shadow", `${map[v]} oklab(from var(--oc-shadow-color, ${BLACK}) l a b / 0.1)`], SHADOW_COMPOSE];
   const c = color(v, u.mod, u.ctx); return c == null ? null : d("--oc-shadow-color", c);
 };
 H.ring = (u) => {
@@ -647,7 +647,7 @@ H["drop-shadow"] = (u) => {
   const map = { xs: "0 1px 1px", sm: "0 1px 2px", DEFAULT: "0 1px 2px", md: "0 3px 3px", lg: "0 4px 4px", xl: "0 9px 7px", "2xl": "0 25px 25px" };
   const alpha = { xs: 0.05, sm: 0.15, DEFAULT: 0.1, md: 0.12, lg: 0.15, xl: 0.1, "2xl": 0.15 };
   let val;
-  if (a) val = a.value; else if (map[v]) val = `${map[v]} oklch(from var(--oc-shadow-color, ${BLACK}) l c h / ${alpha[v]})`; else if (v === "none") val = "0 0 transparent"; else return null;
+  if (a) val = a.value; else if (map[v]) val = `${map[v]} oklab(from var(--oc-shadow-color, ${BLACK}) l a b / ${alpha[v]})`; else if (v === "none") val = "0 0 transparent"; else return null;
   return [["--oc-drop-shadow", `drop-shadow(${val})`], ...filterCompose(false)];
 };
 H["backdrop-blur"] = (u) => {
@@ -681,7 +681,7 @@ H["text-shadow"] = (u) => {
   const a = arb(u.value);
   if (a) return d("text-shadow", a.value);
   if (TEXT_SHADOWS[u.value]) {
-    const val = TEXT_SHADOWS[u.value].split(/,\s*/).map((p) => { const parts = p.split(" "); const alpha = parts.pop(); return `${parts.join(" ")} oklch(from var(--oc-shadow-color, ${BLACK}) l c h / ${alpha})`; }).join(", ");
+    const val = TEXT_SHADOWS[u.value].split(/,\s*/).map((p) => { const parts = p.split(" "); const alpha = parts.pop(); return `${parts.join(" ")} oklab(from var(--oc-shadow-color, ${BLACK}) l a b / ${alpha})`; }).join(", ");
     return d("text-shadow", val);
   }
   const c = color(u.value, u.mod, u.ctx); return c == null ? null : d("--oc-shadow-color", c);

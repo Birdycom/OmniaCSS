@@ -12,7 +12,8 @@ import { watch } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { installAgents } from "./agents.mjs";
 
 const cwd = process.cwd();
 const CONFIG = "omnia.config.json";
@@ -45,6 +46,10 @@ OmniaCSS CLI
   omniacss migrate bootstrap <scan|codemod>  convert a Bootstrap 3/4/5 site to OmniaCSS + OmniaUI
   omniacss tokens [--format json|dtcg|python|css] [--out <file>|-] [--source <semantic.json>]
                                         export the theme tokens for desktop apps (resolved per light/dark, sRGB hex)
+  omniacss agents [--skills-dir <dir>] [--remove] [--dry-run]
+                                        install the OmniaCSS skill in .agents/skills/omniacss and an OmniaCSS block in
+                                        AGENTS.md (between markers; the rest of the file and other instruction files stay
+                                        untouched); needs @birdycom/omniacss
 
 Options for build (override omnia.config.json):
   -c, --content <glob>   content files to scan (repeatable)
@@ -262,6 +267,24 @@ async function cmdTokens(args) {
   console.log(`omniacss: ${format} tokens (OmniaCSS ${version}) → ${path.relative(cwd, out)}`);
 }
 
+/** `omniacss agents`: the OmniaCSS skill in .agents/skills/omniacss (+ --skills-dir folders) and the block in AGENTS.md. */
+async function cmdAgents(values) {
+  const core = pkgDir("@birdycom/omniacss");
+  const skillSource = path.join(core, "skills", "omniacss");
+  const { version } = await readJson(path.join(core, "package.json"));
+  const body = `## OmniaCSS ${version}
+
+This project styles its markup with OmniaCSS utility classes and theme tokens (not Tailwind: other names and scales).
+Before you write or change markup or CSS:
+
+- Read \`node_modules/@birdycom/omniacss/llms.txt\` (offline docs of this version) and the skill \`.agents/skills/omniacss/SKILL.md\`.
+- Use the classes from those docs; never guess Tailwind class names.
+- Colors come from the theme tokens; no \`style="…"\` attributes (use a class or a data variable).
+- Icons: only Omnia webicons; components come from OmniaUI (\`npx omniaui add <name>\`).`;
+  const skillDirs = [...new Set([".agents/skills", ...(values["skills-dir"] || [])])];
+  await installAgents({ cwd, product: "omniacss", skillSource, body, skillDirs, dryRun: values["dry-run"], remove: values.remove });
+}
+
 async function main() {
   if (process.argv[2] === "migrate") return cmdMigrate(process.argv.slice(3));
   if (process.argv[2] === "tokens") return cmdTokens(process.argv.slice(3));
@@ -282,6 +305,9 @@ async function main() {
       "no-layer": { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
+      "skills-dir": { type: "string", multiple: true },
+      remove: { type: "boolean" },
+      "dry-run": { type: "boolean" },
     },
   });
   const [command] = positionals;
@@ -293,6 +319,7 @@ async function main() {
     case "init": return cmdInit();
     case "build": return cmdBuild(values);
     case "purge": return cmdBuild({ ...values, "no-components": true }); // backwards compatible alias
+    case "agents": return cmdAgents(values);
     default: console.log(HELP);
   }
 }

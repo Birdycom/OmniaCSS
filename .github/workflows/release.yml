@@ -11,6 +11,11 @@ permissions:
   contents: read
   id-token: write   # npm Trusted Publishing (OIDC): no npm token needed
 
+# One run per tag (or manual run per branch): a second run of the same ref cancels the one still going.
+concurrency:
+  group: omniacss-release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   publish:
     runs-on: ubuntu-latest

@@ -2,7 +2,8 @@
 // File: src/scss/utilities/_experimental_css.scss
 // Description: Newest CSS features that are (still) implemented in one browser engine: gap decorations,
 //              caret shape/animation, interactivity, interest invokers, scroll targets, reading-order, overlay,
-//              text-size-adjust, object-view-box, text-decoration-inset, view-transition-group and per-corner shapes.
+//              text-size-adjust, object-view-box, text-decoration-inset, view-transition-group, per-corner shapes,
+//              flex-wrap balance, scroll-axis-lock, frame-sizing and border-shape.
 // Copyright: 2021-2026 Birdycom
 // Author: Serge Cools
 // Version: 0.3.0
@@ -12,6 +13,7 @@
 // Map: gap decorations -> caret -> interactivity -> interest delay -> scroll targets -> reading-order -> overlay
 //      -> text-size-adjust -> object-view-box -> text-decoration-inset -> view-transition-group -> per-corner shapes
 //      -> intrinsic sizes -> mask border -> shape-image-threshold -> font-width
+//      -> flex-wrap balance -> scroll-axis-lock -> frame-sizing -> border-shape
 
 /* Gap decorations — lines drawn in the gaps of grid, flex and multi-column layouts */
 .rule-solid { rule-style: solid; }
@@ -149,6 +151,13 @@
 .rule-overlap-column { rule-overlap: column-over-row; }
 .rule-visibility-around { rule-visibility-items: around; }
 
+/* 0.19.0: the other rule-visibility-items values (Chrome 149+) */
+@supports (rule-visibility-items: all) {
+  .rule-visibility-all { rule-visibility-items: all; }
+  .rule-visibility-between { rule-visibility-items: between; }
+  .rule-visibility-normal { rule-visibility-items: normal; }
+}
+
 /* Multi-column wrapping into rows */
 .column-wrap-wrap { column-wrap: wrap; }
 .column-height-sm { column-height: 10rem; }
@@ -175,3 +184,38 @@
 .stroke-color-current { stroke-color: currentcolor; }
 .speak-as-spell-out { speak-as: spell-out; }
 .speak-as-digits { speak-as: digits; }
+
+/* 0.19.0: flex-wrap: balance spreads the items evenly over the lines (Chrome 150+).
+   Without support the classes fall back to plain wrap; flex-line-count sets the minimum number of lines. */
+.flex-wrap-balance { flex-wrap: wrap; }
+.flex-wrap-reverse-balance { flex-wrap: wrap-reverse; }
+@supports (flex-wrap: balance) {
+  .flex-wrap-balance { flex-wrap: balance; }
+  .flex-wrap-reverse-balance { flex-wrap: wrap-reverse balance; }
+  .flex-line-count-2 { flex-line-count: 2; }
+  .flex-line-count-3 { flex-line-count: 3; }
+  .flex-line-count-4 { flex-line-count: 4; }
+}
+
+/* 0.19.0: scroll-axis-lock — none lets a scroller move diagonally instead of locking to one axis (Chrome 153+) */
+@supports (scroll-axis-lock: none) {
+  .scroll-axis-lock-auto { scroll-axis-lock: auto; }
+  .scroll-axis-lock-none { scroll-axis-lock: none; }
+}
+
+/* 0.19.0: frame-sizing — an <iframe> takes the size of its content (Chrome 154+; the embedded page opts in with
+   <meta name="responsive-embedded-sizing">) */
+@supports (frame-sizing: content-height) {
+  .frame-sizing-auto { frame-sizing: auto; }
+  .frame-sizing-content-height { frame-sizing: content-height; }
+  .frame-sizing-content-width { frame-sizing: content-width; }
+  .frame-sizing-content-block-size { frame-sizing: content-block-size; }
+  .frame-sizing-content-inline-size { frame-sizing: content-inline-size; }
+}
+
+/* 0.19.0: border-shape — border and background follow a basic shape (Chrome 147+) */
+@supports (border-shape: circle()) {
+  .border-shape-none { border-shape: none; }
+  .border-shape-circle { border-shape: circle(); }
+  .border-shape-ellipse { border-shape: ellipse(); }
+}
