@@ -1,6 +1,6 @@
 # Performance & accessibility
 
-Source: https://omniacss.eu/docs/interactivity/performance-a11y (version 0.18.1)
+Source: https://omniacss.eu/docs/interactivity/performance-a11y (version 0.19.0)
 
 will-change hints and reading order for keyboard and screen reader users. [All interactivity utilities](./index.md).
 

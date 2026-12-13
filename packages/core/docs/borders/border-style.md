@@ -1,6 +1,6 @@
 # Border-style
 
-Source: https://omniacss.eu/docs/borders/border-style (version 0.18.1)
+Source: https://omniacss.eu/docs/borders/border-style (version 0.19.0)
 
 **Border style** sets how the border line is drawn: `solid`, `dashed`, `dotted`, `double`, or 3D-like `groove`, `ridge`, `inset`, `outset`. Use `.border-none` or `.border-hidden` when you need no visible border. Always combine with a width class (e.g. `.border-2`) and optionally a color so the border shows. Values from `$borderstyles` in `_variables_layout.scss`.
 

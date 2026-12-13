@@ -1,6 +1,6 @@
 # Code syntax
 
-Source: https://omniacss.eu/docs/code-syntax (version 0.18.1)
+Source: https://omniacss.eu/docs/code-syntax (version 0.19.0)
 
 Technical reference: files, usage, the theme generation script and the token variables. How the colors get from the VS Code theme into the CSS, and the mapping per language, is on [Theme to CSS](./code-syntax-theme.md).
 

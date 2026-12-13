@@ -1,6 +1,6 @@
 # Borders Utilities
 
-Source: https://omniacss.eu/docs/borders/ (version 0.18.1)
+Source: https://omniacss.eu/docs/borders/ (version 0.19.0)
 
 This page documents all OmniaCSS utilities for **borders**, **border-radius**, **outlines**, and **corner shape**. Use the left sidebar to jump to a section. In each section you get a short explanation, the available CSS classes with their output, and live demos. Combine classes (e.g. `.border-2` + `.border-solid` + `.border-dodgerblue-50` + `.round-4`) to style boxes, cards, buttons, and focus rings. Border and outline colors use the same palette as [Colors](../colors/index.md).
 

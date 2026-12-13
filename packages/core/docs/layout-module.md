@@ -1,6 +1,6 @@
 # Layout Module: Header + Footer
 
-Source: https://omniacss.eu/docs/layout-module (version 0.18.1)
+Source: https://omniacss.eu/docs/layout-module (version 0.19.0)
 
 This module gives one shared header and footer for all pages. It keeps style and behavior the same on home and docs.
 

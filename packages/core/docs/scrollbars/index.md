@@ -1,6 +1,6 @@
 # Scrollbars
 
-Source: https://omniacss.eu/docs/scrollbars/ (version 0.18.1)
+Source: https://omniacss.eu/docs/scrollbars/ (version 0.19.0)
 
 Style scrollbars with standard CSS: make them thin or hidden, reserve space so layouts do not shift, and set thumb and track colors. See [MDN: scrollbar-color](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color).
 

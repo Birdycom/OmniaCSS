@@ -1,6 +1,6 @@
 # Outline-width
 
-Source: https://omniacss.eu/docs/borders/outline-width (version 0.18.1)
+Source: https://omniacss.eu/docs/borders/outline-width (version 0.19.0)
 
 An **outline** is a line drawn outside the element’s border; it does not affect layout or box size. Often used for focus rings (accessibility). This section covers outline _width_ (`.outline-none` … `.outline-12`). Combine with an outline style (e.g. `.outline-solid`) and a color so the outline is visible. Values from `$outlinesizes` in `_variables_layout.scss`.
 

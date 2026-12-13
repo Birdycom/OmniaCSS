@@ -1,6 +1,6 @@
 # Grow & Shrink
 
-Source: https://omniacss.eu/docs/flex-grid/grow-shrink (version 0.18.1)
+Source: https://omniacss.eu/docs/flex-grid/grow-shrink (version 0.19.0)
 
 Control how flex items share leftover space (grow) or give up space when the container is too small (shrink).
 

@@ -1,6 +1,6 @@
 # Font Family
 
-Source: https://omniacss.eu/docs/typography/font-family (version 0.18.1)
+Source: https://omniacss.eu/docs/typography/font-family (version 0.19.0)
 
 Set the typeface of an element with one class. Each class sets a `font-family` stack: a list of fonts, of which the browser uses the first one it has. Every font is shown large further down, under [Text fonts](./font-family.md#text-fonts), [Emoji and math](./font-family.md#symbol-fonts) and [Other writing systems](./font-family.md#other-scripts); to learn which fonts are downloaded and how, read [Loading Fonts](./fonts.md).
 

@@ -1,6 +1,6 @@
 # Grid Rows
 
-Source: https://omniacss.eu/docs/flex-grid/grid-rows (version 0.18.1)
+Source: https://omniacss.eu/docs/flex-grid/grid-rows (version 0.19.0)
 
 Define row tracks with `.grid-rows-{n}` and let items span rows with `.row-span-{n}`.
 

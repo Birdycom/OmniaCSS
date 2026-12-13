@@ -1,6 +1,6 @@
 # Border-radius
 
-Source: https://omniacss.eu/docs/borders/border-radius (version 0.18.1)
+Source: https://omniacss.eu/docs/borders/border-radius (version 0.19.0)
 
 **Border-radius** rounds the corners of an element. Use it for cards, buttons, inputs, or any box that should have rounded corners. The scale runs from `.round-none` (0) via `.round-1` … `.round-12` (1px–32px) to `.round-full` (pill or circle). You can style all corners, one side (t, r, b, l), or single corners (tl, tr, bl, br). Values come from `$roundsizes` in `_variables_layout.scss`.
 

@@ -1,6 +1,6 @@
 # CSS Units
 
-Source: https://omniacss.eu/docs/units/ (version 0.18.1)
+Source: https://omniacss.eu/docs/units/ (version 0.19.0)
 
 Lengths can be absolute (`px`, `cm`), relative to the font (`em`, `rem`, `ch`, `cap`, `ic`, `lh`, `rlh`), to the viewport (`vw`, `svh`, `lvh`, `dvh`) or to a container (`cqi`, `cqb`). OmniaCSS uses `rem` for its scale (`.size-4` = 1rem) and has dedicated utilities for line-height and viewport units. See [MDN: Values and units](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units).
 

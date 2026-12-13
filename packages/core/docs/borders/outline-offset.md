@@ -1,6 +1,6 @@
 # Outline-offset
 
-Source: https://omniacss.eu/docs/borders/outline-offset (version 0.18.1)
+Source: https://omniacss.eu/docs/borders/outline-offset (version 0.19.0)
 
 **Outline offset** is the gap between the element’s border and the outline. Use `.outline-offset-none` (0) or `.outline-offset-1` … `.outline-offset-12` to add space. Handy for focus rings so the outline doesn’t sit on the border. Values from `$outlineoffsets` in `_variables_layout.scss`.
 

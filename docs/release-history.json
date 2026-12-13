@@ -1,6 +1,78 @@
 {
   "releases": [
     {
+      "version": "0.19.0",
+      "date": "2026-12-13",
+      "summary": "Agent-ready docs and components, CSS Wrapped 2026, HTML page, soft and glass buttons",
+      "notes": {
+        "summary": "Agent-ready docs and components: Markdown twins and Copy page on every docs page, API tables, docs and skills in the npm packages, two new MCP tools, an agent bridge with opt-in WebMCP and events that say why they fired. New CSS from CSS Wrapped 2026 (scroll-state variants, scroll-triggered animations, balanced flex wrap and more), a new HTML page, link tabs, a sticky hero, the soft button with colours, one shared liquid glass with a contrast edge, toasts above modal dialogs and many fixes.",
+        "new": [
+          "Utilities: .normal-case as a second name for .normalcase (text-transform: none), the name Tailwind uses.",
+          "Utilities: .animate-float--subtle, a calm 6px float without scale for heroes and cards; it stops with prefers-reduced-motion.",
+          "Utilities: .font-mono follows the theme token --oc-font-mono (Tailwind name); .font-monospace keeps its fixed stack.",
+          "Utilities: viewport steps .h-{25,50,75,200,300}{svh,lvh,dvh} and .min-h-… next to .min-h-svh, for half screens and heroes over several screens.",
+          "Utilities: negative margins .-m-, .-mt-, .-mr-, .-mb-, .-ml-, .-mh-, .-mv- for the steps 0.1 to 5, the mirror of the positive scale.",
+          "Tabs: link tabs, a .oc-tab-list of real <a class=\"oc-tab-trigger\" href> links where aria-current=\"page\" marks the current page (line, pill and vertical), no JavaScript.",
+          "Hero media: .oc-hero-media--sticky keeps the photo or video and the scrim on screen while the text scrolls over several screen heights (--oc-hero-media-span, 200svh).",
+          "Display: .oc-display--xl, one step above .oc-display (up to 6rem).",
+          "Toast: the container (ToastProvider, OcToastContainer) sits on popover=\"manual\" in the top layer, so toasts show above an open modal dialog.",
+          "Events: every oc-* event of the OmniaUI scripts now carries detail.reason (why it fired), detail.source (\"user\", \"api\" or \"system\") and detail.cancel(). cancel() stops events that can really be cancelled (oc-back, oc-menu-close); on the others it does nothing and logs a console warning. Existing event names and detail keys are unchanged; the shared helper ships as @birdycom/omniaui/events.js.",
+          "React and Vue dialogs and Command: onOpenChange(open, details) in React and the new open-change event in Vue say why a dialog opened or closed (details.reason \"open\", \"close\", \"escape\" or \"backdrop\"; details.source \"user\" or \"api\"). Command reports onSelect / onQueryChange (React) and select / query-change (Vue) with { reason, source } too. The second argument is optional; existing handlers keep working.",
+          "Docs sites: every docs, component, block and release-notes page has a Markdown twin at the same address with .md (for example /ui/components/button.md), and two buttons under the page title: \"Copy page\" copies that Markdown and \"Copy prompt\" copies a short instruction with the .md address and the version. OmniaUI Pro pages show only the name and description in Markdown, never Pro markup.",
+          "API reference on every OmniaUI component page: the props of the React and Vue wrappers (type, required, default, description), Vue v-model, events and slots, the Blade @props and the DOM events, generated from packages/ui/api at build time and also in the Markdown twin. OmniaUI Pro components show only their name and description.",
+          "Docs in the npm packages: @birdycom/omniacss ships the CSS docs (docs/, llms.txt), @birdycom/omniaui the component docs, api.json and api/ and @birdycom/omniaui-blocks the block docs, so they can be read offline at the installed version; the llms.txt in a package links to these local files. Pro components and blocks are listed with name and description only.",
+          "npx omniacss agents and npx omniaui agents install the OmniaCSS or OmniaUI skill in .agents/skills (--skills-dir adds another folder) and keep one block between markers in AGENTS.md; the rest of that file and other instruction files are not touched. --remove takes both out again, --dry-run only shows what would change.",
+          "MCP server: two new tools. get_component_api gives the props, events, v-model and slots of an OmniaUI component for React, Vue and Blade; read_docs_md reads any OmniaCSS, OmniaUI or blocks docs page as Markdown, offline from the docs bundled with the server. OmniaUI Pro components and pages give their name and description only.",
+          "Variants: scrolled:, scrolled-up:, scrolled-down:, scrolled-left: and scrolled-right: style the children of a .cq-scroll-state scroller by the direction of the last scroll (@container scroll-state(scrolled: …), Chrome 144+).",
+          "Variants: column: for ::column (scroll snapping per column of a multi-column layout) and navigation-source: for :navigation-source (the link or form that started a navigation, for view transitions between pages).",
+          "Utilities: .margin-trim-block-start, -block-end, -inline-start and -inline-end next to the existing margin-trim classes, and .all-revert-rule.",
+          "Utilities: .animate-range-scroll, .animate-range-scroll-entry and .animate-range-exit-scroll use the scroll range of a view timeline (before the element enters, after it left).",
+          "Newest CSS (experimental, behind @supports): .flex-wrap-balance and .flex-wrap-reverse-balance (fallback: plain wrap) with .flex-line-count-{2,3,4}, .rule-visibility-{all,between,normal}, .scroll-axis-lock-{auto,none}, .frame-sizing-* for iframes and .border-shape-{none,circle,ellipse}.",
+          "Scroll-triggered animations (experimental, Chrome 146+): the preset .animate-trigger-fade-in and the parts .timeline-trigger-*, .animate-trigger-* and .trigger-scope-*, only behind @supports; the preset stops with prefers-reduced-motion.",
+          "Docs: a new HTML page in the top menu of omniacss.eu and omniaui.eu with what is new in HTML in 2025 and 2026 (focusgroup, the text-scale meta, responsive iframes, out-of-order streaming, setHTML and the new insertion methods, HTML in canvas, customizable select, popover, invoker commands and dialog closedby), each with its status and a browser table.",
+          "Docs: notes on overscroll-behavior on a dialog backdrop, scroll markers as tabs, light-dark() with images, a customizable list box (select multiple) and element-scoped view transitions.",
+          "Agent bridge (agent.js): AI agents in the browser read a snapshot of the controls a page opts in with data-agent / data-agent-id and use them with act() (click, fill, select, toggle) through the real components. Password fields (also autocomplete current-password / new-password) and data-agent-secret never show their value, data-agent-hidden hides an element (also inside a text), readonly fields, file fields, disabled options and closed details or popovers are left alone, data-agent-confirm asks in an Omnia dialog first, links and forms to another origin (also through formaction) are refused, and oc-agent-read / oc-agent-action / oc-agent-done (source \"agent\") let the page log or cancel everything. React and Vue: useAgentBridge(). New docs page \"AI agents\" with a live snapshot demo.",
+          "WebMCP (experimental, opt-in): initAgentBridge({ webmcp: true }) registers the tools omniaui_snapshot, omniaui_query and omniaui_act with document.modelContext where the browser offers WebMCP; elsewhere it does nothing.",
+          "Scroll markers as tabs: .scroll-markers-before-tabs and .scroll-markers-after-tabs (scroll-marker-group: before tabs behind @supports, plain before/after as fallback).",
+          "Button: .oc-btn--soft (React/Vue/Blade variant=\"soft\"), a calm vertical gradient from the colour tokens through light-dark() with images (white-2 to mistblue-20 light, black-40 to black-20 dark) and the same gradient from light-dark() colour stops as fallback. Hover, pressed, focus, disabled and loading, every size and as an icon button. Colour it with a tone (tone=\"primary|success|warning|destructive|info\", .oc-btn--soft-{tone}), a module colour (data-module) or one variable, --oc-btn-tone; the label and its icons keep at least 4.5:1, also hovered and pressed (the label colour is capped in chroma so it stays inside sRGB). The colour demo shows text, icon before and after, icon-only (aria-label) and loading or disabled buttons. Own ends: --oc-btn-soft-from / --oc-btn-soft-to.",
+          "Starter kits: two new kits, Laravel for Rust and Laravel for Go, each with Inertia 3, React 19 and the OmniaUI React components on SQLite: sign-in, email verification, password reset and confirmation, settings (profile, password, appearance, delete account), the app shell and the dashboard, with 34 tests each. Neither framework has two-factor or passkeys yet, so the kits have neither. Not on Packagist and no live demo: clone them from GitHub."
+        ],
+        "improved": [
+          "Blade toast container: new popover prop puts the container in the top layer, above an open modal dialog, with clickable toasts.",
+          "Card grid: inside a narrow query container (for example a sidebar with .cq-inline on a wide screen) a one-column grid gives every card its own height, as on a phone."
+        ],
+        "changed": [
+          "Dependencies: security updates flagged by Dependabot (Astro 7.5.0, css-what, ws 8.23, esbuild, minimatch and glob through overrides); the json-to-scss build step is replaced by a small script of our own, so no old glob version is installed any more."
+        ],
+        "fixed": [
+          "Inputs and selects derive their default padding from --oc-control-md, so a theme that changes the control scale moves fields with the buttons.",
+          "Topbar (React, Vue): a link without a safe href is text (span), like Blade, instead of an <a> without href.",
+          "Card, shot and block grids: with one column every card keeps its own height; from two columns cards stay equal over all rows.",
+          "Glass and the site header no longer turn pink when the background token is a plain sRGB colour (colour mixing now uses oklab).",
+          "Chart line: the tooltip is no longer cut off, and points no longer sit on top of its text.",
+          "Combobox (icon only): typing works again after choosing with Enter or a click.",
+          "Ecosystem map (Pro): a node is no longer wider than its list item.",
+          "Markdown twins: links to omniacss.eu and omniaui.eu use the clean addresses (no .html), and inline code that contains a backtick no longer breaks the build.",
+          "Site footer bar on a phone: the link row fades out over the text and snaps link by link, so a cut-off link no longer looks like a bar running off the screen.",
+          "Container queries docs: the HTML tab of the named-container demo shows the same elements as the preview.",
+          "Toast: above an open modal dialog the toasts are clickable again (dismiss, action). A modal dialog makes everything outside it inert, so the container now moves into the modal dialog opened last (also with nested dialogs) and follows every dialog that opens or closes (React, Vue, Livewire toast-stack, Blade toast container with popover, docs example).",
+          "Migrate: class names that start with a digit (2xl:, 3xl:) were written with a doubled backslash in the generated selector, so they never matched; they now use the correct escape.",
+          "Select: .oc-select together with .appearance-base-select stayed a classic select, because .oc-select (appearance: none) loads after the utilities with the same weight; the pair now gets appearance: base-select, the one-row layout and the picker icon where the browser supports it.",
+          "Docs sites: Escape closes the menu on a narrow screen (omniacss.eu and omniaui.eu).",
+          "omniaui.eu: on the Pro page the top menu no longer marks Blocks as the current page.",
+          "Version banner: the chip slides in without fading, so its text keeps full contrast also while a tab or dialog shows it again.",
+          "Pricing plans (Pro block): three plans stay side by side from a 36rem wide container (the docs column on a 1280 px screen), with a little less padding so the monthly / yearly / lifetime switch stays inside the card.",
+          "Button page: the four size cards now start their buttons on one line (they sat up to 6 px apart). Colors page: the light-dark() with images demo keeps its fallback in browsers without image support (the image form now sits behind @supports).",
+          "Button: the gradient button shows its shift again (the end is now 0.1 deeper than the start and leans further towards the second accent colour; with both ends capped at lightness 0.5 most accents gave one flat colour), and the glass button is made of the same liquid glass as the glass menu bar, the liquid sheet and the glass site header: one set of --oc-liquid-* tokens (tint, blur and saturation, edge, light inside the edge, rim and shadow) instead of a separate 4% surface without blur, so it no longer looks like an outline button and its label stays readable on a photo. The bar no longer has a tint of its own. The .glass utility takes the same backdrop filter (--oc-liquid-filter) when it is set. The button page shows gradient, accents, glass on a photo and pill each in their own card.",
+          "Glass: the glass button, the glass menu bar, the liquid sheet and the glass header get a thin contrast line just outside their edge (--oc-liquid-line, --oc-liquid-line-strength, 50% by default: black in light mode, white in dark mode), so the glass button keeps a visible edge on a plain or light background (4:1 on white, more in dark mode); on a photo the glass looks the same.",
+          "Button: a disabled button with aria-expanded=\"true\" stays dimmed in the soft, glass, plain, gradient and neon variants (their hover and open state no longer reset the opacity).",
+          "CLI: the omniacss and omniaui command-line scripts are shipped with LF line endings, so npx runs them on macOS and Linux also when the package was packed on Windows.",
+          "Lightbox: the full-screen viewer is no longer wider than the window (it used 100vw, which counts the scrollbar, and pushed the close button under it).",
+          "Docs: the responsive iframe and the scroll-marker carousel examples show a visible focus ring when you reach them with the keyboard."
+        ]
+      }
+    },
+    {
       "version": "0.18.1",
       "date": "2026-12-07",
       "summary": "No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes",

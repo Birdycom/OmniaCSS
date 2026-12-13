@@ -1,6 +1,6 @@
 # Container
 
-Source: https://omniacss.eu/docs/sizing/container (version 0.18.1)
+Source: https://omniacss.eu/docs/sizing/container (version 0.19.0)
 
 A component for fixing an element's width to the current breakpoint.
 

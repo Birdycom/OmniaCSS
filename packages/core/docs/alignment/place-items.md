@@ -1,6 +1,6 @@
 # Place Items
 
-Source: https://omniacss.eu/docs/alignment/place-items (version 0.18.1)
+Source: https://omniacss.eu/docs/alignment/place-items (version 0.19.0)
 
 Shorthand for `align-items` and `justify-items`: align grid items on both axes inside their cells.
 

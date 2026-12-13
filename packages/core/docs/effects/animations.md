@@ -1,6 +1,6 @@
 # Keyframe Animations
 
-Source: https://omniacss.eu/docs/effects/animations (version 0.18.1)
+Source: https://omniacss.eu/docs/effects/animations (version 0.19.0)
 
 Standard motion patterns for loaders, notifications, and interaction feedback.
 
