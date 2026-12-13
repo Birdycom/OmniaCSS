@@ -1612,9 +1612,14 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 .oc-modal-content--full { max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); }
 
 .oc-modal-header {
-  padding: 24px 24px 0;
+  padding: 24px 24px 16px;
   flex-shrink: 0;
 }
+
+.oc-modal-header:has(+ .oc-modal-body) { border-block-end: 1px solid var(--oc-border); }
+.oc-modal-header:last-child { padding-block-end: 24px; }
+.oc-modal-body:last-child { padding-block-end: 24px; }
+.oc-modal-content:has(> .oc-modal-close) .oc-modal-header { padding-inline-end: 3.5rem; }
 
 .oc-modal-title {
   margin: 0;
@@ -1649,8 +1654,8 @@ input.oc-radio:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .oc-modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   background: none;
   border: none;
   color: var(--oc-muted-foreground);
@@ -3374,7 +3379,9 @@ dialog.oc-sheet--bottom .oc-sheet-content { inline-size: 100%; block-size: auto;
 dialog.oc-sheet--top .oc-sheet-content { border-block-end: 1px solid var(--oc-border); }
 dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--oc-border); }
 .oc-sheet-content--wide { inline-size: min(40rem, 100%); }
-.oc-sheet-header { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem 1.5rem 0; flex-shrink: 0; }
+.oc-sheet-header { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem 1.5rem 1rem; flex-shrink: 0; }
+.oc-sheet-header:has(+ .oc-sheet-body) { border-block-end: 1px solid var(--oc-border); }
+.oc-sheet-header:last-child, .oc-sheet-body:last-child { padding-block-end: 1.5rem; }
 .oc-sheet-title { margin: 0; padding-inline-end: 2rem; font-size: 1.05rem; font-weight: 600; color: var(--oc-foreground); }
 .oc-sheet-description { margin: 0; font-size: 0.875rem; color: var(--oc-muted-foreground); }
 .oc-sheet-body { flex: 1; min-block-size: 0; padding: 1rem 1.5rem; overflow-y: auto; font-size: 0.875rem; }
@@ -3389,15 +3396,15 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
 /* Close button (sheet, modal, alert/confirm dialog): a square with the cross (webicon mdi:close as a CSS mask) exactly in
    the middle. A literal "×" in the markup is hidden (it stays as the accessible fallback text); an <svg> or
    <iconify-icon> inside replaces the mask. Tokens: --oc-close-size (button), --oc-close-icon (cross).
-   .oc-close--round makes it a circle. */
+   .oc-close--round makes it a circle. Sits in the top corner (0.75rem), the same for every overlay. */
 .oc-sheet-close,
 .oc-modal-close,
 .oc-alert-dialog-close {
   --oc-close-size: 2rem;
   --oc-close-icon: 1.125rem;
   position: absolute;
-  inset-block-start: 1rem;
-  inset-inline-end: 1rem;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
   display: grid;
   place-items: center;
   inline-size: var(--oc-close-size);
@@ -3430,8 +3437,10 @@ dialog.oc-sheet--bottom .oc-sheet-content { border-block-start: 1px solid var(--
 .oc-sheet-close.oc-close--round,
 .oc-modal-close.oc-close--round,
 .oc-alert-dialog-close.oc-close--round { border-radius: 50%; }
-.oc-sheet-close:hover { color: var(--oc-foreground); background: var(--oc-accent); }
-.oc-sheet-close:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
+.oc-sheet-close:hover,
+.oc-modal-close:hover { color: var(--oc-foreground); background: var(--oc-accent); }
+.oc-sheet-close:focus-visible,
+.oc-modal-close:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
 
 /* ===================================================================
    ALERT DIALOG — modal with a status icon (success · error · warning · info · question)
@@ -7239,8 +7248,9 @@ input.oc-input:is([type="date"], [type="time"], [type="datetime-local"], [type="
 .oc-alert-dialog--confirm .oc-alert-dialog-icon svg { inline-size: 2.25rem; block-size: 2.25rem; }
 
 /* Close (X) in the top corner. Use command="close" commandfor="<dialog id>". The square button, the centred cross
-   (mask of mdi:close; a literal "×" in the markup is hidden) and the tokens --oc-close-size / --oc-close-icon /
-   .oc-close--round are shared with .oc-sheet-close in components.css; only the position differs here. */
+   (mask of mdi:close; a literal "×" in the markup is hidden), the tokens --oc-close-size / --oc-close-icon /
+   .oc-close--round and the top-corner position (0.75rem) are shared with .oc-sheet-close / .oc-modal-close in
+   components.css. */
 .oc-alert-dialog-close { inset-block-start: 0.75rem; inset-inline-end: 0.75rem; }
 .oc-alert-dialog-close:hover { color: var(--oc-foreground); background: var(--oc-accent); }
 .oc-alert-dialog-close:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px; }
