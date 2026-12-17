@@ -1,6 +1,6 @@
 # Utilities
 
-Source: https://omniacss.eu/docs/utilities (version 0.19.0)
+Source: https://omniacss.eu/docs/utilities (version 0.19.1)
 
 Core utility system: functions, variables, mixins, pseudo-class modifiers, interactivity, and SVG helpers. Source file for each topic is shown next to the section title below.
 
@@ -364,6 +364,10 @@ HTML:
 <a class="hover:underline" tabindex="0">Hover this link</a>
 <input class="focus:text-center" value="Click in this field" aria-label="Focus demo">
 ```
+
+## One size scale
+
+The name of a size is the size in rem, everywhere. `.p-1`, `.gap-1`, `.size-1`, `.top-1`, `.min-w-1`, `.translate-y-1` and `.space-x-1` are all 1rem; `0.2` is 0.25rem, `0.5` is 0.5rem, up to `10` (10rem). The minimum and maximum widths and heights and the logical sizes (`.inline-size-{n}`, `.block-size-{n}`, `.inline-size-cap-{n}`) go on to `24` (24rem) and then `26, 28, 30, 32, 34, 36, 40, 44`. Before 0.19.1 these classes counted in quarters (`.size-4` was 1rem). **Convert your project once:** `omniacss migrate quarter-scale . --write` (dry run without `--write`; a second run is refused). Projects that write Tailwind class names through the compat layer (the `@birdycom/omniacss-migrate` Vite plugin) keep their Tailwind sizes: the command skips them. Families: size, min-w, min-h, max-h, inline-size and block-size (and their min/max and cap), top, right, bottom, left, inset (and -x, -y, -bs, -be, -inline, -block), start, end, translate-x/y/z, border-spacing, indent, shape-m, overflow-clip-margin, column-rule-inset, row-rule-inset, space-x, space-y (negative ones too). Other sizes: an [own value](./utilities.md#own-values) such as `.top-[12.5]`.
 
 ## Own values in square brackets
 

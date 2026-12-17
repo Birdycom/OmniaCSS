@@ -67,7 +67,20 @@ export function convertQuarterScale(text, { dotted = false } = {}) {
   return { text: out, count };
 }
 
+/**
+ * A project that writes Tailwind class names and resolves them through the compat layer (the omniacss-migrate Vite plugin,
+ * or Tailwind itself) is not touched by the new core scale: its classes keep the Tailwind values. Converting them would make everything 4x too small.
+ */
+export async function usesCompatLayer(dir) {
+  try {
+    const pkg = JSON.parse(await fs.readFile(path.join(dir, "package.json"), "utf8"));
+    const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+    return Boolean(deps["@birdycom/omniacss-migrate"] || deps.tailwindcss || deps["@tailwindcss/vite"]);
+  } catch { return false; }
+}
+
 export async function runQuarterScale(dir, o = {}) {
+  if (!o.force && (await usesCompatLayer(dir))) return { dir, write: false, files: [], total: 0, refused: false, compat: true };
   const manifest = path.join(dir, QUARTER_SCALE_MANIFEST);
   const done = await fs.stat(manifest).then(() => true, () => false);
   if (done && !o.force) return { dir, write: false, files: [], total: 0, refused: true };
@@ -89,6 +102,7 @@ export async function runQuarterScale(dir, o = {}) {
 }
 
 export function formatQuarterScale(r) {
+  if (r.compat) return "This project uses the compat layer (@birdycom/omniacss-migrate or Tailwind): it writes Tailwind class names, which keep their Tailwind sizes, so nothing is converted. quarter-scale is only for projects that use the OmniaCSS core classes directly. Pass --force to convert anyway.";
   if (r.refused) return `Already converted (${QUARTER_SCALE_MANIFEST} exists). A second run would turn the new names into other sizes; pass --force only for a folder that was not converted.`;
   const lines = r.files.map((f) => `  ${f.file}: ${f.count}`);
   return `${r.write ? "Rewrote" : "Would rewrite"} ${r.total} size class(es) in ${r.files.length} file(s)${lines.length ? ":\n" + lines.join("\n") : "."}${r.write ? "" : "\nRun again with --write to apply."}`;

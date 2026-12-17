@@ -1,6 +1,6 @@
 # Lists & Counters
 
-Source: https://omniacss.eu/docs/lists/ (version 0.19.0)
+Source: https://omniacss.eu/docs/lists/ (version 0.19.1)
 
 Utilities for list markers (type, position, image) and for CSS counters, which number any element — not only list items. See [MDN: Using CSS counters](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters).
 

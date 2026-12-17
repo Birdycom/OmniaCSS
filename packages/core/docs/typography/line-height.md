@@ -1,6 +1,6 @@
 # Line Height
 
-Source: https://omniacss.eu/docs/typography/line-height (version 0.19.0)
+Source: https://omniacss.eu/docs/typography/line-height (version 0.19.1)
 
 Utilities for controlling the vertical spacing between lines of text.
 

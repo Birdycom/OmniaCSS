@@ -1,6 +1,6 @@
 # Pagination
 
-Source: https://omniacss.eu/docs/pagination/ (version 0.19.0)
+Source: https://omniacss.eu/docs/pagination/ (version 0.19.1)
 
 Pagination splits content over pages. For the links, mark the current page with `aria-current="page"` and style it with the `aria-[current=page]:` variant, so the visual state and the accessible state can never disagree. Newer CSS can even **generate** the page buttons (`::scroll-marker`), and `@page` paginates printed documents. See [MDN: aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current).
 

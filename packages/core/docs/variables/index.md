@@ -1,6 +1,6 @@
 # Variables (Custom Properties)
 
-Source: https://omniacss.eu/docs/variables/ (version 0.19.0)
+Source: https://omniacss.eu/docs/variables/ (version 0.19.1)
 
 Custom properties (`--name: value`, read with `var(--name, fallback)`) inherit through the DOM, can be changed per element, per state or per media query, and are live: change one and everything that uses it updates. All OmniaCSS colors are variables (`--color-{name}-{step}`), the theme is built on `--oc-*` tokens, and several utilities read a variable you can override (`--oc-stagger`, `--oc-fan`). See [MDN: Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
 

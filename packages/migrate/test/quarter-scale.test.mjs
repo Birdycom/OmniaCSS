@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { quarterName, convertQuarterScale, runQuarterScale, QUARTER_SCALE_MANIFEST } from "../src/quarter-scale.mjs";
+import { usesCompatLayer, quarterName, convertQuarterScale, runQuarterScale, QUARTER_SCALE_MANIFEST } from "../src/quarter-scale.mjs";
 
 test("names follow the padding scale", () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 8, 40, 41, 96, 26].map(quarterName), ["0", "0.2", "0.5", "0.7", "1", "1.2", "1.5", "2", "10", "[10.25]", "[24]", "6.5"]);
@@ -36,5 +36,18 @@ test("runQuarterScale: dry run, write, second run refused", async () => {
     assert.equal(fs.readFileSync(path.join(dir, "a.html"), "utf8"), '<i class="size-1"></i>');
     assert.ok(fs.existsSync(path.join(dir, QUARTER_SCALE_MANIFEST)));
     assert.equal((await runQuarterScale(dir, { write: true })).refused, true);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("a project on the compat layer is not converted", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "quarter-scale-compat-"));
+  try {
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { "@birdycom/omniacss-migrate": "^0.19.0" } }));
+    fs.writeFileSync(path.join(dir, "a.html"), '<i class="size-4"></i>');
+    assert.equal(await usesCompatLayer(dir), true);
+    const r = await runQuarterScale(dir, { write: true });
+    assert.equal(r.compat, true);
+    assert.equal(fs.readFileSync(path.join(dir, "a.html"), "utf8"), '<i class="size-4"></i>');
+    assert.equal((await runQuarterScale(dir, { write: true, force: true })).total, 1);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

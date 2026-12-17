@@ -17,7 +17,7 @@ Modern CSS as utility classes and color tokens, generated for exactly what your 
 > part: utilities, tokens, SCSS, the on-demand engine, the CLI (`init` / `build` / `migrate` / `tokens`),
 > `@birdycom/omniacss-migrate` and the CSS docs. Both repositories share the **same version number**.
 
-**Version:** `0.19.0` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.1` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
 
 ## Why OmniaCSS
 
@@ -232,6 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.1` | 2026-12-17 | Patch: veiliger links, VS Code props, eigen waarden en één maatschaal (migrate quarter-scale) |
 | `0.19.0` | 2026-12-13 | Agent-ready docs and components, CSS Wrapped 2026, HTML page, soft and glass buttons |
 | `0.18.1` | 2026-12-07 | No demo content without props in the remaining blocks; command palette, controlled dialog, safe links and muted-contrast fixes |
 | `0.18.0` | 2026-12-06 | Overlays inside dialogs, CSS variants for media, states, dialogs and container styles, text-contrast and theme color utilities, rich text editor, sortable list, QR codes, blocks without demo content, React and Vue for every Pro block |

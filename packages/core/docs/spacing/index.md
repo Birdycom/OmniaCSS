@@ -1,6 +1,6 @@
 # Spacing
 
-Source: https://omniacss.eu/docs/spacing/ (version 0.19.0)
+Source: https://omniacss.eu/docs/spacing/ (version 0.19.1)
 
 Core utilities for controlling the inner and outer space of elements.
 

@@ -1,6 +1,6 @@
 # Newest CSS
 
-Source: https://omniacss.eu/docs/experimental-css/ (version 0.19.0)
+Source: https://omniacss.eu/docs/experimental-css/ (version 0.19.1)
 
 The newest CSS features, most of them shipped in one browser engine so far. Every class is a **progressive enhancement**: browsers without support ignore it. Check the support table below before relying on them. See [MDN: CSS gaps](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_gaps).
 

@@ -1,6 +1,6 @@
 # Anchor Positioning
 
-Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.0)
+Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.1)
 
 Position an element relative to another element (the _anchor_) without JavaScript — ideal for tooltips, menus and popovers. Put `.anchor-{name}` on the trigger and `.anchored-{name}` plus an `.anchor-area-*` class on an `.absolute` or `.fixed` element. Available names: `oc`, `trigger`, `menu`, `tooltip`. See [MDN: CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning).
 

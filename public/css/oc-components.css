@@ -1,4 +1,4 @@
-/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.0. Do not edit. */
+/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.1. Do not edit. */
 /* Semantic theme tokens: every color is light-dark() of an Omnia palette token (oc-colors.css). */
 /* Same source as the desktop export: npx omniacss tokens --format json|dtcg|python */
 :root {
@@ -2169,7 +2169,7 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
   display: none;
 }
 
-/* Optional Iconify/MDI chevron: put <iconify-icon icon="mdi:chevron-down" class="oc-accordion-chevron size-4" height="unset" aria-hidden="true"></iconify-icon> in the trigger (the older <span class="iconify" data-icon="…"> works the same) */
+/* Optional Iconify/MDI chevron: put <iconify-icon icon="mdi:chevron-down" class="oc-accordion-chevron size-1" height="unset" aria-hidden="true"></iconify-icon> in the trigger (the older <span class="iconify" data-icon="…"> works the same) */
 .oc-accordion-trigger .oc-accordion-chevron {
   flex-shrink: 0;
   transition: transform var(--oc-transition-fast);
@@ -2228,7 +2228,7 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
    OC-TABLE (base table with OmniaCSS colors)
    Use on <table> for bordered table; header uses --oc-muted, borders use --oc-border.
    Column widths: set table-layout: fixed so you can use existing width utilities
-   (.w-10, .w-perc-1/3, .min-w-8, etc.) on the first row cells (th or td). Columns
+   (.w-10, .w-perc-1/3, .min-w-2, etc.) on the first row cells (th or td). Columns
    without a width share the remaining space automatically.
    =================================================================== */
 .oc-table {
@@ -2240,9 +2240,10 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
 .oc-table th,
 .oc-table td {
   padding: 0.5rem 0.75rem;
-  text-align: left;
   border: 1px solid var(--oc-border);
 }
+/* 0.19.1: zero specificity so text-right / text-center / data-numeric on a th or td win over the default, header and cells share one alignment */
+:where(.oc-table) :where(th, td) { text-align: start; }
 .oc-table th {
   background: var(--oc-muted);
   color: var(--oc-on-muted-foreground);
@@ -2254,6 +2255,16 @@ a.oc-tab-trigger { display: inline-block; color: var(--oc-muted-foreground); tex
 .oc-table thead th {
   border-block-end-width: 2px;
 }
+/* 0.19.1: footer row (totals). It reads as the end of the table and follows the column alignment: a td/th with data-numeric
+   (or .text-right) lines up with the figures above it. */
+.oc-table tfoot th,
+.oc-table tfoot td {
+  background: var(--oc-muted);
+  color: var(--oc-foreground);
+  font-weight: 600;
+  border-block-start-width: 2px;
+}
+.oc-table tfoot th[scope="row"] { text-align: start; }
 .oc-table caption {
   caption-side: top;
   padding-block-end: 0.5rem;
@@ -4419,6 +4430,7 @@ details.oc-collapsible[open]::details-content { block-size: auto; }
 .oc-table-row-action:hover { color: var(--oc-foreground); background: var(--oc-accent); }
 .oc-table-row-action--primary:hover { color: var(--oc-primary); background: oklab(from var(--oc-primary) l a b / 0.1); }
 .oc-table-row-action--success:hover { color: var(--oc-success); background: oklab(from var(--oc-success) l a b / 0.1); }
+.oc-table-row-action--info:hover { color: var(--oc-info); background: oklab(from var(--oc-info) l a b / 0.1); }
 .oc-table-row-action--destructive { color: var(--oc-destructive); }
 .oc-table-row-action--destructive:hover { background: oklab(from var(--oc-destructive) l a b / 0.1); }
 .oc-table-row-action:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; }
@@ -6309,6 +6321,18 @@ a.oc-item:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 1px
   margin-inline-end: 0.2rem;
 }
 .oc-combobox-option[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+/* 0.19.1: two columns: the label (a code, e.g. an account number) on a fixed width on the left, the description on the right.
+   Put .oc-combobox--columns on the wrapper; --oc-combobox-code-width sets the width of the first column (default 5rem). */
+.oc-combobox--columns .oc-combobox-option-text {
+  display: grid;
+  grid-template-columns: var(--oc-combobox-code-width, 5rem) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75rem;
+  flex: 1;
+  min-inline-size: 0;
+}
+.oc-combobox--columns .oc-combobox-option-label { font-variant-numeric: tabular-nums; font-weight: 600; }
+.oc-combobox--columns .oc-combobox-option-description { margin: 0; overflow-wrap: anywhere; }
 .oc-combobox-option[hidden],
 .oc-combobox-empty[hidden] { display: none; }
 .oc-combobox-group { padding: 0.5rem 0.625rem 0.25rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--oc-muted-foreground); }
@@ -9373,6 +9397,19 @@ button.oc-stat-card:focus-visible { outline: 2px solid var(--oc-ring); outline-o
 .oc-table-actions-icon--success:hover { color: var(--oc-success); background: oklab(from var(--oc-success) l a b / 0.1); }
 .oc-table-actions-icon--destructive { color: var(--oc-destructive); }
 .oc-table-actions-icon--destructive:hover { color: var(--oc-destructive); background: oklab(from var(--oc-destructive) l a b / 0.1); }
+
+/* 0.19.1: tinted actions. Put .oc-table-actions--tinted on the actions cell and use the tones: view = success (green),
+   edit = info (blue), delete = destructive (red). A light tint at rest, a stronger one on hover. The column header
+   reads "Actions" and lines up with the icons (th.oc-table-actions). */
+.oc-table-actions-icon--info:hover { color: var(--oc-info); background: oklab(from var(--oc-info) l a b / 0.1); }
+.oc-table-actions--tinted .oc-table-actions-icon--primary { color: var(--oc-primary); background: oklab(from var(--oc-primary) l a b / 0.1); }
+.oc-table-actions--tinted .oc-table-actions-icon--info { color: var(--oc-info); background: oklab(from var(--oc-info) l a b / 0.1); }
+.oc-table-actions--tinted .oc-table-actions-icon--success { color: var(--oc-success); background: oklab(from var(--oc-success) l a b / 0.1); }
+.oc-table-actions--tinted .oc-table-actions-icon--destructive { color: var(--oc-destructive); background: oklab(from var(--oc-destructive) l a b / 0.1); }
+.oc-table-actions--tinted .oc-table-actions-icon--primary:hover,
+.oc-table-actions--tinted .oc-table-actions-icon--info:hover,
+.oc-table-actions--tinted .oc-table-actions-icon--success:hover,
+.oc-table-actions--tinted .oc-table-actions-icon--destructive:hover { background-color: oklab(from currentColor l a b / 0.18); }
 
 /* Overflow trigger ("more" button, three dots drawn with CSS). Use popovertarget="<menu id>". */
 .oc-table-actions-more {

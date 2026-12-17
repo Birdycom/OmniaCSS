@@ -1,6 +1,6 @@
 # Animation Properties & Motion Path
 
-Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.0)
+Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.1)
 
 Control every part of an animation separately (duration, delay, iterations, direction, fill mode, play state, composition), use modern easing with `linear()` and `steps()`, move elements along a path with `offset-*`, and rotate with the individual `rotate` property. The ready-made animations (`.animate-spin`, …) are on the [Animations](./animations.md) page. See [MDN: animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation).
 

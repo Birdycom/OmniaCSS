@@ -3241,19 +3241,23 @@ select {
   min-width: 100dvw;
 }
 
-.min-w-4 {
+.min-w-0\.5 {
+  min-width: 0.5rem;
+}
+
+.min-w-1 {
   min-width: 1rem;
 }
 
-.min-w-24 {
+.min-w-6 {
   min-width: 6rem;
 }
 
-.min-w-48 {
+.min-w-12 {
   min-width: 12rem;
 }
 
-.min-w-96 {
+.min-w-24 {
   min-width: 24rem;
 }
 
@@ -3465,19 +3469,19 @@ select {
   min-height: 100dvh;
 }
 
-.min-h-4 {
+.min-h-1 {
   min-height: 1rem;
 }
 
-.min-h-24 {
+.min-h-6 {
   min-height: 6rem;
 }
 
-.min-h-32 {
+.min-h-8 {
   min-height: 8rem;
 }
 
-.min-h-96 {
+.min-h-24 {
   min-height: 24rem;
 }
 
@@ -3500,23 +3504,23 @@ select {
   max-height: 100dvh;
 }
 
-.max-h-4 {
+.max-h-1 {
   max-height: 1rem;
 }
 
-.max-h-24 {
+.max-h-6 {
   max-height: 6rem;
 }
 
-.max-h-32 {
+.max-h-8 {
   max-height: 8rem;
 }
 
-.max-h-48 {
+.max-h-12 {
   max-height: 12rem;
 }
 
-.max-h-96 {
+.max-h-24 {
   max-height: 24rem;
 }
 
@@ -3524,50 +3528,50 @@ select {
 /* ===================================================================
    ICON SIZE (width + height same value)
    Use with Iconify: class="iconify size-5" instead of data-width/data-height.
-   Scale: size-N = N * 0.25rem (e.g. size-4 = 1rem, size-5 = 1.25rem, size-8 = 2rem).
+   Scale: the padding scale (size-1 = 1rem, size-1.2 = 1.25rem, size-2 = 2rem); other sizes: size-[3.5].
    =================================================================== */
 
-.size-2 {
+.size-0\.5 {
   width: 0.5rem;
   height: 0.5rem;
 }
 
-.size-4 {
+.size-1 {
   width: 1rem;
   height: 1rem;
 }
 
-.size-6 {
+.size-1\.5 {
   width: 1.5rem;
   height: 1.5rem;
 }
 
-.size-8 {
+.size-2 {
   width: 2rem;
   height: 2rem;
 }
 
-.size-10 {
+.size-2\.5 {
   width: 2.5rem;
   height: 2.5rem;
 }
 
-.size-12 {
+.size-3 {
   width: 3rem;
   height: 3rem;
 }
 
-.size-16 {
+.size-4 {
   width: 4rem;
   height: 4rem;
 }
 
-.size-20 {
+.size-5 {
   width: 5rem;
   height: 5rem;
 }
 
-.size-24 {
+.size-6 {
   width: 6rem;
   height: 6rem;
 }
@@ -3850,66 +3854,69 @@ select {
      object-position: right bottom;
 }
 
-/* Inset (top/right/bottom/left) */
-
+/* Inset (top/right/bottom/left) on the padding scale (.top-1 = 1rem; 0.19.1, before: quarters) */
 .top-0 {
   top: 0;
-}
-
-.top-1 {
-  top: 0.25rem;
-}
-
-.top-2 {
-  top: 0.5rem;
-}
-
-.top-4 {
-  top: 1rem;
-}
-
-.top-full {
-  top: 100%;
 }
 
 .right-0 {
   right: 0;
 }
 
-.right-2 {
-  right: 0.5rem;
-}
-
-.right-4 {
-  right: 1rem;
-}
-
 .bottom-0 {
   bottom: 0;
-}
-
-.bottom-2 {
-  bottom: 0.5rem;
-}
-
-.bottom-4 {
-  bottom: 1rem;
 }
 
 .left-0 {
   left: 0;
 }
 
-.left-2 {
+.top-0\.2 {
+  top: 0.25rem;
+}
+
+.top-0\.5 {
+  top: 0.5rem;
+}
+
+.right-0\.5 {
+  right: 0.5rem;
+}
+
+.bottom-0\.5 {
+  bottom: 0.5rem;
+}
+
+.left-0\.5 {
   left: 0.5rem;
 }
 
-.left-4 {
+.top-1 {
+  top: 1rem;
+}
+
+.right-1 {
+  right: 1rem;
+}
+
+.bottom-1 {
+  bottom: 1rem;
+}
+
+.left-1 {
   left: 1rem;
 }
 
-.left-8 {
+.top-2 {
+  top: 2rem;
+}
+
+.left-2 {
   left: 2rem;
+}
+
+.top-full {
+  top: 100%;
 }
 
 /* Order */
@@ -4133,8 +4140,8 @@ select {
   dynamic-range-limit: no-limit;
 }
 
-/* Negative offsets (0.18.0): .-top-{n} / .-right-{n} / .-bottom-{n} / .-left-{n} = -(n * 0.25rem), for a decoration that
-   sticks out of its box (an orb, a floating tile); same steps as .top-{n} plus 12, 16, 24. */
+/* Negative offsets (0.18.0): .-top-{n} / .-right-{n} / .-bottom-{n} / .-left-{n} = minus the step of .top-{n}, for a decoration that
+   sticks out of its box (an orb, a floating tile); since 0.19.1 on the padding scale. */
 
 /* Vertical focus point of a cropped image (0.18.0): .object-y-{n} = object-position: center n%. */
 
@@ -7526,6 +7533,31 @@ select {
   -webkit-backdrop-filter: var(--oc-glass-backdrop, var(--oc-liquid-filter, blur(14px) saturate(1.4)));
 }
 
+@property --oc-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --oc-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --oc-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --oc-skew-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --oc-skew-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 /* Transition property — with a default duration and easing as longhands, so .duration-*, .ease-* and .delay-* (below) override them */
 .transition-none {
   transition-property: none;
@@ -7888,29 +7920,9 @@ select {
 
 /* Translate */
 
-.translate-x-4 {
-  --oc-translate-x: 1rem;
-  translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
-}
-
-.translate-x-8 {
-  --oc-translate-x: 2rem;
-  translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
-}
-
 .translate-x-full {
   --oc-translate-x: 100%;
   translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
-}
-
-.translate-y-2 {
-  --oc-translate-y: 0.5rem;
-  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
-}
-
-.translate-y-4 {
-  --oc-translate-y: 1rem;
-  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
 }
 
 /* Transform origin and style */
@@ -8006,19 +8018,19 @@ select {
   rotate: 180deg;
 }
 
-.hover\:-translate-y-1:hover {
+.hover\:-translate-y-0\.2:hover {
   translate: var(--oc-translate-x, 0) calc(0.25rem * -1);
 }
 
-.hover\:-translate-y-2:hover {
+.hover\:-translate-y-0\.5:hover {
   translate: var(--oc-translate-x, 0) calc(0.5rem * -1);
 }
 
-.hover\:-translate-y-4:hover {
+.hover\:-translate-y-1:hover {
   translate: var(--oc-translate-x, 0) calc(1rem * -1);
 }
 
-.hover\:translate-x-8:hover {
+.hover\:translate-x-2:hover {
   translate: 2rem var(--oc-translate-y, 0);
 }
 
@@ -8192,14 +8204,7 @@ select {
   scroll-behavior: smooth;
 }
 
-/* Scroll margin */
-
-/* Scroll padding */
-
-.scroll-pl-4 {
-  scroll-padding-left: 1rem;
-}
-
+/* Scroll margin and scroll padding: see _scroll_spacing.scss (same steps as the padding scale, 0.19.1) */
 /* Scroll snap */
 .snap-start {
   scroll-snap-align: start;
@@ -8849,30 +8854,29 @@ select {
   border-collapse: separate;
 }
 
+/* Space between the cells on the padding scale (.border-spacing-1 = 1rem; before 0.19.1: quarters). -y: the rows only (card rows, 0.18.0) */
 .border-spacing-0 {
   border-spacing: 0;
 }
 
-.border-spacing-1 {
+.border-spacing-0\.2 {
   border-spacing: 0.25rem;
 }
 
-.border-spacing-2 {
+.border-spacing-0\.5 {
   border-spacing: 0.5rem;
 }
 
-.border-spacing-4 {
+.border-spacing-y-0\.5 {
+  border-spacing: 0 0.5rem;
+}
+
+.border-spacing-1 {
   border-spacing: 1rem;
 }
 
-.border-spacing-8 {
+.border-spacing-2 {
   border-spacing: 2rem;
-}
-
-/* 0.18.0: space between the rows only (card rows), the columns stay together */
-
-.border-spacing-y-2 {
-  border-spacing: 0 0.5rem;
 }
 
 .table-auto {
@@ -9182,20 +9186,19 @@ select {
 }
 
 /* Logical inset */
-
 .start-0 {
   inset-inline-start: 0;
 }
 
-.start-1 {
+.start-0\.2 {
   inset-inline-start: 0.25rem;
 }
 
-.start-2 {
+.start-0\.5 {
   inset-inline-start: 0.5rem;
 }
 
-.end-4 {
+.end-1 {
   inset-inline-end: 1rem;
 }
 
@@ -9527,15 +9530,15 @@ select {
   shape-margin: 0;
 }
 
-.shape-m-1 {
+.shape-m-0\.2 {
   shape-margin: 0.25rem;
 }
 
-.shape-m-2 {
+.shape-m-0\.5 {
   shape-margin: 0.5rem;
 }
 
-.shape-m-4 {
+.shape-m-1 {
   shape-margin: 1rem;
 }
 
@@ -10994,11 +10997,11 @@ select {
   inset-block-end: 0;
 }
 
-.inset-2 {
+.inset-0\.5 {
   inset: 0.5rem;
 }
 
-.inset-4 {
+.inset-1 {
   inset: 1rem;
 }
 
@@ -11107,11 +11110,11 @@ select {
 
 /* Logical overflow axes */
 
-.overflow-clip-margin-2 {
+.overflow-clip-margin-0\.5 {
   overflow-clip-margin: 0.5rem;
 }
 
-.overflow-clip-margin-4 {
+.overflow-clip-margin-1 {
   overflow-clip-margin: 1rem;
 }
 
@@ -11434,86 +11437,92 @@ select {
   max-width: 100dvw;
 }
 
-/* Logical size scale: inline-size-{n} / block-size-{n} (n * 0.25rem) */
+/* Logical size scale: inline-size-{n} / block-size-{n} on the padding scale (.inline-size-1 = 1rem, .block-size-1.5 = 1.5rem).
+   0.19.1: before this the steps were quarters (.inline-size-4 = 1rem); sizes above 44rem: .inline-size-[50]. */
 
-.block-size-1 {
+.block-size-0\.2 {
   block-size: 0.25rem;
 }
 
-.block-size-20 {
+.block-size-5 {
   block-size: 5rem;
 }
 
-.inline-size-24 {
+.inline-size-6 {
   inline-size: 6rem;
 }
 
-.min-block-size-24 {
+.min-block-size-6 {
   min-block-size: 6rem;
 }
 
-.inline-size-28 {
+.inline-size-7 {
   inline-size: 7rem;
 }
 
-.inline-size-32 {
+.inline-size-8 {
   inline-size: 8rem;
 }
 
-.block-size-36 {
+.block-size-9 {
   block-size: 9rem;
 }
 
-.block-size-40 {
+.block-size-10 {
   block-size: 10rem;
 }
 
-.min-inline-size-48 {
+.min-inline-size-12 {
   min-inline-size: 12rem;
 }
 
-.block-size-52 {
+.block-size-13 {
   block-size: 13rem;
 }
 
-.block-size-56 {
+.block-size-14 {
   block-size: 14rem;
 }
 
-.inline-size-60 {
+.inline-size-15 {
   inline-size: 15rem;
 }
 
-.inline-size-64 {
+.inline-size-16 {
   inline-size: 16rem;
 }
 
-.block-size-64 {
+.block-size-16 {
   block-size: 16rem;
 }
 
-.min-block-size-68 {
+.min-block-size-17 {
   min-block-size: 17rem;
 }
 
-.block-size-88 {
+.block-size-22 {
   block-size: 22rem;
 }
 
-.inline-size-120 {
+.inline-size-30 {
   inline-size: 30rem;
 }
 
-/* Capped inline size (0.18.0): .inline-size-cap-{n} = min(100%, n * 0.25rem): that width, never wider than the
-   parent (a form, a card or a preview that shrinks on a phone). */
+/* Capped inline size (0.18.0): .inline-size-cap-{n} = min(100%, n rem): that width, never wider than the
+   parent (a form, a card or a preview that shrinks on a phone). Steps 10 and up in rem since 0.19.1 (.inline-size-cap-10 = 10rem). */
 
-.inline-size-cap-88 {
+.inline-size-cap-22 {
   inline-size: min(100%, 22rem);
 }
 
 /* Logical min/max keywords with the -size spelling (the shorter .min-inline-* names stay available) */
 
 /* Space between children: margin on every child except the first */
+
+.space-x-1 > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: calc(1rem * (1 - var(--oc-space-x-reverse, 0)));
+  margin-inline-end: calc(1rem * var(--oc-space-x-reverse, 0));
+}
 
 /* Reverse: use with flex-row-reverse / flex-col-reverse so the space stays between the children */
 
@@ -11583,11 +11592,36 @@ select {
 
 /* Scale per axis */
 
-/* Translate: more steps than 0/1/2/4/8/full, negative values and fractions of the element itself */
+/* Translate on the padding scale (0.19.1; before: quarters, .translate-y-4 = 1rem), negative values and fractions of the element itself */
 
-.translate-x-12 {
+.translate-x-1 {
+  --oc-translate-x: 1rem;
+  translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
+}
+
+.translate-x-2 {
+  --oc-translate-x: 2rem;
+  translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
+}
+
+.translate-x-3 {
   --oc-translate-x: 3rem;
   translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
+}
+
+.translate-y-0\.5 {
+  --oc-translate-y: 0.5rem;
+  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
+}
+
+.translate-y-1 {
+  --oc-translate-y: 1rem;
+  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
+}
+
+.translate-y-4 {
+  --oc-translate-y: 4rem;
+  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
 }
 
 /* Translate along z (needs perspective on a parent) */
@@ -11601,12 +11635,24 @@ select {
   scroll-padding-left: 0;
 }
 
-.scroll-pl-1 {
-  scroll-padding-left: 0.25rem;
+.scroll-p-1 {
+  scroll-padding: 1rem;
 }
 
-.scroll-p-12 {
+.scroll-pl-1 {
+  scroll-padding-left: 1rem;
+}
+
+.scroll-p-3 {
   scroll-padding: 3rem;
+}
+
+.scroll-p-4 {
+  scroll-padding: 4rem;
+}
+
+.scroll-pl-4 {
+  scroll-padding-left: 4rem;
 }
 
 .shadow-color-current {
@@ -11813,11 +11859,11 @@ select {
   row-rule-break: intersection;
 }
 
-.column-rule-inset-2 {
+.column-rule-inset-0\.5 {
   column-rule-inset: 0.5rem;
 }
 
-.row-rule-inset-2 {
+.row-rule-inset-0\.5 {
   row-rule-inset: 0.5rem;
 }
 
@@ -12333,11 +12379,7 @@ select {
   scale: 1.25;
 }
 
-.hover\:translate-y-1:hover {
-  translate: var(--oc-translate-x, 0) 0.25rem;
-}
-
-.hover\:-translate-y-1:hover {
+.hover\:-translate-y-0\.2:hover {
   translate: var(--oc-translate-x, 0) -0.25rem;
 }
 
@@ -12454,7 +12496,7 @@ select {
   scale: 1.25;
 }
 
-.focus-visible\:-translate-y-1:focus-visible {
+.focus-visible\:-translate-y-0\.2:focus-visible {
   translate: var(--oc-translate-x, 0) -0.25rem;
 }
 
@@ -12637,6 +12679,26 @@ responsive breakpoint mixin:
 /* End hulp for alignment */
 
 /*# sourceMappingURL=omnia_main.css.map */
+
+.p-\[12\.5\] {
+  padding: 15.625rem;
+}
+
+.p-\[12\.5px\] {
+  padding: 0.78125rem;
+}
+
+.p-\[fluid\(1\,3\)\] {
+  padding: clamp(1.25rem, calc(1.25rem + 4.16667vw - 0.83333rem), 3.75rem);
+}
+
+.p-\[fluid\(1\,3\,30\,60\)\] {
+  padding: clamp(1.25rem, calc(1.25rem + 8.33333vw - 2.5rem), 3.75rem);
+}
+
+.top-\[12\.5\] {
+  top: 15.625rem;
+}
 
 .\!bg-red-60 {
   background-color: var(--color-red-60) !important;
@@ -12899,8 +12961,8 @@ responsive breakpoint mixin:
   opacity: 0.5;
 }
 
-.hover\:-translate-x-2:hover {
-  --oc-translate-x: -0.5rem;
+.hover\:-translate-x-0\.5:hover {
+  --oc-translate-x: calc(0.5rem * -1);
   translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
 }
 
@@ -12926,6 +12988,11 @@ responsive breakpoint mixin:
 
 .hover\:text-shadow-3d-2:hover {
   --oc-3d-step: 2px;
+}
+
+.hover\:translate-y-1:hover {
+  --oc-translate-y: 1rem;
+  translate: var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0);
 }
 
 .focus\:not-sr-only:focus {
@@ -13111,7 +13178,7 @@ responsive breakpoint mixin:
   rotate: y 180deg;
 }
 
-.group-hover\:translate-x-4:is(:where(.group):hover *) {
+.group-hover\:translate-x-1:is(:where(.group):hover *) {
   --oc-translate-x: 1rem;
   translate: var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0);
 }
