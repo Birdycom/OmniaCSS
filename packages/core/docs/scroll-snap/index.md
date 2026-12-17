@@ -97,9 +97,9 @@ HTML:
 
 ### Sticky header: scroll-padding
 
-Without padding, snapped items slide under a sticky header. `.scroll-p-12` tells the snap area where the visible part starts.
+Without padding, snapped items slide under a sticky header. `.scroll-p-3` tells the snap area where the visible part starts.
 
-#### .snap-y .scroll-p-12 with a sticky header
+#### .snap-y .scroll-p-3 with a sticky header
 
 HTML:
 
@@ -107,7 +107,7 @@ HTML:
 <style>
   .ss-header { position: sticky; top: 0px; z-index: 1; padding: 0.6rem 1rem; background: oklch(from var(--color-black-40) l c h / 0.85); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; }
 </style>
-<div class="overflow-y-auto snap-y scroll-p-12 scrollbar-thin">
+<div class="overflow-y-auto snap-y scroll-p-3 scrollbar-thin">
   <div class="ss-header">Sticky header</div>
   <p class="snap-start">Item 1 — starts below the header</p>
   <p class="snap-start">Item 2</p>

@@ -44,6 +44,7 @@ OmniaCSS CLI
   omniacss build [--watch] [--minify]   write only the CSS your project uses
   omniacss migrate <scan|setup|codemod>  switch a project from Tailwind CSS and keep its class names (needs @birdycom/omniacss-migrate)
   omniacss migrate bootstrap <scan|codemod>  convert a Bootstrap 3/4/5 site to OmniaCSS + OmniaUI
+  omniacss migrate scroll-scale <dir> [--write]  0.19.1: scroll-margin/padding classes to the padding scale (run once per project)
   omniacss tokens [--format json|dtcg|python|css] [--out <file>|-] [--source <semantic.json>]
                                         export the theme tokens for desktop apps (resolved per light/dark, sRGB hex)
   omniacss agents [--skills-dir <dir>] [--remove] [--dry-run]
