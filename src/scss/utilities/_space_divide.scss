@@ -17,14 +17,13 @@
 @use "sass:string";
 @use "sass:map";
 @use '../utilities/' as *;
+@use 'scale' as *;
 
-$_space-scale: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16);
 $_between: '> :not([hidden]) ~ :not([hidden])';
 
 /* Space between children: margin on every child except the first */
-@each $n in $_space-scale {
-  $v: #{$n * 0.25}rem;
-  @if $n == 0 { $v: 0; }
+@each $key, $v in $scale-steps {
+  $n: scale-class($key);
   .space-x-#{$n} #{$_between} {
     margin-inline-start: calc(#{$v} * (1 - var(--oc-space-x-reverse, 0)));
     margin-inline-end: calc(#{$v} * var(--oc-space-x-reverse, 0));

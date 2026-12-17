@@ -1,6 +1,6 @@
 # CSS Functions
 
-Source: https://omniacss.eu/docs/functions/ (version 0.19.0)
+Source: https://omniacss.eu/docs/functions/ (version 0.19.1)
 
 CSS can calculate. From `calc()` via `clamp()` to `progress()`, stepped values (`round()`, `mod()`), exponents and trigonometry, tree counting (`sibling-index()`, `sibling-count()`), typed `attr()`, inline conditions with `if()`, `calc-size()` and `random()`. OmniaCSS ships utilities on top of them (`.delay-stagger`, `.fan`, `.text-fluid-*`), and you can use every function in your own CSS next to the tokens. Color functions are on [Color functions](../colors/functions.md). See [MDN: CSS functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions).
 
@@ -251,19 +251,19 @@ HTML:
 
 ```html
 <ul class="group stagger-100">
-  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">First item</li>
-  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Second item</li>
-  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Third item</li>
-  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Fourth item</li>
-  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Fifth item</li>
+  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">First item</li>
+  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Second item</li>
+  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Third item</li>
+  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Fourth item</li>
+  <li class="group-hover:bg-vividblue-90 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Fifth item</li>
 </ul>
 
 <ul class="group stagger-60">
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger-reverse">First item</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger-reverse">Second item</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger-reverse">Third item</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger-reverse">Fourth item</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger-reverse">Fifth item</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger-reverse">First item</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger-reverse">Second item</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger-reverse">Third item</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger-reverse">Fourth item</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger-reverse">Fifth item</li>
 </ul>
 ```
 
@@ -296,10 +296,10 @@ HTML:
 
 ```html
 <div class="flex justify-center align-items-end gap-1 w-full pt-2">
-  <span class="size-8 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
-  <span class="size-8 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
-  <span class="size-8 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
-  <span class="size-8 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
+  <span class="size-2 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
+  <span class="size-2 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
+  <span class="size-2 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
+  <span class="size-2 round-full bg-vividblue-80 animate-bounce animate-delay-stagger stagger-150"></span>
 </div>
 ```
 
@@ -459,7 +459,7 @@ Install `@birdycom/omniaui` and load its stylesheet `@birdycom/omniaui/dist/comp
 HTML:
 
 ```html
-<div class="grid gap-0.5 inline-size-cap-88">
+<div class="grid gap-0.5 inline-size-cap-22">
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--working" aria-hidden="true"></span><span class="oc-status__text">Working · Reading src/styles/theme.css and three other files</span><span class="oc-status__meta">2:14</span></p>
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--waiting" aria-hidden="true"></span><span class="oc-status__text">Waiting for your answer</span></p>
   <p class="oc-status"><span class="oc-status-dot oc-status-dot--done" aria-hidden="true"></span><span class="oc-status__text">Done · 3 files changed</span><span class="oc-status__meta">12 min</span></p>
@@ -475,7 +475,7 @@ import { Status } from "@birdycom/omniaui-react";
 
 export function Example() {
   return (
-    <div className="grid gap-0.5 inline-size-cap-88">
+    <div className="grid gap-0.5 inline-size-cap-22">
       <Status tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</Status>
       <Status tone="waiting">Waiting for your answer</Status>
       <Status tone="done" meta="12 min">Done · 3 files changed</Status>
@@ -494,7 +494,7 @@ import { OcStatus } from "@birdycom/omniaui-vue";
 </script>
 
 <template>
-  <div class="grid gap-0.5 inline-size-cap-88">
+  <div class="grid gap-0.5 inline-size-cap-22">
     <OcStatus tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</OcStatus>
     <OcStatus tone="waiting">Waiting for your answer</OcStatus>
     <OcStatus tone="done" meta="12 min">Done · 3 files changed</OcStatus>
@@ -507,7 +507,7 @@ import { OcStatus } from "@birdycom/omniaui-vue";
 Blade:
 
 ```blade
-<div class="grid gap-0.5 inline-size-cap-88">
+<div class="grid gap-0.5 inline-size-cap-22">
     <x-oc::status tone="working" meta="2:14">Working · Reading src/styles/theme.css and three other files</x-oc::status>
     <x-oc::status tone="waiting">Waiting for your answer</x-oc::status>
     <x-oc::status tone="done" meta="12 min">Done · 3 files changed</x-oc::status>

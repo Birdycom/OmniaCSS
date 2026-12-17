@@ -1,6 +1,6 @@
 # Box Shadows
 
-Source: https://omniacss.eu/docs/effects/shadows (version 0.19.0)
+Source: https://omniacss.eu/docs/effects/shadows (version 0.19.1)
 
 Elevation effects using `.shadow-{size}`, tinted with `.shadow-{color}` or any `--oc-shadow-color`.
 
@@ -68,17 +68,17 @@ Product cards rest at `.shadow-sm` and rise to `.shadow-xl` while they move up a
 HTML:
 
 ```html
-<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0">
+<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-0.2 focus-visible:-translate-y-0.2 transition-all duration-300" tabindex="0">
   <div></div>
   <strong>Product 1</strong>
   <span>€ 49 · in stock</span>
 </a>
-<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0">
+<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-0.2 focus-visible:-translate-y-0.2 transition-all duration-300" tabindex="0">
   <div></div>
   <strong>Product 2</strong>
   <span>€ 59 · in stock</span>
 </a>
-<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1 transition-all duration-300" tabindex="0">
+<a class="shadow-sm hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-0.2 focus-visible:-translate-y-0.2 transition-all duration-300" tabindex="0">
   <div></div>
   <strong>Product 3</strong>
   <span>€ 69 · 2 left</span>

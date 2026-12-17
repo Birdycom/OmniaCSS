@@ -1,6 +1,6 @@
 # Border Sides & Images
 
-Source: https://omniacss.eu/docs/borders/sides-images (version 0.19.0)
+Source: https://omniacss.eu/docs/borders/sides-images (version 0.19.1)
 
 Style each side of a border separately, use logical sides that follow the writing direction, round single corners and paint borders with images or gradients (`border-image`). Widths per side (`.border-t*`) and radius presets (`.round-*`) are on the [Border-width](./border-width.md) and [Border-radius](./border-radius.md) pages. See [MDN: border-image](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image).
 

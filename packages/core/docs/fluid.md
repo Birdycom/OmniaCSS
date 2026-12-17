@@ -1,6 +1,6 @@
 # Fluid values (clamp, min, max)
 
-Source: https://omniacss.eu/docs/fluid (version 0.19.0)
+Source: https://omniacss.eu/docs/fluid (version 0.19.1)
 
 Use CSS `clamp()`, `min()`, and `max()` for responsive values without media queries: font-size and width scale with the viewport and stay within bounds. The next step, `progress()`, and the other math functions are on [CSS Functions](./functions/index.md#progress).
 
@@ -15,6 +15,10 @@ Use CSS `clamp()`, `min()`, and `max()` for responsive values without media quer
 | `min(A, B, …)` | Smallest value. Use to cap (e.g. width at most 65ch). |
 | `max(A, B, …)` | Largest value. Use to set a minimum (e.g. font-size at least 1rem). |
 | `clamp(MIN, VAL, MAX)` | VAL clamped between MIN and MAX. |
+
+## Fluid own values
+
+`p-[fluid(1,3)]` grows linearly from 1rem on a 20rem (320px) screen to 3rem on an 80rem (1280px) screen and stays at those sizes outside that range: `clamp(1rem, calc(1rem + 3.33333vw - 0.66667rem), 3rem)`. Own screen range: `w-[fluid(16px,32px,30,60)]` (30rem to 60rem). Plain numbers are steps of that utility's scale, `px` becomes rem. Works with variants (`md:p-[fluid(1,3)]`). Only in the on-demand build (CLI, Vite plugin), not in the ready-made CSS or the CDN file.
 
 ## min() and max()
 

@@ -1,6 +1,6 @@
 # Position Types
 
-Source: https://omniacss.eu/docs/position/types (version 0.19.0)
+Source: https://omniacss.eu/docs/position/types (version 0.19.1)
 
 Control the positioning method of an element.
 
@@ -16,7 +16,7 @@ Control the positioning method of an element.
 
 ### static and relative
 
-Both columns hold the same three boxes, and box 2 has `.top-4 .left-8` (1rem down, 2rem right) in both. On the left box 2 is `.static`, so the offsets are ignored. On the right it is `.relative`: it moves, but the dashed outline shows that its old place stays reserved, so box 3 does not move up.
+Both columns hold the same three boxes, and box 2 has `.top-1 .left-2` (1rem down, 2rem right) in both. On the left box 2 is `.static`, so the offsets are ignored. On the right it is `.relative`: it moves, but the dashed outline shows that its old place stays reserved, so box 3 does not move up.
 
 #### static ignores offsets, relative moves but keeps its space
 
@@ -25,12 +25,12 @@ HTML:
 ```html
 <!-- static: top and left are ignored -->
 <div>Box 1</div>
-<div class="static top-4 left-8">Box 2 <small>static</small></div>
+<div class="static top-1 left-2">Box 2 <small>static</small></div>
 <div>Box 3</div>
 
 <!-- relative: Box 2 moves 1rem down and 2rem right; its old space stays empty -->
 <div>Box 1</div>
-<div class="relative top-4 left-8">Box 2 <small>relative</small></div>
+<div class="relative top-1 left-2">Box 2 <small>relative</small></div>
 <div>Box 3</div>
 ```
 
@@ -46,15 +46,15 @@ HTML:
 <!-- Four children placed in the corners of a relative parent -->
 <span>.relative parent</span>
 <div class="relative h-12">
-  <div class="absolute top-2 left-2">top-2<br>left-2</div>
-  <div class="absolute top-2 right-2">top-2<br>right-2</div>
-  <div class="absolute bottom-2 left-2">bottom-2<br>left-2</div>
-  <div class="absolute bottom-2 right-2">bottom-2<br>right-2</div>
+  <div class="absolute top-0.5 left-0.5">top-0.5<br>left-0.5</div>
+  <div class="absolute top-0.5 right-0.5">top-0.5<br>right-0.5</div>
+  <div class="absolute bottom-0.5 left-0.5">bottom-0.5<br>left-0.5</div>
+  <div class="absolute bottom-0.5 right-0.5">bottom-0.5<br>right-0.5</div>
 </div>
 
 <!-- A badge in the corner of a card -->
 <div class="relative">
-  <span class="absolute top-2 right-2">New</span>
+  <span class="absolute top-0.5 right-0.5">New</span>
   <strong>Product 1</strong>
   <p>The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.</p>
 </div>
@@ -70,7 +70,7 @@ HTML:
 
 ```html
 <!-- On a real page: the button stays in the corner of the browser window -->
-<a class="fixed bottom-4 right-4 z-50" href="#top">Back to top</a>
+<a class="fixed bottom-1 right-1 z-50" href="#top">Back to top</a>
 
 <!-- In this demo a frame with contain-layout catches the fixed button,
      so it stays in the corner of the frame instead of the window -->
@@ -84,7 +84,7 @@ HTML:
     <h4>Opening hours</h4>
     <p>End of the page. The button never moved.</p>
   </div>
-  <div class="fixed bottom-4 right-4">.fixed .bottom-4 .right-4</div>
+  <div class="fixed bottom-1 right-1">.fixed .bottom-1 .right-1</div>
 </div>
 ```
 
@@ -128,7 +128,7 @@ HTML:
 <!-- A side menu that stays 1rem below the top while you read -->
 <div class="overflow-auto h-17">
   <div class="flex align-items-start gap-1">
-    <nav class="sticky top-4"><b>On this page</b><span>Order</span><span>Delivery</span><span>Invoice</span></nav>
+    <nav class="sticky top-1"><b>On this page</b><span>Order</span><span>Delivery</span><span>Invoice</span></nav>
     <div>
       <h4>Order</h4>
       <p>Customer 1 orders Product 1 and Product 2 in the web shop of Company 1.</p>

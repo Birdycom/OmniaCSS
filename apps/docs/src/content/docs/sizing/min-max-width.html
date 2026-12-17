@@ -80,7 +80,7 @@
 
           <h3 class="oc-section-content__title mt-8">Min-Width Utilities</h3>
 
-          <p class="oc-section-content__desc">The numbered min-width classes use quarter steps of a rem: <code>.min-w-{n}</code> is <code>n × 0.25rem</code>, so <code>.min-w-24</code> is 6rem (96px). The width scale <code>.w-{n}</code> uses whole rems.</p>
+          <p class="oc-section-content__desc">The numbered min-width classes use the padding scale like <code>.w-{n}</code> (since 0.19.1, before: quarter steps): <code>.min-w-6</code> is 6rem (96px), <code>.min-w-0.5</code> is 0.5rem. More than 10rem: <code>.min-w-24</code> (on-demand build).</p>
 
           <div class="oc-expandable-table">
             <table class="oc-table-ref">
@@ -91,9 +91,9 @@
                 <tr><td><code>.min-w-min</code></td><td>min-content</td></tr>
                 <tr><td><code>.min-w-max</code></td><td>max-content</td></tr>
                 <tr class="oc-expandable-table__row-dimmed"><td><code>.min-w-fit</code></td><td>fit-content</td></tr>
-                <tr class="oc-expandable-table__row-more"><td><code>.min-w-24</code></td><td>6rem (96px)</td></tr>
-                <tr class="oc-expandable-table__row-more"><td><code>.min-w-48</code></td><td>12rem (192px)</td></tr>
-                <tr class="oc-expandable-table__row-more"><td><code>.min-w-4 … .min-w-96</code></td><td>1rem … 24rem (n × 0.25rem)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.min-w-6</code></td><td>6rem (96px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.min-w-12</code></td><td>12rem (192px)</td></tr>
+                <tr class="oc-expandable-table__row-more"><td><code>.min-w-1 … .min-w-24</code></td><td>1rem … 24rem (n × 0.25rem)</td></tr>
               </tbody>
             </table>
             <div class="oc-expandable-table__wrap oc-expandable-table__wrap--full">
@@ -106,9 +106,9 @@
           <oc-demo title="Min-width overrides width"><div class="oc-eg sz-eg sz-c--purple-60"><div class="oc-eg__panels"><div class="oc-eg__panel"><code class="oc-eg__name">.w-4 .min-w-*</code><div class="oc-eg__note">Every bar asks for 4rem (the dashed line). The min-width wins and makes it wider.</div><div class="oc-eg__stage oc-eg__stage--plain sz">
 <div class="sz-row sz-row--scale"><span></span><div class="sz-scale"><span style="--at:0">0</span><span style="--at:4">4rem</span><span style="--at:8">8rem</span><span style="--at:12">12rem</span><span style="--at:16">16rem</span><span style="--at:20">20rem</span></div></div>
 <div class="sz-row"><div><code>.w-4</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4">Invoice for Customer 1</span><span class="sz-val">4rem = 64px, text cut off</span></div></div>
-<div class="sz-row"><div><code>.w-4 .min-w-24</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-24">Invoice for Customer 1</span><span class="sz-val">6rem = 96px</span></div></div>
+<div class="sz-row"><div><code>.w-4 .min-w-6</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-6">Invoice for Customer 1</span><span class="sz-val">6rem = 96px</span></div></div>
 <div class="sz-row"><div><code>.w-4 .min-w-max</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-max">Invoice for Customer 1</span><span class="sz-val">As wide as the text</span></div></div>
-<div class="sz-row"><div><code>.w-4 .min-w-48</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-48">Invoice for Customer 1</span><span class="sz-val">12rem = 192px</span></div></div>
+<div class="sz-row"><div><code>.w-4 .min-w-12</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-12">Invoice for Customer 1</span><span class="sz-val">12rem = 192px</span></div></div>
 <div class="sz-row"><div><code>.w-4 .min-w-full</code></div><div class="sz-track"><span class="sz-lim" style="--at: 4rem"></span><span class="sz-bar w-4 min-w-full">Invoice for Customer 1</span></div></div>
 </div></div></div></div><oc-code lang="html">&lt;!-- All five ask for .w-4 (4rem); the min-w-* class wins --&gt;
 &lt;span&gt;&lt;/span&gt;
@@ -121,39 +121,39 @@
 &lt;div&gt;&lt;code&gt;.w-4&lt;/code&gt;&lt;/div&gt;
 &lt;span class="w-4"&gt;Invoice for Customer 1&lt;/span&gt;
 &lt;span&gt;4rem = 64px, text cut off&lt;/span&gt;
-&lt;div&gt;&lt;code&gt;.w-4 .min-w-24&lt;/code&gt;&lt;/div&gt;
-&lt;span class="w-4 min-w-24"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-6&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-6"&gt;Invoice for Customer 1&lt;/span&gt;
 &lt;span&gt;6rem = 96px&lt;/span&gt;
 &lt;div&gt;&lt;code&gt;.w-4 .min-w-max&lt;/code&gt;&lt;/div&gt;
 &lt;span class="w-4 min-w-max"&gt;Invoice for Customer 1&lt;/span&gt;
 &lt;span&gt;As wide as the text&lt;/span&gt;
-&lt;div&gt;&lt;code&gt;.w-4 .min-w-48&lt;/code&gt;&lt;/div&gt;
-&lt;span class="w-4 min-w-48"&gt;Invoice for Customer 1&lt;/span&gt;
+&lt;div&gt;&lt;code&gt;.w-4 .min-w-12&lt;/code&gt;&lt;/div&gt;
+&lt;span class="w-4 min-w-12"&gt;Invoice for Customer 1&lt;/span&gt;
 &lt;span&gt;12rem = 192px&lt;/span&gt;
 &lt;div&gt;&lt;code&gt;.w-4 .min-w-full&lt;/code&gt;&lt;/div&gt;
 &lt;span class="w-4 min-w-full"&gt;Invoice for Customer 1&lt;/span&gt;</oc-code></oc-demo>
 
-          <p class="oc-section-content__desc">The most useful min-width is <code>.min-w-0</code>. A flex item will not shrink below its content by default, so a long file name pushes the button out of the box. With <code>.min-w-0</code> the name may shrink and <code>.truncate</code> adds the dots. The button has <code>.min-w-24</code> and never gets narrower than 6rem. The box starts narrow, so the second row already overflows; drag it wider and narrower and compare the two rows.</p>
+          <p class="oc-section-content__desc">The most useful min-width is <code>.min-w-0</code>. A flex item will not shrink below its content by default, so a long file name pushes the button out of the box. With <code>.min-w-0</code> the name may shrink and <code>.truncate</code> adds the dots. The button has <code>.min-w-6</code> and never gets narrower than 6rem. The box starts narrow, so the second row already overflows; drag it wider and narrower and compare the two rows.</p>
 
           <oc-demo title="min-w-0 lets a flex item shrink"><div class="oc-eg sz-eg sz-c--purple-60"><div class="oc-eg__panels"><div class="oc-eg__panel"><code class="oc-eg__name">.min-w-0 .truncate</code><div class="oc-eg__note">With it the file name shrinks and gets dots. Without it the name pushes the button out.</div><div class="oc-eg__stage oc-eg__stage--plain sz">
 <div class="sz-resize resize-x overflow-auto sz-resize--28 sz-resize--min-14">
 <p class="sz-hint">Drag the bottom-right corner wider and narrower</p>
 <span class="sz-head">With .min-w-0 .truncate</span>
-<div class="flex sz-file"><span class="sz-file__icon"></span><span class="sz-file__name min-w-0 flex-1 truncate">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span><span class="sz-btn min-w-24">Download</span></div>
+<div class="flex sz-file"><span class="sz-file__icon"></span><span class="sz-file__name min-w-0 flex-1 truncate">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span><span class="sz-btn min-w-6">Download</span></div>
 <span class="sz-head">Without: the name pushes the button out</span>
-<div class="flex sz-file"><span class="sz-file__icon"></span><span class="sz-file__name flex-1">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span><span class="sz-btn min-w-24">Download</span></div>
+<div class="flex sz-file"><span class="sz-file__icon"></span><span class="sz-file__name flex-1">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span><span class="sz-btn min-w-6">Download</span></div>
 </div>
 </div></div></div></div><oc-code lang="html">&lt;div class="resize-x overflow-auto"&gt;
   &lt;p&gt;Drag the bottom-right corner wider and narrower&lt;/p&gt;
   &lt;span&gt;With .min-w-0 .truncate&lt;/span&gt;
   &lt;div class="flex"&gt;
     &lt;span class="min-w-0 flex-1 truncate"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
-    &lt;span class="min-w-24"&gt;Download&lt;/span&gt;
+    &lt;span class="min-w-6"&gt;Download&lt;/span&gt;
   &lt;/div&gt;
   &lt;span&gt;Without: the name pushes the button out&lt;/span&gt;
   &lt;div class="flex"&gt;
     &lt;span class="flex-1"&gt;invoice-customer-1-november-2026-product-1-and-product-2.pdf&lt;/span&gt;
-    &lt;span class="min-w-24"&gt;Download&lt;/span&gt;
+    &lt;span class="min-w-6"&gt;Download&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
         </div>

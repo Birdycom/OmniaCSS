@@ -186,6 +186,9 @@ export function generate(css, candidates, options = {}) {
   const used = (c) => candidates.has(c) || keep.has(c) || prefixes.some((p) => c.startsWith(p));
   const root = postcss.parse(css);
 
+  // 0a. Own values (p-[12.5], md:w-[24px]): the base rules are made first, the variants below derive from them.
+  for (const node of deriveArbitraryValueRules(root, candidates)) root.append(node);
+
   // 0. Variants: hover:, md:, group-hover:, has-[..]:, dark: … derived from the base utility's rules (before the filter removes them).
   const variantRules = deriveVariantRules(root, candidates);
 
@@ -256,6 +259,74 @@ export function generate(css, candidates, options = {}) {
     out = `@layer ${options.layer} {\n${out}\n}\n`;
   }
   return (imports.length ? imports.join("\n") + "\n" : "") + base + out;
+}
+
+/**
+ * 0.19.1: own values for the spacing-like utilities, `p-[12.5]`, `-mt-[3]`, `w-[2.5]`, `gap-[12.5px]`, `md:p-[12.5]`.
+ * The rule is copied from an existing class with the same prefix (`p-1`), with its value replaced:
+ * - a plain number is a step of that utility's own scale (`p-[12.5]` = 12.5rem; `inline-size-[24]` is 24rem);
+ * - `12.5px` becomes rem (`/ 16`: 0.78125rem); any other value (`calc()`, `var()`, `%`, `vw`, `2em`) stays as written, with _ as space.
+ * A prefix without a numeric sibling class (no rule to copy) gives nothing. Only in this on-demand build: the ready-made CSS has no such classes.
+ */
+/**
+ * 0.19.1 fluid(): `p-[fluid(1,3)]` = from 1rem on a 20rem (320px) screen to 3rem on an 80rem (1280px) screen, in between linear, outside clamped.
+ * `fluid(min,max)` or `fluid(min,max,fromWidth,toWidth)`; every number follows the own-value rules (plain = step of the scale, 12px = rem).
+ * Result: clamp(min, calc(min + (max - min) * (100vw - from) / (to - from)), max). Returns null when it cannot be read.
+ */
+function fluidValue(args, factor) {
+  const parts = args.split(",").map((x) => x.trim());
+  if (parts.length !== 2 && parts.length !== 4) return null;
+  const rem = (t, f) => (/^\d+(?:\.\d+)?$/.test(t) ? Number(t) * f : /^(\d+(?:\.\d+)?)px$/.test(t) ? parseFloat(t) / 16 : /^(\d+(?:\.\d+)?)rem$/.test(t) ? parseFloat(t) : null);
+  const [lo, hi] = [rem(parts[0], factor), rem(parts[1], factor)];
+  const [from, to] = parts.length === 4 ? [rem(parts[2], 1), rem(parts[3], 1)] : [20, 80];
+  if ([lo, hi, from, to].some((x) => x === null) || to <= from) return null;
+  const n = (x) => String(Number(x.toFixed(5)));
+  const [a, b] = lo <= hi ? [lo, hi] : [hi, lo];
+  const slope = (hi - lo) / (to - from);
+  return `clamp(${n(a)}rem, calc(${n(lo)}rem + ${n(slope * 100)}vw - ${n(slope * from)}rem), ${n(b)}rem)`;
+}
+
+const ARBITRARY = /^(-?)([a-z][a-z0-9-]*?)-\[([^\]]+)\]$/;
+export function deriveArbitraryValueRules(root, candidates) {
+  const wanted = new Map(); // base class -> { neg, prefix, raw }
+  for (const token of candidates) {
+    if (!token.includes("[")) continue;
+    const p = token.includes(":") || token.startsWith("!") || token.endsWith("!") ? parseCandidate(token) : { base: token };
+    const m = p && ARBITRARY.exec(p.base);
+    if (m) wanted.set(p.base, { neg: m[1] === "-", prefix: m[2], raw: m[3] });
+  }
+  if (!wanted.size) return [];
+  const prefixes = new Set([...wanted.values()].map((w) => w.prefix));
+  const sample = new Map(); // prefix -> { props, factor }
+  root.walkRules((rule) => {
+    if (rule.parent?.type !== "root" && !(rule.parent?.type === "atrule" && rule.parent.name === "layer")) return;
+    if (rule.selectors.length !== 1) return;
+    const m = /^\.((?:\\.|[A-Za-z0-9_-])+)$/.exec(rule.selector);
+    if (!m) return;
+    const name = unescape(m[1]);
+    const n = /^(.+)-(\d+(?:\.\d+)?)$/.exec(name);
+    if (!n || !prefixes.has(n[1]) || sample.has(n[1]) || !Number(n[2])) return;
+    const decls = rule.nodes.filter((d) => d.type === "decl");
+    const values = new Set(decls.map((d) => d.value));
+    const rem = decls.length && values.size === 1 ? /^(-?\d+(?:\.\d+)?)rem$/.exec(decls[0].value) : null;
+    if (rem) sample.set(n[1], { props: decls.map((d) => d.prop), factor: Number(rem[1]) / Number(n[2]) });
+  });
+  const out = [];
+  for (const [base, w] of wanted) {
+    const s = sample.get(w.prefix);
+    if (!s) continue;
+    const fl = /^fluid\(([^)]+)\)$/.exec(w.raw);
+    const flv = fl ? fluidValue(fl[1], s.factor) : null;
+    if (fl && !flv) continue;
+    const num = fl ? null : /^\d+(?:\.\d+)?$/.test(w.raw) ? Number(w.raw) * s.factor : /^(\d+(?:\.\d+)?)px$/.test(w.raw) ? parseFloat(w.raw) / 16 : null;
+    const round = (x) => String(Number(x.toFixed(5)));
+    let value = flv ? flv : num !== null ? `${round(num)}${num === 0 ? "" : "rem"}` : w.raw.replace(/_/g, " ");
+    if (w.neg) value = flv ? `calc(${flv} * -1)` : num !== null ? (num === 0 ? "0" : `-${value}`) : `calc(${value} * -1)`;
+    const rule = postcss.rule({ selector: `.${esc(base)}` });
+    for (const prop of s.props) rule.append({ prop, value });
+    out.push(rule);
+  }
+  return out;
 }
 
 /** At-rule chain around a rule (outermost first), without keyframes. */

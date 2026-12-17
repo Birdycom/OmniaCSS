@@ -1,6 +1,6 @@
 # Transitions
 
-Source: https://omniacss.eu/docs/effects/transitions (version 0.19.0)
+Source: https://omniacss.eu/docs/effects/transitions (version 0.19.1)
 
 Animate the change between two states (for example normal → `:hover`) with `.transition-{property}`, `.duration-{ms}`, `.ease-{curve}` and `.delay-{ms}`. Nothing moves until a value changes: every demo below reacts when you hover it, focus it with the keyboard, or press its Run button.
 
@@ -33,7 +33,7 @@ HTML:
 <button type="button" class="tr-card transition-shadow duration-300 hover:shadow-xl focus-visible:shadow-xl"><span>Hover or Tab</span><span>the shadow grows</span></button>
 <button type="button" class="tr-card transition-transform duration-300 ease-out hover:scale-105 focus-visible:scale-105"><span>Hover or Tab</span><span>scales to 105%</span></button>
 <button type="button" class="tr-card transition-none hover:scale-105 focus-visible:scale-105"><span>Hover or Tab</span><span>jumps, no animation</span></button>
-<button type="button" class="tr-card transition-all duration-500 ease-out hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-1 focus-visible:-translate-y-1"><span>Hover or Tab</span><span>shadow and lift together</span></button>
+<button type="button" class="tr-card transition-all duration-500 ease-out hover:shadow-xl focus-visible:shadow-xl hover:-translate-y-0.2 focus-visible:-translate-y-0.2"><span>Hover or Tab</span><span>shadow and lift together</span></button>
 ```
 
 ## Duration
@@ -198,7 +198,7 @@ A button that lifts, a button whose arrow turns from down to up (`.group` on the
 HTML:
 
 ```html
-<button type="button" class="oc-btn transition-all duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 hover:shadow-lg focus-visible:shadow-lg">Save invoice</button>
+<button type="button" class="oc-btn transition-all duration-200 ease-out hover:-translate-y-0.2 focus-visible:-translate-y-0.2 hover:shadow-lg focus-visible:shadow-lg">Save invoice</button>
 
 <!-- the arrow: the Omnia webicon mdi:chevron-down as inline SVG -->
 <button type="button" class="oc-btn oc-btn--outline group">Options

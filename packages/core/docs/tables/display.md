@@ -1,6 +1,6 @@
 # Table Display
 
-Source: https://omniacss.eu/docs/tables/display (version 0.19.0)
+Source: https://omniacss.eu/docs/tables/display (version 0.19.1)
 
 Give any element the layout behaviour of a table, row or cell.
 
@@ -188,14 +188,14 @@ HTML:
 
 ### Equal-height columns
 
-Cells in one row are always the same height. The middle text is the longest, and the other two columns grow with it. `.table-fixed` makes the three columns equally wide, and `.border-separate .border-spacing-2` puts a gap between them.
+Cells in one row are always the same height. The middle text is the longest, and the other two columns grow with it. `.table-fixed` makes the three columns equally wide, and `.border-separate .border-spacing-0.5` puts a gap between them.
 
 #### Equal-height columns with table-cell
 
 HTML:
 
 ```html
-<div class="table table-fixed w-full border-separate border-spacing-2">
+<div class="table table-fixed w-full border-separate border-spacing-0.5">
   <div class="table-cell">
     <strong>1. Order</strong>
     <p>Customer 1 picks Product 1.</p>

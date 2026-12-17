@@ -2,19 +2,17 @@
 // File: src/scss/utilities/_table_advanced.scss
 // Map: border-collapse -> border-spacing -> table-layout -> caption-side
 
+@use 'scale' as *;
+
 /* Table behavior utilities */
 .border-collapse { border-collapse: collapse; }
 .border-separate { border-collapse: separate; }
+/* Space between the cells on the padding scale (.border-spacing-1 = 1rem; before 0.19.1: quarters). -y: the rows only (card rows, 0.18.0) */
+@each $key, $v in $scale-steps {
+  .border-spacing-#{scale-class($key)} { border-spacing: $v; }
+  .border-spacing-y-#{scale-class($key)} { border-spacing: 0 $v; }
+}
 
-.border-spacing-0 { border-spacing: 0; }
-.border-spacing-1 { border-spacing: 0.25rem; }
-.border-spacing-2 { border-spacing: 0.5rem; }
-.border-spacing-4 { border-spacing: 1rem; }
-.border-spacing-8 { border-spacing: 2rem; }
-/* 0.18.0: space between the rows only (card rows), the columns stay together */
-.border-spacing-y-1 { border-spacing: 0 0.25rem; }
-.border-spacing-y-2 { border-spacing: 0 0.5rem; }
-.border-spacing-y-4 { border-spacing: 0 1rem; }
 
 .table-auto { table-layout: auto; }
 .table-fixed { table-layout: fixed; }

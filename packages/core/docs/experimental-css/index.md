@@ -1,6 +1,6 @@
 # Newest CSS
 
-Source: https://omniacss.eu/docs/experimental-css/ (version 0.19.0)
+Source: https://omniacss.eu/docs/experimental-css/ (version 0.19.1)
 
 The newest CSS features, most of them shipped in one browser engine so far. Every class is a **progressive enhancement**: browsers without support ignore it. Check the support table below before relying on them. See [MDN: CSS gaps](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_gaps).
 
@@ -15,7 +15,7 @@ Draw lines in the gaps of grid, flex and multi-column layouts — no borders or 
 | `.row-rule-{solid\|1\|current}` | row-rule-style / -width / -color |
 | `.rule-break-{none\|spanning-item\|intersection}` | rule-break |
 | `.column-rule-break-intersection / .row-rule-break-intersection` | column-rule-break / row-rule-break |
-| `.rule-inset-{0\|2} / .column-rule-inset-2 / .row-rule-inset-2` | rule-inset |
+| `.rule-inset-{0\|2} / .column-rule-inset-0.5 / .row-rule-inset-0.5` | rule-inset |
 | `.rule-overlap-{row\|column}` | rule-overlap |
 | `.rule-visibility-{all\|around\|between\|normal}` | rule-visibility-items |
 | `.column-rule-solid-1` | column-rule: 1px solid currentcolor |
@@ -463,7 +463,7 @@ HTML:
 </div>
 <!-- Locks to the first direction (default) -->
 <div class="overflow-auto h-12" tabindex="0" aria-label="Orders, scrolls both ways">
-  <div class="grid grid-cols-4 gap-0.5 inline-size-120">
+  <div class="grid grid-cols-4 gap-0.5 inline-size-30">
     <span class="oc-card p-1">Order 1</span>
     <span class="oc-card p-1">Order 2</span>
     <span class="oc-card p-1">Order 3</span>
@@ -480,7 +480,7 @@ HTML:
 </div>
 <!-- Moves diagonally -->
 <div class="overflow-auto h-12 scroll-axis-lock-none" tabindex="0" aria-label="Orders, scrolls both ways without axis lock">
-  <div class="grid grid-cols-4 gap-0.5 inline-size-120">
+  <div class="grid grid-cols-4 gap-0.5 inline-size-30">
     <span class="oc-card p-1">Order 1</span>
     <span class="oc-card p-1">Order 2</span>
     <span class="oc-card p-1">Order 3</span>

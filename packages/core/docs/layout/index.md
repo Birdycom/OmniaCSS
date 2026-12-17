@@ -1,6 +1,6 @@
 # Layout
 
-Source: https://omniacss.eu/docs/layout/ (version 0.19.0)
+Source: https://omniacss.eu/docs/layout/ (version 0.19.1)
 
 Core utilities for controlling document flow, element display, and layering.
 
@@ -55,7 +55,7 @@ Background images: repeat, position, size, clip, origin.
 
 Inset, logical sizes, grid areas, zoom, masks and more.
 
-.absolute .inset-2
+.absolute .inset-0.5
 
 ## Browser support
 

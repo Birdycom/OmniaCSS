@@ -1,6 +1,6 @@
 # Scroll-driven Animations
 
-Source: https://omniacss.eu/docs/scroll-animations/ (version 0.19.0)
+Source: https://omniacss.eu/docs/scroll-animations/ (version 0.19.1)
 
 Drive CSS animations by scroll progress instead of time. Use a ready-made preset (`.animate-view-fade-in`, `.animate-scroll-progress`) or combine your own animation with `.timeline-*` and `.animate-range-*`. Presets are wrapped in `@supports`, so content stays visible in browsers without support. See [MDN: Scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations).
 
@@ -54,7 +54,7 @@ HTML:
 </div>
 
 <!-- For the whole page use the preset as it is: it follows scroll(root) -->
-<div class="fixed top-0 left-0 w-full animate-scroll-progress block-size-1 bg-vividblue-90"></div>
+<div class="fixed top-0 left-0 w-full animate-scroll-progress block-size-0.2 bg-vividblue-90"></div>
 
 <style>
   .scroller { block-size: 17rem; overflow-y: auto; }

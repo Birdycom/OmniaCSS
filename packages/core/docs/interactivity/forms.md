@@ -1,6 +1,6 @@
 # Form controls
 
-Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.0)
+Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.1)
 
 Accent and caret color, appearance, color scheme, resizable boxes, auto-growing fields and the customizable select. [All interactivity utilities](./index.md).
 
@@ -146,7 +146,7 @@ HTML:
 
 ```html
 <div class="flex flex-wrap gap-2 align-items-start">
-  <textarea class="field-sizing-content p-0.5 round-2 max-inline-size-md min-inline-size-48" aria-label="Auto-growing textarea">Type here - the textarea grows with its content.</textarea>
+  <textarea class="field-sizing-content p-0.5 round-2 max-inline-size-md min-inline-size-12" aria-label="Auto-growing textarea">Type here - the textarea grows with its content.</textarea>
   <input class="field-sizing-content p-0.5 round-2" value="short" aria-label="Auto-growing input">
 </div>
 ```

@@ -1,6 +1,6 @@
 # Text Align
 
-Source: https://omniacss.eu/docs/typography/text-align (version 0.19.0)
+Source: https://omniacss.eu/docs/typography/text-align (version 0.19.1)
 
 Utilities for controlling the horizontal alignment of text.
 

@@ -1,6 +1,6 @@
 # Generated Content
 
-Source: https://omniacss.eu/docs/generated-content/ (version 0.19.0)
+Source: https://omniacss.eu/docs/generated-content/ (version 0.19.1)
 
 Insert content with `::before`/`::after` and choose the quotation marks used by `<q>` and `open-quote`/`close-quote`. Counters are documented on the [Lists & Counters](../lists/index.md) page. See [MDN: content](https://developer.mozilla.org/en-US/docs/Web/CSS/content).
 

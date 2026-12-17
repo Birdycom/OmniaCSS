@@ -1,6 +1,6 @@
 # Grid Auto Flow
 
-Source: https://omniacss.eu/docs/flex-grid/grid-flow (version 0.19.0)
+Source: https://omniacss.eu/docs/flex-grid/grid-flow (version 0.19.1)
 
 Control the auto-placement algorithm for items in a grid using `.grid-flow-{type}`.
 

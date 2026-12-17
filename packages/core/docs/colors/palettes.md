@@ -1,6 +1,6 @@
 # Color-mix (Transparent)
 
-Source: https://omniacss.eu/docs/colors/palettes (version 0.19.0)
+Source: https://omniacss.eu/docs/colors/palettes (version 0.19.1)
 
 Support for `color-mix(in oklch, color step%, transparent)` across all families.
 
@@ -17,12 +17,12 @@ Support for `color-mix(in oklch, color step%, transparent)` across all families.
 HTML:
 
 ```html
-<div class="bg-red-mix-10 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-24">red-mix-10</div>
-<div class="bg-red-mix-30 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-24">red-mix-30</div>
-<div class="bg-red-mix-50 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-24">red-mix-50</div>
-<div class="bg-red-mix-80 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-24">red-mix-80</div>
+<div class="bg-red-mix-10 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-6">red-mix-10</div>
+<div class="bg-red-mix-30 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-6">red-mix-30</div>
+<div class="bg-red-mix-50 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-6">red-mix-50</div>
+<div class="bg-red-mix-80 p-1 round-2 font-semibold grid text-foreground align-end min-block-size-6">red-mix-80</div>
 
-<div class="bg-white-50 p-1 round-2 grid align-end min-block-size-24">
+<div class="bg-white-50 p-1 round-2 grid align-end min-block-size-6">
   <span class="text-blue-mix-50 font-2 font-bold">Order 1</span>
 </div>
 ```

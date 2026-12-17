@@ -15,15 +15,21 @@
 // Map: inset -> logical inset/sizes -> flex-flow -> grid areas -> margin-trim -> overflow axes -> overscroll axes
 //      -> logical scroll spacing -> safe areas -> zoom -> container -> all -> empty-cells -> image-orientation -> bg axes
 
-$_space: ('0': 0, '1': 0.25rem, '2': 0.5rem, '4': 1rem, '8': 2rem, 'auto': auto, 'full': 100%);
+@use 'sass:string';
+@use 'sass:map';
+@use 'scale' as *;
+
+// Steps of the padding scale (0.19.1; before: 0, 1, 2, 4, 8 in quarters) plus auto and full
+$_space: map.merge($scale-steps, ('auto': auto, 'full': 100%));
 
 /* Inset shorthand (top/right/bottom/left at once) */
 @each $k, $v in $_space {
-  .inset-#{$k} { inset: $v; }
-  .inset-x-#{$k} { left: $v; right: $v; }
-  .inset-y-#{$k} { top: $v; bottom: $v; }
-  .inset-bs-#{$k} { inset-block-start: $v; }
-  .inset-be-#{$k} { inset-block-end: $v; }
+  $c: scale-class($k);
+  .inset-#{$c} { inset: $v; }
+  .inset-x-#{$c} { left: $v; right: $v; }
+  .inset-y-#{$c} { top: $v; bottom: $v; }
+  .inset-bs-#{$c} { inset-block-start: $v; }
+  .inset-be-#{$c} { inset-block-end: $v; }
 }
 /* 0.18.0: an inner box at a quarter / a fifth of the parent on every side */
 .inset-1\/4 { inset: 25%; }
@@ -79,9 +85,7 @@ $_space: ('0': 0, '1': 0.25rem, '2': 0.5rem, '4': 1rem, '8': 2rem, 'auto': auto,
   .overflow-inline-#{$v} { overflow-inline: $v; }
   .overflow-block-#{$v} { overflow-block: $v; }
 }
-.overflow-clip-margin-0 { overflow-clip-margin: 0; }
-.overflow-clip-margin-2 { overflow-clip-margin: 0.5rem; }
-.overflow-clip-margin-4 { overflow-clip-margin: 1rem; }
+@each $key, $v in $scale-steps { .overflow-clip-margin-#{scale-class($key)} { overflow-clip-margin: $v; } }
 .overflow-clip-margin-content { overflow-clip-margin: content-box; }
 
 /* Logical overscroll behavior */
@@ -91,7 +95,26 @@ $_space: ('0': 0, '1': 0.25rem, '2': 0.5rem, '4': 1rem, '8': 2rem, 'auto': auto,
 }
 
 /* Logical scroll margin / padding (s = inline-start, e = inline-end, bs/be = block-start/end) */
-@each $k, $v in ('0': 0, '2': 0.5rem, '4': 1rem, '8': 2rem) {
+// A class name with a dot needs an escaped dot: 0.2 -> 0\\.2
+@function _escape-dot-scroll($key) {
+  $i: string.index($key, '.');
+  @if $i == null { @return $key; }
+  @return string.unquote(string.slice($key, 1, $i - 1) + '\\.' + string.slice($key, $i + 1));
+}
+// 0.19.1: the same steps as the padding scale (see _scroll_spacing.scss)
+$_logical-scroll-steps: (
+  '0': 0, '0.1': 0.125rem, '0.2': 0.25rem, '0.3': 0.375rem, '0.5': 0.5rem,
+  '0.6': 0.625rem, '0.7': 0.75rem, '0.8': 0.875rem, '1': 1rem, '1.2': 1.25rem,
+  '1.5': 1.5rem, '1.7': 1.75rem, '2': 2rem, '2.2': 2.25rem, '2.5': 2.5rem,
+  '2.7': 2.75rem, '3': 3rem, '3.2': 3.25rem, '3.5': 3.5rem, '3.7': 3.75rem,
+  '4': 4rem, '4.2': 4.25rem, '4.5': 4.5rem, '4.7': 4.75rem, '5': 5rem,
+  '5.2': 5.25rem, '5.5': 5.5rem, '5.7': 5.75rem, '6': 6rem, '6.2': 6.25rem,
+  '6.5': 6.5rem, '6.7': 6.75rem, '7': 7rem, '7.2': 7.25rem, '7.5': 7.5rem,
+  '7.7': 7.75rem, '8': 8rem, '8.2': 8.25rem, '8.5': 8.5rem, '8.7': 8.75rem,
+  '9': 9rem, '9.2': 9.25rem, '9.5': 9.5rem, '9.7': 9.75rem, '10': 10rem
+);
+@each $k0, $v in $_logical-scroll-steps {
+  $k: _escape-dot-scroll($k0);
   .scroll-m-inline-#{$k} { scroll-margin-inline: $v; }
   .scroll-m-block-#{$k} { scroll-margin-block: $v; }
   .scroll-ms-#{$k} { scroll-margin-inline-start: $v; }

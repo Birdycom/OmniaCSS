@@ -1,6 +1,6 @@
 # Min/Max Width
 
-Source: https://omniacss.eu/docs/sizing/min-max-width (version 0.19.0)
+Source: https://omniacss.eu/docs/sizing/min-max-width (version 0.19.1)
 
 Constrain how narrow or wide an element may become while its width stays flexible.
 
@@ -65,7 +65,7 @@ HTML:
 
 ### Min-Width Utilities
 
-The numbered min-width classes use quarter steps of a rem: `.min-w-{n}` is `n × 0.25rem`, so `.min-w-24` is 6rem (96px). The width scale `.w-{n}` uses whole rems.
+The numbered min-width classes use the padding scale like `.w-{n}` (since 0.19.1, before: quarter steps): `.min-w-6` is 6rem (96px), `.min-w-0.5` is 0.5rem. More than 10rem: `.min-w-24` (on-demand build).
 
 | Class | Value |
 | --- | --- |
@@ -74,9 +74,9 @@ The numbered min-width classes use quarter steps of a rem: `.min-w-{n}` is `n ×
 | `.min-w-min` | min-content |
 | `.min-w-max` | max-content |
 | `.min-w-fit` | fit-content |
-| `.min-w-24` | 6rem (96px) |
-| `.min-w-48` | 12rem (192px) |
-| `.min-w-4 … .min-w-96` | 1rem … 24rem (n × 0.25rem) |
+| `.min-w-6` | 6rem (96px) |
+| `.min-w-12` | 12rem (192px) |
+| `.min-w-1 … .min-w-24` | 1rem … 24rem (n × 0.25rem) |
 
 Every bar below has `.w-4`, so it asks for 4rem (the dashed line). The text does not fit in 4rem and is cut off. A min-width is stronger than the width: each one makes the bar wider than it asked for.
 
@@ -96,20 +96,20 @@ HTML:
 <div><code>.w-4</code></div>
 <span class="w-4">Invoice for Customer 1</span>
 <span>4rem = 64px, text cut off</span>
-<div><code>.w-4 .min-w-24</code></div>
-<span class="w-4 min-w-24">Invoice for Customer 1</span>
+<div><code>.w-4 .min-w-6</code></div>
+<span class="w-4 min-w-6">Invoice for Customer 1</span>
 <span>6rem = 96px</span>
 <div><code>.w-4 .min-w-max</code></div>
 <span class="w-4 min-w-max">Invoice for Customer 1</span>
 <span>As wide as the text</span>
-<div><code>.w-4 .min-w-48</code></div>
-<span class="w-4 min-w-48">Invoice for Customer 1</span>
+<div><code>.w-4 .min-w-12</code></div>
+<span class="w-4 min-w-12">Invoice for Customer 1</span>
 <span>12rem = 192px</span>
 <div><code>.w-4 .min-w-full</code></div>
 <span class="w-4 min-w-full">Invoice for Customer 1</span>
 ```
 
-The most useful min-width is `.min-w-0`. A flex item will not shrink below its content by default, so a long file name pushes the button out of the box. With `.min-w-0` the name may shrink and `.truncate` adds the dots. The button has `.min-w-24` and never gets narrower than 6rem. The box starts narrow, so the second row already overflows; drag it wider and narrower and compare the two rows.
+The most useful min-width is `.min-w-0`. A flex item will not shrink below its content by default, so a long file name pushes the button out of the box. With `.min-w-0` the name may shrink and `.truncate` adds the dots. The button has `.min-w-6` and never gets narrower than 6rem. The box starts narrow, so the second row already overflows; drag it wider and narrower and compare the two rows.
 
 #### min-w-0 lets a flex item shrink
 
@@ -121,12 +121,12 @@ HTML:
   <span>With .min-w-0 .truncate</span>
   <div class="flex">
     <span class="min-w-0 flex-1 truncate">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span>
-    <span class="min-w-24">Download</span>
+    <span class="min-w-6">Download</span>
   </div>
   <span>Without: the name pushes the button out</span>
   <div class="flex">
     <span class="flex-1">invoice-customer-1-november-2026-product-1-and-product-2.pdf</span>
-    <span class="min-w-24">Download</span>
+    <span class="min-w-6">Download</span>
   </div>
 </div>
 ```

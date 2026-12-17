@@ -1,6 +1,6 @@
 # Scrolling & touch
 
-Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.0)
+Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.1)
 
 Smooth scrolling, scroll snapping, CSS carousels with scroll markers, scroll anchoring and touch gestures. [All interactivity utilities](./index.md).
 
@@ -27,18 +27,18 @@ HTML:
   <div class="grid gap-1 grid-cols-fit-56">
     <div class="grid gap-0.5">
       <code>.scroll-auto</code>
-      <div class="scroll-auto overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box="">
-        <p class="p-1 m-0 block-size-36">Part 1</p>
-        <p class="p-1 m-0 block-size-36">Part 2</p>
-        <p class="p-1 m-0 block-size-36">Part 3</p>
+      <div class="scroll-auto overflow-y-auto round-5 border border-solid border-border block-size-9" data-sb-box="">
+        <p class="p-1 m-0 block-size-9">Part 1</p>
+        <p class="p-1 m-0 block-size-9">Part 2</p>
+        <p class="p-1 m-0 block-size-9">Part 3</p>
       </div>
     </div>
     <div class="grid gap-0.5">
       <code>.scroll-smooth</code>
-      <div class="scroll-smooth overflow-y-auto round-5 border border-solid border-border block-size-36" data-sb-box="">
-        <p class="p-1 m-0 block-size-36">Part 1</p>
-        <p class="p-1 m-0 block-size-36">Part 2</p>
-        <p class="p-1 m-0 block-size-36">Part 3</p>
+      <div class="scroll-smooth overflow-y-auto round-5 border border-solid border-border block-size-9" data-sb-box="">
+        <p class="p-1 m-0 block-size-9">Part 1</p>
+        <p class="p-1 m-0 block-size-9">Part 2</p>
+        <p class="p-1 m-0 block-size-9">Part 3</p>
       </div>
     </div>
   </div>

@@ -1,8 +1,8 @@
 # CSS Units
 
-Source: https://omniacss.eu/docs/units/ (version 0.19.0)
+Source: https://omniacss.eu/docs/units/ (version 0.19.1)
 
-Lengths can be absolute (`px`, `cm`), relative to the font (`em`, `rem`, `ch`, `cap`, `ic`, `lh`, `rlh`), to the viewport (`vw`, `svh`, `lvh`, `dvh`) or to a container (`cqi`, `cqb`). OmniaCSS uses `rem` for its scale (`.size-4` = 1rem) and has dedicated utilities for line-height and viewport units. See [MDN: Values and units](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units).
+Lengths can be absolute (`px`, `cm`), relative to the font (`em`, `rem`, `ch`, `cap`, `ic`, `lh`, `rlh`), to the viewport (`vw`, `svh`, `lvh`, `dvh`) or to a container (`cqi`, `cqb`). OmniaCSS uses `rem` for its scale (`.size-1` = 1rem) and has dedicated utilities for line-height and viewport units. See [MDN: Values and units](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units).
 
 ### All length units
 
@@ -32,7 +32,7 @@ HTML:
 ```html
 <div class="font-0.8">
   <code>8rem</code>
-  <span class="block inline-size-32 max-inline-full"><span>128px</span></span>
+  <span class="block inline-size-8 max-inline-full"><span>128px</span></span>
   <code>8em</code>
   <span class="block max-inline-full"><span>112px</span></span>
   <code>50%</code>
@@ -40,7 +40,7 @@ HTML:
 </div>
 <div class="font-1.2">
   <code>8rem</code>
-  <span class="block inline-size-32 max-inline-full"><span>128px</span></span>
+  <span class="block inline-size-8 max-inline-full"><span>128px</span></span>
   <code>8em</code>
   <span class="block max-inline-full"><span>160px</span></span>
   <code>50%</code>
@@ -48,7 +48,7 @@ HTML:
 </div>
 <div class="font-1.7">
   <code>8rem</code>
-  <span class="block inline-size-32 max-inline-full"><span>128px</span></span>
+  <span class="block inline-size-8 max-inline-full"><span>128px</span></span>
   <code>8em</code>
   <span class="block max-inline-full"><span>224px</span></span>
   <code>50%</code>

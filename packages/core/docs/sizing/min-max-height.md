@@ -1,6 +1,6 @@
 # Min/Max Height
 
-Source: https://omniacss.eu/docs/sizing/min-max-height (version 0.19.0)
+Source: https://omniacss.eu/docs/sizing/min-max-height (version 0.19.1)
 
 Set a floor or a ceiling for the height of an element.
 
@@ -8,7 +8,7 @@ Set a floor or a ceiling for the height of an element.
 
 ### Common Utilities
 
-The numbered classes use quarter steps of a rem: `.min-h-{n}` and `.max-h-{n}` are `n × 0.25rem`, so `.min-h-32` is 8rem (128px) and `.max-h-48` is 12rem (192px).
+The numbered classes use the padding scale (since 0.19.1, before: quarter steps): `.min-h-{n}` and `.max-h-{n}` are `n` rem, so `.min-h-8` is 8rem (128px) and `.max-h-12` is 12rem (192px).
 
 | Class | Value |
 | --- | --- |
@@ -19,14 +19,14 @@ The numbered classes use quarter steps of a rem: `.min-h-{n}` and `.max-h-{n}` a
 | `.max-h-full` | 100% |
 | `.max-h-screen` | 100vh |
 | `.max-h-dvh` | 100dvh |
-| `.min-h-32` / `.max-h-32` | 8rem (128px) |
-| `.max-h-24` | 6rem (96px) |
-| `.min-h-4 … .min-h-96`, `.max-h-4 … .max-h-96` | 1rem … 24rem (n × 0.25rem) |
+| `.min-h-8` / `.max-h-8` | 8rem (128px) |
+| `.max-h-6` | 6rem (96px) |
+| `.min-h-1 … .min-h-24`, `.max-h-1 … .max-h-24` | 1rem … 24rem (n × 0.25rem) |
 | `.max-h-none` | none |
 
 ### Feel the limits
 
-This box has `.min-h-32` and `.max-h-48`. Drag its bottom-right corner up and down: it stops at the first dashed line (8rem) and at the second one (12rem), however far you pull.
+This box has `.min-h-8` and `.max-h-12`. Drag its bottom-right corner up and down: it stops at the first dashed line (8rem) and at the second one (12rem), however far you pull.
 
 #### Drag the box between its min and max height
 
@@ -37,9 +37,9 @@ HTML:
 <style>
   .sz-fill { box-sizing: border-box; display: grid; place-items: center; padding: 0.3rem 0.5rem; border-radius: 4px; background: var(--sz-c); color: var(--color-white-50); font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: center; }
 </style>
-<span>min-h-32 = 8rem</span>
-<span>max-h-48 = 12rem</span>
-<div class="min-h-32 max-h-48 overflow-auto resize-y sz-fill align-start inline-size-cap-88 block-size-40 max-inline-full">
+<span>min-h-8 = 8rem</span>
+<span>max-h-12 = 12rem</span>
+<div class="min-h-8 max-h-12 overflow-auto resize-y sz-fill align-start inline-size-cap-22 block-size-10 max-inline-full">
   Drag the bottom-right corner
   <br>
   <span>Height between 8rem and 12rem</span>
@@ -59,13 +59,13 @@ HTML:
   .sz-fill { box-sizing: border-box; display: grid; place-items: center; padding: 0.3rem 0.5rem; border-radius: 4px; background: var(--sz-c); color: var(--color-white-50); font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: center; }
 </style>
 <span>8rem</span>
-<div class="min-h-32 sz-fill">Short content</div>
+<div class="min-h-8 sz-fill">Short content</div>
 <span>8rem</span>
-<div class="min-h-32 sz-fill">Long content. Customer 1 ordered Product 1 and Product 2 on Monday. The order was delivered on Thursday. Customer 1 paid the invoice the same week and asked for Product 3. This text needs more than 8rem, so the box grows past the line.</div>
+<div class="min-h-8 sz-fill">Long content. Customer 1 ordered Product 1 and Product 2 on Monday. The order was delivered on Thursday. Customer 1 paid the invoice the same week and asked for Product 3. This text needs more than 8rem, so the box grows past the line.</div>
 <span>8rem</span>
-<div class="max-h-32 overflow-auto sz-fill" tabindex="0">Scroll me. Customer 1 ordered Product 1 and Product 2 on Monday. The order was packed on Tuesday, sent on Wednesday and delivered on Thursday. The invoice was paid within thirty days. The box stops at 8rem and the rest of this text scrolls inside it.</div>
+<div class="max-h-8 overflow-auto sz-fill" tabindex="0">Scroll me. Customer 1 ordered Product 1 and Product 2 on Monday. The order was packed on Tuesday, sent on Wednesday and delivered on Thursday. The invoice was paid within thirty days. The box stops at 8rem and the rest of this text scrolls inside it.</div>
 <span>8rem</span>
-<div class="max-h-32 overflow-hidden sz-fill">Clipped. Customer 1 ordered Product 1 and Product 2 on Monday. The order was packed on Tuesday, sent on Wednesday and delivered on Thursday. The invoice was paid within thirty days. The box stops at 8rem and the rest of this text is cut off.</div>
+<div class="max-h-8 overflow-hidden sz-fill">Clipped. Customer 1 ordered Product 1 and Product 2 on Monday. The order was packed on Tuesday, sent on Wednesday and delivered on Thursday. The invoice was paid within thirty days. The box stops at 8rem and the rest of this text is cut off.</div>
 ```
 
 ## Browser support

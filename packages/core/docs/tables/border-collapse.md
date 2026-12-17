@@ -1,6 +1,6 @@
 # Border Collapse
 
-Source: https://omniacss.eu/docs/tables/border-collapse (version 0.19.0)
+Source: https://omniacss.eu/docs/tables/border-collapse (version 0.19.1)
 
 Control whether table borders are collapsed into a single border or detached.
 
@@ -53,7 +53,7 @@ HTML:
 </table>
 
 <!-- Every cell has its own border, with a 4px gap -->
-<table class="tb-data tb-bc border-separate border-spacing-1">
+<table class="tb-data tb-bc border-separate border-spacing-0.2">
   <thead>
     <tr>
       <th>Product</th>
@@ -77,7 +77,7 @@ HTML:
 </table>
 
 <!-- Separate cells can be rounded: .round-4 on every th and td -->
-<table class="tb-data tb-bc border-separate border-spacing-1">
+<table class="tb-data tb-bc border-separate border-spacing-0.2">
   <thead>
     <tr>
       <th class="round-4">Product</th>

@@ -12,6 +12,7 @@
 @use "sass:string";
 @use "sass:map";
 @use '../utilities/' as *;
+@use 'scale' as *;
 
 // helpers
 
@@ -187,20 +188,7 @@ $run: 0;
 .min-w-screen { min-width: 100vw; }
 .min-w-dvw { min-width: 100dvw; }
 .min-w-px { min-width: 1px; }
-.min-w-4 { min-width: 1rem; }
-.min-w-8 { min-width: 2rem; }
-.min-w-12 { min-width: 3rem; }
-.min-w-16 { min-width: 4rem; }
-.min-w-20 { min-width: 5rem; }
-.min-w-24 { min-width: 6rem; }
-.min-w-32 { min-width: 8rem; }
-.min-w-40 { min-width: 10rem; }
-.min-w-48 { min-width: 12rem; }
-.min-w-56 { min-width: 14rem; }
-.min-w-64 { min-width: 16rem; }
-.min-w-72 { min-width: 18rem; }
-.min-w-80 { min-width: 20rem; }
-.min-w-96 { min-width: 24rem; }
+@each $key, $v in $scale-steps-wide { @if $key != '0' { .min-w-#{scale-class($key)} { min-width: $v; } } }
 
 /* The Max-width property */
 /* Constrains the maximum width of an element. */
@@ -398,19 +386,7 @@ $run: 0;
 .min-h-max { min-height: max-content; }
 .min-h-fit { min-height: fit-content; }
 .min-h-px { min-height: 1px; }
-.min-h-4 { min-height: 1rem; }
-.min-h-8 { min-height: 2rem; }
-.min-h-12 { min-height: 3rem; }
-.min-h-16 { min-height: 4rem; }
-.min-h-20 { min-height: 5rem; }
-.min-h-24 { min-height: 6rem; }
-.min-h-32 { min-height: 8rem; }
-.min-h-40 { min-height: 10rem; }
-.min-h-48 { min-height: 12rem; }
-.min-h-56 { min-height: 14rem; }
-.min-h-64 { min-height: 16rem; }
-.min-h-80 { min-height: 20rem; }
-.min-h-96 { min-height: 24rem; }
+@each $key, $v in $scale-steps-wide { @if $key != '0' { .min-h-#{scale-class($key)} { min-height: $v; } } }
 
 /* The Max-height property */
 /* Constrains the maximum height of an element. */
@@ -424,31 +400,21 @@ $run: 0;
 .max-h-max { max-height: max-content; }
 .max-h-fit { max-height: fit-content; }
 .max-h-px { max-height: 1px; }
-.max-h-4 { max-height: 1rem; }
-.max-h-8 { max-height: 2rem; }
-.max-h-12 { max-height: 3rem; }
-.max-h-16 { max-height: 4rem; }
-.max-h-20 { max-height: 5rem; }
-.max-h-24 { max-height: 6rem; }
-.max-h-32 { max-height: 8rem; }
-.max-h-40 { max-height: 10rem; }
-.max-h-48 { max-height: 12rem; }
-.max-h-56 { max-height: 14rem; }
-.max-h-64 { max-height: 16rem; }
-.max-h-80 { max-height: 20rem; }
-.max-h-96 { max-height: 24rem; }
+@each $key, $v in $scale-steps-wide { @if $key != '0' { .max-h-#{scale-class($key)} { max-height: $v; } } }
 
 /* End Height property */
 
 /* ===================================================================
    ICON SIZE (width + height same value)
    Use with Iconify: class="iconify size-5" instead of data-width/data-height.
-   Scale: size-N = N * 0.25rem (e.g. size-4 = 1rem, size-5 = 1.25rem, size-8 = 2rem).
+   Scale: the padding scale (size-1 = 1rem, size-1.2 = 1.25rem, size-2 = 2rem); other sizes: size-[3.5].
    =================================================================== */
-@for $i from 1 through 24 {
-  .size-#{$i} {
-    width: #{$i * 0.25}rem;
-    height: #{$i * 0.25}rem;
+@each $key, $v in $scale-steps {
+  @if $key != '0' {
+    .size-#{scale-class($key)} {
+      width: $v;
+      height: $v;
+    }
   }
 }
 /* So that width/height apply on inline icon elements (e.g. Iconify span) */

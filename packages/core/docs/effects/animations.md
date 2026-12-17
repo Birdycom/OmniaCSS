@@ -1,6 +1,6 @@
 # Keyframe Animations
 
-Source: https://omniacss.eu/docs/effects/animations (version 0.19.0)
+Source: https://omniacss.eu/docs/effects/animations (version 0.19.1)
 
 Standard motion patterns for loaders, notifications, and interaction feedback.
 
@@ -130,9 +130,9 @@ HTML:
 </span>
 
 <span class="an-dots flex" role="img" aria-label="Loading">
-  <i class="block size-4 round-full animate-beat animate-delay-stagger stagger-150"></i>
-  <i class="block size-4 round-full animate-beat animate-delay-stagger stagger-150"></i>
-  <i class="block size-4 round-full animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="block size-1 round-full animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="block size-1 round-full animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="block size-1 round-full animate-beat animate-delay-stagger stagger-150"></i>
 </span>
 
 <style>

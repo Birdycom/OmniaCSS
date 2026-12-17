@@ -1,6 +1,6 @@
 # Animation Properties & Motion Path
 
-Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.0)
+Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.1)
 
 Control every part of an animation separately (duration, delay, iterations, direction, fill mode, play state, composition), use modern easing with `linear()` and `steps()`, move elements along a path with `offset-*`, and rotate with the individual `rotate` property. The ready-made animations (`.animate-spin`, …) are on the [Animations](./animations.md) page. See [MDN: animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation).
 
@@ -258,15 +258,15 @@ HTML:
 </style>
 ```
 
-Composition: both balls have `.translate-x-12` (moved 3rem right; the dashed circle marks that spot) and run keyframes that only say "halfway, be 2.5rem up". With `.animate-compose-replace` the keyframe value replaces the 3rem, so the ball also drifts back to the left; with `.animate-compose-add` the hop is added on top and the ball stays above its spot.
+Composition: both balls have `.translate-x-3` (moved 3rem right; the dashed circle marks that spot) and run keyframes that only say "halfway, be 2.5rem up". With `.animate-compose-replace` the keyframe value replaces the 3rem, so the ball also drifts back to the left; with `.animate-compose-add` the hop is added on top and the ball stays above its spot.
 
 #### animate-compose-replace vs animate-compose-add
 
 HTML:
 
 ```html
-<div class="ap-hopper translate-x-12 animate-duration-1000 animate-repeat-infinite animate-ease-in-out animate-compose-replace"></div>
-<div class="ap-hopper translate-x-12 animate-duration-1000 animate-repeat-infinite animate-ease-in-out animate-compose-add"></div>
+<div class="ap-hopper translate-x-3 animate-duration-1000 animate-repeat-infinite animate-ease-in-out animate-compose-replace"></div>
+<div class="ap-hopper translate-x-3 animate-duration-1000 animate-repeat-infinite animate-ease-in-out animate-compose-add"></div>
 
 <style>
   .ap-hopper { inline-size: 3rem; aspect-ratio: 1 / 1; border-radius: 50%; background: light-dark(var(--color-indigo-60), var(--color-mediumpurple-10)); animation-name: ap-hop; }
@@ -359,7 +359,7 @@ HTML:
 
 ```html
 <!-- The wave path is 240 x 80 px; the other shapes scale with their box -->
-<div class="relative block-size-20 inline-size-60">
+<div class="relative block-size-5 inline-size-15">
   <svg viewBox="0 0 240 80" aria-hidden="true"><path d="M 0 40 C 40 0, 80 80, 120 40 S 200 0, 240 40" fill="none" stroke="currentColor"/></svg> <!-- the wave as a guide line (optional) -->
   <span class="arrow absolute top-0 left-0 offset-path-wave offset-rotate-auto offset-anchor-center animate-follow-path"></span>
 </div>

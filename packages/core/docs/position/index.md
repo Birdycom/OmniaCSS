@@ -1,6 +1,6 @@
 # Position
 
-Source: https://omniacss.eu/docs/position/ (version 0.19.0)
+Source: https://omniacss.eu/docs/position/ (version 0.19.1)
 
 Utilities for controlling the placement and stacking order of elements.
 
@@ -14,11 +14,11 @@ New**Product 1**The badge takes no space in the card.
 
 [Inset](./inset.md)
 
-How far a positioned box sits from the edges: `.top-0`, `.inset-x-0`, `.inset-4` …
+How far a positioned box sits from the edges: `.top-0`, `.inset-x-0`, `.inset-1` …
 
 .inset-x-0 .top-0
 
-.bottom-2 .right-2
+.bottom-0.5 .right-0.5
 
 [Z-Index](./z-index.md)
 

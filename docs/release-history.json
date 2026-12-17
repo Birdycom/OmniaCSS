@@ -1,6 +1,39 @@
 {
   "releases": [
     {
+      "version": "0.19.1",
+      "date": "2026-12-17",
+      "summary": "Patch: veiliger links, VS Code props, eigen waarden en één maatschaal (migrate quarter-scale)",
+      "notes": {
+        "summary": "Patch after 0.19.0: first findings fixed, four small additions for apps, safer links in every layer, the VS Code extension completes component props, own values in square brackets (p-[12.5], p-[fluid(1,3)]), and one size scale: the spacing, offset and size classes that counted in quarters (size-4, top-2, min-w-96, translate-y-4 ...) and the scroll-margin and scroll-padding classes now use the names of the padding scale. This changes classes in use: run omniacss migrate quarter-scale and scroll-scale once per project.",
+        "new": [
+          "Date picker: numeric (React DatePicker, Vue OcDatePicker, Blade <x-oc::date-picker numeric>) shows the picked day as day/month/year (31/12/2026) whatever the browser language; nl reads as nl-BE and en as en-GB, a language with a region stays as it is. The form value stays 2026-12-31. New export numericDateFormat in oc-calendar.js.",
+          "Table actions: .oc-table-actions--tinted on the actions cell gives the icons a light tint at rest (view = --success green, edit = new --info blue, delete = --destructive red) and a stronger one on hover, under a column header that reads Actions. React TableActions tinted and TableRowAction/TableActionIcon tone=\"info\", Vue OcTableActions tinted, Blade x-oc::table-actions tinted.",
+          "Table footer row: a <tfoot> for totals is styled as the end of the table and follows the column alignment (data-numeric). Vue OcTable gets a footer prop (one value per column key) and footer-<key> slots.",
+          "Combobox: .oc-combobox--columns puts the label (a code such as an account number) on a fixed width on the left and the description beside it; --oc-combobox-code-width sets the width (5rem). React Combobox columns, Vue OcCombobox columns, Blade x-oc::combobox columns.",
+          "VS Code extension: prop completion and hover for the free OmniaUI components in React (JSX), Vue (templates) and Blade (<x-oc::…>, also parts such as x-oc::toast.container), from the same API data as the MCP tool get_component_api. The props not on the tag yet are listed with type, description, default and required; Vue and Blade props are written in kebab-case.",
+          "omniacss migrate scroll-scale <dir> [--write]: converts the old scroll-margin and scroll-padding class names to the new steps (see Changed). Dry run by default; a manifest stops a second run, which would convert the new names again.",
+          "Own values in the on-demand build: p-[12.5] (12.5rem), p-[12.5px] (0.78125rem), -mt-[3], w-[calc(100%_-_2rem)], also with variants (md:p-[12.5]). Not in the ready-made CSS or CDN file.",
+          "Fluid own values: p-[fluid(1,3)] = clamp() from 1rem (320px screen) to 3rem (1280px screen), own range p-[fluid(1,3,30,60)]. On-demand build only.",
+          "omniacss migrate quarter-scale <dir> [--write]: converts the old quarter class names (.size-4, .top-2, .min-w-96, .translate-y-4 ...) to the new steps (see Changed). Dry run by default; a second run is refused."
+        ],
+        "changed": [
+          "BREAKING for classes in use: .scroll-m-*, .scroll-p-* (all sides t, r, b, l, x, y, and the logical -inline, -block, s, e, bs, be) now use the same steps and names as the padding scale: 0, 0.1 … 10 in rem (.scroll-p-1 = 1rem, like .p-1). Until now 1, 2, 4, 8, 12 and 16 meant 0.25, 0.5, 1, 2, 3 and 4rem. The same sizes are now 0.2, 0.5, 1, 2, 3 and 4, so 1, 2, 4 and 8 change meaning: run omniacss migrate scroll-scale once per project (dry run first). Without it .scroll-p-4 becomes 4rem instead of 1rem.",
+          "href props you pass yourself (item, product card, stat card, version banner, launcher card, link card, link arrow, next teaser, back link, button, pagination, alpha tabs, the toast action) go through safeHref / Href::safe in React, Vue and Blade: a javascript: link is dropped. The default href \"#\" of launcher-card, link-card, link-arrow, next-teaser and back-link is gone: without an href they write none. React and Vue HoverCard without href is a button, as in Blade.",
+          "BREAKING for classes in use: one size scale. size, min-w, min-h, max-h, inline-size/block-size (and their min/max and cap), top/right/bottom/left (also negative), inset (-x, -y, -bs, -be, -inline, -block), start, end, translate-x/y/z, border-spacing, indent, shape-m, overflow-clip-margin, column-rule-inset, row-rule-inset, space-x and space-y now use the names of the padding scale: the name is the size in rem. Old .size-4 (1rem) is now .size-1; old .top-2 (0.5rem) is .top-0.5. The old numbers 1, 2, 4, 8 change meaning, so run omniacss migrate quarter-scale once per project (it never converts twice). Projects that write Tailwind class names through the compat layer (the omniacss-migrate Vite plugin) keep their Tailwind sizes and are skipped by the command. Min/max widths and heights and the logical sizes go on in whole rems up to 24 and then 26, 28, 30, 32, 34, 36, 40, 44; other sizes via an own value such as .top-[12.5] (on-demand build)."
+        ],
+        "fixed": [
+          "Dialogs: the translate and skew variables (--oc-translate-x/y/z, --oc-skew-x/y) are registered with @property and no longer inherit. A dialog centred with translate-x-[-50%] used to hand -50% to every button inside it, so a button with hover:-translate-y-px jumped half its width sideways and the click missed.",
+          "Tables: a text-right, text-center or data-numeric class on a th now wins over the default alignment of .oc-table (the default has zero specificity), so a header lines up with its column.",
+          "A second block on a page works: the scripts of route-steps, content-blocks and type-picker (Blade) bind on DOMContentLoaded, once per block, instead of only the blocks above the script.",
+          "OmniaUI Pro Blade blocks: 26 blocks no longer share a fixed default id (oc-plans, oc-cart …); the default comes from Ids::next, so two blocks of one kind on a page have different ids.",
+          "Block grids: the pricing and features rows follow their own card in one column (they were forced to the height of the tallest card).",
+          "Command: the separator inside the listbox is presentational, no invalid child of the listbox role.",
+          "Hero code (React, Vue) without a title writes no empty heading; the onboarding checklist takes steps and items in every layer; the Vue glass nav has defaultIndex."
+        ]
+      }
+    },
+    {
       "version": "0.19.0",
       "date": "2026-12-13",
       "summary": "Agent-ready docs and components, CSS Wrapped 2026, HTML page, soft and glass buttons",

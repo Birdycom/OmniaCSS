@@ -1,6 +1,6 @@
 # Utilities
 
-Source: https://omniacss.eu/docs/utilities (version 0.19.0)
+Source: https://omniacss.eu/docs/utilities (version 0.19.1)
 
 Core utility system: functions, variables, mixins, pseudo-class modifiers, interactivity, and SVG helpers. Source file for each topic is shown next to the section title below.
 
@@ -106,36 +106,36 @@ Control smooth vs instant scrolling.
 
 ### Scroll Margin & Padding
 
-`scroll-padding` on a scroll container keeps snapped or scrolled-to items away from its edges (a fixed header, a row of cards with room at the start); `scroll-margin` on an item does the same from the item's side, for example a heading that a link jumps to. The number is the spacing step: `1` = 0.25rem, `2` = 0.5rem, `4` = 1rem, `8` = 2rem, `12` = 3rem, `16` = 4rem, `0` = 0. The sides `t`, `r`, `b`, `l`, the axes `x`, `y` and the plain class have every step; the logical ones (`-inline`, `-block`, `s`, `e`, `bs`, `be`, which follow the writing direction) have 0, 2, 4 and 8. The snap row above uses `.scroll-pl-4`.
+`scroll-padding` on a scroll container keeps snapped or scrolled-to items away from its edges (a fixed header, a row of cards with room at the start); `scroll-margin` on an item does the same from the item's side, for example a heading that a link jumps to. The number is a step of the padding scale, so `scroll-p-1` = 1rem like `p-1`: `0` = 0, `0.2` = 0.25rem, `0.5` = 0.5rem, `1` = 1rem, `2` = 2rem, `3` = 3rem, `4` = 4rem, up to `10` = 10rem, with the same in-between steps as padding (`0.1`, `0.3`, `0.6`, `1.2`, `1.5`, `1.7` …; the table lists the whole numbers) (0.19.1; before that `1` was 0.25rem and `4` was 1rem: `omniacss migrate scroll-scale` converts old names). The sides `t`, `r`, `b`, `l`, the axes `x`, `y` and the plain class have every step; the logical ones (`-inline`, `-block`, `s`, `e`, `bs`, `be`, which follow the writing direction) have the same steps. The snap row above uses `.scroll-pl-1`.
 
 | Pattern | Property | Values |
 | --- | --- | --- |
-| `.scroll-m-{0,1,2,4,8,12,16}` | scroll-margin | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-mt-{0,1,2,4,8,12,16}` | scroll-margin-top | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-ml-{0,1,2,4,8,12,16}` | scroll-margin-left | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-p-{0,1,2,4,8,12,16}` | scroll-padding | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-pt-{0,1,2,4,8,12,16}` | scroll-padding-top | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-pl-{0,1,2,4,8,12,16}` | scroll-padding-left | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-mr-{0,1,2,4,8,12,16}` | scroll-margin-right | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-mb-{0,1,2,4,8,12,16}` | scroll-margin-bottom | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-mx-{0,1,2,4,8,12,16}` | scroll-margin-left and scroll-margin-right | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-my-{0,1,2,4,8,12,16}` | scroll-margin-top and scroll-margin-bottom | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-m-inline-{0,2,4,8}` | scroll-margin-inline | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-m-block-{0,2,4,8}` | scroll-margin-block | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-ms-{0,2,4,8}` | scroll-margin-inline-start | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-me-{0,2,4,8}` | scroll-margin-inline-end | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-mbs-{0,2,4,8}` | scroll-margin-block-start | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-mbe-{0,2,4,8}` | scroll-margin-block-end | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-pr-{0,1,2,4,8,12,16}` | scroll-padding-right | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-pb-{0,1,2,4,8,12,16}` | scroll-padding-bottom | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-px-{0,1,2,4,8,12,16}` | scroll-padding-left and scroll-padding-right | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-py-{0,1,2,4,8,12,16}` | scroll-padding-top and scroll-padding-bottom | 0 · 0.25rem · 0.5rem · 1rem · 2rem · 3rem · 4rem |
-| `.scroll-p-inline-{0,2,4,8}` | scroll-padding-inline | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-p-block-{0,2,4,8}` | scroll-padding-block | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-ps-{0,2,4,8}` | scroll-padding-inline-start | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-pe-{0,2,4,8}` | scroll-padding-inline-end | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-pbs-{0,2,4,8}` | scroll-padding-block-start | 0 · 0.5rem · 1rem · 2rem |
-| `.scroll-pbe-{0,2,4,8}` | scroll-padding-block-end | 0 · 0.5rem · 1rem · 2rem |
+| `.scroll-m-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mt-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-top | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-ml-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-left | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-p-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pt-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-top | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pl-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-left | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mr-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-right | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mb-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-bottom | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mx-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-left and scroll-margin-right | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-my-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-top and scroll-margin-bottom | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-m-inline-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-inline | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-m-block-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-block | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-ms-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-inline-start | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-me-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-inline-end | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mbs-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-block-start | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-mbe-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-margin-block-end | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pr-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-right | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pb-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-bottom | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-px-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-left and scroll-padding-right | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-py-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-top and scroll-padding-bottom | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-p-inline-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-inline | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-p-block-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-block | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-ps-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-inline-start | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pe-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-inline-end | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pbs-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-block-start | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
+| `.scroll-pbe-{0,1,2,3,4,5,6,7,8,9,10}` | scroll-padding-block-end | 0 · 1rem · 2rem · 3rem · 4rem · 5rem · 6rem · 7rem · 8rem · 9rem · 10rem |
 
 ### A row that snaps
 
@@ -146,7 +146,7 @@ Scroll each row sideways (drag on a touch screen, Shift + wheel, or the scrollba
 HTML:
 
 ```html
-<div class="overflow-x-auto snap-x scroll-pl-4" tabindex="0" aria-label="Cards that snap to the start">
+<div class="overflow-x-auto snap-x scroll-pl-1" tabindex="0" aria-label="Cards that snap to the start">
   <div class="snap-start bg-teal-70">Product 1<small>1 of 4</small></div>
   <div class="snap-start bg-slateblue-70">Product 2<small>2 of 4</small></div>
   <div class="snap-start bg-chocolate-80">Product 3<small>3 of 4</small></div>
@@ -364,6 +364,14 @@ HTML:
 <a class="hover:underline" tabindex="0">Hover this link</a>
 <input class="focus:text-center" value="Click in this field" aria-label="Focus demo">
 ```
+
+## One size scale
+
+The name of a size is the size in rem, everywhere. `.p-1`, `.gap-1`, `.size-1`, `.top-1`, `.min-w-1`, `.translate-y-1` and `.space-x-1` are all 1rem; `0.2` is 0.25rem, `0.5` is 0.5rem, up to `10` (10rem). The minimum and maximum widths and heights and the logical sizes (`.inline-size-{n}`, `.block-size-{n}`, `.inline-size-cap-{n}`) go on to `24` (24rem) and then `26, 28, 30, 32, 34, 36, 40, 44`. Before 0.19.1 these classes counted in quarters (`.size-4` was 1rem). **Convert your project once:** `omniacss migrate quarter-scale . --write` (dry run without `--write`; a second run is refused). Projects that write Tailwind class names through the compat layer (the `@birdycom/omniacss-migrate` Vite plugin) keep their Tailwind sizes: the command skips them. Families: size, min-w, min-h, max-h, inline-size and block-size (and their min/max and cap), top, right, bottom, left, inset (and -x, -y, -bs, -be, -inline, -block), start, end, translate-x/y/z, border-spacing, indent, shape-m, overflow-clip-margin, column-rule-inset, row-rule-inset, space-x, space-y (negative ones too). Other sizes: an [own value](./utilities.md#own-values) such as `.top-[12.5]`.
+
+## Own values in square brackets
+
+`p-[12.5]` is `padding: 12.5rem` (a plain number is a step of that utility's own scale), `p-[12.5px]` becomes `0.78125rem`, and `calc()`, `var()`, `%`, `vw` and `em` stay as written (use `_` for a space: `w-[calc(100%_-_2rem)]`). Negative: `-mt-[3]`. Variants work too: `md:p-[12.5]`. This only works in the on-demand build (`omniacss build`, the Vite plugin, the CLI); the ready-made CSS and the CDN file contain no such classes. `p-[fluid(1,3)]` grows from 1rem to 3rem between a 320px and a 1280px screen (see [Fluid values](./fluid.md#fluid-own-values)).
 
 ## Accessibility
 

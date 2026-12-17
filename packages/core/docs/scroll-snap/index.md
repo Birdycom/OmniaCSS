@@ -1,6 +1,6 @@
 # Scroll Snap
 
-Source: https://omniacss.eu/docs/scroll-snap/ (version 0.19.0)
+Source: https://omniacss.eu/docs/scroll-snap/ (version 0.19.1)
 
 Scroll snapping makes a scroll container stop on its items: carousels, full-screen sections and pickers, without JavaScript. Put `.snap-x` or `.snap-y` on the container and `.snap-start`/`.snap-center` on the items. Modern CSS adds generated controls (`.scroll-markers-after` for dots, `.scroll-buttons` for arrows) and lets you style the snapped item with the `snapped:` variant. Basics are also on [Scrolling & touch](../interactivity/scrolling.md). See [MDN: CSS scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap).
 
@@ -88,7 +88,7 @@ HTML:
 
 ```html
 <!-- on a real page: h-svh (one screen high); in the demo the box and its sections are 16rem high -->
-<div class="block-size-64 overflow-y-auto snap-y scrollbar-thin">
+<div class="block-size-16 overflow-y-auto snap-y scrollbar-thin">
   <section class="snap-start snap-always">Section 1 ↓</section>
   <section class="snap-start snap-always">Section 2 ↓</section>
   <section class="snap-start snap-always">Section 3</section>
@@ -97,9 +97,9 @@ HTML:
 
 ### Sticky header: scroll-padding
 
-Without padding, snapped items slide under a sticky header. `.scroll-p-12` tells the snap area where the visible part starts.
+Without padding, snapped items slide under a sticky header. `.scroll-p-3` tells the snap area where the visible part starts.
 
-#### .snap-y .scroll-p-12 with a sticky header
+#### .snap-y .scroll-p-3 with a sticky header
 
 HTML:
 
@@ -107,7 +107,7 @@ HTML:
 <style>
   .ss-header { position: sticky; top: 0px; z-index: 1; padding: 0.6rem 1rem; background: oklch(from var(--color-black-40) l c h / 0.85); color: var(--color-white-50); font-weight: 600; font-size: 0.85rem; }
 </style>
-<div class="overflow-y-auto snap-y scroll-p-12 scrollbar-thin">
+<div class="overflow-y-auto snap-y scroll-p-3 scrollbar-thin">
   <div class="ss-header">Sticky header</div>
   <p class="snap-start">Item 1 — starts below the header</p>
   <p class="snap-start">Item 2</p>

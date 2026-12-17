@@ -1,6 +1,6 @@
 # Shapes & Clipping
 
-Source: https://omniacss.eu/docs/shapes/ (version 0.19.0)
+Source: https://omniacss.eu/docs/shapes/ (version 0.19.1)
 
 Clip elements to geometric shapes with `clip-path`, and let text flow around a floated shape with `shape-outside`. The `.clip-shape-*` classes use the newer `shape()` function for responsive curves. See [MDN: clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
 
@@ -134,9 +134,9 @@ Wraps inline content around a **floated** element. Combine with a float class (`
 | `.shape-padding-box` | shape-outside: padding-box |
 | `.shape-content-box` | shape-outside: content-box |
 | `.shape-m-0` | shape-margin: 0 |
-| `.shape-m-1` | shape-margin: 0.25rem |
-| `.shape-m-2` | shape-margin: 0.5rem |
-| `.shape-m-4` | shape-margin: 1rem |
+| `.shape-m-0.2` | shape-margin: 0.25rem |
+| `.shape-m-0.5` | shape-margin: 0.5rem |
+| `.shape-m-1` | shape-margin: 1rem |
 
 **What it does:** `shape-outside` changes the area that inline content has to avoid around a _floated_ element, from the default rectangle to a circle, ellipse, polygon, inset, or even the alpha channel of an image or gradient. `shape-margin` adds breathing room between the shape and the text. **When to use:** editorial layouts, pull-quotes and avatars with text flowing around them. **Gotchas:** the element must be floated and have an explicit width and height (a circle of `50%` is relative to that box); the shape only affects text, not the visual, so pair it with a matching `clip-path`; and there must be enough text next to the float, otherwise you do not see the wrap. See [MDN: shape-outside](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-outside) and [MDN: shape-margin](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-margin).
 
@@ -169,7 +169,7 @@ HTML:
 
 `.shape-m-*` pushes the wrapping text away from the shape without changing the element itself. Compare the four cards: the text touches the circle, then keeps a thin, a small and a wide gap. One catch: the shape margin cannot reach past the float's margin box, so give the float a margin at least as big (here `.mr-1.5`), otherwise the words touch the shape at its widest point anyway.
 
-#### shape-m-0, shape-m-1, shape-m-2 and shape-m-4 side by side
+#### shape-m-0, shape-m-0.2, shape-m-0.5 and shape-m-1 side by side
 
 HTML:
 
@@ -182,17 +182,17 @@ HTML:
 </div>
 
 <div>
+  <div class="float-left shape-border-box shape-m-0.2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"></div>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+</div>
+
+<div>
+  <div class="float-left shape-border-box shape-m-0.5 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"></div>
+  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
+</div>
+
+<div>
   <div class="float-left shape-border-box shape-m-1 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"></div>
-  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
-</div>
-
-<div>
-  <div class="float-left shape-border-box shape-m-2 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"></div>
-  The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
-</div>
-
-<div>
-  <div class="float-left shape-border-box shape-m-4 round-full mr-1.5 mb-1 w-9 h-9 bg-orange-95"></div>
   The circle is the same size in all four cards. Only the shape margin changes: the room between the round edge and the words. Follow where each line starts next to the circle. More margin keeps the text further away, and the lines still follow the curve.
 </div>
 ```
@@ -214,17 +214,17 @@ HTML:
 </div>
 
 <div>
-  <div class="float-left shape-m-4 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"></div>
+  <div class="float-left shape-m-1 clip-polygon-triangle mr-1 w-10 h-10 bg-magenta-90 dx-shape--triangle"></div>
   A triangle floated left makes the lines shorter as you go down, because the shape gets wider at the bottom. The text keeps the same distance from the slanted edge all the way down. Below the shape the lines use the full width again, so you can see where the triangle ends.
 </div>
 
 <div>
-  <div class="float-left shape-border-box shape-m-4 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"></div>
+  <div class="float-left shape-border-box shape-m-1 round-12 mr-1 mb-1 w-9 h-9 bg-indigo-60"></div>
   Here the text follows a box with large round corners. Next to the straight middle part, all lines start at the same place. Only the lines next to the top and bottom corners move in a little, along the curve. Below the shape the lines use the full width again.
 </div>
 
 <div>
-  <div class="float-left clip-circle shape-m-4 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"></div>
+  <div class="float-left clip-circle shape-m-1 mr-1.5 mb-1 w-9 h-9 bg-forestgreen-60 dx-shape--disc"></div>
   The shape comes from a gradient. Text wraps around every part of it that is not transparent, here a circle. The same works with a picture that has a transparent background, so the words can follow a real outline. Below the shape the lines use the full width again.
 </div>
 ```
@@ -239,14 +239,14 @@ HTML:
 
 ```html
 <div class="text-justify">
-  <div class="float-right shape-border-box shape-m-4 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"></div>
+  <div class="float-right shape-border-box shape-m-1 round-full ml-1.5 mb-1 w-12 h-12 bg-red-70"></div>
   <div>
     Float right works the same way, mirrored. The shape here is a plain box with the class
     <code>.round-full</code>
     and the class
     <code>.shape-border-box</code>
     , so the text follows the round border edge and the right ends of these lines bend around the circle. No clip-path is needed, because the border radius already makes the box round.
-    <code>.shape-m-4</code>
+    <code>.shape-m-1</code>
     keeps 1rem of room, and the margin on the left of the float (
     <code>.ml-1.5</code>
     ) must be at least that big, because the shape margin cannot reach past the margin box. This is handy for a photo or a logo at the side of an article. The lines under the shape run across the full width again.

@@ -1,6 +1,6 @@
 # Sizing
 
-Source: https://omniacss.eu/docs/sizing/ (version 0.19.0)
+Source: https://omniacss.eu/docs/sizing/ (version 0.19.1)
 
 Utilities for controlling the width, height, and box constraints of elements.
 
@@ -30,7 +30,7 @@ h-full
 
 [Icon Size](./size-icon.md)
 
-`.size-6`, `.size-10` and `.size-16` set width and height at once: a square.
+`.size-1.5`, `.size-2.5` and `.size-4` set width and height at once: a square.
 
 6
 
@@ -40,7 +40,7 @@ h-full
 
 [Min/Max Width](./min-max-width.md)
 
-`.min-w-24` keeps the second OK at least 6rem wide.
+`.min-w-6` keeps the second OK at least 6rem wide.
 
 OK
 
@@ -48,7 +48,7 @@ OK
 
 [Min/Max Height](./min-max-height.md)
 
-`.min-h-24` makes the second box at least 6rem high.
+`.min-h-6` makes the second box at least 6rem high.
 
 Short
 

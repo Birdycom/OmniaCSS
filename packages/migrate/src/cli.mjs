@@ -8,6 +8,8 @@ import { parseArgs } from "node:util";
 import { loadProject } from "./project.mjs";
 import { scanDir, formatScan } from "./scan.mjs";
 import { runCodemod, formatCodemod } from "./codemod.mjs";
+import { runScrollScale, formatScrollScale } from "./scroll-scale.mjs";
+import { runQuarterScale, formatQuarterScale } from "./quarter-scale.mjs";
 import { planSetup, applySetup, formatPlan } from "./setup.mjs";
 import { compileToken } from "./resolve.mjs";
 
@@ -17,6 +19,8 @@ omniacss-migrate - switch from Tailwind CSS to OmniaCSS and keep your class name
   omniacss-migrate scan <dir>                    coverage report: how many classes the compat layer supports
   omniacss-migrate setup <project> [--write]     plan (default) or apply the switch (deps, vite/postcss config, CSS)
   omniacss-migrate codemod <dir> [--write]       rewrite classes to native OmniaCSS names where 1:1 (dry run by default)
+  omniacss-migrate scroll-scale <dir> [--write]  OmniaCSS 0.19.1: .scroll-m/p-1,2,4,8,12,16 -> 0.2,0.5,1,2,3,4 (run once per project)
+  omniacss-migrate quarter-scale <dir> [--write]  OmniaCSS 0.19.1: .size-4, .top-2, .min-w-96, .translate-y-4 ... -> the padding scale (.size-1, .top-0.5, .min-w-[24]) (run once per project)
   omniacss-migrate build [-c glob]... [-o file]  write the compat + core CSS once (no Vite/PostCSS needed)
   omniacss-migrate css "<class>"                 print the CSS for one class
 
@@ -43,7 +47,7 @@ function parse(args) {
   return parseArgs({
   args, allowPositionals: true,
   options: {
-    write: { type: "boolean" }, top: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" },
+    write: { type: "boolean" }, force: { type: "boolean" }, top: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" },
     breakpoints: { type: "string" }, dark: { type: "string" }, tailwind: { type: "string" }, "keep-brand-colors": { type: "boolean" },
     content: { type: "string", short: "c", multiple: true }, output: { type: "string", short: "o" }, backup: { type: "boolean" }, "include-tests": { type: "boolean" },
     bs: { type: "string" }, compat: { type: "string" }, "omnia-href": { type: "string" }, "omniaui-href": { type: "string" }, "compat-href": { type: "string" },
@@ -98,6 +102,20 @@ export async function run(args = process.argv.slice(2)) {
     const plan = await planSetup(dir, { keepBrandColors: values["keep-brand-colors"] });
     if (values.write) await applySetup(plan, { backup: values.backup });
     console.log(formatPlan(plan, dir, { write: !!values.write }));
+    return;
+  }
+
+  if (command === "quarter-scale") {
+    const report = await runQuarterScale(dir, { write: !!values.write, force: !!values.force });
+    console.log(formatQuarterScale(report));
+    if (report.refused) process.exitCode = 1;
+    return;
+  }
+
+  if (command === "scroll-scale") {
+    const report = await runScrollScale(dir, { write: !!values.write, force: !!values.force });
+    console.log(formatScrollScale(report));
+    if (report.refused) process.exitCode = 1;
     return;
   }
 

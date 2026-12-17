@@ -65,6 +65,10 @@ still has to change, set `omniacss.lint.tailwindProjects` to `lint`.
 
 <img src="media/readme/linting.png" alt="A wavy line under focsu-visible with: Unknown OmniaCSS variant 'focsu-visible'. Did you mean 'focus-visible'?" width="100%">
 
+### Props of OmniaUI components
+
+Since 0.19.1 the extension completes the props of the free OmniaUI components, in React (`<Button ` in JSX), Vue (`<OcButton ` or `<oc-button ` in a template) and Blade (`<x-oc::button `, also parts such as `<x-oc::toast.container `). After the tag name a list shows the props that are not on the tag yet, with type, description, default and a "required" mark; in Vue and Blade they are written in kebab-case (`default-value`), in React as declared. Hover a prop name for the same details. The data is the one the MCP tool `get_component_api` serves, bundled with the extension (free components only; Pro props are licensed).
+
 ## Where it looks for classes
 
 | In | For example |

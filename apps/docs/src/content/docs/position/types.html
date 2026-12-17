@@ -27,27 +27,27 @@
           </div>
 
           <h3 class="oc-section-content__title">static and relative</h3>
-          <p class="oc-section-content__desc">Both columns hold the same three boxes, and box 2 has <code>.top-4 .left-8</code> (1rem down, 2rem right) in both. On the left box 2 is <code>.static</code>, so the offsets are ignored. On the right it is <code>.relative</code>: it moves, but the dashed outline shows that its old place stays reserved, so box 3 does not move up.</p>
+          <p class="oc-section-content__desc">Both columns hold the same three boxes, and box 2 has <code>.top-1 .left-2</code> (1rem down, 2rem right) in both. On the left box 2 is <code>.static</code>, so the offsets are ignored. On the right it is <code>.relative</code>: it moves, but the dashed outline shows that its old place stays reserved, so box 3 does not move up.</p>
 
           <oc-demo title="static ignores offsets, relative moves but keeps its space"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-17">
-<div class="oc-eg__panel"><code class="oc-eg__name">.static .top-4 .left-8</code><div class="oc-eg__note">The offsets do nothing.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage ps-stage--flow">
+<div class="oc-eg__panel"><code class="oc-eg__name">.static .top-1 .left-2</code><div class="oc-eg__note">The offsets do nothing.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage ps-stage--flow">
 <div class="ps-box ps-c1 ps-w">Box 1</div>
-<div class="ps-box ps-c2 ps-w static top-4 left-8">Box 2 <small>static</small></div>
+<div class="ps-box ps-c2 ps-w static top-1 left-2">Box 2 <small>static</small></div>
 <div class="ps-box ps-c3 ps-w">Box 3</div>
 </div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.relative .top-4 .left-8</code><div class="oc-eg__note">Moved 1rem down and 2rem right. The dashed outline is where it was.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage ps-stage--flow">
+<div class="oc-eg__panel"><code class="oc-eg__name">.relative .top-1 .left-2</code><div class="oc-eg__note">Moved 1rem down and 2rem right. The dashed outline is where it was.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage ps-stage--flow">
 <div class="ps-box ps-c1 ps-w">Box 1</div>
-<div class="ps-ghost"><div class="ps-box ps-c2 relative top-4 left-8">Box 2 <small>relative</small></div></div>
+<div class="ps-ghost"><div class="ps-box ps-c2 relative top-1 left-2">Box 2 <small>relative</small></div></div>
 <div class="ps-box ps-c3 ps-w">Box 3</div>
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- static: top and left are ignored --&gt;
 &lt;div&gt;Box 1&lt;/div&gt;
-&lt;div class="static top-4 left-8"&gt;Box 2 &lt;small&gt;static&lt;/small&gt;&lt;/div&gt;
+&lt;div class="static top-1 left-2"&gt;Box 2 &lt;small&gt;static&lt;/small&gt;&lt;/div&gt;
 &lt;div&gt;Box 3&lt;/div&gt;
 
 &lt;!-- relative: Box 2 moves 1rem down and 2rem right; its old space stays empty --&gt;
 &lt;div&gt;Box 1&lt;/div&gt;
-&lt;div class="relative top-4 left-8"&gt;Box 2 &lt;small&gt;relative&lt;/small&gt;&lt;/div&gt;
+&lt;div class="relative top-1 left-2"&gt;Box 2 &lt;small&gt;relative&lt;/small&gt;&lt;/div&gt;
 &lt;div&gt;Box 3&lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title">absolute</h3>
@@ -56,26 +56,26 @@
           <oc-demo title="absolute inside a relative parent"><div class="oc-eg ps ps--h-12"><div class="oc-eg__panels oc-eg__panels--min-17">
 <div class="oc-eg__panel"><code class="oc-eg__name">.relative parent with four .absolute children</code><div class="oc-eg__note">Each corner box uses two offsets of 0.5rem.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage relative">
 <span class="ps-tag">.relative parent</span>
-<div class="ps-box ps-c1 absolute top-2 left-2">top-2<br>left-2</div>
-<div class="ps-box ps-c2 absolute top-2 right-2">top-2<br>right-2</div>
-<div class="ps-box ps-c3 absolute bottom-2 left-2">bottom-2<br>left-2</div>
-<div class="ps-box ps-c4 absolute bottom-2 right-2">bottom-2<br>right-2</div>
+<div class="ps-box ps-c1 absolute top-0.5 left-0.5">top-0.5<br>left-0.5</div>
+<div class="ps-box ps-c2 absolute top-0.5 right-0.5">top-0.5<br>right-0.5</div>
+<div class="ps-box ps-c3 absolute bottom-0.5 left-0.5">bottom-0.5<br>left-0.5</div>
+<div class="ps-box ps-c4 absolute bottom-0.5 right-0.5">bottom-0.5<br>right-0.5</div>
 </div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.absolute .top-2 .right-2 on a badge</code><div class="oc-eg__note">The card is the <code>.relative</code> parent.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage p-1">
-<div class="ps-card relative"><span class="ps-box ps-c6 absolute top-2 right-2">New</span><strong>Product 1</strong><p>The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.</p></div>
+<div class="oc-eg__panel"><code class="oc-eg__name">.absolute .top-0.5 .right-0.5 on a badge</code><div class="oc-eg__note">The card is the <code>.relative</code> parent.</div><div class="oc-eg__stage oc-eg__stage--plain ps-stage p-1">
+<div class="ps-card relative"><span class="ps-box ps-c6 absolute top-0.5 right-0.5">New</span><strong>Product 1</strong><p>The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.</p></div>
 </div></div>
 </div></div><oc-code lang="html">&lt;!-- Four children placed in the corners of a relative parent --&gt;
 &lt;span&gt;.relative parent&lt;/span&gt;
 &lt;div class="relative h-12"&gt;
-  &lt;div class="absolute top-2 left-2"&gt;top-2&lt;br&gt;left-2&lt;/div&gt;
-  &lt;div class="absolute top-2 right-2"&gt;top-2&lt;br&gt;right-2&lt;/div&gt;
-  &lt;div class="absolute bottom-2 left-2"&gt;bottom-2&lt;br&gt;left-2&lt;/div&gt;
-  &lt;div class="absolute bottom-2 right-2"&gt;bottom-2&lt;br&gt;right-2&lt;/div&gt;
+  &lt;div class="absolute top-0.5 left-0.5"&gt;top-0.5&lt;br&gt;left-0.5&lt;/div&gt;
+  &lt;div class="absolute top-0.5 right-0.5"&gt;top-0.5&lt;br&gt;right-0.5&lt;/div&gt;
+  &lt;div class="absolute bottom-0.5 left-0.5"&gt;bottom-0.5&lt;br&gt;left-0.5&lt;/div&gt;
+  &lt;div class="absolute bottom-0.5 right-0.5"&gt;bottom-0.5&lt;br&gt;right-0.5&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;!-- A badge in the corner of a card --&gt;
 &lt;div class="relative"&gt;
-  &lt;span class="absolute top-2 right-2"&gt;New&lt;/span&gt;
+  &lt;span class="absolute top-0.5 right-0.5"&gt;New&lt;/span&gt;
   &lt;strong&gt;Product 1&lt;/strong&gt;
   &lt;p&gt;The badge sits in the top-right corner of this card. It takes no space, so the title and this text start at the top as usual.&lt;/p&gt;
 &lt;/div&gt;</oc-code></oc-demo>
@@ -83,7 +83,7 @@
           <h3 class="oc-section-content__title">fixed</h3>
           <p class="oc-section-content__desc">A <code>.fixed</code> element sticks to the browser window, so a real one would float over this whole docs page. To keep it inside the demo, the frame below has <code>.contain-layout</code>: a parent with layout containment (or a <code>transform</code>) becomes the box that fixed children use. Scroll the mini page: the text moves, the button stays in the bottom-right corner.</p>
 
-          <oc-demo title="fixed: scroll the mini page, the button stays"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.fixed .bottom-4 .right-4</code><div class="oc-eg__note">Scroll the mini page: the text moves, the green button stays in the corner of the frame.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad">
+          <oc-demo title="fixed: scroll the mini page, the button stays"><div class="oc-eg ps"><div class="oc-eg__panels oc-eg__panels--min-full"><div class="oc-eg__panel"><code class="oc-eg__name">.fixed .bottom-1 .right-1</code><div class="oc-eg__note">Scroll the mini page: the text moves, the green button stays in the corner of the frame.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad">
 <div class="ps-frame contain-layout">
 <div class="ps-scroller" tabindex="0" aria-label="Scrollable mini page">
 <div class="ps-page">
@@ -95,11 +95,11 @@
 <h4>Opening hours</h4><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
 <p>End of the page. The button never moved.</p>
 </div>
-<div class="ps-box ps-c5 fixed bottom-4 right-4">.fixed .bottom-4 .right-4</div>
+<div class="ps-box ps-c5 fixed bottom-1 right-1">.fixed .bottom-1 .right-1</div>
 </div>
 </div>
 </div></div></div></div><oc-code lang="html">&lt;!-- On a real page: the button stays in the corner of the browser window --&gt;
-&lt;a class="fixed bottom-4 right-4 z-50" href="#top"&gt;Back to top&lt;/a&gt;
+&lt;a class="fixed bottom-1 right-1 z-50" href="#top"&gt;Back to top&lt;/a&gt;
 
 &lt;!-- In this demo a frame with contain-layout catches the fixed button,
      so it stays in the corner of the frame instead of the window --&gt;
@@ -113,7 +113,7 @@
     &lt;h4&gt;Opening hours&lt;/h4&gt;
     &lt;p&gt;End of the page. The button never moved.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;div class="fixed bottom-4 right-4"&gt;.fixed .bottom-4 .right-4&lt;/div&gt;
+  &lt;div class="fixed bottom-1 right-1"&gt;.fixed .bottom-1 .right-1&lt;/div&gt;
 &lt;/div&gt;</oc-code></oc-demo>
 
           <h3 class="oc-section-content__title">sticky</h3>
@@ -125,9 +125,9 @@
 <section class="ps-group"><header class="sticky top-0 ps-c2">Group 2</header><div><span>Customer 6</span><span>info@company6.example</span></div><div><span>Customer 7</span><span>info@company7.example</span></div><div><span>Customer 8</span><span>info@company8.example</span></div><div><span>Customer 9</span><span>info@company9.example</span></div><div><span>Customer 10</span><span>info@company10.example</span></div></section>
 <section class="ps-group"><header class="sticky top-0 ps-c3">Group 3</header><div><span>Customer 11</span><span>info@company11.example</span></div><div><span>Customer 12</span><span>info@company12.example</span></div><div><span>Customer 13</span><span>info@company13.example</span></div><div><span>Customer 14</span><span>info@company14.example</span></div><div><span>Customer 15</span><span>info@company15.example</span></div></section>
 </div></div></div>
-<div class="oc-eg__panel"><code class="oc-eg__name">.sticky .top-4 on a side menu</code><div class="oc-eg__note">Scroll the text: the menu stays 1rem below the top of the box while you read.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad"><div class="ps-scroller ps-scroller--box" tabindex="0" aria-label="Scrollable article">
+<div class="oc-eg__panel"><code class="oc-eg__name">.sticky .top-1 on a side menu</code><div class="oc-eg__note">Scroll the text: the menu stays 1rem below the top of the box while you read.</div><div class="oc-eg__stage oc-eg__stage--plain ps-pad"><div class="ps-scroller ps-scroller--box" tabindex="0" aria-label="Scrollable article">
 <div class="ps-article">
-<nav class="ps-toc sticky top-4 ps-c3"><b>On this page</b><span>Order</span><span>Delivery</span><span>Invoice</span></nav>
+<nav class="ps-toc sticky top-1 ps-c3"><b>On this page</b><span>Order</span><span>Delivery</span><span>Invoice</span></nav>
 <div class="ps-page ps-page--flush">
 <h4>Order</h4><p>Customer 1 orders Product 1 and Product 2 in the web shop of Company 1.</p><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
 <h4>Delivery</h4><p>The order is packed the next day and delivered within three days.</p><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line"></div><div class="ps-line ps-line--short"></div>
@@ -167,7 +167,7 @@
 &lt;!-- A side menu that stays 1rem below the top while you read --&gt;
 &lt;div class="overflow-auto h-17"&gt;
   &lt;div class="flex align-items-start gap-1"&gt;
-    &lt;nav class="sticky top-4"&gt;&lt;b&gt;On this page&lt;/b&gt;&lt;span&gt;Order&lt;/span&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;span&gt;Invoice&lt;/span&gt;&lt;/nav&gt;
+    &lt;nav class="sticky top-1"&gt;&lt;b&gt;On this page&lt;/b&gt;&lt;span&gt;Order&lt;/span&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;span&gt;Invoice&lt;/span&gt;&lt;/nav&gt;
     &lt;div&gt;
       &lt;h4&gt;Order&lt;/h4&gt;
       &lt;p&gt;Customer 1 orders Product 1 and Product 2 in the web shop of Company 1.&lt;/p&gt;

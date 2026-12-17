@@ -1,6 +1,6 @@
 # Column Span
 
-Source: https://omniacss.eu/docs/flex-grid/grid-col-span (version 0.19.0)
+Source: https://omniacss.eu/docs/flex-grid/grid-col-span (version 0.19.1)
 
 Let a grid item cover more than one column track with `.col-span-{n}`.
 
@@ -81,7 +81,7 @@ HTML:
 
 Explicitly position items by start and end lines.
 
-Grid lines are numbered from 1 (a four-column grid has lines 1 to 5; negative numbers count from the end). `.col-start-n` and `.col-end-n` pin an item to those lines; the end line is exclusive, so `start-2 end-4` covers columns 2 and 3. Mix with spans: `.col-start-2 .col-span-2`. Items placed explicitly are positioned first, the remaining ones fill the gaps.
+Grid lines are numbered from 1 (a four-column grid has lines 1 to 5; negative numbers count from the end). `.col-start-n` and `.col-end-n` pin an item to those lines; the end line is exclusive, so `start-0.5 end-1` covers columns 2 and 3. Mix with spans: `.col-start-2 .col-span-2`. Items placed explicitly are positioned first, the remaining ones fill the gaps.
 
 | Class | CSS Output |
 | --- | --- |

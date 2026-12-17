@@ -1,6 +1,6 @@
 # Layout Flow
 
-Source: https://omniacss.eu/docs/layout/flow (version 0.19.0)
+Source: https://omniacss.eu/docs/layout/flow (version 0.19.1)
 
 Utilities for controlling Floats, Object Fit, Order, and Multi-column layouts.
 

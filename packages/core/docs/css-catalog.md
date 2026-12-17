@@ -1,6 +1,6 @@
 # Full CSS Catalog
 
-Source: https://omniacss.eu/docs/css-catalog (version 0.19.0)
+Source: https://omniacss.eu/docs/css-catalog (version 0.19.1)
 
 This page maps all currently available CSS modules to the new docs format. Each item links to new docs pages and source SCSS paths.
 

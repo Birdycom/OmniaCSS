@@ -12,6 +12,7 @@ const { load } = require("./lib/omnia.cjs");
 const { loadComponents } = require("./lib/components.cjs");
 const { createFinder, tokensIn, partialAt } = require("./lib/regions.cjs");
 const { hexToRgba, distance } = require("./lib/color.cjs");
+const { loadApi, tagContextAt, propNameFor, propsToOffer, propAtWord } = require("./lib/api.cjs");
 
 const CLASS_LANGUAGES = [
   "html", "php", "blade", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact",
@@ -463,6 +464,7 @@ function activate(context) {
   const s = settings();
   const languages = [...new Set([...CLASS_LANGUAGES, ...CSS_LANGUAGES, ...s.languages])];
   const selector = languages.flatMap((language) => [{ language, scheme: "file" }, { language, scheme: "untitled" }]);
+  const apiSelector = [...new Set([...API_LANGUAGES, ...languages.filter((l) => API_LANGUAGES.includes(l))])].flatMap((language) => [{ language, scheme: "file" }, { language, scheme: "untitled" }]);
   const diagnostics = vscode.languages.createDiagnosticCollection("omniacss");
 
   const timers = new Map();
@@ -477,6 +479,8 @@ function activate(context) {
     diagnostics,
     vscode.languages.registerCompletionItemProvider(selector, completionProvider, ...TRIGGERS),
     vscode.languages.registerHoverProvider(selector, hoverProvider),
+    vscode.languages.registerCompletionItemProvider(apiSelector, apiCompletionProvider, " ", ":", "@"),
+    vscode.languages.registerHoverProvider(apiSelector, apiHoverProvider),
     vscode.languages.registerColorProvider(selector, colorProvider),
     vscode.languages.registerCodeActionsProvider(selector, codeActionProvider, { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] }),
     vscode.workspace.onDidOpenTextDocument((doc) => schedule(doc, 0)),
