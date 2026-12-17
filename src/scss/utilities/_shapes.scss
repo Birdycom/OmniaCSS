@@ -10,6 +10,8 @@
 // Note: shape-outside only has effect on floated elements (e.g. use with .float-left).
 // Map: clip-path basic shapes -> polygons -> shape() -> clip border -> shape-outside -> shape-margin
 
+@use 'scale' as *;
+
 /* Clip path — basic shapes */
 .clip-none { clip-path: none; }
 .clip-circle { clip-path: circle(50%); }
@@ -69,7 +71,4 @@
 .shape-content-box { shape-outside: content-box; }
 
 /* Shape margin */
-.shape-m-0 { shape-margin: 0; }
-.shape-m-1 { shape-margin: 0.25rem; }
-.shape-m-2 { shape-margin: 0.5rem; }
-.shape-m-4 { shape-margin: 1rem; }
+@each $key, $v in $scale-steps { .shape-m-#{scale-class($key)} { shape-margin: $v; } }

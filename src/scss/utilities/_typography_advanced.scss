@@ -2,6 +2,8 @@
 // File: src/scss/utilities/_typography_advanced.scss
 // Map: smoothing/stretch/clamp/list-image/text-overflow/wrap/indent/overflow-wrap/hyphens/content/quotes/counters/line-height keywords
 
+@use 'scale' as *;
+
 /* Font smoothing */
 .antialiased {
   -webkit-font-smoothing: antialiased;
@@ -68,11 +70,7 @@
 .text-pretty { text-wrap: pretty; }
 
 /* Text indent */
-.indent-0 { text-indent: 0; }
-.indent-1 { text-indent: 0.25rem; }
-.indent-2 { text-indent: 0.5rem; }
-.indent-4 { text-indent: 1rem; }
-.indent-8 { text-indent: 2rem; }
+@each $key, $v in $scale-steps { .indent-#{scale-class($key)} { text-indent: $v; } }
 
 /* Overflow wrap */
 .wrap-normal { overflow-wrap: normal; }

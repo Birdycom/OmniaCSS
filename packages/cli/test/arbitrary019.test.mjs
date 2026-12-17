@@ -31,3 +31,14 @@ test("unknown prefix gives nothing", async () => {
   const out = String(await css("nope-[3]"));
   assert.doesNotMatch(out, /nope/);
 });
+
+test("fluid(): clamp between two sizes over a screen range", async () => {
+  const out = String(await css("p-[fluid(1,3)]", "w-[fluid(16px,32px,30,60)]", "md:p-[fluid(1,3)]"));
+  assert.match(out, /padding:\s*clamp\(1rem, calc\(1rem \+ 3\.33333vw - 0\.66667rem\), 3rem\)/);
+  assert.match(out, /width:\s*clamp\(1rem, calc\(1rem \+ 3\.33333vw - 1rem\), 2rem\)/);
+  assert.match(out, /@media/);
+});
+
+test("fluid() with unreadable arguments gives nothing", async () => {
+  assert.doesNotMatch(String(await css("p-[fluid(1)]")), /fluid/);
+});

@@ -20,14 +20,14 @@ Values: `0`, `1` (.25rem), `2` (.5rem), `4` (1rem), `8` (2rem), `auto`, `full` (
 
 The blue card is `.relative`; the orange layer inside it is `.absolute` and stretched with an `inset-*` class. Compare how far the layer stays from the card edges.
 
-#### relative + absolute inset-2
+#### relative + absolute inset-0.5
 
 HTML:
 
 ```html
 <div class="relative"><div class="absolute inset-0">.inset-0</div></div>
-<div class="relative"><div class="absolute inset-2">.inset-2</div></div>
-<div class="relative"><div class="absolute inset-4">.inset-4</div></div>
+<div class="relative"><div class="absolute inset-0.5">.inset-0.5</div></div>
+<div class="relative"><div class="absolute inset-1">.inset-1</div></div>
 ```
 
 The logical classes follow the writing direction. `.inset-bs-*` and `.inset-be-*` place a box at the block start and end (top and bottom in horizontal text); `.max-inline-*` and `.min-inline-*` limit the width the same way, and `.min-block-*` / `.max-block-*` the height.
@@ -151,7 +151,7 @@ Inline/block versions of overflow, overscroll-behavior and scroll-margin/padding
 
 `.overflow-clip-margin-*` lets content that is cut off with `.overflow-clip` paint a little past the edge. Compare how far the blue bar reaches outside the dashed frame.
 
-#### overflow-clip, overflow-clip-margin-2, overflow-clip-margin-4
+#### overflow-clip, overflow-clip-margin-0.5, overflow-clip-margin-1
 
 HTML:
 
@@ -161,8 +161,8 @@ HTML:
   .frame > div { width: 13rem; }
 </style>
 <div class="frame overflow-clip"><div>This bar is wider and taller than the dashed frame. It is cut off near the edge.</div></div>
-<div class="frame overflow-clip overflow-clip-margin-2"><div>This bar is wider and taller than the dashed frame. It is cut off near the edge.</div></div>
-<div class="frame overflow-clip overflow-clip-margin-4"><div>This bar is wider and taller than the dashed frame. It is cut off near the edge.</div></div>
+<div class="frame overflow-clip overflow-clip-margin-0.5"><div>This bar is wider and taller than the dashed frame. It is cut off near the edge.</div></div>
+<div class="frame overflow-clip overflow-clip-margin-1"><div>This bar is wider and taller than the dashed frame. It is cut off near the edge.</div></div>
 ```
 
 No example for the other groups in this table, and why: `.overflow-inline-*` and `.overflow-block-*` only work in Firefox. `.overscroll-inline-*` and `.overscroll-block-*` do the same as `.overscroll-contain` on the [Overflow](./overflow.md) page, for one axis only. The scroll margin and padding classes only show when the browser scrolls to an element, with scroll snap or a jump link; see [Scroll Snap](../scroll-snap/index.md).

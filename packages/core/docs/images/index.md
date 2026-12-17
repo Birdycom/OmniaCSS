@@ -29,7 +29,7 @@ HTML:
 <img class="object-none w-full aspect-1" src="photo.jpg" alt="">
 <img class="object-scale-down w-full aspect-1" src="photo.jpg" alt="">
 <!-- avatar: a square crop of any photo -->
-<img class="object-cover size-24 round-full" src="photo.jpg" alt="Customer 1">
+<img class="object-cover size-6 round-full" src="photo.jpg" alt="Customer 1">
 ```
 
 ### Object position

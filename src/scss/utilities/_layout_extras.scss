@@ -16,16 +16,20 @@
 //      -> logical scroll spacing -> safe areas -> zoom -> container -> all -> empty-cells -> image-orientation -> bg axes
 
 @use 'sass:string';
+@use 'sass:map';
+@use 'scale' as *;
 
-$_space: ('0': 0, '1': 0.25rem, '2': 0.5rem, '4': 1rem, '8': 2rem, 'auto': auto, 'full': 100%);
+// Steps of the padding scale (0.19.1; before: 0, 1, 2, 4, 8 in quarters) plus auto and full
+$_space: map.merge($scale-steps, ('auto': auto, 'full': 100%));
 
 /* Inset shorthand (top/right/bottom/left at once) */
 @each $k, $v in $_space {
-  .inset-#{$k} { inset: $v; }
-  .inset-x-#{$k} { left: $v; right: $v; }
-  .inset-y-#{$k} { top: $v; bottom: $v; }
-  .inset-bs-#{$k} { inset-block-start: $v; }
-  .inset-be-#{$k} { inset-block-end: $v; }
+  $c: scale-class($k);
+  .inset-#{$c} { inset: $v; }
+  .inset-x-#{$c} { left: $v; right: $v; }
+  .inset-y-#{$c} { top: $v; bottom: $v; }
+  .inset-bs-#{$c} { inset-block-start: $v; }
+  .inset-be-#{$c} { inset-block-end: $v; }
 }
 /* 0.18.0: an inner box at a quarter / a fifth of the parent on every side */
 .inset-1\/4 { inset: 25%; }
@@ -81,9 +85,7 @@ $_space: ('0': 0, '1': 0.25rem, '2': 0.5rem, '4': 1rem, '8': 2rem, 'auto': auto,
   .overflow-inline-#{$v} { overflow-inline: $v; }
   .overflow-block-#{$v} { overflow-block: $v; }
 }
-.overflow-clip-margin-0 { overflow-clip-margin: 0; }
-.overflow-clip-margin-2 { overflow-clip-margin: 0.5rem; }
-.overflow-clip-margin-4 { overflow-clip-margin: 1rem; }
+@each $key, $v in $scale-steps { .overflow-clip-margin-#{scale-class($key)} { overflow-clip-margin: $v; } }
 .overflow-clip-margin-content { overflow-clip-margin: content-box; }
 
 /* Logical overscroll behavior */

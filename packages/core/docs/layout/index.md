@@ -55,7 +55,7 @@ Background images: repeat, position, size, clip, origin.
 
 Inset, logical sizes, grid areas, zoom, masks and more.
 
-.absolute .inset-2
+.absolute .inset-0.5
 
 ## Browser support
 

@@ -97,7 +97,7 @@ HTML:
   .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
   .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
 </style>
-<div class="sp-mel mh-auto inline-size-64">centered</div>
+<div class="sp-mel mh-auto inline-size-16">centered</div>
 <div class="sp-mel">Company 1</div>
 <div class="sp-mel ml-auto">Sign in</div>
 <div class="sp-mel m-auto">centered both ways</div>

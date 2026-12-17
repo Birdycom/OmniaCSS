@@ -1,0 +1,42 @@
+// SCSS Document
+// File: src/scss/utilities/_scale.scss
+// Description: The one size scale of OmniaCSS (the padding scale): name = size in rem, 0 ... 10, used by every spacing and sizing family.
+// Copyright: 2021-2026 Birdycom
+// Author: Serge Cools
+// Version: 0.1.0
+// Framework: OmniaCSS
+// Purpose: $scale-steps (name: size) and scale-class() (name with the dot escaped) for .size-*, .top-*, .translate-*, .min-w-* ...
+// 0.19.1: before this, many families counted in quarters (.size-4 = 1rem). They now use these steps (.size-1 = 1rem);
+//         omniacss-migrate quarter-scale rewrites the old classes. Sizes above 10rem: own value, e.g. .size-[12].
+// Map: scale-class(name) -> $scale-steps -> families (_sizing, _sizing_logical, _layout_flow, _layout_extras, _writing_modes,
+//      _transforms_3d, _motion_transforms, _table_advanced, _typography_advanced, _shapes, _space_divide, _scroll_spacing)
+
+@use 'sass:string';
+@use 'sass:map';
+
+// A class name with a dot needs an escaped dot: 0.2 -> 0\.2
+@function scale-class($key) {
+  $i: string.index($key, '.');
+  @if $i == null { @return $key; }
+  @return string.unquote(string.slice($key, 1, $i - 1) + '\\.' + string.slice($key, $i + 1));
+}
+
+$scale-steps: (
+  '0': 0, '0.1': 0.125rem, '0.2': 0.25rem, '0.3': 0.375rem, '0.5': 0.5rem,
+  '0.6': 0.625rem, '0.7': 0.75rem, '0.8': 0.875rem, '1': 1rem, '1.2': 1.25rem,
+  '1.5': 1.5rem, '1.7': 1.75rem, '2': 2rem, '2.2': 2.25rem, '2.5': 2.5rem,
+  '2.7': 2.75rem, '3': 3rem, '3.2': 3.25rem, '3.5': 3.5rem, '3.7': 3.75rem,
+  '4': 4rem, '4.2': 4.25rem, '4.5': 4.5rem, '4.7': 4.75rem, '5': 5rem,
+  '5.2': 5.25rem, '5.5': 5.5rem, '5.7': 5.75rem, '6': 6rem, '6.2': 6.25rem,
+  '6.5': 6.5rem, '6.7': 6.75rem, '7': 7rem, '7.2': 7.25rem, '7.5': 7.5rem,
+  '7.7': 7.75rem, '8': 8rem, '8.2': 8.25rem, '8.5': 8.5rem, '8.7': 8.75rem,
+  '9': 9rem, '9.2': 9.25rem, '9.5': 9.5rem, '9.7': 9.75rem, '10': 10rem
+) !default;
+
+// The families that were used above 10rem (min-w, min-h, max-h, inline-size, block-size and their min/max, inline-size-cap) go on in
+// whole rems up to 24, then 26, 28, 30, 32, 34, 36, 40, 44 (name = size in rem, same as below 10).
+$scale-steps-wide: map.merge($scale-steps, (
+  '11': 11rem, '12': 12rem, '13': 13rem, '14': 14rem, '15': 15rem, '16': 16rem, '17': 17rem, '18': 18rem,
+  '19': 19rem, '20': 20rem, '21': 21rem, '22': 22rem, '23': 23rem, '24': 24rem, '26': 26rem, '28': 28rem,
+  '30': 30rem, '32': 32rem, '34': 34rem, '36': 36rem, '40': 40rem, '44': 44rem
+)) !default;

@@ -88,7 +88,7 @@ HTML:
 
 ```html
 <!-- on a real page: h-svh (one screen high); in the demo the box and its sections are 16rem high -->
-<div class="block-size-64 overflow-y-auto snap-y scrollbar-thin">
+<div class="block-size-16 overflow-y-auto snap-y scrollbar-thin">
   <section class="snap-start snap-always">Section 1 ↓</section>
   <section class="snap-start snap-always">Section 2 ↓</section>
   <section class="snap-start snap-always">Section 3</section>

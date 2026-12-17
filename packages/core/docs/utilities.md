@@ -365,6 +365,10 @@ HTML:
 <input class="focus:text-center" value="Click in this field" aria-label="Focus demo">
 ```
 
+## Own values in square brackets
+
+`p-[12.5]` is `padding: 12.5rem` (a plain number is a step of that utility's own scale), `p-[12.5px]` becomes `0.78125rem`, and `calc()`, `var()`, `%`, `vw` and `em` stay as written (use `_` for a space: `w-[calc(100%_-_2rem)]`). Negative: `-mt-[3]`. Variants work too: `md:p-[12.5]`. This only works in the on-demand build (`omniacss build`, the Vite plugin, the CLI); the ready-made CSS and the CDN file contain no such classes. `p-[fluid(1,3)]` grows from 1rem to 3rem between a 320px and a 1280px screen (see [Fluid values](./fluid.md#fluid-own-values)).
+
 ## Accessibility
 
 Utilities for screen readers and Windows High Contrast mode support.
@@ -466,10 +470,3 @@ Utilities are generated from functions, variables, mixins, and utility SCSS in `
 ### Related Pages
 
 [Responsive](./responsive.md) · [Layout](./layout/index.md) · [Typography](./typography/index.md)
-
-## Own values in square brackets (on-demand build only)
-
-`p-[12.5]` is `padding: 12.5rem` (a plain number is a step of that utility's own scale), `p-[12.5px]` becomes `0.78125rem`,
-and `calc()`, `var()`, `%`, `vw`, `em` stay as written (use `_` for a space: `w-[calc(100%_-_2rem)]`). Negative: `-mt-[3]`.
-Variants work too: `md:p-[12.5]`. This only works in the on-demand build (`omniacss build`, the Vite plugin, the CLI);
-the ready-made CSS and the CDN file contain no such classes.

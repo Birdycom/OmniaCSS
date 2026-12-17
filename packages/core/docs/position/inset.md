@@ -4,11 +4,11 @@ Source: https://omniacss.eu/docs/position/inset (version 0.19.0)
 
 Utilities for controlling the distance of positioned elements from their parent container.
 
-**What:** `top`, `right`, `bottom`, `left` (and the `inset` shorthand) set how far a positioned element sits from the edges of its reference box. **When:** pin badges to a corner (`.absolute .top-2 .right-2`), stretch an overlay over its parent (`.absolute .inset-0`), put a dropdown right under its trigger (`.absolute .top-full`). **Gotchas:** insets do nothing on `position: static`; opposite insets on a box without explicit size stretch it (`left-0 right-0` makes it as wide as the parent); for direction-aware layouts prefer the logical variants on the [Writing Modes](../writing-modes/index.md#logical-inset) page. More: [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset).
+**What:** `top`, `right`, `bottom`, `left` (and the `inset` shorthand) set how far a positioned element sits from the edges of its reference box. **When:** pin badges to a corner (`.absolute .top-0.5 .right-0.5`), stretch an overlay over its parent (`.absolute .inset-0`), put a dropdown right under its trigger (`.absolute .top-full`). **Gotchas:** insets do nothing on `position: static`; opposite insets on a box without explicit size stretch it (`left-0 right-0` makes it as wide as the parent); for direction-aware layouts prefer the logical variants on the [Writing Modes](../writing-modes/index.md#logical-inset) page. More: [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset).
 
 | Class Group | Values |
 | --- | --- |
-| `.top-{n}` | 0, 1 (0.25rem), 2 (0.5rem), 4 (1rem), 8 (2rem), full (100%), auto |
+| `.top-{n}` | the padding scale 0, 0.2 (0.25rem), 0.5 (0.5rem), 1 (1rem), 2 (2rem) … 10 (10rem), full (100%), auto; negative: `.-top-{n}`; more than 10rem: `.top-[12]` (on-demand build) |
 | `.right-{n}` | same scale |
 | `.bottom-{n}` | same scale |
 | `.left-{n}` | same scale |
@@ -32,10 +32,10 @@ HTML:
 <!-- Corners: two offsets each, 1rem from the edges -->
 <div class="relative h-11">
   <span class="ps-tag">.relative parent</span>
-  <div class="ps-box absolute top-4 left-4">top-4<br>left-4</div>
-  <div class="ps-box absolute top-4 right-4">top-4<br>right-4</div>
-  <div class="ps-box absolute bottom-4 left-4">bottom-4<br>left-4</div>
-  <div class="ps-box absolute bottom-4 right-4">bottom-4<br>right-4</div>
+  <div class="ps-box absolute top-1 left-1">top-1<br>left-1</div>
+  <div class="ps-box absolute top-1 right-1">top-1<br>right-1</div>
+  <div class="ps-box absolute bottom-1 left-1">bottom-1<br>left-1</div>
+  <div class="ps-box absolute bottom-1 right-1">bottom-1<br>right-1</div>
 </div>
 
 <!-- Full-width bars: left and right both 0 -->
@@ -53,7 +53,7 @@ HTML:
 
 <!-- 1rem from every edge -->
 <div class="relative h-11">
-  <div class="ps-box absolute inset-4">inset-4<small>1rem from every edge</small></div>
+  <div class="ps-box absolute inset-1">inset-1<small>1rem from every edge</small></div>
 </div>
 
 <!-- An overlay over a card -->

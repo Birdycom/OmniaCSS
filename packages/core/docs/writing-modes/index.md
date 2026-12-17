@@ -92,7 +92,7 @@ HTML:
 
 ### Logical inset
 
-Position utilities that follow the writing direction. Values: `auto`, `0`, `1` (0.25rem), `2` (0.5rem), `4` (1rem), `8` (2rem), `full` (100%). **When:** any component that must work in left-to-right and right-to-left layouts (badges, close buttons, drawers): `inset-inline-start` flips automatically where `left` would not. More: [MDN: inset-inline-start](https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-start).
+Position utilities that follow the writing direction. Values: `auto`, `0`, `0.2` (0.25rem), `0.5` (0.5rem), `1` (1rem), `2` (2rem) and every other step of the padding scale up to `10`, `full` (100%). **When:** any component that must work in left-to-right and right-to-left layouts (badges, close buttons, drawers): `inset-inline-start` flips automatically where `left` would not. More: [MDN: inset-inline-start](https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-start).
 
 | Class | CSS |
 | --- | --- |
@@ -103,17 +103,17 @@ Position utilities that follow the writing direction. Values: `auto`, `0`, `1` (
 
 Both panels hold a badge with the same classes. Watch on which side the badge ends up when the direction changes.
 
-#### start-1 in LTR and RTL
+#### start-0.2 in LTR and RTL
 
 HTML:
 
 ```html
 <div class="dir-ltr relative">
-  <span class="absolute start-1 top-1">New</span>
+  <span class="absolute start-0.2 top-0.2">New</span>
   <strong>Product 1</strong> <span>Left to right: start is the left side</span>
 </div>
 <div class="dir-rtl relative">
-  <span class="absolute start-1 top-1">New</span>
+  <span class="absolute start-0.2 top-0.2">New</span>
   <strong>Product 1</strong> <span>Right to left: start is the right side</span>
 </div>
 ```

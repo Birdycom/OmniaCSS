@@ -123,12 +123,12 @@ Move elements with `.translate-x-{n}` / `.translate-y-{n}` (CSS `translate`; x a
 
 | Class | CSS |
 | --- | --- |
-| `.translate-x-{0,1,2,3,4,5,6,8,10,12,16,20,24,32,full}` | translate (x): 0 / .25rem / .5rem / .75rem / 1rem / 1.25rem / 1.5rem / 2rem / 2.5rem / 3rem / 4rem / 5rem / 6rem / 8rem / 100% |
+| `.translate-x-{0,0.2,0.5,0.7,1,1.2,1.5,2,…,10,full}` | translate (x) on the padding scale (0.19.1; before: quarters): 0 / 0.25rem / 0.5rem / 0.75rem / 1rem … 10rem / 100%; negative: `.-translate-x-{n}`; more: `.translate-x-[12]` (on-demand build) |
 | `.translate-y-{same steps}` | translate (y) |
 | `.skew-x-{0,3,6,12}` | transform: skewX(…deg) |
 | `.skew-y-{0,3,6,12}` | transform: skewY(…deg) |
-| `.hover:translate-x-{1,2,4,8}` · `.hover:-translate-y-{1,2,4,8}` · `.hover:skew-{x,y}-{6,12}` | applied on :hover |
-| `.focus-visible:translate-y-{0,1}` · `.focus-visible:-translate-y-1` | applied on keyboard focus |
+| `.hover:translate-x-{0.2,0.5,1,2}` · `.hover:-translate-y-{0.2,0.5,1,2}` · `.hover:skew-{x,y}-{6,12}` | applied on :hover |
+| `.focus-visible:translate-y-{0,0.2}` · `.focus-visible:-translate-y-0.2` | applied on keyboard focus |
 
 The box leaves its dashed outline; the outline is where the layout still thinks the box is. `.translate-x-full` moves it by its own width.
 
@@ -146,9 +146,9 @@ HTML:
   button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
   .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
 </style>
-<div class="tf-ghost"><div class="tf-box translate-x-4">x 1rem</div></div>
-<div class="tf-ghost"><div class="tf-box translate-y-4">y 1rem</div></div>
-<div class="tf-ghost"><div class="tf-box translate-x-8 translate-y-2">x + y</div></div>
+<div class="tf-ghost"><div class="tf-box translate-x-1">x 1rem</div></div>
+<div class="tf-ghost"><div class="tf-box translate-y-1">y 1rem</div></div>
+<div class="tf-ghost"><div class="tf-box translate-x-2 translate-y-0.5">x + y</div></div>
 <div class="tf-ghost"><div class="tf-box translate-x-full">100%</div></div>
 ```
 
@@ -170,7 +170,7 @@ HTML:
 <div class="tf-ghost"><div class="tf-box skew-y-12">y 12°</div></div>
 ```
 
-Hover a box or Tab to it. The first slides right, the second lifts. The third is the everyday version: a card that lifts by a quarter rem, with the OmniaCSS `focus-visible:-translate-y-1` variant for the keyboard.
+Hover a box or Tab to it. The first slides right, the second lifts. The third is the everyday version: a card that lifts by a quarter rem, with the OmniaCSS `focus-visible:-translate-y-0.2` variant for the keyboard.
 
 #### Hover and focus: slide and lift
 
@@ -186,9 +186,9 @@ HTML:
   button.tf-box { border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
   .tf-box:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 3px; }
 </style>
-<div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:translate-x-8">hover</button></div>
-<div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:-translate-y-4">hover</button></div>
-<a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 w-perc-4/5" tabindex="0"><strong>Customer 1</strong><small>lifts 0.25rem</small></a>
+<div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:translate-x-2">hover</button></div>
+<div class="tf-ghost"><button type="button" class="tf-box transition-transform duration-300 ease-out hover:-translate-y-1">hover</button></div>
+<a class="tf-use transition-transform duration-200 ease-out hover:-translate-y-0.2 focus-visible:-translate-y-0.2 w-perc-4/5" tabindex="0"><strong>Customer 1</strong><small>lifts 0.25rem</small></a>
 ```
 
 ## 3D Transforms
@@ -202,7 +202,7 @@ Depth with `.perspective-*`, `.rotate-x-*` / `.rotate-y-*`, `.transform-3d` and 
 | `.perspective-{none,100,250,300,500,750,800,1000,1200,1500,2000}` | perspective: none / 100px … 2000px |
 | `.perspective-origin-{center,top,bottom,left,right,top-left,top-right,bottom-left,bottom-right}` | perspective-origin |
 | `.rotate-x-{n}` · `.rotate-y-{n}` · `.rotate-z-{n}` | transform: rotateX/Y/Z(0, 1, 2, 3, 6, 12, 15, 30, 45, 60, 90, 180deg) |
-| `.translate-z-{0,1,2,4,8,12,16,24,32}` · `.scale-z-{n}` | move towards the viewer / scale depth |
+| `.translate-z-{0,0.2,0.5,1,2,3,4,6,8,10}` · `.scale-z-{n}` | move towards the viewer / scale depth |
 | `.transform-flat` · `.transform-3d` | transform-style: flat / preserve-3d |
 | `.backface-visible` · `.backface-hidden` | backface-visibility |
 

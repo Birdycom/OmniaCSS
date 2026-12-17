@@ -15,6 +15,8 @@
 //      -> intrinsic sizes -> mask border -> shape-image-threshold -> font-width
 //      -> flex-wrap balance -> scroll-axis-lock -> frame-sizing -> border-shape
 
+@use 'scale' as *;
+
 /* Gap decorations — lines drawn in the gaps of grid, flex and multi-column layouts */
 .rule-solid { rule-style: solid; }
 .rule-dashed { rule-style: dashed; }
@@ -145,8 +147,10 @@
 .row-rule-line { row-rule: 1px solid currentcolor; }
 .column-rule-break-intersection { column-rule-break: intersection; }
 .row-rule-break-intersection { row-rule-break: intersection; }
-.column-rule-inset-2 { column-rule-inset: 0.5rem; }
-.row-rule-inset-2 { row-rule-inset: 0.5rem; }
+@each $key, $v in $scale-steps {
+  .column-rule-inset-#{scale-class($key)} { column-rule-inset: $v; }
+  .row-rule-inset-#{scale-class($key)} { row-rule-inset: $v; }
+}
 .rule-overlap-row { rule-overlap: row-over-column; }
 .rule-overlap-column { rule-overlap: column-over-row; }
 .rule-visibility-around { rule-visibility-items: around; }

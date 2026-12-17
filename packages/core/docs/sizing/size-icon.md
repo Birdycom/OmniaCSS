@@ -4,75 +4,75 @@ Source: https://omniacss.eu/docs/sizing/size-icon (version 0.19.0)
 
 Set width and height at the same time with `.size-{n}`.
 
-`.size-n` sets `width` and `height` to the same value, ideal for icons, avatars and square buttons. The number counts quarter rems: `.size-8` is 2rem (32px). Pair it with `.flex-shrink-0` so the box is not squeezed in a flex row, and with `.round-full` for circles. If you need a ratio rather than a fixed size, use `.aspect-1` with a width instead. See [MDN: width](https://developer.mozilla.org/en-US/docs/Web/CSS/width) and [MDN: height](https://developer.mozilla.org/en-US/docs/Web/CSS/height).
+`.size-n` sets `width` and `height` to the same value, ideal for icons, avatars and square buttons. The number is the padding scale in rem (since 0.19.1, before: quarter rems): `.size-2` is 2rem (32px). Pair it with `.flex-shrink-0` so the box is not squeezed in a flex row, and with `.round-full` for circles. If you need a ratio rather than a fixed size, use `.aspect-1` with a width instead. See [MDN: width](https://developer.mozilla.org/en-US/docs/Web/CSS/width) and [MDN: height](https://developer.mozilla.org/en-US/docs/Web/CSS/height).
 
 | Class | Value |
 | --- | --- |
-| `.size-2` | 0.5rem (8px) |
-| `.size-4` | 1rem (16px) |
-| `.size-6` | 1.5rem (24px) |
-| `.size-8` | 2rem (32px) |
-| `.size-10` | 2.5rem (40px) |
-| `.size-12` | 3rem (48px) |
-| `.size-16` | 4rem (64px) |
-| `.size-20` | 5rem (80px) |
-| `.size-24` | 6rem (96px) |
+| `.size-0.5` | 0.5rem (8px) |
+| `.size-1` | 1rem (16px) |
+| `.size-1.5` | 1.5rem (24px) |
+| `.size-2` | 2rem (32px) |
+| `.size-2.5` | 2.5rem (40px) |
+| `.size-3` | 3rem (48px) |
+| `.size-4` | 4rem (64px) |
+| `.size-5` | 5rem (80px) |
+| `.size-6` | 6rem (96px) |
 
 ### Square sizes side by side
 
-The same square at every size, all on one baseline. A thin line is drawn every 1rem (16px) and a darker line at 4rem, so `.size-16` reaches exactly the darker line.
+The same square at every size, all on one baseline. A thin line is drawn every 1rem (16px) and a darker line at 4rem, so `.size-4` reaches exactly the darker line.
 
-#### size-2 to size-24 on one baseline
+#### size-0.5 to size-6 on one baseline
 
 HTML:
 
 ```html
 <div class="flex align-items-end gap-1">
+  <div class="size-0.5"></div>
+  <div><code>.size-0.5</code><span>0.5rem</span><span>8px</span></div>
+  <div class="size-1"></div>
+  <div><code>.size-1</code><span>1rem</span><span>16px</span></div>
+  <div class="size-1.5"></div>
+  <div><code>.size-1.5</code><span>1.5rem</span><span>24px</span></div>
   <div class="size-2"></div>
-  <div><code>.size-2</code><span>0.5rem</span><span>8px</span></div>
+  <div><code>.size-2</code><span>2rem</span><span>32px</span></div>
+  <div class="size-2.5"></div>
+  <div><code>.size-2.5</code><span>2.5rem</span><span>40px</span></div>
+  <div class="size-3"></div>
+  <div><code>.size-3</code><span>3rem</span><span>48px</span></div>
   <div class="size-4"></div>
-  <div><code>.size-4</code><span>1rem</span><span>16px</span></div>
+  <div><code>.size-4</code><span>4rem</span><span>64px</span></div>
+  <div class="size-5"></div>
+  <div><code>.size-5</code><span>5rem</span><span>80px</span></div>
   <div class="size-6"></div>
-  <div><code>.size-6</code><span>1.5rem</span><span>24px</span></div>
-  <div class="size-8"></div>
-  <div><code>.size-8</code><span>2rem</span><span>32px</span></div>
-  <div class="size-10"></div>
-  <div><code>.size-10</code><span>2.5rem</span><span>40px</span></div>
-  <div class="size-12"></div>
-  <div><code>.size-12</code><span>3rem</span><span>48px</span></div>
-  <div class="size-16"></div>
-  <div><code>.size-16</code><span>4rem</span><span>64px</span></div>
-  <div class="size-20"></div>
-  <div><code>.size-20</code><span>5rem</span><span>80px</span></div>
-  <div class="size-24"></div>
-  <div><code>.size-24</code><span>6rem</span><span>96px</span></div>
+  <div><code>.size-6</code><span>6rem</span><span>96px</span></div>
 </div>
 ```
 
 ### Typical uses
 
-A customer list uses three square sizes: a `.size-10` round avatar, a `.size-2` status dot and a `.size-8` icon button. Because they have a fixed size, every row lines up, also when a name is long.
+A customer list uses three square sizes: a `.size-2.5` round avatar, a `.size-0.5` status dot and a `.size-2` icon button. Because they have a fixed size, every row lines up, also when a name is long.
 
 #### Avatar, status dot and icon button in a list
 
 HTML:
 
 ```html
-<span class="size-10 round-full flex-shrink-0">C1</span>
+<span class="size-2.5 round-full flex-shrink-0">C1</span>
 <strong>Customer 1</strong>
 <span>info@company1.example</span>
-<span><span class="size-2 round-full"></span>Online</span>
-<span class="size-8 flex-shrink-0" aria-hidden="true">+</span>
-<span class="size-10 round-full flex-shrink-0">C2</span>
+<span><span class="size-0.5 round-full"></span>Online</span>
+<span class="size-2 flex-shrink-0" aria-hidden="true">+</span>
+<span class="size-2.5 round-full flex-shrink-0">C2</span>
 <strong>Customer 2 with a much longer company name</strong>
 <span>sales@company2.example</span>
-<span><span class="size-2 round-full"></span>Online</span>
-<span class="size-8 flex-shrink-0" aria-hidden="true">+</span>
-<span class="size-10 round-full flex-shrink-0">C3</span>
+<span><span class="size-0.5 round-full"></span>Online</span>
+<span class="size-2 flex-shrink-0" aria-hidden="true">+</span>
+<span class="size-2.5 round-full flex-shrink-0">C3</span>
 <strong>Customer 3</strong>
 <span>info@company3.example</span>
-<span><span class="size-2 round-full"></span>Away</span>
-<span class="size-8 flex-shrink-0" aria-hidden="true">+</span>
+<span><span class="size-0.5 round-full"></span>Away</span>
+<span class="size-2 flex-shrink-0" aria-hidden="true">+</span>
 ```
 
 ## Browser support

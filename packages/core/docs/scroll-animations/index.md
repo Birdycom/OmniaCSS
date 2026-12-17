@@ -54,7 +54,7 @@ HTML:
 </div>
 
 <!-- For the whole page use the preset as it is: it follows scroll(root) -->
-<div class="fixed top-0 left-0 w-full animate-scroll-progress block-size-1 bg-vividblue-90"></div>
+<div class="fixed top-0 left-0 w-full animate-scroll-progress block-size-0.2 bg-vividblue-90"></div>
 
 <style>
   .scroller { block-size: 17rem; overflow-y: auto; }

@@ -122,10 +122,10 @@ HTML:
 </div>
 
 <ul class="group stagger-250">
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 1</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 2</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 3</li>
-  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-4 transition-all duration-300 delay-stagger">Invoice 4</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Invoice 1</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Invoice 2</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Invoice 3</li>
+  <li class="group-hover:bg-teal-70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 delay-stagger">Invoice 4</li>
 </ul>
 
 <!-- The same works for your own variables, read by a style query: -->

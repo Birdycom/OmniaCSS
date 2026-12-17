@@ -58,7 +58,7 @@ A hero section of at least 17rem. `.place-center` puts the heading, text and but
 HTML:
 
 ```html
-<section class="grid gap-1 place-center text-center min-block-size-68">
+<section class="grid gap-1 place-center text-center min-block-size-17">
   <h2>Company 1</h2>
   <p>Customers, products and invoices in one place. Start free, upgrade when you grow.</p>
   <div class="flex wrap justify-center gap-0.5">

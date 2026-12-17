@@ -156,7 +156,7 @@ HTML:
 </div>
 
 <!-- 3. a box you can resize: drag it shorter and the tooltip flips above -->
-<div class="relative anchor-scope-all resize-y overflow-hidden h-10 min-h-24">
+<div class="relative anchor-scope-all resize-y overflow-hidden h-10 min-h-6">
   <button type="button" class="oc-btn anchor-tooltip absolute ap-tooltip--demo">Button</button>
   <span class="absolute anchored-tooltip anchor-area-bottom anchor-try-flip-block">Asked for bottom</span>
 </div>
@@ -211,7 +211,7 @@ HTML:
 
 ```html
 <!-- each button + menu pair sits in its own .relative.anchor-scope-all wrapper -->
-<button type="button" class="oc-btn anchor-menu inline-size-28">Account</button>
+<button type="button" class="oc-btn anchor-menu inline-size-7">Account</button>
 <div class="absolute anchored-menu anchor-area-bottom-span-right w-anchor">
   <div>Profile</div>
   <div>Settings</div>
@@ -227,7 +227,7 @@ HTML:
 </div>
 
 <!-- at least as wide as the button, wider when the content needs it -->
-<button type="button" class="oc-btn anchor-menu inline-size-24">Sort</button>
+<button type="button" class="oc-btn anchor-menu inline-size-6">Sort</button>
 <div class="absolute anchored-menu anchor-area-bottom-span-right min-w-anchor">
   <div>Newest first</div>
   <div>Price, low to high</div>

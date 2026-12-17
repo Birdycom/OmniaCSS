@@ -68,8 +68,8 @@ HTML:
   <code>.skew-x-12</code>
 </figure>
 <figure>
-  <div class="translate-x-4"></div>
-  <code>.translate-x-4</code>
+  <div class="translate-x-1"></div>
+  <code>.translate-x-1</code>
 </figure>
 
 <!-- Animations -->

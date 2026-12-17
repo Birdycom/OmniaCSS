@@ -236,7 +236,7 @@ HTML:
 
 ```html
 <!-- Shown on a dark background: var(--color-black-40) -->
-<p class="cr-retro m-0 font-black text-yellow-50 text-shadow-3d hover:text-shadow-3d-2 transition-all duration-300 hover:-translate-x-2 hover:-translate-y-2">RETRO</p>
+<p class="cr-retro m-0 font-black text-yellow-50 text-shadow-3d hover:text-shadow-3d-2 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5">RETRO</p>
 
 <style>
   /* Custom: only the size of this specimen. The effect is the OmniaCSS classes above. */
@@ -257,10 +257,10 @@ HTML:
 <div class="w-7 h-7 round-full bg-conic from-transparent from-pos-10 to-skycyan mask-ring animate-spin" role="img" aria-label="Loading"></div>
 
 <div class="cr-dots flex align-items-center h-7" role="img" aria-label="Loading">
-  <i class="size-6 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
-  <i class="size-6 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
-  <i class="size-6 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
-  <i class="size-6 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="size-1.5 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="size-1.5 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="size-1.5 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
+  <i class="size-1.5 round-full bg-magenta-50 animate-beat animate-delay-stagger stagger-150"></i>
 </div>
 
 <style>

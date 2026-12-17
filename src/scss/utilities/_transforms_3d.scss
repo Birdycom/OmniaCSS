@@ -17,6 +17,7 @@
 
 @use "sass:string";
 @use "sass:list";
+@use 'scale' as *;
 
 $_rotate-3d: var(--oc-rotate-x,) var(--oc-rotate-y,) var(--oc-rotate-z,) skewX(var(--oc-skew-x, 0)) skewY(var(--oc-skew-y, 0));
 
@@ -39,16 +40,16 @@ $_scale-steps: ('0': 0, '50': .5, '75': .75, '90': .9, '95': .95, '100': 1, '105
 }
 .scale-3d { scale: var(--oc-scale-x, 1) var(--oc-scale-y, 1) var(--oc-scale-z, 1); }
 
-/* Translate: more steps than 0/1/2/4/8/full, negative values and fractions of the element itself */
-$_translate-steps: (3, 5, 6, 10, 12, 16, 20, 24, 32);
+/* Translate on the padding scale (0.19.1; before: quarters, .translate-y-4 = 1rem), negative values and fractions of the element itself */
 @each $axis in (x, y) {
   $others: 'var(--oc-translate-x, 0) var(--oc-translate-y) var(--oc-translate-z, 0)';
   @if $axis == x { $others: 'var(--oc-translate-x) var(--oc-translate-y, 0) var(--oc-translate-z, 0)'; }
-  @each $n in (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32) {
-    @if list.index($_translate-steps, $n) {
-      .translate-#{$axis}-#{$n} { --oc-translate-#{$axis}: #{$n * 0.25}rem; translate: #{$others}; }
+  @each $key, $v in $scale-steps {
+    $c: scale-class($key);
+    .translate-#{$axis}-#{$c} { --oc-translate-#{$axis}: #{$v}; translate: #{$others}; }
+    @if $key != '0' {
+      .-translate-#{$axis}-#{$c} { --oc-translate-#{$axis}: calc(#{$v} * -1); translate: #{$others}; }
     }
-    .-translate-#{$axis}-#{$n} { --oc-translate-#{$axis}: -#{$n * 0.25}rem; translate: #{$others}; }
   }
   .-translate-#{$axis}-full { --oc-translate-#{$axis}: -100%; translate: #{$others}; }
   @each $name, $value in ('1\\/2': 50%, '1\\/3': 33.333333%, '2\\/3': 66.666667%, '1\\/4': 25%, '3\\/4': 75%) {
@@ -58,10 +59,11 @@ $_translate-steps: (3, 5, 6, 10, 12, 16, 20, 24, 32);
 }
 
 /* Translate along z (needs perspective on a parent) */
-@each $n in (0, 1, 2, 4, 8, 12, 16, 24, 32) {
-  .translate-z-#{$n} { --oc-translate-z: #{$n * 0.25}rem; translate: var(--oc-translate-x, 0) var(--oc-translate-y, 0) var(--oc-translate-z); }
-  @if $n != 0 {
-    .-translate-z-#{$n} { --oc-translate-z: -#{$n * 0.25}rem; translate: var(--oc-translate-x, 0) var(--oc-translate-y, 0) var(--oc-translate-z); }
+@each $key, $v in $scale-steps {
+  $c: scale-class($key);
+  .translate-z-#{$c} { --oc-translate-z: #{$v}; translate: var(--oc-translate-x, 0) var(--oc-translate-y, 0) var(--oc-translate-z); }
+  @if $key != '0' {
+    .-translate-z-#{$c} { --oc-translate-z: calc(#{$v} * -1); translate: var(--oc-translate-x, 0) var(--oc-translate-y, 0) var(--oc-translate-z); }
   }
 }
 .translate-3d { translate: var(--oc-translate-x, 0) var(--oc-translate-y, 0) var(--oc-translate-z, 0); }

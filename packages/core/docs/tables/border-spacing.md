@@ -4,15 +4,15 @@ Source: https://omniacss.eu/docs/tables/border-spacing (version 0.19.0)
 
 Set the distance between the borders of adjacent cells in a separated-borders table.
 
-`border-spacing` adds space _between_ cells (and between the cells and the table edge), like a gap for tables. It only works with `.border-separate`: collapsed tables ignore it. It is inherited, so set it on the table. The scale is rem based, so `.border-spacing-1` is a quarter of a rem step as listed below. For a spacing between rows only, use two values in custom CSS (`border-spacing: 0 0.5rem`) to make "card rows". See [MDN: border-spacing](https://developer.mozilla.org/en-US/docs/Web/CSS/border-spacing).
+`border-spacing` adds space _between_ cells (and between the cells and the table edge), like a gap for tables. It only works with `.border-separate`: collapsed tables ignore it. It is inherited, so set it on the table. The scale is the padding scale in rem (since 0.19.1, before: quarters), so `.border-spacing-0.2` is a quarter of a rem as listed below. For a spacing between rows only, use two values in custom CSS (`border-spacing: 0 0.5rem`) to make "card rows". See [MDN: border-spacing](https://developer.mozilla.org/en-US/docs/Web/CSS/border-spacing).
 
 | Class | Value |
 | --- | --- |
 | `.border-spacing-0` | 0px |
-| `.border-spacing-1` | 0.25rem (4px) |
-| `.border-spacing-2` | 0.5rem (8px) |
-| `.border-spacing-4` | 1rem (16px) |
-| `.border-spacing-8` | 2rem (32px) |
+| `.border-spacing-0.2` | 0.25rem (4px) |
+| `.border-spacing-0.5` | 0.5rem (8px) |
+| `.border-spacing-1` | 1rem (16px) |
+| `.border-spacing-2` | 2rem (32px) |
 
 ### Spacing scale
 
@@ -33,6 +33,34 @@ HTML:
   .tb-gap thead th { background: var(--oc-muted); }
 </style>
 <table class="tb-data tb-gap border-separate border-spacing-0">
+  <tbody>
+    <tr>
+      <td>Product 1</td>
+      <td>2</td>
+      <td>€24.00</td>
+    </tr>
+    <tr>
+      <td>Product 2</td>
+      <td>1</td>
+      <td>€8.50</td>
+    </tr>
+  </tbody>
+</table>
+<table class="tb-data tb-gap border-separate border-spacing-0.2">
+  <tbody>
+    <tr>
+      <td>Product 1</td>
+      <td>2</td>
+      <td>€24.00</td>
+    </tr>
+    <tr>
+      <td>Product 2</td>
+      <td>1</td>
+      <td>€8.50</td>
+    </tr>
+  </tbody>
+</table>
+<table class="tb-data tb-gap border-separate border-spacing-0.5">
   <tbody>
     <tr>
       <td>Product 1</td>
@@ -74,34 +102,6 @@ HTML:
     </tr>
   </tbody>
 </table>
-<table class="tb-data tb-gap border-separate border-spacing-4">
-  <tbody>
-    <tr>
-      <td>Product 1</td>
-      <td>2</td>
-      <td>€24.00</td>
-    </tr>
-    <tr>
-      <td>Product 2</td>
-      <td>1</td>
-      <td>€8.50</td>
-    </tr>
-  </tbody>
-</table>
-<table class="tb-data tb-gap border-separate border-spacing-8">
-  <tbody>
-    <tr>
-      <td>Product 1</td>
-      <td>2</td>
-      <td>€24.00</td>
-    </tr>
-    <tr>
-      <td>Product 2</td>
-      <td>1</td>
-      <td>€8.50</td>
-    </tr>
-  </tbody>
-</table>
 
 <!-- In this demo the table background shows in the gap:
      table { background: var(--color-teal-70); }
@@ -126,7 +126,7 @@ HTML:
   .tb-cardrows td:last-child { border-inline-end: 1px solid var(--oc-border-strong); border-radius: 0px 8px 8px 0px; }
 </style>
 <div class="tb-cardrows-area">
-  <table class="tb-cardrows border-separate border-spacing-y-2">
+  <table class="tb-cardrows border-separate border-spacing-y-0.5">
     <thead>
       <tr>
         <th>Order</th>
