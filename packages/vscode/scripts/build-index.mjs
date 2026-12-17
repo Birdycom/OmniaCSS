@@ -161,3 +161,36 @@ for (const pkg of PACKAGES.filter((p) => local[p.name])) {
   console.log(`[vscode] ${pkg.label}: ${Object.keys(classes).length} classes from ${from}`);
 }
 await fs.writeFile(path.join(outDir, "components.json.gz"), zlib.gzipSync(JSON.stringify({ sources }), { level: 9 }));
+
+// 5. 0.19.1: the props of every free OmniaUI component (React, Vue, Blade) for prop completion and hover in the editor.
+// Same source as the MCP tool get_component_api (OmniaUI api.json + api/<name>.json), Pro components left out (licensed).
+const readApi = async (rel) => {
+  const local = path.join(omniaUI, "ui", rel);
+  const text = await fs.readFile(local, "utf8").catch(() => null);
+  if (text !== null) return JSON.parse(text);
+  for (const tag of [corePkg.version, "latest"]) {
+    const res = await fetch(`https://cdn.jsdelivr.net/npm/@birdycom/omniaui@${tag}/${rel}`).then((r) => (r.ok ? r.json() : null), () => null);
+    if (res) return res;
+  }
+  return null;
+};
+const apiIndex = await readApi("api.json");
+if (!apiIndex) {
+  console.warn("[vscode] @birdycom/omniaui api.json not found: no prop completion in this build.");
+} else {
+  const pro = new Set((apiIndex.pro || []).map((p) => p.name));
+  const slim = (entries) => (entries || []).map((e) => ({
+    component: e.component, description: e.description || "",
+    props: (e.props || []).map((p) => ({ name: p.name, type: p.type || "", required: !!p.required, description: p.description || "", ...(p.default !== undefined ? { default: p.default } : {}) })),
+  }));
+  const components = {};
+  for (const c of apiIndex.components || []) {
+    if (pro.has(c.name)) continue;
+    const full = await readApi(c.file);
+    if (!full) continue;
+    const blade = full.blade == null ? [] : (Array.isArray(full.blade) ? full.blade : [full.blade]);
+    components[c.name] = { description: full.description || c.description || "", react: slim(full.react), vue: slim(full.vue), blade: blade.flatMap((b) => [b, ...(b.parts || [])]).map((b) => ({ tag: b.tag, props: (b.props || []).map((p) => ({ name: p.name, default: p.default })) })) };
+  }
+  await fs.writeFile(path.join(outDir, "api.json.gz"), zlib.gzipSync(JSON.stringify({ version: apiIndex.version, components }), { level: 9 }));
+  console.log(`[vscode] component API: ${Object.keys(components).length} components`);
+}

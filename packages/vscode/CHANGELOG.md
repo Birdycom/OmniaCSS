@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.1
+
+- Prop completion and hover for the free OmniaUI components in React (JSX), Vue (templates) and Blade (`<x-oc::…>`, also the parts such as `x-oc::toast.container`): the props that are not on the tag yet, with type, description, default and required, from the same API data as the MCP tool `get_component_api` (193 components, bundled). Vue and Blade props are written in kebab-case.
+- The class index follows OmniaUI 0.19.1.
+
 ## 0.19.0
 
 - The new utilities of OmniaCSS 0.19.0: negative margins (`-m-*`, `-mt-*`, `-mr-*`, `-mb-*`, `-ml-*`, `-mh-*`, `-mv-*`
