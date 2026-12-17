@@ -466,3 +466,10 @@ Utilities are generated from functions, variables, mixins, and utility SCSS in `
 ### Related Pages
 
 [Responsive](./responsive.md) · [Layout](./layout/index.md) · [Typography](./typography/index.md)
+
+## Own values in square brackets (on-demand build only)
+
+`p-[12.5]` is `padding: 12.5rem` (a plain number is a step of that utility's own scale), `p-[12.5px]` becomes `0.78125rem`,
+and `calc()`, `var()`, `%`, `vw`, `em` stay as written (use `_` for a space: `w-[calc(100%_-_2rem)]`). Negative: `-mt-[3]`.
+Variants work too: `md:p-[12.5]`. This only works in the on-demand build (`omniacss build`, the Vite plugin, the CLI);
+the ready-made CSS and the CDN file contain no such classes.
