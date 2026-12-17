@@ -1,7 +1,15 @@
 {
-  "summary": "",
-  "new": [],
+  "summary": "Patch for the first findings after 0.19.0: buttons in a dialog no longer jump sideways on hover, table headers follow their alignment class, and four small additions for apps: a numeric day-first date picker, tinted action columns, a table footer row and a two-column combobox list.",
+  "new": [
+    "Date picker: numeric (React DatePicker, Vue OcDatePicker, Blade <x-oc::date-picker numeric>) shows the picked day as day/month/year (31/12/2026) whatever the browser language; nl reads as nl-BE and en as en-GB, a language with a region stays as it is. The form value stays 2026-12-31. New export numericDateFormat in oc-calendar.js.",
+    "Table actions: .oc-table-actions--tinted on the actions cell gives the icons a light tint at rest (view = --success green, edit = new --info blue, delete = --destructive red) and a stronger one on hover, under a column header that reads Actions. React TableActions tinted and TableRowAction/TableActionIcon tone=\"info\", Vue OcTableActions tinted, Blade x-oc::table-actions tinted.",
+    "Table footer row: a <tfoot> for totals is styled as the end of the table and follows the column alignment (data-numeric). Vue OcTable gets a footer prop (one value per column key) and footer-<key> slots.",
+    "Combobox: .oc-combobox--columns puts the label (a code such as an account number) on a fixed width on the left and the description beside it; --oc-combobox-code-width sets the width (5rem). React Combobox columns, Vue OcCombobox columns, Blade x-oc::combobox columns."
+  ],
   "improved": [],
   "changed": [],
-  "fixed": []
+  "fixed": [
+    "Dialogs: the translate and skew variables (--oc-translate-x/y/z, --oc-skew-x/y) are registered with @property and no longer inherit. A dialog centred with translate-x-[-50%] used to hand -50% to every button inside it, so a button with hover:-translate-y-px jumped half its width sideways and the click missed.",
+    "Tables: a text-right, text-center or data-numeric class on a th now wins over the default alignment of .oc-table (the default has zero specificity), so a header lines up with its column."
+  ]
 }

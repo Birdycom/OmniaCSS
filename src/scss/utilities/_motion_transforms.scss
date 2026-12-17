@@ -2,6 +2,14 @@
 // File: src/scss/utilities/_motion_transforms.scss
 // Map: transition -> animation -> transform -> rotate/scale/skew/translate -> perspective
 
+// 0.19.1: transform variables are registered so they do NOT inherit. A dialog centred with translate-x-[-50%] sets
+// --oc-translate-x on itself; without this every button inside inherited it and jumped sideways on hover:-translate-y-px.
+@property --oc-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --oc-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --oc-translate-z { syntax: "*"; inherits: false; initial-value: 0; }
+@property --oc-skew-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --oc-skew-y { syntax: "*"; inherits: false; initial-value: 0; }
+
 /* Transition property — with a default duration and easing as longhands, so .duration-*, .ease-* and .delay-* (below) override them */
 .transition-none { transition-property: none; }
 .transition-all { transition-property: all; }
