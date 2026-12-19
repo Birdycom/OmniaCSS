@@ -9,7 +9,7 @@
 /** Custom properties that carry per-element data. Anything else in a style attribute is layout or look. */
 export const DATA_PROPS = new Set([
   // charts and plots: a point, a bar, a stop, a count of points or grid rows
-  "--x", "--y", "--n", "--oc-bar", "--oc-meter", "--oc-radial", "--oc-pie-stops", "--oc-chart-line-rows",
+  "--x", "--y", "--n", "--oc-bar", "--oc-meter", "--oc-radial", "--oc-radial-value", "--oc-pie-stops", "--oc-chart-line-rows",
   // progress and position of one element
   "--oc-slider-progress", "--oc-attachment-progress", "--oc-step-view-left", "--oc-orbit-angle",
   "--oc-progress-value", "--oc-progress-at", "--oc-meter-fill",
@@ -50,7 +50,7 @@ export const DATA_PROPS = new Set([
 export const PROP_SIZES = new Set([
   "--oc-card-min", "--oc-card-gap", "--oc-logo-w", "--oc-logo-h", "--oc-shot-min", "--oc-terminal-log-height",
   "--oc-block-shell-height", "--oc-block-sb-height", "--oc-rich-text-min-height", "--oc-scrim-size",
-  "--oc-popover-offset", "--oc-chart-line-axis-width", "--oc-data-table-truncate",
+  "--oc-popover-offset", "--oc-chart-line-axis-width", "--oc-radial-size", "--oc-data-table-truncate",
   // 0.18.0 component code: props of a component handed to its CSS (a duration, a ratio, a zoom level, a scrim, a
   // fly-in distance, a tooltip delay, the tracks of a card grid) and the width / min-width of a table column
   "--oc-orbit-duration", "--oc-aspect", "--oc-browser-frame-ratio", "--oc-card-tracks", "--oc-zoom", "--oc-image-zoom-ratio",

@@ -67,6 +67,17 @@ test("a wrapper that imports a script of @birdycom/omniaui: the classes that scr
   assert.ok(!candidates.has("oc-otp"));
 });
 
+test("projectFiles holds only the pattern matches; wrapperFiles only the node_modules sources", async () => {
+  const dir = await project({ ...files, "src/App.tsx": 'import { PriceCard } from "@birdycom/omniaui-react";' });
+  const { files: scanned, projectFiles, wrapperFiles } = await collectCandidates(["src/**/*.tsx"], dir);
+  assert.deepEqual(projectFiles, [path.join(dir, "src/App.tsx")]);
+  assert.ok(wrapperFiles.some((f) => f.includes(path.join("node_modules", "@birdycom", "omniaui-react"))));
+  assert.ok(!wrapperFiles.some((f) => f.endsWith("App.tsx")));
+  assert.equal(scanned.length, projectFiles.length + wrapperFiles.length);
+  assert.ok(scanned.includes(path.join(dir, "src/App.tsx")));
+  assert.ok(scanned.some((f) => f.includes("node_modules")));
+});
+
 test("wrappers: false keeps node_modules out; no import, no extra files", async () => {
   const dir = await project({ ...files, "src/App.tsx": 'import { OtpInput } from "@birdycom/omniaui-react";', "src/plain.html": '<div class="oc-card"></div>' });
   assert.ok(!(await collectCandidates(["src/**/*.tsx"], dir, { wrappers: false })).candidates.has("oc-otp"));
