@@ -1,6 +1,6 @@
 # Corner shape
 
-Source: https://omniacss.eu/docs/borders/corner-shape (version 0.19.1)
+Source: https://omniacss.eu/docs/borders/corner-shape (version 0.19.2)
 
 **Corner shape** changes how the corners look inside the area defined by `border-radius`. Use it together with a radius utility (e.g. `.round-6`). Options: `round` (default), `scoop`, `bevel`, `notch`, `square`, `squircle`. Handy for distinctive cards or buttons. This is an experimental CSS feature — see [MDN: corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape) and check browser support.
 

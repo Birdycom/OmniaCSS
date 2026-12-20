@@ -1,6 +1,6 @@
 # Color-mix (Transparent)
 
-Source: https://omniacss.eu/docs/colors/palettes (version 0.19.1)
+Source: https://omniacss.eu/docs/colors/palettes (version 0.19.2)
 
 Support for `color-mix(in oklch, color step%, transparent)` across all families.
 

@@ -1,6 +1,6 @@
 # Layout Extras
 
-Source: https://omniacss.eu/docs/layout/extras (version 0.19.1)
+Source: https://omniacss.eu/docs/layout/extras (version 0.19.2)
 
 Properties that complete the layout families: the `inset` shorthand, logical min/max sizes, `flex-flow`, named grid areas, `margin-trim`, logical overflow/overscroll/scroll spacing, safe-area padding for notched phones, `zoom`, `all`, mask shorthands and print pages. See [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset).
 

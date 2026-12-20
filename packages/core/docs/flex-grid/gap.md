@@ -1,6 +1,6 @@
 # Gap
 
-Source: https://omniacss.eu/docs/flex-grid/gap (version 0.19.1)
+Source: https://omniacss.eu/docs/flex-grid/gap (version 0.19.2)
 
 Space between rows and columns of flex and grid containers.
 

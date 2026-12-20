@@ -1,6 +1,6 @@
 # Typography
 
-Source: https://omniacss.eu/docs/typography/ (version 0.19.1)
+Source: https://omniacss.eu/docs/typography/ (version 0.19.2)
 
 Core utilities for controlling font styles, text alignment, and advanced typographic features.
 

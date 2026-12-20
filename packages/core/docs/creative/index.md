@@ -1,6 +1,6 @@
 # Creative CSS
 
-Source: https://omniacss.eu/docs/creative/ (version 0.19.1)
+Source: https://omniacss.eu/docs/creative/ (version 0.19.2)
 
 Effects people usually reach for JavaScript or images to build, made with CSS and the Omnia tokens only: animated gradient borders (`@property`), neon buttons, 3D flip cards, glassmorphism, text fills, typing and wave text, clip-path reveals, a scroll-driven reading bar, a theme switch with `:has()`, retro 3D type and loaders. Every effect respects `prefers-reduced-motion`.
 

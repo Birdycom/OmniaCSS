@@ -1,6 +1,6 @@
 # Padding
 
-Source: https://omniacss.eu/docs/spacing/padding (version 0.19.1)
+Source: https://omniacss.eu/docs/spacing/padding (version 0.19.2)
 
 Utilities for controlling the padding (inner space) of an element.
 

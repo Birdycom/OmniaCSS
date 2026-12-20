@@ -1,6 +1,6 @@
 # Outline-style
 
-Source: https://omniacss.eu/docs/borders/outline-style (version 0.19.1)
+Source: https://omniacss.eu/docs/borders/outline-style (version 0.19.2)
 
 **Outline style** sets how the outline is drawn: `solid`, `dashed`, `dotted`, `double`, or 3D-like options. Use `.outline-none` for no outline, or `.outline-hidden` for an invisible outline that keeps focus behaviour (2px solid transparent). Combine with outline width and color. Values from `$outlinestyles` in `_variables_layout.scss`.
 

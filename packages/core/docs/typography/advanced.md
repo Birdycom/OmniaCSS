@@ -1,6 +1,6 @@
 # Advanced Typography
 
-Source: https://omniacss.eu/docs/typography/advanced (version 0.19.1)
+Source: https://omniacss.eu/docs/typography/advanced (version 0.19.2)
 
 Utilities for complex text behavior including line clamping, truncation, and orphans control.
 
