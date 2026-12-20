@@ -1,6 +1,6 @@
 # Align Items
 
-Source: https://omniacss.eu/docs/alignment/align-items (version 0.19.2)
+Source: https://omniacss.eu/docs/alignment/align-items (version 0.19.3)
 
 Align all children of a flex or grid container on the **cross axis** with `.align-items-{value}`.
 

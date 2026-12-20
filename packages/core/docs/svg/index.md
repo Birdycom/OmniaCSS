@@ -1,6 +1,6 @@
 # SVG
 
-Source: https://omniacss.eu/docs/svg/ (version 0.19.2)
+Source: https://omniacss.eu/docs/svg/ (version 0.19.3)
 
 Style inline SVG with utilities: fill and stroke color, opacity and rules, dash patterns, line caps and joins, `paint-order`, non-scaling strokes, SVG text alignment and marker/stop/filter colors. See [MDN: Fill and stroke](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fill_stroke).
 

@@ -1,6 +1,6 @@
 # Fluid values (clamp, min, max)
 
-Source: https://omniacss.eu/docs/fluid (version 0.19.2)
+Source: https://omniacss.eu/docs/fluid (version 0.19.3)
 
 Use CSS `clamp()`, `min()`, and `max()` for responsive values without media queries: font-size and width scale with the viewport and stay within bounds. The next step, `progress()`, and the other math functions are on [CSS Functions](./functions/index.md#progress).
 

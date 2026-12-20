@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.19.3",
+      "date": "2026-12-20",
+      "summary": "Patch: Combobox- en Command-lijst geen tabstop, filled-form select hover",
+      "notes": {
+        "summary": "Patch after 0.19.2: a closed Combobox list or a Command results list is no longer a Tab stop, and the options of a custom select keep their hover and focus colour inside a filled form.",
+        "fixed": [
+          "Combobox: the list (ul role=listbox) is out of the tab order (tabindex -1) in React, Vue, Blade, the HTML snippets and combobox.js. A scrollable list is a Tab stop in Chrome, also when closed; Tab landed on it, the list hid itself and the focus ended up on the page.",
+          "Command: the results list is out of the tab order too (React, Vue, Blade, snippet).",
+          "Filled form: .oc-form--filled .oc-select option no longer sets the card background on .oc-select--custom, so the hover and focus-visible background of its options shows again (both rules had the same specificity)."
+        ]
+      }
+    },
+    {
       "version": "0.19.2",
       "date": "2026-12-20",
       "summary": "Patch: radial, ChartLine fade/isolate, Combobox callbacks, brede tooltip, projectFiles",

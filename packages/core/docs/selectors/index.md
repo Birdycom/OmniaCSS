@@ -1,6 +1,6 @@
 # Selectors & Pseudo-classes
 
-Source: https://omniacss.eu/docs/selectors/ (version 0.19.2)
+Source: https://omniacss.eu/docs/selectors/ (version 0.19.3)
 
 In OmniaCSS every pseudo-class and pseudo-element is a **variant**: put it in front of any utility, separated by a colon (`user-invalid:border-red-60`, `focus-visible:outline-2`, `target:block`). Variants combine (`md:hover:…`), work on parents and siblings (`group-*`, `peer-*`, `has-[…]`) and accept any selector in brackets (`[&>li]:…`). `omniacss build` generates them on demand. See [MDN: CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors).
 

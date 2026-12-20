@@ -1,6 +1,6 @@
 # Modern Typography
 
-Source: https://omniacss.eu/docs/typography/modern (version 0.19.2)
+Source: https://omniacss.eu/docs/typography/modern (version 0.19.3)
 
 Newer typography features: trim the extra space above and below text with `text-box`, drop caps with `initial-letter`, emphasis marks, CJK spacing control and font rendering switches. These complement the [Advanced](./advanced.md) utilities (line clamp, text-wrap, hyphens). See [MDN: text-box](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box).
 

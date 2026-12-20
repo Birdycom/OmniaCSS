@@ -1,6 +1,6 @@
 # Height
 
-Source: https://omniacss.eu/docs/sizing/height (version 0.19.2)
+Source: https://omniacss.eu/docs/sizing/height (version 0.19.3)
 
 Utilities for setting the height of an element using rem-based scales, percentages, intrinsic keywords or viewport units.
 

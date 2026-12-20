@@ -1,6 +1,6 @@
 # Min/Max Width
 
-Source: https://omniacss.eu/docs/sizing/min-max-width (version 0.19.2)
+Source: https://omniacss.eu/docs/sizing/min-max-width (version 0.19.3)
 
 Constrain how narrow or wide an element may become while its width stays flexible.
 

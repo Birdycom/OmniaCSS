@@ -1,6 +1,6 @@
 # Utilities
 
-Source: https://omniacss.eu/docs/utilities (version 0.19.2)
+Source: https://omniacss.eu/docs/utilities (version 0.19.3)
 
 Core utility system: functions, variables, mixins, pseudo-class modifiers, interactivity, and SVG helpers. Source file for each topic is shown next to the section title below.
 

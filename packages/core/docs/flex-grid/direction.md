@@ -1,6 +1,6 @@
 # Flex Direction
 
-Source: https://omniacss.eu/docs/flex-grid/direction (version 0.19.2)
+Source: https://omniacss.eu/docs/flex-grid/direction (version 0.19.3)
 
 Set the main axis of a flex container with `.flex-row` and `.flex-col` (and their reverse variants).
 
