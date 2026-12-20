@@ -1,6 +1,6 @@
 # AI assistants (MCP)
 
-Source: https://omniacss.eu/docs/ai (version 0.19.1)
+Source: https://omniacss.eu/docs/ai (version 0.19.2)
 
 The OmniaCSS MCP server lets Claude, Cursor, VS Code Copilot, Windsurf and other AI assistants check OmniaCSS classes before they write them. Without it they guess from Tailwind, and many names and values differ.
 

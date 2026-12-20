@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.19.2",
+      "date": "2026-12-20",
+      "summary": "Patch: radial, ChartLine fade/isolate, Combobox callbacks, brede tooltip, projectFiles",
+      "notes": {
+        "summary": "Patch after 0.19.1: the new radial chart (concentric rings), ChartLine fade and series isolation, Combobox callbacks and focus fix, a wider ChartLine tooltip and a cleaner file list in the engine.",
+        "new": [
+          "Radial: .oc-radial draws up to five concentric rings from one --oc-radial-value each, coloured by --oc-chart-1 to 5, with a centre value and a legend. Modifiers --live and --oc-radial-size. React Radial, Vue OcRadial, Blade <x-oc::radial>.",
+          "ChartLine fade: .oc-chart-line--fade fades the area under each line to transparent. React ChartLine fade, Vue OcChartLine fade, Blade <x-oc::chart-line fade>.",
+          "ChartLine isolate: data-selected=\"N\" on the chart dims every series except series N. React ChartLine isolate (legend items become buttons, controlled with selected / defaultSelected / onSelectedChange), Vue OcChartLine isolate with v-model:selected, Blade chart-line selected.",
+          "Combobox callbacks: onSearchOpen and onSearchClose tell when the list opens and closes, onCommitTypedText(text) hands over typed text when the field loses focus without a choice. Vue events searchOpen, searchClose and commitTypedText."
+        ],
+        "improved": [
+          "Engine: collectCandidates now also returns projectFiles (only your own files) and wrapperFiles (the sources read from node_modules). files stays as it was for PostCSS and watch mode."
+        ],
+        "fixed": [
+          "ChartLine tooltip: .oc-chart-line__tip is as wide as its content (inline-size: max-content), so a long label and its amount stay on one line and the tooltip stays inside the chart.",
+          "Combobox: after choosing an option the focus returns to the field instead of landing on the page."
+        ]
+      }
+    },
+    {
       "version": "0.19.1",
       "date": "2026-12-17",
       "summary": "Patch: veiliger links, VS Code props, eigen waarden en één maatschaal (migrate quarter-scale)",

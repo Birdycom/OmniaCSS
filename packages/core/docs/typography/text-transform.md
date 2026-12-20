@@ -1,6 +1,6 @@
 # Text Transform
 
-Source: https://omniacss.eu/docs/typography/text-transform (version 0.19.1)
+Source: https://omniacss.eu/docs/typography/text-transform (version 0.19.2)
 
 Utilities for controlling the capitalization of text.
 

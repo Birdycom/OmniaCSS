@@ -1,4 +1,4 @@
-/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.1. Do not edit. */
+/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.2. Do not edit. */
 /* Semantic theme tokens: every color is light-dark() of an Omnia palette token (oc-colors.css). */
 /* Same source as the desktop export: npx omniacss tokens --format json|dtcg|python */
 :root {
@@ -10437,6 +10437,8 @@ button.oc-block-type-picker-item {
    lies above the other columns (each column is its own stacking layer, because of its translate), so the dots of the
    next columns no longer cover the tooltip text. */
 .oc-chart-line__tip { min-inline-size: min(8.5rem, 100cqi); max-inline-size: 100cqi; }
+/* 0.19.2: the tooltip is as wide as its widest row (up to the plot width), so a label and its value stay on one line; the spark variant already did this. */
+.oc-chart-line__tip { inline-size: max-content; }
 .oc-chart-line__tip > strong { white-space: normal; overflow-wrap: anywhere; }
 .oc-chart-line__row { flex-wrap: wrap; }
 .oc-chart-line__col:is(:hover, :focus-visible) { z-index: 1; }
@@ -10492,6 +10494,22 @@ button.oc-block-type-picker-item {
 }
 .oc-chart-line--spark .oc-chart-line__row { flex-wrap: nowrap; }
 .oc-chart-line--spark .oc-chart-line__row > b { padding-inline-start: 0.5rem; }
+
+/* 0.19.2: every area fades to transparent towards the bottom (mask on the SVG path). */
+.oc-chart-line--fade .oc-chart-line__area { display: inline; fill-opacity: 0.3; -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+/* 0.19.2: isolate one series: data-selected="N" (1..5, position of the chosen series) on the figure drops the other
+   series and their dots to 8% coverage; the tooltip rows stay. */
+.oc-chart-line__series, .oc-chart-line__dot { transition: opacity var(--oc-transition-normal); }
+.oc-chart-line[data-selected="1"] .oc-chart-line__series:not(:nth-of-type(1)), .oc-chart-line[data-selected="1"] .oc-chart-line__dot:not(:nth-of-type(1)) { opacity: 0.08; }
+.oc-chart-line[data-selected="2"] .oc-chart-line__series:not(:nth-of-type(2)), .oc-chart-line[data-selected="2"] .oc-chart-line__dot:not(:nth-of-type(2)) { opacity: 0.08; }
+.oc-chart-line[data-selected="3"] .oc-chart-line__series:not(:nth-of-type(3)), .oc-chart-line[data-selected="3"] .oc-chart-line__dot:not(:nth-of-type(3)) { opacity: 0.08; }
+.oc-chart-line[data-selected="4"] .oc-chart-line__series:not(:nth-of-type(4)), .oc-chart-line[data-selected="4"] .oc-chart-line__dot:not(:nth-of-type(4)) { opacity: 0.08; }
+.oc-chart-line[data-selected="5"] .oc-chart-line__series:not(:nth-of-type(5)), .oc-chart-line[data-selected="5"] .oc-chart-line__dot:not(:nth-of-type(5)) { opacity: 0.08; }
+/* 0.19.2: legend buttons pick a series. */
+.oc-chart-legend button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: inherit; cursor: pointer; }
+.oc-chart-legend button[aria-pressed="true"] { font-weight: 650; }
+.oc-chart-legend button:focus-visible { outline: 2px solid var(--oc-ring); outline-offset: 2px; border-radius: var(--oc-radius-sm, 0.25rem); }
+.oc-chart-legend:has(button[aria-pressed="true"]) button[aria-pressed="false"] { opacity: 0.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .oc-chart-line__dot, .oc-chart-line__tip { transition: none; }
@@ -10930,6 +10948,77 @@ td[data-numeric] > .oc-price .oc-price__main, .oc-price--end .oc-price__main { j
 
 /* 0.18.0 modifiers (no style attribute needed): the size of a part as data (style="--oc-progress-value: 45%"). */
 .oc-progress-segment { inline-size: var(--oc-progress-value, auto); }
+
+/* parts/data-radial.css */
+/* File: packages/ui/src/parts/data-radial.css | Map: figure -> svg (rings: track + value arc) -> center text -> legend -> reduced motion
+   Radial meter: up to five concentric rings, one arc per value (0-100). The SVG has a 0..100 viewBox, each ring is a circle
+   with pathLength="100", so the arc length is the value: stroke-dashoffset = 100 - value. The value comes from --oc-radial-value
+   (a number 0-100) on the ring; the color from --oc-chart-1..5 by position. The animation is a plain transition on the offset. */
+
+.oc-radial {
+  --oc-radial-size: 11rem;
+  --oc-radial-stroke: 6;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--oc-foreground);
+  font-size: 0.8125rem;
+}
+.oc-radial__plot { position: relative; inline-size: min(100%, var(--oc-radial-size)); aspect-ratio: 1; }
+.oc-radial__svg { display: block; inline-size: 100%; block-size: 100%; transform: rotate(-90deg); overflow: visible; }
+
+/* ---- Rings: one g per ring (a track and a value arc), colored by position ---- */
+.oc-radial__ring { --oc-chart-color: var(--oc-chart-1); --oc-radial-value: 0; }
+.oc-radial__ring:nth-of-type(2) { --oc-chart-color: var(--oc-chart-2); }
+.oc-radial__ring:nth-of-type(3) { --oc-chart-color: var(--oc-chart-3); }
+.oc-radial__ring:nth-of-type(4) { --oc-chart-color: var(--oc-chart-4); }
+.oc-radial__ring:nth-of-type(5) { --oc-chart-color: var(--oc-chart-5); }
+.oc-radial__track, .oc-radial__arc { fill: none; stroke-width: var(--oc-radial-stroke); }
+.oc-radial__track { stroke: var(--oc-chart-grid, var(--oc-border)); }
+.oc-radial__arc {
+  stroke: var(--oc-chart-color);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--oc-radial-value));
+  transition: stroke-dashoffset var(--oc-transition-slow, 0.6s) ease;
+}
+/* A ring at 0 draws no dot (round caps would show one) */
+.oc-radial__ring[data-empty] .oc-radial__arc { stroke-opacity: 0; }
+
+/* ---- Center: a big number and a caption in the middle of the rings ---- */
+.oc-radial__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 22%;
+  pointer-events: none;
+}
+.oc-radial__value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1.1; }
+.oc-radial__caption { color: var(--oc-muted-foreground); font-size: 0.75rem; }
+
+/* ---- Legend: one line per ring, same colors as the rings ---- */
+.oc-radial__legend { display: grid; gap: 0.35rem; inline-size: 100%; margin: 0; padding: 0; list-style: none; }
+.oc-radial__legend > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; --oc-chart-color: var(--oc-chart-1); }
+.oc-radial__legend > :nth-child(2) { --oc-chart-color: var(--oc-chart-2); }
+.oc-radial__legend > :nth-child(3) { --oc-chart-color: var(--oc-chart-3); }
+.oc-radial__legend > :nth-child(4) { --oc-chart-color: var(--oc-chart-4); }
+.oc-radial__legend > :nth-child(5) { --oc-chart-color: var(--oc-chart-5); }
+.oc-radial__swatch { inline-size: 0.65rem; block-size: 0.65rem; border-radius: 2px; background: var(--oc-chart-color); }
+.oc-radial__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oc-muted-foreground); }
+.oc-radial__amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* ---- Live: a value every few seconds, no long transition ---- */
+.oc-radial--live .oc-radial__arc { transition-duration: 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-radial__arc { transition: none; }
+}
 
 /* parts/data-reading.css */
 /* File: packages/ui/src/parts/data-reading.css | Map: reading -> levels (cool, warm, hot) -> inside a meter row */

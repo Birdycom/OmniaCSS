@@ -1,6 +1,6 @@
 # Scrolling & touch
 
-Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.1)
+Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.2)
 
 Smooth scrolling, scroll snapping, CSS carousels with scroll markers, scroll anchoring and touch gestures. [All interactivity utilities](./index.md).
 

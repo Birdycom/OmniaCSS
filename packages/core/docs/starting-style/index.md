@@ -1,6 +1,6 @@
 # Entry & Exit Animations
 
-Source: https://omniacss.eu/docs/starting-style/ (version 0.19.1)
+Source: https://omniacss.eu/docs/starting-style/ (version 0.19.2)
 
 Animate elements when they appear — popovers, dialogs, newly inserted items — and animate to `height: auto`, mostly without JavaScript (only the example that adds rows to the page needs a few lines). `.starting-*` classes set the state _before_ the first render via `@starting-style`; combine them with a transition utility such as `.transition-all .duration-300`. See [MDN: @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style).
 

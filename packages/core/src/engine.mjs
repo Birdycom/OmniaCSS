@@ -25,11 +25,15 @@ const unescape = (s) => s.replace(/\\(.)/g, "$1");
  * Works for HTML, Blade, Vue, JSX/TSX, PHP, Markdown … (no framework-specific parsing needed).
  * @param {string[]} patterns glob patterns, relative to cwd
  * @param {string} [cwd]
- * @returns {Promise<{ candidates: Set<string>, files: string[] }>}
+ * @returns {Promise<{ candidates: Set<string>, files: string[], projectFiles: string[], wrapperFiles: string[] }>}
+ *   files: every scanned file (project + wrappers); projectFiles: only the files matched by the patterns;
+ *   wrapperFiles: only the files added by the wrapper scan (node_modules).
  */
 export async function collectCandidates(patterns, cwd = process.cwd(), { wrappers = true } = {}) {
   const candidates = new Set(ALWAYS_KEEP);
   const files = [];
+  const projectFiles = [];
+  const wrapperFiles = [];
   const texts = [];
   for (const pattern of [].concat(patterns)) {
     // node_modules is skipped, unless the pattern itself points into it (the source of a component wrapper package).
@@ -40,6 +44,7 @@ export async function collectCandidates(patterns, cwd = process.cwd(), { wrapper
       const stat = await fs.stat(file).catch(() => null);
       if (!stat || !stat.isFile()) continue;
       files.push(file);
+      projectFiles.push(file);
       const text = await fs.readFile(file, "utf8");
       texts.push(text);
       addCandidates(text, candidates);
@@ -50,10 +55,11 @@ export async function collectCandidates(patterns, cwd = process.cwd(), { wrapper
     for (const file of await wrapperSources(texts, cwd)) {
       if (files.includes(file)) continue;
       files.push(file);
+      wrapperFiles.push(file);
       addCandidates(await fs.readFile(file, "utf8"), candidates);
     }
   }
-  return { candidates, files };
+  return { candidates, files, projectFiles, wrapperFiles };
 }
 
 /** OmniaUI wrapper packages whose source ships in the package (src/), so their class names can be scanned. */

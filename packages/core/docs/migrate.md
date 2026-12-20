@@ -1,6 +1,6 @@
 # Migrate
 
-Source: https://omniacss.eu/docs/migrate (version 0.19.1)
+Source: https://omniacss.eu/docs/migrate (version 0.19.2)
 
 Move from Tailwind CSS to OmniaCSS and keep your class names. Switch a Laravel, Vue or React project from Tailwind CSS to OmniaCSS in three steps: your markup stays exactly as it is.
 

@@ -1,6 +1,6 @@
 # Form controls
 
-Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.1)
+Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.2)
 
 Accent and caret color, appearance, color scheme, resizable boxes, auto-growing fields and the customizable select. [All interactivity utilities](./index.md).
 

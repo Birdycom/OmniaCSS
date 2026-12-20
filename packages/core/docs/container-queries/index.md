@@ -1,6 +1,6 @@
 # Container Queries
 
-Source: https://omniacss.eu/docs/container-queries/ (version 0.19.1)
+Source: https://omniacss.eu/docs/container-queries/ (version 0.19.2)
 
 **Container queries** style elements based on the size of their container instead of the viewport. Turn an element into a query container with `.container-inline-size` (or the short alias `.cq-inline`), then use the `.cq-{xs|sm|md|lg|xl}:` variants on its children. **Containment** and **content-visibility** isolate rendering work for better performance. See [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
 
