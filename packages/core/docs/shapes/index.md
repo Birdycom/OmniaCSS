@@ -1,6 +1,6 @@
 # Shapes & Clipping
 
-Source: https://omniacss.eu/docs/shapes/ (version 0.19.2)
+Source: https://omniacss.eu/docs/shapes/ (version 0.19.3)
 
 Clip elements to geometric shapes with `clip-path`, and let text flow around a floated shape with `shape-outside`. The `.clip-shape-*` classes use the newer `shape()` function for responsive curves. See [MDN: clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
 

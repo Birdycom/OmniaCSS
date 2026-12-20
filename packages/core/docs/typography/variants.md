@@ -1,6 +1,6 @@
 # Font Variants & Text Effects
 
-Source: https://omniacss.eu/docs/typography/variants (version 0.19.2)
+Source: https://omniacss.eu/docs/typography/variants (version 0.19.3)
 
 OpenType features (small caps, ligatures, sub/superscript glyphs, emoji presentation), variable font axes, fallback-font tuning with `font-size-adjust`, hyphenation details, text stroke/fill effects, ruby annotations and MathML styles. Numeric variants are `.font-num-*` on the [Font Style](./font-style.md) page. See [MDN: font-variant](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant).
 

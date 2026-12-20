@@ -1,6 +1,6 @@
 # Border-color
 
-Source: https://omniacss.eu/docs/borders/border-color (version 0.19.2)
+Source: https://omniacss.eu/docs/borders/border-color (version 0.19.3)
 
 **Border color** sets the colour of the border. Use `.border-transparent` for an invisible border that still reserves space, or `.border-current` to match the element’s text color. The full Omnia and HTML palette is available as `.border-{name}-{step}` (e.g. `.border-dodgerblue-50`); RAL colors as `.border-{name}`. See [Colors](../colors/index.md) for the full palette. Neutrals from `$bordercolors`; palette classes are generated in `_borders_outlines.scss`.
 

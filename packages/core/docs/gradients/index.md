@@ -1,6 +1,6 @@
 # Gradients
 
-Source: https://omniacss.eu/docs/gradients/ (version 0.19.2)
+Source: https://omniacss.eu/docs/gradients/ (version 0.19.3)
 
 Compose gradients from two kinds of classes: a **shape/direction** class (`.bg-linear-to-r`, `.bg-radial`, `.bg-conic`, …) and **color stops** (`.from-{color}`, optional `.via-{color}`, `.to-{color}`) for every Omnia color plus `white`, `black`, `current` and `transparent`. See [MDN: gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient).
 

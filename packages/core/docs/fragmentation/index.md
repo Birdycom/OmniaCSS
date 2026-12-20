@@ -1,6 +1,6 @@
 # Fragmentation
 
-Source: https://omniacss.eu/docs/fragmentation/ (version 0.19.2)
+Source: https://omniacss.eu/docs/fragmentation/ (version 0.19.3)
 
 Control how content breaks across pages (print) and columns: force or avoid breaks, keep a minimum number of lines together with `orphans`/`widows`, and decide how backgrounds and borders behave on a broken box with `box-decoration-break`. See [MDN: CSS fragmentation](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fragmentation).
 

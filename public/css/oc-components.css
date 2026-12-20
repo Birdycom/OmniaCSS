@@ -1,4 +1,4 @@
-/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.2. Do not edit. */
+/* File: oc-theme.css — generated from tokens/semantic.json by @birdycom/omniacss 0.19.3. Do not edit. */
 /* Semantic theme tokens: every color is light-dark() of an Omnia palette token (oc-colors.css). */
 /* Same source as the desktop export: npx omniacss tokens --format json|dtcg|python */
 :root {
@@ -12645,7 +12645,8 @@ img.oc-combobox-option-image {
   line-height: 1.4;
 }
 .oc-form--filled .oc-field-error { font-size: 0.85rem; }
-.oc-form--filled .oc-select option { background: var(--oc-card); }
+/* 0.19.3: not on .oc-select--custom: its options get their own hover and focus background, which this rule (same specificity) would cover */
+.oc-form--filled .oc-select:not(.oc-select--custom) option { background: var(--oc-card); }
 
 /* Honeypot: a field for bots, off screen for people. Not display:none (some bots skip hidden fields). Give the wrapper
    aria-hidden="true" and the input tabindex="-1" autocomplete="off"; the server ignores a form where it is filled. */

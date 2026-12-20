@@ -1,6 +1,6 @@
 # Width
 
-Source: https://omniacss.eu/docs/sizing/width (version 0.19.2)
+Source: https://omniacss.eu/docs/sizing/width (version 0.19.3)
 
 Utilities for setting the width of an element using rem-based scales, percentages or intrinsic keywords.
 
