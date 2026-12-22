@@ -1,6 +1,6 @@
 # Color Settings
 
-Source: https://omniacss.eu/docs/colors/system (version 0.19.3)
+Source: https://omniacss.eu/docs/colors/system (version 0.19.4)
 
 Global configuration for the color engine.
 

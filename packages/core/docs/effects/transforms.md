@@ -1,6 +1,6 @@
 # Scale & Rotate
 
-Source: https://omniacss.eu/docs/effects/transforms (version 0.19.3)
+Source: https://omniacss.eu/docs/effects/transforms (version 0.19.4)
 
 Resize and rotate elements with `.scale-{n}` and `.rotate-{deg}`. They use the individual CSS properties `scale` and `rotate`, so each class works on its own and classes combine freely (no extra `.transform` class needed). In every example the dashed outline shows the original place of the box.
 

@@ -1,6 +1,6 @@
 # View Transitions
 
-Source: https://omniacss.eu/docs/view-transitions/ (version 0.19.3)
+Source: https://omniacss.eu/docs/view-transitions/ (version 0.19.4)
 
 Animate between two states of a page (same-document, via `document.startViewTransition()`) or between pages (cross-document). Give elements a `.vt-name-*` so the browser morphs them, and group them with `.vt-class-*` to share an animation. Animations are disabled automatically for `prefers-reduced-motion`. See [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API).
 

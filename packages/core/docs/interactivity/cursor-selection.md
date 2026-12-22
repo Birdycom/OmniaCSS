@@ -1,6 +1,6 @@
 # Cursor, selection & pointer
 
-Source: https://omniacss.eu/docs/interactivity/cursor-selection (version 0.19.3)
+Source: https://omniacss.eu/docs/interactivity/cursor-selection (version 0.19.4)
 
 How the pointer looks and what the user can select or click. [All interactivity utilities](./index.md).
 

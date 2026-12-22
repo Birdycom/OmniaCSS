@@ -1,6 +1,6 @@
 # Colors
 
-Source: https://omniacss.eu/docs/colors/ (version 0.19.3)
+Source: https://omniacss.eu/docs/colors/ (version 0.19.4)
 
 Full color model and utility strategy: configuration, variable sources, utility generation, and usage examples.
 

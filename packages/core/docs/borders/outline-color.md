@@ -1,6 +1,6 @@
 # Outline-color
 
-Source: https://omniacss.eu/docs/borders/outline-color (version 0.19.3)
+Source: https://omniacss.eu/docs/borders/outline-color (version 0.19.4)
 
 **Outline color** sets the colour of the outline. Use `.outline-transparent` or `.outline-current` for neutrals; the full palette is available as `.outline-{name}-{step}` (Omnia/HTML) and `.outline-{name}` (RAL). Combine with outline width and style. See [Colors](../colors/index.md) for the full palette. Values from `$outlinecolors` and palette generation in `_borders_outlines.scss`.
 

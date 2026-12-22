@@ -1,6 +1,6 @@
 # Sizing
 
-Source: https://omniacss.eu/docs/sizing/ (version 0.19.3)
+Source: https://omniacss.eu/docs/sizing/ (version 0.19.4)
 
 Utilities for controlling the width, height, and box constraints of elements.
 

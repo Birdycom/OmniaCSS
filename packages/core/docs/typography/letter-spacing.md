@@ -1,6 +1,6 @@
 # Letter Spacing
 
-Source: https://omniacss.eu/docs/typography/letter-spacing (version 0.19.3)
+Source: https://omniacss.eu/docs/typography/letter-spacing (version 0.19.4)
 
 Utilities for controlling the tracking (horizontal spacing) between characters.
 
