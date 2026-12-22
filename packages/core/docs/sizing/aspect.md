@@ -1,6 +1,6 @@
 # Aspect Ratio
 
-Source: https://omniacss.eu/docs/sizing/aspect (version 0.19.3)
+Source: https://omniacss.eu/docs/sizing/aspect (version 0.19.4)
 
 Utilities for setting the preferred aspect ratio of an element.
 

@@ -1,6 +1,6 @@
 # Stacking / Z-Index
 
-Source: https://omniacss.eu/docs/position/z-index (version 0.19.3)
+Source: https://omniacss.eu/docs/position/z-index (version 0.19.4)
 
 Control the stacking order of elements that overlap.
 

@@ -1,6 +1,6 @@
 # Align Self
 
-Source: https://omniacss.eu/docs/alignment/align-self (version 0.19.3)
+Source: https://omniacss.eu/docs/alignment/align-self (version 0.19.4)
 
 Override the cross-axis alignment of one single child with `.align-self-{value}`.
 

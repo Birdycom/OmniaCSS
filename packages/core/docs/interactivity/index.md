@@ -1,6 +1,6 @@
 # Interactivity
 
-Source: https://omniacss.eu/docs/interactivity/ (version 0.19.3)
+Source: https://omniacss.eu/docs/interactivity/ (version 0.19.4)
 
 Utilities for controlling user interaction: cursor styles, user selection, pointer events, scroll behavior, snap, touch actions, resize, will-change, accent color, appearance, caret style and color scheme — plus newer features: auto-growing form fields (`field-sizing`), customizable `<select>`, `reading-flow`, CSS carousel scroll markers, scroll anchoring and print color control.
 

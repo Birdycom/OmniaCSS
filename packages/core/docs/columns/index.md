@@ -1,6 +1,6 @@
 # Multi-column Layout
 
-Source: https://omniacss.eu/docs/columns/ (version 0.19.3)
+Source: https://omniacss.eu/docs/columns/ (version 0.19.4)
 
 Flow content into newspaper-style columns. Use `.cols-*` for a fixed number of columns or `.col-w-*` for an ideal column width; the gap utilities (`.gap-*`) set the space between them. The older `.columns-*` shorthand classes stay available. See [MDN: Multi-column layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_multicol_layout).
 

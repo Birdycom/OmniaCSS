@@ -1,6 +1,6 @@
 # Justify Self
 
-Source: https://omniacss.eu/docs/alignment/justify-self (version 0.19.3)
+Source: https://omniacss.eu/docs/alignment/justify-self (version 0.19.4)
 
 Align one grid item along the inline axis inside its cell with `.justify-self-{value}`.
 
