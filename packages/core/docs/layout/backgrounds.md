@@ -1,6 +1,6 @@
 # Backgrounds
 
-Source: https://omniacss.eu/docs/layout/backgrounds (version 0.19.4)
+Source: https://omniacss.eu/docs/layout/backgrounds (version 0.19.5)
 
 Utilities for controlling background images, gradients, and positioning.
 

@@ -17,7 +17,7 @@ Modern CSS as utility classes and color tokens, generated for exactly what your 
 > part: utilities, tokens, SCSS, the on-demand engine, the CLI (`init` / `build` / `migrate` / `tokens`),
 > `@birdycom/omniacss-migrate` and the CSS docs. Both repositories share the **same version number**.
 
-**Version:** `0.19.4` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.5` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
 
 ## Why OmniaCSS
 
@@ -232,6 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.5` | 2026-12-23 | Patch: sm/md/lg-ruimtes op de gewone maat, papiertint papyrus, beveiligingsupdates |
 | `0.19.4` | 2026-12-22 | Patch: webicons zoeken en werkbalk op de nieuwe maatschaal |
 | `0.19.3` | 2026-12-20 | Patch: Combobox- en Command-lijst geen tabstop, filled-form select hover |
 | `0.19.2` | 2026-12-20 | Patch: radial, ChartLine fade/isolate, Combobox callbacks, brede tooltip, projectFiles |

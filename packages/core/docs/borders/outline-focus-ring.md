@@ -1,6 +1,6 @@
 # Outline & focus ring
 
-Source: https://omniacss.eu/docs/borders/outline-focus-ring (version 0.19.4)
+Source: https://omniacss.eu/docs/borders/outline-focus-ring (version 0.19.5)
 
 An **outline** is a line drawn around an element _outside_ its border, without taking up layout space. It is the standard way to show keyboard focus. Combine the `.outline-*` width, style, color and offset utilities into a visible focus ring. See [MDN: outline](https://developer.mozilla.org/en-US/docs/Web/CSS/outline).
 

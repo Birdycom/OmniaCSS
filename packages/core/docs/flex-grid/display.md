@@ -1,6 +1,6 @@
 # Display
 
-Source: https://omniacss.eu/docs/flex-grid/display (version 0.19.4)
+Source: https://omniacss.eu/docs/flex-grid/display (version 0.19.5)
 
 Choose how an element generates its box: block-level or inline-level flex and grid containers.
 

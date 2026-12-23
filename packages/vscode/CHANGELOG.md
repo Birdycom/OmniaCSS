@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.19.5
+
+- Completion and hover show the corrected sizes: `sm:`, `md:` and `lg:` spacing is the same as the plain class (`md:p-1` = 1rem).
+- The Paper tone `oc-paper--papyrus` is in the class list.
+
+## 0.19.4
+
+- The class index follows OmniaUI 0.19.4 (fixes for the webicon pages of the site; no new classes).
+
+## 0.19.3
+
+- The class index and the component props follow OmniaUI 0.19.3 (Combobox, Command and filled form fixes; no new classes).
+
+## 0.19.2
+
+- The new classes of OmniaUI 0.19.2: `.oc-radial` (with `--live` and `--oc-radial-size`) and `.oc-chart-line--fade`.
+- Prop completion for `Radial`, the `fade` and `isolate` props of `ChartLine` and the new Combobox callbacks.
+
 ## 0.19.1
 
 - Own values: `p-[12.5]`, `-mt-[3]`, `gap-[12.5px]` in the on-demand build (not in the ready-made CSS).

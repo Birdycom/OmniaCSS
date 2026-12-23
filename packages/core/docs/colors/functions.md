@@ -1,6 +1,6 @@
 # Color Functions
 
-Source: https://omniacss.eu/docs/colors/functions (version 0.19.4)
+Source: https://omniacss.eu/docs/colors/functions (version 0.19.5)
 
 Change the transparency of any Omnia token with `alpha()` or the relative color syntax (`oklch(… / 50%)`), blend tokens with `color-mix()`, switch between light and dark values with `light-dark()` and let the browser pick a readable text color with `contrast-color()`. OmniaCSS adds `.bg-current-*` and `.border-current-*` (alpha steps of the text color) and the `--color-*-mix-*` tokens. Lighter and darker variants come from the tone steps (`-2` … `-95`), so the result stays inside the Omnia palette. See [MDN: Relative colors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors).
 

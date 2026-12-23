@@ -1,6 +1,6 @@
 # OmniaCSS documentation
 
-Source: https://omniacss.eu/docs/ (version 0.19.4)
+Source: https://omniacss.eu/docs/ (version 0.19.5)
 
 Every page shows the classes, a live demo you can resize, the code, and which browsers support it, straight from MDN. Press Ctrl K to search, or start with one of these. Building a Laravel app? Begin with a [starter kit](https://omniaui.eu/ui/starter-kits) for Livewire, Blade, React or Vue.
 

@@ -1,6 +1,6 @@
 # Opacity
 
-Source: https://omniacss.eu/docs/effects/opacity (version 0.19.4)
+Source: https://omniacss.eu/docs/effects/opacity (version 0.19.5)
 
 Control the transparency of an element with `.opacity-{value}`.
 

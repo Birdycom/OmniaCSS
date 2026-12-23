@@ -1,6 +1,6 @@
 # From VS Code theme to code-syntax CSS
 
-Source: https://omniacss.eu/docs/code-syntax-theme (version 0.19.4)
+Source: https://omniacss.eu/docs/code-syntax-theme (version 0.19.5)
 
 How the colors of the VS Code theme (Birdycom Omnia Dark) end up in the CSS for code blocks. One shared set of variables serves HTML, CSS, PHP, JS, JSON and Python. The technical reference (files, script, token variables) is on [Code syntax](./code-syntax.md).
 
