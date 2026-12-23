@@ -1,6 +1,6 @@
 # Images & Object Fit
 
-Source: https://omniacss.eu/docs/images/ (version 0.19.4)
+Source: https://omniacss.eu/docs/images/ (version 0.19.5)
 
 Control how replaced elements (`<img>`, `<video>`) fill their box with `object-fit` and `object-position`, how they are scaled with `image-rendering`, and how bright HDR content may get with `dynamic-range-limit`. See [MDN: object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit).
 

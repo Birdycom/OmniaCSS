@@ -1,6 +1,6 @@
 # Loading Fonts
 
-Source: https://omniacss.eu/docs/typography/fonts (version 0.19.4)
+Source: https://omniacss.eu/docs/typography/fonts (version 0.19.5)
 
 Where the fonts behind the [Font Family](./font-family.md) classes come from, what `omnia.css` downloads, and how to host the fonts yourself. To see the fonts, open [Font Family](./font-family.md#text-fonts).
 

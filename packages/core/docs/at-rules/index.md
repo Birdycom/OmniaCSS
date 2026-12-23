@@ -1,6 +1,6 @@
 # At-rules
 
-Source: https://omniacss.eu/docs/at-rules/ (version 0.19.4)
+Source: https://omniacss.eu/docs/at-rules/ (version 0.19.5)
 
 Every CSS statement that starts with `@`: conditional rules (`@media`, `@container`, `@supports`), cascade control (`@layer`, `@scope`), definitions (`@property`, `@keyframes`, `@font-face`, `@counter-style`, `@function`) and page/print rules (`@page`). OmniaCSS turns the conditional ones into **variants** (`md:`, `cq-md:`, `supports-[…]:`, `starting:`), so you rarely write them by hand. See [MDN: At-rules](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_syntax/At-rule).
 

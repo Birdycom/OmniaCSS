@@ -1,6 +1,6 @@
 # Responsive, Dark Mode & State Variants
 
-Source: https://omniacss.eu/docs/responsive (version 0.19.4)
+Source: https://omniacss.eu/docs/responsive (version 0.19.5)
 
 Use prefix-based modifiers to apply utilities conditionally. Responsive (sm:/md:/lg:), dark mode (dark:/auto-dark:), states (hover:/focus:/active:) and group hover (group-hover:).
 
@@ -32,7 +32,7 @@ The following utility families have responsive variants:
 
 ```html
 <!-- 1 column mobile, 2 medium, 4 large -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1">
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
@@ -58,8 +58,10 @@ The following utility families have responsive variants:
 
 ```html
 <!-- Tight padding on mobile, more on medium+ -->
-<div class="p-2 md:p-6 lg:p-8">Content</div>
+<div class="p-1 md:p-2 lg:p-4">Content</div>
 ```
+
+A variant has the same size as the plain class: `p-1`, `sm:p-1`, `md:p-1` and `lg:p-1` are all 1rem.
 
 ### All responsive classes
 
@@ -72,8 +74,8 @@ The following utility families have responsive variants:
 | Height | `sm:h-full`, `md:h-screen`, `lg:h-auto` |
 | Text | `sm:text-center`, `md:text-left`, `lg:text-right` |
 | Position | `sm:relative`, `md:sticky`, `lg:fixed` |
-| Spacing | `md:p-4`, `lg:m-auto`, `sm:px-2`, `md:mt-8` |
-| Gap | `sm:gap-2`, `md:gap-4`, `lg:gap-8` |
+| Spacing | `md:p-2`, `lg:m-auto`, `sm:px-2`, `md:mt-2` |
+| Gap | `sm:gap-1`, `md:gap-2`, `lg:gap-3` |
 | Alignment | `md:justify-center`, `lg:align-items-start` |
 | Visibility | `sm:visible`, `md:invisible` |
 | Overflow | `md:overflow-hidden`, `lg:overflow-auto` |
@@ -280,8 +282,8 @@ You can combine responsive, dark mode and state variants by stacking classes:
 </div>
 
 <!-- Responsive grid with hover effects -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-  <div class="p-4 hover:scale-105 hover:shadow-lg dark:bg-gray-900">Card</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+  <div class="p-1 hover:scale-105 hover:shadow-lg dark:bg-gray-900">Card</div>
 </div>
 ```
 

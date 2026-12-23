@@ -1,6 +1,6 @@
 # Configuration
 
-Source: https://omniacss.eu/docs/configuration (version 0.19.4)
+Source: https://omniacss.eu/docs/configuration (version 0.19.5)
 
 All base settings are now documented directly in new docs with source snippets and usage patterns.
 

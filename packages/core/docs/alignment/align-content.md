@@ -1,6 +1,6 @@
 # Align Content
 
-Source: https://omniacss.eu/docs/alignment/align-content (version 0.19.4)
+Source: https://omniacss.eu/docs/alignment/align-content (version 0.19.5)
 
 Distribute the **lines** of a multi-line flex container, the rows of a grid, or the content of a block container along the cross axis.
 

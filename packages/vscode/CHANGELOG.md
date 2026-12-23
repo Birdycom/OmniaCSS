@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.5
+
+- Completion and hover show the corrected sizes: `sm:`, `md:` and `lg:` spacing is the same as the plain class (`md:p-1` = 1rem).
+- The Paper tone `oc-paper--papyrus` is in the class list.
+
 ## 0.19.4
 
 - The class index follows OmniaUI 0.19.4 (fixes for the webicon pages of the site; no new classes).

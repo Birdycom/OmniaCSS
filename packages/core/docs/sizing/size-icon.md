@@ -1,6 +1,6 @@
 # Icon & Square Size
 
-Source: https://omniacss.eu/docs/sizing/size-icon (version 0.19.4)
+Source: https://omniacss.eu/docs/sizing/size-icon (version 0.19.5)
 
 Set width and height at the same time with `.size-{n}`.
 

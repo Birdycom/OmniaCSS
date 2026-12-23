@@ -1,6 +1,6 @@
 # CSS Functions
 
-Source: https://omniacss.eu/docs/functions/ (version 0.19.4)
+Source: https://omniacss.eu/docs/functions/ (version 0.19.5)
 
 CSS can calculate. From `calc()` via `clamp()` to `progress()`, stepped values (`round()`, `mod()`), exponents and trigonometry, tree counting (`sibling-index()`, `sibling-count()`), typed `attr()`, inline conditions with `if()`, `calc-size()` and `random()`. OmniaCSS ships utilities on top of them (`.delay-stagger`, `.fan`, `.text-fluid-*`), and you can use every function in your own CSS next to the tokens. Color functions are on [Color functions](../colors/functions.md). See [MDN: CSS functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions).
 
