@@ -89,6 +89,8 @@ export function docsHead(body, route) {
       intro.className = "oc-section-content__desc";
       intro.innerHTML = does;
     } else if (content.firstElementChild?.matches("p.oc-section-content__desc")) intro = content.firstElementChild;
+    // Nothing left to say it with: the sentence under the page title moves down to this heading.
+    else intro = section.querySelector(".oc-section-header__desc");
   }
   const heading = own3 ?? body.ownerDocument.createElement("h3");
   if (!own3) {
@@ -96,6 +98,7 @@ export function docsHead(body, route) {
     heading.id = "what-it-does";
     heading.textContent = `${title} — what it does`;
   }
+  if (intro?.matches(".oc-section-header__desc")) intro.className = "oc-section-content__desc";
   const list = rows.length ? `<dl class="ocp-facts${cfg ? "" : " dt-facts--row"}">${rows.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join("")}</dl>` : "";
   const template = body.ownerDocument.createElement("div");
   template.className = "ocp ocp-page dt-lead";

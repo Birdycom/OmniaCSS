@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/scroll-snap/ (version 0.19.6)
 
+### Scroll Snap — what it does
+
 Scroll snapping makes a scroll container stop on its items: carousels, full-screen sections and pickers, without JavaScript. Put `.snap-x` or `.snap-y` on the container and `.snap-start`/`.snap-center` on the items. Modern CSS adds generated controls (`.scroll-markers-after` for dots, `.scroll-buttons` for arrows) and lets you style the snapped item with the `snapped:` variant. Basics are also on [Scrolling & touch](../interactivity/scrolling.md). See [MDN: CSS scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap).
+
+**When to use:** A row of photos, sections as high as the screen, or a wheel to pick a time.
+
+**Gotchas:** Put `.snap-x` or `.snap-y` on the container and `.snap-start`/`.snap-center` on the items.
 
 ### Classes
 
@@ -158,7 +164,7 @@ Scroll snapping works everywhere. Scroll buttons, markers and `scroll-state()` q
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

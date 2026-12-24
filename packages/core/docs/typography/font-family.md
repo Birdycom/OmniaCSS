@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/typography/font-family (version 0.19.6)
 
+### Font Family — what it does
+
 Set the typeface of an element with one class. Each class sets a `font-family` stack: a list of fonts, of which the browser uses the first one it has. Every font is shown large further down, under [Text fonts](./font-family.md#text-fonts), [Emoji and math](./font-family.md#symbol-fonts) and [Other writing systems](./font-family.md#other-scripts); to learn which fonts are downloaded and how, read [Loading Fonts](./fonts.md).
+
+**When to use:** Another typeface for titles, code or a quote.
+
+**Gotchas:** The browser uses the first font it has; if none match, it falls back to the default.
 
 | Class | Font stack | Kind |
 | --- | --- | --- |
@@ -172,7 +178,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

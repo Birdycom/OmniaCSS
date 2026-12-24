@@ -187,6 +187,22 @@ HTML:
 <div class="lay-originbox bg-no-repeat bg-pos-left-top bg-origin-content"></div>
 ```
 
+### Gradient border with bg-clip-border-area
+
+`.bg-clip-border-area` paints the background only under the border. Give the element a transparent border and a gradient background, and the border gets the gradient, also with round corners. Works in Chrome 150, Firefox 162 and Safari 18.2; older browsers fill the whole box, so check with `supports-[background-clip:border-area]:` when the text must stay readable there.
+
+#### bg-clip-border-area
+
+HTML:
+
+```html
+<style>
+  .lay-gradborder { display: grid; place-items: center; min-block-size: 6rem; border: 6px solid transparent; border-radius: 16px; background-image: linear-gradient(90deg, var(--color-dodgerblue-90), var(--color-magenta-90), var(--color-darkorange-90)); font-weight: 700; }
+</style>
+<div class="lay-gradborder bg-clip-border-area">Order 1</div>
+<div class="lay-gradborder bg-clip-border text-white">Order 1</div>
+```
+
 ### Gradient text with bg-clip-text
 
 Paint a gradient as the background, clip it to the glyphs and make the text color transparent. Always keep a solid `color` fallback for browsers or modes where clipping fails (forced colors).
@@ -220,8 +236,8 @@ HTML:
 
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`background`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background) | ✓ 1 | ✓ 12 | ✓ 1 | ✓ 1 | ✓ 3.5 | ✓ 18 | ✓ 4 | ✓ 1 | ✓ 1.0 | ✓ 10.1 |
 | [`background-clip`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip) | ✓ 1 (earlier ◐ -webkit- 1) | ✓ 12 (earlier ◐ -webkit- 12) | ✓ 4 (earlier ◐ -webkit- 49) | ✓ 5 (earlier ◐ -webkit- 3) | ✓ 10.5 (earlier ◐ -webkit- 15) | ✓ 18 (earlier ◐ -webkit- 18) | ✓ 4 (earlier ◐ -webkit- 49) | ✓ 5 (earlier ◐ -webkit- 1) | ✓ 1.0 (earlier ◐ -webkit- 1.0) | ✓ 11 (earlier ◐ -webkit- 14) |
+| `background-clip: border-area` | ✓ 150 | ✓ 150 | ✓ 162 | ✓ 18.2 | ✓ 134 | ✓ 150 | ✓ 162 | ✓ 18.2 | ✕ | ✓ 101 |
 
 - ✓ Supported
 - ◐ Partial support
@@ -229,11 +245,11 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 
-These utilities come from `_backgrounds.scss`. See [MDN: background](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background), [MDN: background-clip](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip).
+These utilities come from `_backgrounds.scss`. See [MDN: background-clip](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip).
 
 ### SCSS source
 

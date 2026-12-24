@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/typography/modern (version 0.19.6)
 
+### Modern Typography — what it does
+
 Newer typography features: trim the extra space above and below text with `text-box`, drop caps with `initial-letter`, emphasis marks, CJK spacing control and font rendering switches. These complement the [Advanced](./advanced.md) utilities (line clamp, text-wrap, hyphens). See [MDN: text-box](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box).
+
+**When to use:** A label exactly in the middle of a button, or a large first letter of an article.
+
+**Gotchas:** Not every browser has all of it. Where it is missing, the text keeps its normal look.
 
 ### Text box trim
 
@@ -270,7 +276,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

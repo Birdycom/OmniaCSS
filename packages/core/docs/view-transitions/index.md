@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/view-transitions/ (version 0.19.6)
 
+### View Transitions — what it does
+
 Animate between two states of a page (same-document, via `document.startViewTransition()`) or between pages (cross-document). Give elements a `.vt-name-*` so the browser morphs them, and group them with `.vt-class-*` to share an animation. Animations are disabled automatically for `prefers-reduced-motion`. See [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API).
+
+**When to use:** A photo that grows from a list into its own page.
+
+**Gotchas:** Every name can be on the page only once at a time. With two equal names the transition is skipped.
 
 ### View transition name
 
@@ -10,6 +16,8 @@ Every name must be unique on the page at the moment of the transition. `match-el
 
 | Class | CSS |
 | --- | --- |
+| `vt-active:` | :root:active-view-transition … (only while a transition runs, such as `vt-active:pointer-events-none`) |
+| `vt-type-[forwards]:` | :root:active-view-transition-type(forwards) … (only for a transition of that type) |
 | `.vt-name-none` | view-transition-name: none |
 | `.vt-name-auto` | view-transition-name: auto |
 | `.vt-name-match-element` | view-transition-name: match-element |
@@ -252,6 +260,8 @@ Without support the DOM update happens instantly, without animation — view tra
 | [`::view-transition-old()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-old) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
 | [`::view-transition-new()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::view-transition-new) | ✓ 109 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 95 | ✓ 109 | ✓ 144 | ✓ 18 | ✓ 21.0 | ✓ 74 |
 | `:navigation-source` | ✓ 156 | ✓ 156 | ✕ | ✕ | ✓ 140 | ✓ 156 | ✕ | ✕ | ✕ | ✓ 104 |
+| [`:active-view-transition`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:active-view-transition) | ✓ 125 | ✓ 125 | ✓ 144 | ✓ 18 | ✓ 111 | ✓ 125 | ✓ 144 | ✓ 18 | ✓ 27.0 | ✓ 83 |
+| [`:active-view-transition-type()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:active-view-transition-type) | ✓ 125 | ✓ 125 | ✓ 147 | ✓ 18.2 | ✓ 111 | ✓ 125 | ✓ 147 | ✓ 18.2 | ✓ 27.0 | ✓ 83 |
 | [`startViewTransition`](https://developer.mozilla.org/docs/Web/API/Element/startViewTransition) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
 | [`view-transition-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-scope) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
 
@@ -261,7 +271,7 @@ Without support the DOM update happens instantly, without animation — view tra
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

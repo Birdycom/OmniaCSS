@@ -77,13 +77,14 @@ const ARIA = ["busy", "checked", "disabled", "expanded", "hidden", "pressed", "r
 /** Fixed variant names per group (for editor tooling such as the OmniaCSS IntelliSense extension). */
 export const VARIANT_GROUPS = {
   pseudoClass: [...Object.keys(PSEUDO_CLASS), ...Object.keys(MEDIA_STATE)], pseudoElement: Object.keys(PSEUDO_ELEMENT), media: Object.keys(MEDIA),
-  scrollState: Object.keys(SCROLL_STATE), aria: ARIA, other: ["dark", "rtl", "ltr", "starting", "*", "**"],
+  scrollState: Object.keys(SCROLL_STATE), aria: ARIA, other: ["dark", "rtl", "ltr", "starting", "vt-active", "*", "**"],
   mediaState: Object.keys(MEDIA_STATE),
 };
 /** Variants that take a value (for editor tooling and docs). */
 export const VARIANT_FORMS = {
   customState: "state-[name]: (:state(name), custom-element states)",
   styleQuery: "style-[--name:value]: / style-[--name:value]/container: (@container style(...))",
+  viewTransitionType: "vt-type-[name]: (:active-view-transition-type(name), a running view transition of that type)",
 };
 
 const DARK_EXPLICIT = ':where(.dark, [data-theme="dark"], :root:has(.oc-theme-switch input[value="dark"]:checked))';
@@ -194,6 +195,9 @@ export function applyVariant(name, branches) {
   if (Object.hasOwn(MEDIA, name)) return wrap(`@media ${MEDIA[name]}`);
   if (Object.hasOwn(SCROLL_STATE, name)) return wrap(`@container ${SCROLL_STATE[name]}`);
   if (name === "starting") return wrap("@starting-style");
+  if (name === "vt-active") return mapSel((s) => `:root:active-view-transition ${s}`);
+  if ((m = name.match(/^vt-type-\[([A-Za-z_][\w-]*(?:,[A-Za-z_][\w-]*)*)\]$/))) return mapSel((x) => `:root:active-view-transition-type(${m[1]}) ${x}`);
+  if (name.startsWith("vt-type-")) return null;
   if (name === "rtl" || name === "ltr") return mapSel((s) => addSimple(s, `:where(:dir(${name}), [dir="${name}"], [dir="${name}"] *)`));
   if (name === "dark") {
     return branches.flatMap((b) => [
@@ -326,6 +330,7 @@ export function rankOf(variants) {
     else if (Object.hasOwn(MEDIA, v) || Object.hasOwn(SCROLL_STATE, v)) r = 700;
     else if (v === "dark") r = 800;
     else if (v === "starting") r = 900;
+    else if (/^vt-(active$|type-\[)/.test(v)) r = 950;
     else if (/^max-/.test(v)) r = 1000 - Object.keys(BREAKPOINTS).indexOf(v.slice(4)) * 10;
     else if (Object.hasOwn(BREAKPOINTS, v) || /^min-/.test(v)) r = 1100 + Object.keys(BREAKPOINTS).indexOf(v.replace(/^min-/, "")) * 10;
     else if (/^style-\[/.test(v)) r = 1900; // style queries sit with the container queries, before size queries

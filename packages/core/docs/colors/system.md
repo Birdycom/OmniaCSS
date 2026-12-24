@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/colors/system (version 0.19.6)
 
+### Color Settings — what it does
+
 Global configuration for the color engine.
+
+**When to use:** Your own brand colors instead of the standard ones, in every component at once.
+
+**Gotchas:** One change reaches every token made from it, so look at the light and the dark theme afterwards.
 
 Main setting: `$DEFAULT-COLOR-TYPE-VALUE`. Supported types: `hex`, `hsl`, `rgb`, `oklch`, `oklab`.
 
@@ -65,7 +71,7 @@ Live interactive cards for the RAL color family, grouped by numeric family.
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

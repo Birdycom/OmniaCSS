@@ -574,7 +574,7 @@ These features are new; see per row which browsers already ship them. Unsupporte
 | [`overlay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overlay) | ✓ 117 | ✓ 117 | ✕ | ✕ | ✓ 103 | ✓ 117 | ✕ | ✕ | ✓ 24.0 | ✓ 78 |
 | [`text-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-size-adjust) | ✓ 54 | ✓ 79 | ✕ | ✕ | ✓ 41 | ✓ 54 | ◐ 49 | ◐ 1 | ✓ 6.0 | ✓ 41 |
 | [`text-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-fit) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✓ 140 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✕ | ✕ |
+| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✓ 140 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✕ | ✓ 105 |
 | [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 90 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 20.0 | ✓ 71 |
 | `view-transition-group` | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
 | [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
@@ -608,7 +608,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

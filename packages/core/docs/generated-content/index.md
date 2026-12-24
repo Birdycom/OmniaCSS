@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/generated-content/ (version 0.19.6)
 
+### Generated Content — what it does
+
 Insert content with `::before`/`::after` and choose the quotation marks used by `<q>` and `open-quote`/`close-quote`. Counters are documented on the [Lists & Counters](../lists/index.md) page. See [MDN: content](https://developer.mozilla.org/en-US/docs/Web/CSS/content).
+
+**When to use:** Quotation marks, a small arrow behind a link, or a counter in front of a title.
+
+**Gotchas:** A screen reader can read generated text or skip it, and nobody can select it. Keep real content in the HTML.
 
 ### Content
 
@@ -82,7 +88,7 @@ Content and quotes are broadly supported.
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

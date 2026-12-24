@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/tables/display (version 0.19.6)
 
 Give any element the layout behaviour of a table, row or cell.
 
+### Table Display — what it does
+
 The `display: table-*` values apply the table layout algorithm to ordinary elements. That is rarely needed for data (use real `<table>` markup so screen readers get the semantics), but it is useful for equal-height columns, vertical centring or when a design needs auto-sized columns that grid and flex do not give. Cells of one "row" stay the same height and columns align across rows automatically. Elements with `.table-cell` need a `.table-row` (or `.table`) ancestor; missing wrappers are generated anonymously. See [MDN: display](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
+
+**When to use:** Elements that are not a table but do need columns of equal height.
+
+**Gotchas:** Use real `<table>` markup for data so screen readers get the semantics.
 
 | Class | Value |
 | --- | --- |
@@ -279,7 +285,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

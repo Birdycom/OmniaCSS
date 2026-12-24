@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/container (version 0.19.6)
 
 A component for fixing an element's width to the current breakpoint.
 
+### Container — what it does
+
 `.container` centres a block, adds horizontal padding and caps its `max-width` per breakpoint, so page content never gets uncomfortably wide. It sets `width: 100%` first, so on small screens it simply fills the viewport. Nest it only once per page section; for components that react to their own width, use a container-query (`.container-inline-size`) instead, which is a different feature.
+
+**When to use:** The text and cards of a page, centered with space at both sides.
+
+**Gotchas:** It sets `width: 100%` first, so on small screens it simply fills the viewport.
 
 | Breakpoint | Max-Width |
 | --- | --- |
@@ -60,7 +66,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

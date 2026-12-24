@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/at-rules/ (version 0.19.6)
 
+### At-rules — what it does
+
 Every CSS statement that starts with `@`: conditional rules (`@media`, `@container`, `@supports`), cascade control (`@layer`, `@scope`), definitions (`@property`, `@keyframes`, `@font-face`, `@counter-style`, `@function`) and page/print rules (`@page`). OmniaCSS turns the conditional ones into **variants** (`md:`, `cq-md:`, `supports-[…]:`, `starting:`), so you rarely write them by hand. See [MDN: At-rules](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_syntax/At-rule).
+
+**When to use:** A rule that only counts on a wide screen, inside a container, or when the browser knows a feature.
+
+**Gotchas:** OmniaCSS turns the conditional ones into variants such as `md:`, `cq-md:` and `supports-[…]:`, so you rarely write them yourself.
 
 ### All at-rules and how OmniaCSS uses them
 
@@ -285,6 +291,7 @@ svg|a { fill: currentColor; }
 | [`@layer`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer) | ✓ 99 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 85 | ✓ 99 | ✓ 97 | ✓ 15.4 | ✓ 18.0 | ✓ 68 |
 | [`@property`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property) | ✓ 85 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 71 | ✓ 85 | ✓ 128 | ✓ 16.4 | ✓ 14.0 | ✓ 60 |
 | [`@scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope) | ✓ 118 | ✓ 118 | ✓ 146 | ✓ 26.4 | ✓ 104 | ✓ 118 | ✓ 146 | ✓ 26.4 | ✓ 25.0 | ✓ 79 |
+| `@container container-query_optional` | ✓ 148 | ✓ 148 | ✓ 149 | ✓ 26.4 | ✓ 132 | ✓ 148 | ✓ 149 | ✓ 26.4 | ✓ 31.0 | ✓ 99 |
 | `@container style_queries_for_custom_properties` | ✓ 111 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 97 | ✓ 111 | ✓ 151 | ✓ 18 | ✓ 22.0 | ✓ 75 |
 | [`@function`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@function) | ✓ 139 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
 | [`@custom-media`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@custom-media) | ✕ | ✕ | ⚑ 148 | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
@@ -305,7 +312,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

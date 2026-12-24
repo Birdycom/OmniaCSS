@@ -16,6 +16,7 @@ Draws a line under, over or through the text. A second class sets the style of t
 | --- | --- |
 | `.underline` `.overline` `.line-through` | text-decoration-line: underline \| overline \| line-through |
 | `.no-underline` | text-decoration-line: none |
+| `.decoration-spelling-error` `.decoration-grammar-error` | text-decoration-line: spelling-error \| grammar-error (the line the browser itself draws under a mistake) |
 | `.decoration-{solid\|double\|dotted\|dashed\|wavy}` | text-decoration-style |
 | `.decoration-0` … `.decoration-5` | text-decoration-thickness: 0em … 0.5em (steps of 0.1em) |
 | `.decoration-auto` | text-decoration-thickness: auto |
@@ -142,6 +143,7 @@ All current browsers support these properties. `text-decoration-skip-spaces` and
 | Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`text-decoration-line`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-line) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
+| `text-decoration-line: spelling-error` | ✓ 121 | ✓ 121 | ✓ 137 | ✓ 26.2 | ✓ 107 | ✓ 121 | ✓ 137 | ✓ 26.2 | ✓ 25.0 | ✓ 81 |
 | [`text-decoration-style`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-style) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
 | [`text-decoration-thickness`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-thickness) | ✓ 89 | ✓ 89 | ✓ 70 | ✓ 12.1 | ✓ 75 | ✓ 89 | ✓ 79 | ✓ 12.2 | ✓ 15.0 | ✓ 63 |
 | [`text-decoration-color`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color) | ✓ 57 | ✓ 79 | ✓ 36 | ✓ 12.1 (earlier ◐ -webkit- 8) | ✓ 44 | ✓ 57 | ✓ 36 | ✓ 12.2 (earlier ◐ -webkit- 8) | ✓ 7.0 | ✓ 43 |
@@ -155,7 +157,7 @@ All current browsers support these properties. `text-decoration-skip-spaces` and
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

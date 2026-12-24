@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/svg/ (version 0.19.6)
 
+### SVG — what it does
+
 Style inline SVG with utilities: fill and stroke color, opacity and rules, dash patterns, line caps and joins, `paint-order`, non-scaling strokes, SVG text alignment and marker/stop/filter colors. See [MDN: Fill and stroke](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fill_stroke).
+
+**When to use:** An icon in the color of the text, or a line that draws itself.
+
+**Gotchas:** It only works on SVG inside the HTML. A file in an `<img>` keeps its own colors.
 
 ### Fill & stroke
 
@@ -315,7 +321,7 @@ SVG presentation properties are broadly supported; `shape-rendering` and `alignm
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

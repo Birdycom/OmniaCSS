@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.6)
 
+### Form controls — what it does
+
 Accent and caret color, appearance, color scheme, resizable boxes, auto-growing fields and the customizable select. [All interactivity utilities](./index.md).
+
+**When to use:** Checkboxes in your brand color, or a text field that grows with its text.
+
+**Gotchas:** With `appearance: none` the browser draws nothing any more: the checked state has to come from your own CSS.
 
 ### Accent Color, Appearance, Caret & Color Scheme
 
@@ -282,7 +288,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 
