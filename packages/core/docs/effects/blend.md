@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/effects/blend (version 0.19.6)
 
 Control how an element's content blends with its background using `.mix-blend-{mode}`, and how an element's own background layers blend with `.bg-blend-{mode}`.
 
+### Blend Modes — what it does
+
+`mix-blend-mode` blends an element with whatever is painted _behind_ it (siblings and the parent's background), like layer modes in an image editor.
+
+**When to use:** Duotone images, text knocked out of a photo, glows (`screen`), shadows (`multiply`), highlight effects (`difference`).
+
+**Gotchas:** Blending reaches every ancestor layer up to the nearest stacking context, so wrap the group in `.isolate` to keep it contained; the result depends on both layers, so always check light and dark themes; and blending can hurt text contrast. See [MDN: mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode).
+
 ### Class reference
 
 | Class | Blending Effect |
@@ -38,8 +46,6 @@ Control how an element's content blends with its background using `.mix-blend-{m
 | `.bg-blend-exclusion` | background-blend-mode: exclusion |
 
 ### mix-blend-mode: all 16 modes
-
-**What it does:** `mix-blend-mode` blends an element with whatever is painted _behind_ it (siblings and the parent's background), like layer modes in an image editor. **When to use:** duotone images, text knocked out of a photo, glows (`screen`), shadows (`multiply`), highlight effects (`difference`). **Gotchas:** blending reaches every ancestor layer up to the nearest stacking context, so wrap the group in `.isolate` to keep it contained; the result depends on both layers, so always check light and dark themes; and blending can hurt text contrast. See [MDN: mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode).
 
 In every picture the same flat magenta circle lies on top of a flat landscape, a strip of six colors and a grey ramp. Only the blend mode of the circle changes. Look at where the circle crosses the white and the black end of the ramp: that is where the modes differ most.
 

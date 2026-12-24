@@ -246,8 +246,22 @@ function renderDemo(demo, url) {
 function isBlock(el) {
   if (!el.tag) return false;
   return HEADINGS.has(el.tag) || el.tag === "ul" || el.tag === "ol" || el.tag === "table" ||
-    el.tag === "blockquote" || el.tag === "pre" || el.tag === "hr" || el.tag === "summary" ||
+    el.tag === "blockquote" || el.tag === "pre" || el.tag === "hr" || el.tag === "summary" || el.tag === "dl" ||
     hasClass(el, "oc-demo") || BLOCKS.has(el.tag);
+}
+
+/** Render a <dl> with <div><dt>…</dt><dd>…</dd></div> rows as one "**Term:** text" paragraph per row. */
+function renderFacts(el, url) {
+  const rows = [];
+  const walk = (node) => {
+    for (const c of node.children) {
+      if (c.tag === "dt") rows.push(`**${inlineText(c, url)}:**`);
+      else if (c.tag === "dd") rows[rows.length - 1] += ` ${inlineText(c, url)}`;
+      else if (c.tag === "div") walk(c);
+    }
+  };
+  walk(el);
+  return rows.join("\n\n");
 }
 
 /** Render a list element; items joined with single newlines, nested lists indented 2 spaces per level. */
@@ -370,6 +384,7 @@ function renderBlock(el, url) {
     return `${"#".repeat(level)} ${inlineText(el, url)}`;
   }
   if (el.tag === "ul" || el.tag === "ol") return renderList(el, url, 0);
+  if (el.tag === "dl") return renderFacts(el, url);
   if (el.tag === "table") return renderTable(el, url);
   // There is no hover in Markdown: the notes of the cells stand under the table, so the hover hint goes; the swipe hint is
   // only for the narrow screen (a Markdown table has no sideways scroll), so it goes too.

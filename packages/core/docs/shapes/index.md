@@ -4,11 +4,17 @@ Source: https://omniacss.eu/docs/shapes/ (version 0.19.6)
 
 Clip elements to geometric shapes with `clip-path`, and let text flow around a floated shape with `shape-outside`. The `.clip-shape-*` classes use the newer `shape()` function for responsive curves. See [MDN: clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
 
+### Shapes & Clipping — what it does
+
+`clip-path` hides everything outside a shape; the hidden part no longer paints or receives pointer events.
+
+**When to use:** Non-rectangular images and cards, diagonal section edges, reveal animations.
+
+**Gotchas:** Clipping also cuts off the border, outline and box-shadow (draw the border with the `.clip-border-*` wrapper instead); percentages refer to the element's own box; and a clipped element still occupies its full rectangle in the layout. Use `mask` instead when you need soft, anti-aliased or gradient edges. See [MDN: clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
+
 ### Clip path — basic shapes
 
 Basic shapes and reference boxes. Everything outside the shape is hidden — including a normal `border`. For a border that follows the shape, wrap the element in `.clip-border-*` (see below).
-
-**What it does:** `clip-path` hides everything outside a shape; the hidden part no longer paints or receives pointer events. **When to use:** non-rectangular images and cards, diagonal section edges, reveal animations. **Gotchas:** clipping also cuts off the border, outline and box-shadow (draw the border with the `.clip-border-*` wrapper instead); percentages refer to the element's own box; and a clipped element still occupies its full rectangle in the layout. Use `mask` instead when you need soft, anti-aliased or gradient edges. See [MDN: clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
 
 | Class | CSS |
 | --- | --- |

@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/columns/ (version 0.19.6)
 
 Flow content into newspaper-style columns. Use `.cols-*` for a fixed number of columns or `.col-w-*` for an ideal column width; the gap utilities (`.gap-*`) set the space between them. The older `.columns-*` shorthand classes stay available. See [MDN: Multi-column layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_multicol_layout).
 
-**What it does:** multi-column layout flows one block of content into several columns, like a newspaper: the browser decides where each column breaks. **When to use:** long lists, tag clouds, short articles, link directories. **Gotchas:** columns balance their height by default (`.col-fill-balance`), so a fixed-height container fills the first column first only with `.col-fill-auto`; a heading can span all columns with `.col-span-all`; and content is read top to bottom per column, which is poor for long text on small screens. Prefer `.col-w-*` (a minimum width) over a fixed count so the number of columns adapts. See [MDN: columns](https://developer.mozilla.org/en-US/docs/Web/CSS/columns) and [MDN: column-rule](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule).
+### Multi-column Layout — what it does
+
+Multi-column layout flows one block of content into several columns, like a newspaper: the browser decides where each column breaks.
+
+**When to use:** Long lists, tag clouds, short articles, link directories.
+
+**Gotchas:** Columns balance their height by default (`.col-fill-balance`), so a fixed-height container fills the first column first only with `.col-fill-auto`; a heading can span all columns with `.col-span-all`; and content is read top to bottom per column, which is poor for long text on small screens. Prefer `.col-w-*` (a minimum width) over a fixed count so the number of columns adapts. See [MDN: columns](https://developer.mozilla.org/en-US/docs/Web/CSS/columns) and [MDN: column-rule](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule).
 
 ### Column count
 

@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/align-items (version 0.19.6)
 
 Align all children of a flex or grid container on the **cross axis** with `.align-items-{value}`.
 
+### Align Items — what it does
+
 **In one sentence:** `align-items` moves every item along the **cross axis**: top to bottom in a flex row, left to right in `.flex-col`, and up or down inside each cell in a grid.
+
+**When to use:** An icon next to a label, or cards of different height in one row.
+
+**Gotchas:** The container needs room to spare: when it is as high as its tallest item, that item cannot move.
 
 It sets the default `align-self` of every child. The default is `stretch`, which is why flex children are equally tall. Use `.align-items-center` for icon + label rows and `.align-items-baseline` when text of different sizes must share one line. Items with a fixed height are not stretched. To move items along the main axis use [`.justify-*`](./justify-content.md). See [MDN: align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items).
 

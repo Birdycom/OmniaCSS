@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/font-size (version 0.19.6)
 
 Utilities for setting the font size of an element using rem-based mapping.
 
+### Font Size — what it does
+
+The number is the size in rem: `.font-2` is 2rem, twice the normal text size.
+
+**When to use:** Titles, labels and small print.
+
+**Gotchas:** Below 0.8rem text becomes hard to read. Do not use a size to make something look like a heading: use the heading element.
+
 | Class | Value | px (at a 16px root) |
 | --- | --- | --- |
 | `.font-0.6` | 0.625rem | 10px |

@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/spacing/padding (version 0.19.6)
 
 Utilities for controlling the padding (inner space) of an element.
 
+### Padding — what it does
+
+Padding is the space **inside** the border, between the border and the content; the background of the element paints through it. Pick a side and a size: the green band is the padding, the label says how wide it is, and the blue content starts after it.
+
+**When to use:** Buttons, cards, inputs, any container whose content should not touch its edge.
+
+**Gotchas:** Padding adds to the element's size unless `box-sizing: border-box` is on (OmniaCSS' reset sets it, see Box sizing); padding cannot be negative or `auto`; percentages are relative to the parent's _width_, even for top and bottom. See [MDN: padding](https://developer.mozilla.org/en-US/docs/Web/CSS/padding).
+
 ### Common Utilities
 
 | Class Group | Values |
@@ -17,26 +25,6 @@ Utilities for controlling the padding (inner space) of an element.
 | `.p-block-start-{n}` `.p-block-end-{n}` | Logical: top / bottom in horizontal writing |
 | `.p-safe` | The device safe-area insets (notch, home bar): `env(safe-area-inset-*)` |
 | `.p-min` / `.p-max` | `min(1rem, 5vw)` / `max(0.5rem, 2vw)` |
-
-### Padding — what it does
-
-Padding is the space **inside** the border, between the border and the content. This box has `p-3`: the green band is 3rem (48px) wide on every side, and the blue content starts after it.
-
-#### Padding — what it does
-
-HTML:
-
-```html
-<div class="p-3">
-  <div>content</div>
-  <span>padding 3rem</span>
-  <span>padding 3rem</span>
-  <span>3rem</span>
-  <span>3rem</span>
-</div>
-```
-
-**What it does:** padding is the space _inside_ an element, between its border and its content; the element's background paints through it. **When to use:** buttons, cards, inputs, any container whose content should not touch its edge. **Gotchas:** padding adds to the element's size unless `box-sizing: border-box` is on (OmniaCSS' reset sets it, see Box sizing); padding cannot be negative or `auto`; percentages are relative to the parent's _width_, even for top and bottom. See [MDN: padding](https://developer.mozilla.org/en-US/docs/Web/CSS/padding).
 
 ### Padding sizes at a glance
 

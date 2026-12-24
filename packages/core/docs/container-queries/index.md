@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/container-queries/ (version 0.19.6)
 
 **Container queries** style elements based on the size of their container instead of the viewport. Turn an element into a query container with `.container-inline-size` (or the short alias `.cq-inline`), then use the `.cq-{xs|sm|md|lg|xl}:` variants on its children. **Containment** and **content-visibility** isolate rendering work for better performance. See [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
 
+### Container Queries — what it does
+
+A container query applies styles based on the width of a parent (the _query container_) rather than the viewport, so a component adapts to wherever you place it: a wide main column, a narrow sidebar or a modal.
+
+**When to use:** Reusable cards, widgets and form rows. Use the viewport prefixes (`md:`) for page-level layout and `cq-*:` for component-level layout.
+
+**Gotchas:** An element cannot query itself, only an ancestor; `inline-size` containment means the container no longer sizes itself from its children (give it a width); and a child never reacts to a container that is not `container-type`. See [MDN: container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
+
 ### Container type
 
 Makes an element a query container. `inline-size` is the one you need in most cases; `scroll-state` enables `@container scroll-state(...)` queries (stuck, snapped, scrollable, scrolled).
@@ -47,8 +55,6 @@ Same idea as the responsive `sm:`/`md:`/`lg:` prefixes, but measured against the
 | `.cq-xl:{utility}` | @container (min-width: 36rem) |
 | `.style-[--tone:warn]:{utility}` | @container style(--tone: warn), any utility, on demand |
 | `.style-[--tone:warn]/card:{utility}` | @container card style(--tone: warn), only the container named card |
-
-**What it does:** a container query applies styles based on the width of a parent (the _query container_) rather than the viewport, so a component adapts to wherever you place it: a wide main column, a narrow sidebar or a modal. **When to use:** reusable cards, widgets and form rows. Use the viewport prefixes (`md:`) for page-level layout and `cq-*:` for component-level layout. **Gotchas:** an element cannot query itself, only an ancestor; `inline-size` containment means the container no longer sizes itself from its children (give it a width); and a child never reacts to a container that is not `container-type`. See [MDN: container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries).
 
 Drag the bottom-right resize handle of the box below to resize the container: the grid switches between 1, 2 and 3 columns.
 

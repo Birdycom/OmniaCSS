@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/tables/border-collapse (version 0.19.6)
 
 Control whether table borders are collapsed into a single border or detached.
 
+### Border Collapse — what it does
+
 With `.border-collapse` neighbouring cells share one border line, which gives the classic grid look and is what most data tables want. `.border-separate` (the browser default) draws a border around every cell with a gap between them (see Border Spacing) and is the only mode in which `border-radius` works on cells. Gotchas: in collapse mode `border-spacing` is ignored, and conflicting borders are resolved by width, style and then element order. See [MDN: border-collapse](https://developer.mozilla.org/en-US/docs/Web/CSS/border-collapse).
+
+**When to use:** `collapse` for a table with thin lines, `separate` for cells with space or round corners.
+
+**Gotchas:** With `collapse`, `border-spacing` and the rounded corners of the table do nothing.
 
 | Class | Value |
 | --- | --- |

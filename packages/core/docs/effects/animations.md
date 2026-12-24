@@ -4,7 +4,15 @@ Source: https://omniacss.eu/docs/effects/animations (version 0.19.6)
 
 Standard motion patterns for loaders, notifications, and interaction feedback.
 
-**What it does:** the `.animate-*` classes start a ready-made `@keyframes` animation: `spin` rotates forever (loaders), `ping` scales and fades out (notification dots), `pulse` breathes the opacity (skeletons) and `bounce` hops vertically (scroll hints). **When to use:** status feedback and loading states, not decoration. **Gotchas:** infinite animations are distracting and costly, so use them sparingly; animations of `transform` and `opacity` are cheapest. **Reduced motion:** when the visitor asks for reduced motion, the OmniaCSS base styles cut every animation to one cycle of 0.01ms, so a spinner stands still: always give a loader a text such as "Saving…" too. For custom timing, delays and fill modes see [Animation Properties](./animation-properties.md). See [MDN: animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation).
+### Keyframe Animations — what it does
+
+The `.animate-*` classes start a ready-made `@keyframes` animation: `spin` rotates forever (loaders), `ping` scales and fades out (notification dots), `pulse` breathes the opacity (skeletons) and `bounce` hops vertically (scroll hints).
+
+**When to use:** Status feedback and loading states, not decoration.
+
+**Gotchas:** Infinite animations are distracting and costly, so use them sparingly; animations of `transform` and `opacity` are cheapest.
+
+**Reduced motion:** When the visitor asks for reduced motion, the OmniaCSS base styles cut every animation to one cycle of 0.01ms, so a spinner stands still: always give a loader a text such as "Saving…" too. For custom timing, delays and fill modes see [Animation Properties](./animation-properties.md). See [MDN: animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation).
 
 | Class | CSS |
 | --- | --- |

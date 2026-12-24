@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/size-icon (version 0.19.6)
 
 Set width and height at the same time with `.size-{n}`.
 
+### Icon & Square Size — what it does
+
 `.size-n` sets `width` and `height` to the same value, ideal for icons, avatars and square buttons. The number is the padding scale in rem (since 0.19.1, before: quarter rems): `.size-2` is 2rem (32px). Pair it with `.flex-shrink-0` so the box is not squeezed in a flex row, and with `.round-full` for circles. If you need a ratio rather than a fixed size, use `.aspect-1` with a width instead. See [MDN: width](https://developer.mozilla.org/en-US/docs/Web/CSS/width) and [MDN: height](https://developer.mozilla.org/en-US/docs/Web/CSS/height).
+
+**When to use:** Icons, avatars and square buttons.
+
+**Gotchas:** In a full flex row an icon can be squeezed. Add `.flex-shrink-0`.
 
 | Class | Value |
 | --- | --- |

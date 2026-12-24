@@ -6,6 +6,14 @@ Utilities for controlling the distance of positioned elements from their parent 
 
 **What:** `top`, `right`, `bottom`, `left` (and the `inset` shorthand) set how far a positioned element sits from the edges of its reference box. **When:** pin badges to a corner (`.absolute .top-0.5 .right-0.5`), stretch an overlay over its parent (`.absolute .inset-0`), put a dropdown right under its trigger (`.absolute .top-full`). **Gotchas:** insets do nothing on `position: static`; opposite insets on a box without explicit size stretch it (`left-0 right-0` makes it as wide as the parent); for direction-aware layouts prefer the logical variants on the [Writing Modes](../writing-modes/index.md#logical-inset) page. More: [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset).
 
+### Inset — what it does
+
+`inset` is the distance between a positioned element and the edges of its container. Pick one side, or all four at once.
+
+**When to use:** A badge in the corner of a card, or a layer over a whole image.
+
+**Gotchas:** It does nothing on a `static` element, and the container needs `.relative`.
+
 | Class Group | Values |
 | --- | --- |
 | `.top-{n}` | the padding scale 0, 0.2 (0.25rem), 0.5 (0.5rem), 1 (1rem), 2 (2rem) … 10 (10rem), full (100%), auto; negative: `.-top-{n}`; more than 10rem: `.top-[12]` (on-demand build) |

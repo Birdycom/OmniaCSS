@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/spacing/margin (version 0.19.6)
 
 Utilities for controlling the margin (outer space) of an element.
 
+### Margin — what it does
+
+Margin is the space **outside** the element. It pushes the element away from its container and its neighbours, and it never gets the background of the element. Pick a side and a size: the orange band is the margin, and the label says how wide it is.
+
+**When to use:** Spacing between siblings, centering a block with `.mh-auto`, nudging a single element. For spacing between many children, `gap` on a flex or grid parent is usually cleaner.
+
+**Gotchas:** Vertical margins of adjacent blocks _collapse_ (the larger one wins instead of adding up), margins of a first/last child can leak through a parent without padding or border, and `auto` only centers when the element has a width. See [MDN: margin](https://developer.mozilla.org/en-US/docs/Web/CSS/margin) and [margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing).
+
 ### Common Utilities
 
 | Class Group | Values |
@@ -17,29 +25,6 @@ Utilities for controlling the margin (outer space) of an element.
 | `.m-inline-{n}` `.m-inline-start-{n}` `.m-inline-end-{n}` | Logical: follows the reading direction (`margin-inline-*`), also with `-auto` |
 | `.m-block-{n}` `.m-block-start-{n}` `.m-block-end-{n}` | Logical: top / bottom in horizontal writing (`margin-block-*`) |
 | `.-m-{n}` / `.-mt-{n}` … `.-mv-{n}` | margin: -n (the positive step, negative), n = 0.1, 0.2, 0.3, 0.5, 1, 1.5, 2, 3, 4, 5 |
-
-### Margin — what it does
-
-Margin is the space **outside** the element. It pushes the element away from its container and its neighbours, and it never gets the element's background. The blue element has `m-3`: the orange band between it and the dashed container is 3rem (48px) on every side.
-
-#### Margin — what it does
-
-HTML:
-
-```html
-<style>
-  .sp-mel { position: relative; display: grid; place-items: center; min-block-size: 3.5rem; padding: 0.5rem 1rem; border-radius: 8px; background: var(--sp-el); color: var(--sp-el-fg); font-size: 1rem; font-weight: 700; text-align: center; }
-  .sp-mel[data-gap]::after { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: var(--oc-foreground); font: 700 0.8rem/1.2 var(--oc-font-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--oc-border); }
-  .sp-mel[data-gap]::after { content: attr(data-gap); position: absolute; inset-inline: 0px; inset-block-start: calc(100% + var(--sp-g) / 2); translate: 0px -50%; justify-self: center; inline-size: max-content; margin-inline: auto; }
-</style>
-<div class="sp-mel m-3">element</div>
-<span>margin 3rem</span>
-<span>margin 3rem</span>
-<span>3rem</span>
-<span>3rem</span>
-```
-
-**What it does:** margin sets the space _outside_ an element's border. It pushes neighbours away and never gets the element's background. **When to use:** spacing between siblings, centering a block with `.mh-auto`, nudging a single element. For spacing between many children, `gap` on a flex or grid parent is usually cleaner. **Gotchas:** vertical margins of adjacent blocks _collapse_ (the larger one wins instead of adding up), margins of a first/last child can leak through a parent without padding or border, and `auto` only centers when the element has a width. See [MDN: margin](https://developer.mozilla.org/en-US/docs/Web/CSS/margin) and [margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing).
 
 ### Margin sizes at a glance
 

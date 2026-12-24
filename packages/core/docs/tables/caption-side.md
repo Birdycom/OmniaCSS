@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/tables/caption-side (version 0.19.6)
 
 Choose whether a table caption is shown above or below the table.
 
+### Caption Side — what it does
+
 A `<caption>` gives a table an accessible name and a visible title. By default it sits on top; `.caption-bottom` moves it below, which suits source notes and figure-style captions. The class goes on the _table_ (or the caption itself) and it is the caption, not the table, that is aligned with `text-align`. Prefer a real caption over a heading nearby, because assistive technology announces it together with the table. See [MDN: caption-side](https://developer.mozilla.org/en-US/docs/Web/CSS/caption-side).
+
+**When to use:** Every table with data: the caption tells what the table is about.
+
+**Gotchas:** The caption is always read first by a screen reader, also when it stands below the table.
 
 | Class | Value |
 | --- | --- |

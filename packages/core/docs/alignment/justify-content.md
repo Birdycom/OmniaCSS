@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/justify-content (version 0.19.6)
 
 Distribute free space along the **main axis** of a flex or grid container using `.justify-{value}`.
 
+### Justify Content — what it does
+
 **In one sentence:** `justify-content` moves the items along the **main axis**: left to right in a flex row, top to bottom in `.flex-col`, and the column tracks in a grid.
+
+**When to use:** A toolbar with buttons at both ends, or a centered group of buttons.
+
+**Gotchas:** It only divides space that is left over. An item with `flex-grow` takes that space first.
 
 It decides where the items (flex) or tracks (grid) sit when they do not fill the whole container. Use it for headers and toolbars (`.justify-between`), centred button groups and pagination. It only has an effect when there is leftover space: with `.flex-1` children or a grid of `1fr` columns there is nothing to hand out. To move items on the other axis use [`.align-items-*`](./align-items.md). See [MDN: justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content).
 

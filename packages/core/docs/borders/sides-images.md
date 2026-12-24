@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/sides-images (version 0.19.6)
 
 Style each side of a border separately, use logical sides that follow the writing direction, round single corners and paint borders with images or gradients (`border-image`). Widths per side (`.border-t*`) and radius presets (`.round-*`) are on the [Border-width](./border-width.md) and [Border-radius](./border-radius.md) pages. See [MDN: border-image](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image).
 
-**What it does:** this page covers the less common border tools: per-side style and color, logical sides (`border-s-*` follow the writing direction, so they flip in right-to-left languages), rounded corners per corner and per logical corner, and `border-image` for gradient or striped borders. **When to use:** callouts with an accent side, RTL-ready designs, gradient borders. **Gotchas:** `border-image` ignores `border-radius` (use a background gradient on a padded wrapper for rounded gradient borders); logical properties need a consistent `dir`; and per-side colors meet at diagonal joins. See [MDN: border-image](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) and [MDN: border-inline-start](https://developer.mozilla.org/en-US/docs/Web/CSS/border-inline-start).
+### Border Sides & Images — what it does
+
+This page covers the less common border tools: per-side style and color, logical sides (`border-s-*` follow the writing direction, so they flip in right-to-left languages), rounded corners per corner and per logical corner, and `border-image` for gradient or striped borders.
+
+**When to use:** Callouts with an accent side, RTL-ready designs, gradient borders.
+
+**Gotchas:** `border-image` ignores `border-radius` (use a background gradient on a padded wrapper for rounded gradient borders); logical properties need a consistent `dir`; and per-side colors meet at diagonal joins. See [MDN: border-image](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) and [MDN: border-inline-start](https://developer.mozilla.org/en-US/docs/Web/CSS/border-inline-start).
 
 ### Per-side style & color
 

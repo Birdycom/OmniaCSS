@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/outline-color (version 0.19.6)
 
 **Outline color** sets the colour of the outline. Use `.outline-transparent` or `.outline-current` for neutrals; the full palette is available as `.outline-{name}-{step}` (Omnia/HTML) and `.outline-{name}` (RAL). Combine with outline width and style. See [Colors](../colors/index.md) for the full palette. Values from `$outlinecolors` and palette generation in `_borders_outlines.scss`.
 
-**What it does:** `outline-color` sets the color of the outline, the line that is drawn around an element outside its border without affecting layout. **When to use:** focus rings, selection and validation highlights, debug frames. **Gotchas:** like `border` an outline needs a style and width to appear (`.outline-solid .outline-2`); the default color is `currentcolor` (browsers also draw a default focus ring in the accent color); and the ring must have 3:1 contrast with its surroundings in both color schemes. See [MDN: outline-color](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-color).
+### Outline-color — what it does
+
+`outline-color` sets the color of the outline, the line that is drawn around an element outside its border without affecting layout.
+
+**When to use:** Focus rings, selection and validation highlights, debug frames.
+
+**Gotchas:** Like `border` an outline needs a style and width to appear (`.outline-solid .outline-2`); the default color is `currentcolor` (browsers also draw a default focus ring in the accent color); and the ring must have 3:1 contrast with its surroundings in both color schemes. See [MDN: outline-color](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-color).
 
 ### CSS classes
 

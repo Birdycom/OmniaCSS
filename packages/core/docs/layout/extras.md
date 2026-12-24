@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/extras (version 0.19.6)
 
 Properties that complete the layout families: the `inset` shorthand, logical min/max sizes, `flex-flow`, named grid areas, `margin-trim`, logical overflow/overscroll/scroll spacing, safe-area padding for notched phones, `zoom`, `all`, mask shorthands and print pages. See [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset).
 
-**What it covers:** smaller layout properties that do not fit elsewhere: `inset` (offsets for positioned elements), `flex-flow` and named grid areas, logical overflow/scroll properties, safe areas for notched screens, `zoom`, and `mask` for fading content. **When to use:** reach for the logical (`-inline`/`-block`) variants when you need RTL-ready layouts, and for `mask-fade-*` when a gradient fade is nicer than a hard clip. **Gotchas:** `inset` only has an effect on positioned elements; `zoom` is non-standard in older browsers and changes layout size; masks hide content visually but not from assistive tech. See [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset) and [MDN: mask](https://developer.mozilla.org/en-US/docs/Web/CSS/mask).
+### Layout Extras — what it does
+
+Smaller layout properties that do not fit elsewhere: `inset` (offsets for positioned elements), `flex-flow` and named grid areas, logical overflow/scroll properties, safe areas for notched screens, `zoom`, and `mask` for fading content.
+
+**When to use:** Reach for the logical (`-inline`/`-block`) variants when you need RTL-ready layouts, and for `mask-fade-*` when a gradient fade is nicer than a hard clip.
+
+**Gotchas:** `inset` only has an effect on positioned elements; `zoom` is non-standard in older browsers and changes layout size; masks hide content visually but not from assistive tech. See [MDN: inset](https://developer.mozilla.org/en-US/docs/Web/CSS/inset) and [MDN: mask](https://developer.mozilla.org/en-US/docs/Web/CSS/mask).
 
 ### Inset & logical sizes
 

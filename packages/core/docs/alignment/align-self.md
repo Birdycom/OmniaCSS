@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/align-self (version 0.19.6)
 
 Override the cross-axis alignment of one single child with `.align-self-{value}`.
 
+### Align Self — what it does
+
 **In one sentence:** `align-self` moves **one** item along the **cross axis** (top to bottom in a flex row, left to right in `.flex-col`, up or down in a grid cell) and overrides the container's `align-items`.
+
+**When to use:** One item has to sit differently from the others in the same row.
+
+**Gotchas:** An `auto` margin on the item wins: then `align-self` does nothing.
 
 It is set on the _child_, never on the container. Typical use: keep one button at its natural width in a card, or keep a badge at the top while everything else is centred. `auto` means "do what the parent's align-items says". In flexbox, an auto margin (`.mt-auto`) wins over `align-self`. See [MDN: align-self](https://developer.mozilla.org/en-US/docs/Web/CSS/align-self).
 

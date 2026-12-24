@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/width (version 0.19.6)
 
 Utilities for setting the width of an element using rem-based scales, percentages or intrinsic keywords.
 
+### Width — what it does
+
 Width utilities set `width` (the inline size in horizontal writing modes). Use the scale for fixed components, fractions for proportional columns and the keywords when the content should decide: `.w-fit` shrink-wraps but never exceeds the available space, `.w-min` is the narrowest possible (longest word), `.w-max` never wraps. `.w-full` is 100% of the parent's content box, so it overflows once you add padding and border without `box-sizing: border-box`; `.w-stretch` fills the container _including_ margins. See [MDN: width](https://developer.mozilla.org/en-US/docs/Web/CSS/width).
+
+**When to use:** A fixed column, a field that fills its container, or a button as wide as its text.
+
+**Gotchas:** A fixed width does not fit every screen. Add `.max-w-full` so it can become smaller.
 
 ### Scale Classes
 

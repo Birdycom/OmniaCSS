@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/effects/transforms (version 0.19.6)
 
 Resize and rotate elements with `.scale-{n}` and `.rotate-{deg}`. They use the individual CSS properties `scale` and `rotate`, so each class works on its own and classes combine freely (no extra `.transform` class needed). In every example the dashed outline shows the original place of the box.
 
-**What it does:** `scale` grows or shrinks an element and `rotate` turns it, both around the `transform-origin` (the center by default, change it with `.origin-*`). **When to use:** hover and focus feedback, icons, decorative tilts. **Gotchas:** transforms do not change layout (neighbours do not move and the original space stays reserved), they create a stacking context, and scaling text can make it blurry. These classes use the individual `scale` and `rotate` properties, so they combine without overriding each other. See [MDN: scale](https://developer.mozilla.org/en-US/docs/Web/CSS/scale), [MDN: rotate](https://developer.mozilla.org/en-US/docs/Web/CSS/rotate) and [MDN: transform-origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+### Scale & Rotate — what it does
+
+`scale` grows or shrinks an element and `rotate` turns it, both around the `transform-origin` (the center by default, change it with `.origin-*`).
+
+**When to use:** Hover and focus feedback, icons, decorative tilts.
+
+**Gotchas:** Transforms do not change layout (neighbours do not move and the original space stays reserved), they create a stacking context, and scaling text can make it blurry. These classes use the individual `scale` and `rotate` properties, so they combine without overriding each other. See [MDN: scale](https://developer.mozilla.org/en-US/docs/Web/CSS/scale), [MDN: rotate](https://developer.mozilla.org/en-US/docs/Web/CSS/rotate) and [MDN: transform-origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
 
 | Class | CSS |
 | --- | --- |

@@ -26,6 +26,7 @@ import { REPO, CONTENT } from "./site.mjs";
 import { whatsNewHtml } from "./whats-new.mjs";
 import { releaseNotesHtml } from "./release-notes.mjs";
 import { countOf } from "./counts.mjs";
+import { docsHead } from "./docs-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
@@ -363,6 +364,8 @@ export function transform(content, route = "", { head = "" } = {}) {
   for (const el of [...body.querySelectorAll("oc-release-notes")]) replaceWithHtml(document, el, releaseNotesHtml());
   // 0b. <oc-count of="components">: totals of OmniaUI (lib/counts.mjs).
   for (const el of [...body.querySelectorAll("oc-count")]) el.replaceWith(document.createTextNode(countOf(el.getAttribute("of"))));
+  // 0c. Docs pages about CSS: "what it does", the interactive drawing and the facts under the title (lib/docs-parts.mjs).
+  docsHead(body, route);
 
   // 1. Demo panels: a bar (title, Preview | code tabs, preview widths) -> preview -> one code panel per tab.
   //    Every <oc-code> child becomes a tab (HTML, CSS, Vue, React, Blade …); without one, code comes from the preview.
@@ -597,7 +600,9 @@ export function transform(content, route = "", { head = "" } = {}) {
     }
   }
   for (const el of [...body.querySelectorAll("oc-compat")]) {
-    replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean)));
+    // links="id id …" and notes="text|text|…" (same order as features) turn the table into an overview of the page itself.
+    const links = el.getAttribute("links")?.split(/\s+/).filter(Boolean);
+    replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean), { links, notes: el.getAttribute("notes")?.split("|") }));
   }
 
   // 4. "Show more" tables without JavaScript

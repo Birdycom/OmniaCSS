@@ -6,6 +6,14 @@ Control the stacking order of elements that overlap.
 
 **What:** `z-index` orders overlapping boxes inside a _stacking context_; higher numbers paint on top. **When:** dropdowns above content, sticky headers above scrolling rows, overlays above everything. **Gotchas:** `z-index` only works on positioned elements (anything but `static`) and on flex or grid children; a parent that creates a stacking context (`position` + `z-index`, `opacity < 1`, `transform`, `isolation: isolate`) traps its children, so `.z-50` inside a low parent still loses to a sibling of that parent. Keep a small scale (the 0 to 50 steps here) instead of ever larger numbers. More: [MDN: Understanding z-index](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index).
 
+### Stacking / Z-Index — what it does
+
+`z-index` decides which of two overlapping elements is on top: the higher number wins.
+
+**When to use:** Elements that overlap, such as a sticky header above the content.
+
+**Gotchas:** It works on positioned elements and on flex and grid items, and only inside the same stacking context.
+
 | Class | Value |
 | --- | --- |
 | `.z-0` | 0 |

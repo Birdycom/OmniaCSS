@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/effects/shadows (version 0.19.6)
 
 Elevation effects using `.shadow-{size}`, tinted with `.shadow-{color}` or any `--oc-shadow-color`.
 
+### Box Shadows — what it does
+
+A shadow lifts an element from the page. The larger the class, the higher the element seems to float.
+
+**When to use:** Cards, menus and dialogs that lie above the page.
+
+**Gotchas:** A parent with `overflow: hidden` cuts the shadow off. A shadow takes no space of its own.
+
 | Class | box-shadow (light scheme; the dark scheme uses a much stronger alpha) |
 | --- | --- |
 | `.shadow-none` | none |

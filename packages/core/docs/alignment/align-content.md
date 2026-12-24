@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/align-content (version 0.19.6)
 
 Distribute the **lines** of a multi-line flex container, the rows of a grid, or the content of a block container along the cross axis.
 
+### Align Content — what it does
+
 **In one sentence:** `align-content` moves whole **lines** (rows) along the **cross axis**: the lines of a wrapping flex row, the rows of a grid, or the content of a plain block, top to bottom.
+
+**When to use:** A flex row that wraps, or a grid, that is taller than its lines.
+
+**Gotchas:** A flex container needs `flex-wrap`: without it there is only one line, and nothing moves.
 
 It packs lines, not single items, inside a container that is taller than its content. So it only shows up when there is more than one line: `.flex.wrap`, a grid with extra height, or (since Chrome 123 / Firefox 125 / Safari 17.4) a plain block container. For a single flex line use [`.align-items-*`](./align-items.md) instead. See [MDN: align-content](https://developer.mozilla.org/en-US/docs/Web/CSS/align-content).
 

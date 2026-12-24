@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/gradients/ (version 0.19.6)
 
 Compose gradients from two kinds of classes: a **shape/direction** class (`.bg-linear-to-r`, `.bg-radial`, `.bg-conic`, …) and **color stops** (`.from-{color}`, optional `.via-{color}`, `.to-{color}`) for every Omnia color plus `white`, `black`, `current` and `transparent`. See [MDN: gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient).
 
-**What it does:** CSS gradients are generated images: _linear_ blends along a line, _radial_ out from a point, _conic_ around a point. The classes set the shape and the `.from-*`, `.via-*` and `.to-*` classes set the stops from Omnia colors. **When to use:** hero backgrounds, buttons, borders (via `border-image`), gradient text, progress and chart backgrounds. **Gotchas:** a gradient is a `background-image`, so it replaces other background images and can be tinted with `background-blend-mode`; the default interpolation is sRGB which can look muddy between complementary colors (use `in oklch`); and gradients are not animatable directly (use `@property` or move the background position). See [MDN: gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient) and [MDN: linear-gradient()](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient).
+### Gradients — what it does
+
+CSS gradients are generated images: _linear_ blends along a line, _radial_ out from a point, _conic_ around a point. The classes set the shape and the `.from-*`, `.via-*` and `.to-*` classes set the stops from Omnia colors.
+
+**When to use:** Hero backgrounds, buttons, borders (via `border-image`), gradient text, progress and chart backgrounds.
+
+**Gotchas:** A gradient is a `background-image`, so it replaces other background images and can be tinted with `background-blend-mode`; the default interpolation is sRGB which can look muddy between complementary colors (use `in oklch`); and gradients are not animatable directly (use `@property` or move the background position). See [MDN: gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient) and [MDN: linear-gradient()](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient).
 
 ### Linear gradients
 

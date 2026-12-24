@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/text-align (version 0.19.6)
 
 Utilities for controlling the horizontal alignment of text.
 
+### Text Align — what it does
+
+Places the lines of a text inside its box: left, centered, right, or stretched to both edges.
+
+**When to use:** Numbers in a table (right), or a short title above a page (center).
+
+**Gotchas:** Long centered text is hard to read, and justified text gets wide gaps in a narrow column.
+
 | Class | Value |
 | --- | --- |
 | `.text-left` | text-align: left |

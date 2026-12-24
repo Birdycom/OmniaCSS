@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/overflow (version 0.19.6)
 
 Control how content behaves when it overflows an element's dimensions.
 
-**What it does:** `overflow` decides what happens to content that does not fit its box: show it (`visible`), cut it (`hidden`, `clip`) or let people scroll (`auto`, `scroll`). The `-x` and `-y` variants set one axis, and `overscroll-*` controls scroll chaining. **When to use:** scroll panels, rounded image crops, truncation. **Gotchas:** any value other than `visible`/`clip` on one axis turns the other `visible` into `auto`; `hidden` still allows programmatic scrolling while `clip` does not; `overflow` on an ancestor breaks `position: sticky`. See [MDN: overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow) and [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
+### Overflow — what it does
+
+`overflow` decides what happens to content that does not fit its box: show it (`visible`), cut it (`hidden`, `clip`) or let people scroll (`auto`, `scroll`). The `-x` and `-y` variants set one axis, and `overscroll-*` controls scroll chaining.
+
+**When to use:** Scroll panels, rounded image crops, truncation.
+
+**Gotchas:** Any value other than `visible`/`clip` on one axis turns the other `visible` into `auto`; `hidden` still allows programmatic scrolling while `clip` does not; `overflow` on an ancestor breaks `position: sticky`. See [MDN: overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow) and [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
 
 | Class | Value |
 | --- | --- |

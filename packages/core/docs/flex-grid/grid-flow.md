@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/grid-flow (version 0.19.6)
 
 Control the auto-placement algorithm for items in a grid using `.grid-flow-{type}`.
 
+### Grid Auto Flow — what it does
+
 Auto-placement puts every item in the next free cell. `row` (default) fills rows left to right, `col` fills columns top to bottom (you then set the number of rows with `.grid-rows-n`). By default the cursor never moves back, so a wide item that does not fit leaves a hole. `dense` lets later, smaller items backfill those holes. Gotcha: dense packing changes the visual order but not the DOM order, which hurts keyboard and screen reader users, so avoid it for content that has a meaning in sequence (use it for galleries and tiles). See [MDN: grid-auto-flow](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-flow).
+
+**When to use:** Fill a grid column by column, or fill the holes that wide items leave.
+
+**Gotchas:** `dense` can show items in another order than the HTML, which confuses people who use Tab.
 
 | Class | Placement Algorithm |
 | --- | --- |

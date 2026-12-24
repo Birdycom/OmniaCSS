@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/grow-shrink (version 0.19.6)
 
 Control how flex items share leftover space (grow) or give up space when the container is too small (shrink).
 
+### Grow & Shrink — what it does
+
 `flex-grow` distributes _extra_ space among items in proportion to their grow factor; `flex-shrink` decides who gives up space when the content is too wide. By default items do not grow (0) but do shrink (1), which is why long rows squeeze before they overflow. Use `.flex-shrink-0` on fixed elements such as avatars and icons, and `.flex-grow` on the item that should absorb the free space. A shrinking item never goes below its min-content size unless you set `.min-w-0`. See [MDN: flex-grow](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-grow) and [MDN: flex-shrink](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink).
+
+**When to use:** A search field that fills the row, next to a button that keeps its size.
+
+**Gotchas:** Long text does not shrink below its longest word. Add `.min-w-0` to allow it.
 
 | Class | Behavior |
 | --- | --- |

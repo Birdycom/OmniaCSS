@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/grid-col-span (version 0.19.6)
 
 Let a grid item cover more than one column track with `.col-span-{n}`.
 
+### Column Span — what it does
+
 `grid-column: span n` makes the item as wide as _n_ tracks and lets the auto-placement algorithm place it where it fits. `.col-span-full` (`1 / -1`) always covers the complete explicit grid, however many columns it has. If the span is larger than the number of columns, the browser adds implicit columns, so keep it in range. See [MDN: grid-column](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column).
+
+**When to use:** A wide card or a full-width field in a grid of columns.
+
+**Gotchas:** A span larger than the number of columns adds extra columns and makes the grid too wide.
 
 | Class | Span Amount |
 | --- | --- |

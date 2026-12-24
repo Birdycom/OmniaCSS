@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/grid-cols (version 0.19.6)
 
 Define the column tracks of a grid with `.grid-cols-{n}`.
 
+### Grid Columns — what it does
+
 `.grid-cols-3` creates three equal columns with `repeat(3, minmax(0, 1fr))`. The `minmax(0, 1fr)` matters: plain `1fr` can never shrink below the content width, so a long word or image would blow the track open. Items fill the columns row by row and add implicit rows as needed. Use a breakpoint prefix to change the column count responsively. See [MDN: grid-template-columns](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns).
+
+**When to use:** Cards or fields in equal columns.
+
+**Gotchas:** The number of columns is fixed: use fewer on small screens, such as `.grid-cols-1` with `.md:grid-cols-3`.
 
 | Class | Grid Template Columns |
 | --- | --- |

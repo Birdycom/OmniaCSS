@@ -4,7 +4,15 @@ Source: https://omniacss.eu/docs/effects/transitions (version 0.19.6)
 
 Animate the change between two states (for example normal → `:hover`) with `.transition-{property}`, `.duration-{ms}`, `.ease-{curve}` and `.delay-{ms}`. Nothing moves until a value changes: every demo below reacts when you hover it, focus it with the keyboard, or press its Run button.
 
-**What it does:** a transition animates a property from its old to its new value when it changes, instead of switching instantly. You choose _which_ property (`.transition-*`), _how long_ (`.duration-*`), _how it accelerates_ (`.ease-*`) and _when it starts_ (`.delay-*`). **When to use:** hover, focus and state changes: color, opacity, shadow, transform. **Gotchas:** the `.transition-*` classes only set the property, so always add a `.duration-*` (without one the duration is 0 and nothing animates); put the transition classes on the base state, not only on `:hover`, or the way back is instant; `transition-all` is convenient but animates everything (including layout properties); `display` and `height: auto` do not animate without `transition-behavior: allow-discrete` / `interpolate-size`. **Reduced motion:** OmniaCSS shortens every transition to 0.01ms when the visitor asks for reduced motion, so the demos below then jump straight to their end state. See [MDN: transition](https://developer.mozilla.org/en-US/docs/Web/CSS/transition).
+### Transitions — what it does
+
+A transition animates a property from its old to its new value when it changes, instead of switching instantly. You choose _which_ property (`.transition-*`), _how long_ (`.duration-*`), _how it accelerates_ (`.ease-*`) and _when it starts_ (`.delay-*`).
+
+**When to use:** Hover, focus and state changes: color, opacity, shadow, transform.
+
+**Gotchas:** The `.transition-*` classes only set the property, so always add a `.duration-*` (without one the duration is 0 and nothing animates); put the transition classes on the base state, not only on `:hover`, or the way back is instant; `transition-all` is convenient but animates everything (including layout properties); `display` and `height: auto` do not animate without `transition-behavior: allow-discrete` / `interpolate-size`.
+
+**Reduced motion:** OmniaCSS shortens every transition to 0.01ms when the visitor asks for reduced motion, so the demos below then jump straight to their end state. See [MDN: transition](https://developer.mozilla.org/en-US/docs/Web/CSS/transition).
 
 ### Transition property
 

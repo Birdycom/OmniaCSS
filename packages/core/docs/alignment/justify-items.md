@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/justify-items (version 0.19.6)
 
 Align grid items along the **inline axis** inside their grid area using `.justify-items-{value}`.
 
+### Justify Items — what it does
+
 **In one sentence:** `justify-items` moves every grid item along the **inline axis** (left to right) inside **its own cell**; it works in grid, and flexbox ignores it.
+
+**When to use:** Every item in a grid has to be at the start, center or end of its cell.
+
+**Gotchas:** It does nothing in a flex container. Use `justify-content` there.
 
 It sets the default `justify-self` of all items in a grid. Each item moves inside its own cell, so you only see an effect when the item is narrower than the cell. The default is `stretch`, which fills the cell. `left` and `right` ignore the writing direction, `start` and `end` follow it. In flexbox use [`.justify-content`](./justify-content.md) or auto margins instead. See [MDN: justify-items](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-items).
 

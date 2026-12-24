@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/backgrounds (version 0.19.6)
 
 Utilities for controlling background images, gradients, and positioning.
 
-**What it does:** these classes control the layers of a `background`: the image or gradient, its size, position, repeat, attachment and the box it is clipped or positioned to. **When to use:** hero images, patterns, textured panels, gradient text. **Gotchas:** `bg-cover` and `bg-contain` only make sense for images with an intrinsic size (a plain gradient always fills the box); `bg-fixed` is ignored or janky on many mobile browsers; and a background is not read by assistive technology, so keep meaningful images in `<img>`. See [MDN: background](https://developer.mozilla.org/en-US/docs/Web/CSS/background), [MDN: background-position](https://developer.mozilla.org/en-US/docs/Web/CSS/background-position) and [MDN: background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip).
+### Backgrounds — what it does
+
+These classes control the layers of a `background`: the image or gradient, its size, position, repeat, attachment and the box it is clipped or positioned to.
+
+**When to use:** Hero images, patterns, textured panels, gradient text.
+
+**Gotchas:** `bg-cover` and `bg-contain` only make sense for images with an intrinsic size (a plain gradient always fills the box); `bg-fixed` is ignored or janky on many mobile browsers; and a background is not read by assistive technology, so keep meaningful images in `<img>`. See [MDN: background](https://developer.mozilla.org/en-US/docs/Web/CSS/background), [MDN: background-position](https://developer.mozilla.org/en-US/docs/Web/CSS/background-position) and [MDN: background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip).
 
 | Class Group | Available Utilities |
 | --- | --- |

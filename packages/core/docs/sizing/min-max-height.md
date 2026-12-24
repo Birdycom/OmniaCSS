@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/min-max-height (version 0.19.6)
 
 Set a floor or a ceiling for the height of an element.
 
+### Min/Max Height — what it does
+
 `min-height` reserves space (cards that should align, full-height pages) while still letting content grow; `max-height` caps the box and, together with `overflow-auto`, creates a scroll area. Avoid fixed heights for text: they overflow when users enlarge fonts. `.min-h-screen` is `100vh`; on mobile prefer `.min-h-dvh`. A percentage `max-height` needs a parent with a definite height. See [MDN: min-height](https://developer.mozilla.org/en-US/docs/Web/CSS/min-height) and [MDN: max-height](https://developer.mozilla.org/en-US/docs/Web/CSS/max-height).
+
+**When to use:** A card with a minimum height, or a list that scrolls after a certain height.
+
+**Gotchas:** Content runs out of a `max-height` unless you add `.overflow-auto`.
 
 ### Common Utilities
 

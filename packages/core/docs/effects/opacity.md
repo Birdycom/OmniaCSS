@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/effects/opacity (version 0.19.6)
 
 Control the transparency of an element with `.opacity-{value}`.
 
-**What it does:** `opacity` makes an element and _everything inside it_ partially transparent (0 invisible, 1 solid). **When to use:** disabled states, hover fades, dimmed secondary content, fade-in/out transitions. **Gotchas:** children cannot be more opaque than their parent, an opacity below 1 creates a stacking context, and an element at `opacity-0` is still clickable and focusable: add `visibility: hidden` or `inert` if it should disappear for good. To make only the background see-through, use a translucent color (`oklch(from var(--oc-primary) l c h / 0.5)` or `color-mix()`) instead. See [MDN: opacity](https://developer.mozilla.org/en-US/docs/Web/CSS/opacity).
+### Opacity — what it does
+
+`opacity` makes an element and _everything inside it_ partially transparent (0 invisible, 1 solid).
+
+**When to use:** Disabled states, hover fades, dimmed secondary content, fade-in/out transitions.
+
+**Gotchas:** Children cannot be more opaque than their parent, an opacity below 1 creates a stacking context, and an element at `opacity-0` is still clickable and focusable: add `visibility: hidden` or `inert` if it should disappear for good. To make only the background see-through, use a translucent color (`oklch(from var(--oc-primary) l c h / 0.5)` or `color-mix()`) instead. See [MDN: opacity](https://developer.mozilla.org/en-US/docs/Web/CSS/opacity).
 
 | Class | CSS Output |
 | --- | --- |

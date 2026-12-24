@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/lists/ (version 0.19.6)
 
 Utilities for list markers (type, position, image) and for CSS counters, which number any element — not only list items. See [MDN: Using CSS counters](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters).
 
+### Lists & Counters — what it does
+
+The class sets the marker in front of every item: a dot, a square, a number, a letter, or nothing.
+
+**When to use:** Steps in an order (numbers), loose points (dots), or a menu (no marker).
+
+**Gotchas:** Safari can stop announcing a list without markers as a list. Add `role="list"`.
+
 ### List style type
 
 `list-style-type` picks the marker for `<ul>`, `<ol>` and any element with `display: list-item`. Besides bullets and decimal numbers it offers alphabetic, roman, greek and many international systems; the `disclosure-*` markers are the open/closed triangles used by `<details>`. Gotcha: `list-style-type: none` removes the list role in Safari VoiceOver, so add `role="list"` when you reset the markers of a navigation or card list. An unknown type falls back to `decimal` or `disc`. See [MDN: list-style-type](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type).

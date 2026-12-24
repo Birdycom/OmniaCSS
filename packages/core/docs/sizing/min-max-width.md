@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/min-max-width (version 0.19.6)
 
 Constrain how narrow or wide an element may become while its width stays flexible.
 
+### Min/Max Width — what it does
+
 `max-width` keeps a box from growing beyond a limit while still allowing it to shrink: it is the right tool for readable text columns (`.max-w-prose` is `65ch`) and responsive cards, where a fixed `width` would overflow small screens. `min-width` prevents shrinking, e.g. buttons or flex items; a flex item that must be allowed to shrink below its content needs `.min-w-0`. `max-width` overrides `width`, `min-width` overrides both. See [MDN: max-width](https://developer.mozilla.org/en-US/docs/Web/CSS/max-width) and [MDN: min-width](https://developer.mozilla.org/en-US/docs/Web/CSS/min-width).
+
+**When to use:** Lines of text that stay short enough to read, or a button that never becomes too small.
+
+**Gotchas:** When both apply, `min-width` wins over `max-width`.
 
 ### Max-Width Scale
 

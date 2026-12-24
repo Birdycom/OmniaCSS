@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/border-color (version 0.19.6)
 
 **Border color** sets the colour of the border. Use `.border-transparent` for an invisible border that still reserves space, or `.border-current` to match the element’s text color. The full Omnia and HTML palette is available as `.border-{name}-{step}` (e.g. `.border-dodgerblue-50`); RAL colors as `.border-{name}`. See [Colors](../colors/index.md) for the full palette. Neutrals from `$bordercolors`; palette classes are generated in `_borders_outlines.scss`.
 
-**What it does:** `border-color` sets the color of the border; the border only shows when it has a style and a width (use `.border-solid` plus a width class). Per side variants exist in the Sides & Images page. **When to use:** cards, inputs, dividers, state colors (error, success). **Gotchas:** without a style the border is invisible even with a color; the default color is `currentcolor`, so a border inherits the text color; and transparent borders still take space (handy to avoid layout shift between states). The `-mix-*` classes blend the palette color with transparency. See [MDN: border-color](https://developer.mozilla.org/en-US/docs/Web/CSS/border-color).
+### Border-color — what it does
+
+`border-color` sets the color of the border; the border only shows when it has a style and a width (use `.border-solid` plus a width class). Per side variants exist in the Sides & Images page.
+
+**When to use:** Cards, inputs, dividers, state colors (error, success).
+
+**Gotchas:** Without a style the border is invisible even with a color; the default color is `currentcolor`, so a border inherits the text color; and transparent borders still take space (handy to avoid layout shift between states). The `-mix-*` classes blend the palette color with transparency. See [MDN: border-color](https://developer.mozilla.org/en-US/docs/Web/CSS/border-color).
 
 ### CSS classes
 

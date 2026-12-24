@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/flex-grid/grid-rows (version 0.19.6)
 
 Define row tracks with `.grid-rows-{n}` and let items span rows with `.row-span-{n}`.
 
+### Grid Rows — what it does
+
+`.grid-rows-{n}` divides the grid into that many rows of equal height. Together with `.grid-flow-col` the items fill the grid column by column.
+
+**When to use:** Lists that run from top to bottom and then continue in the next column.
+
+**Gotchas:** The rows are equally tall, so one long item makes all rows higher.
+
 ### Template Rows
 
 Rows are normally created automatically, so `.grid-rows-n` is only needed when you want a fixed number of equal-height rows, most often together with `.grid-flow-col` (fill columns first) or a container with a fixed height. Each row is `minmax(0, 1fr)`, so they divide the available height, which means the container needs a height of its own. See [MDN: grid-template-rows](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows).

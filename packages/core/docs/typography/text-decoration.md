@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/text-decoration (version 0.19.6)
 
 Utilities for controlling the decoration (lines, styles, and thickness) of text.
 
+### Text Decoration — what it does
+
+Draws a line under, over or through the text. A second class sets the style of that line.
+
+**When to use:** Links in running text, old prices, and words with a spelling mistake.
+
+**Gotchas:** People take underlined text for a link. Use bold to stress a word.
+
 | Class | CSS |
 | --- | --- |
 | `.underline` `.overline` `.line-through` | text-decoration-line: underline \| overline \| line-through |
