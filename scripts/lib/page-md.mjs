@@ -296,7 +296,7 @@ function renderTable(table, url) {
   const notes = [];
   rows.forEach((tr, r) => {
     let col = 0;
-    for (const c of tr.children.filter((x) => x.tag === "td" || x.tag === "th")) {
+    for (const c of tr.children.filter((x) => (x.tag === "td" || x.tag === "th") && !("data-md-skip" in x.attrs))) {
       while (grid[r][col] !== undefined) col++;
       const text = (hasClass(c, "oc-compat__cell") ? compatCell(c, tr, notes) : inlineText(c, url)).replace(/\|/g, "\\|");
       const rs = Math.min(span(c, "rowspan"), rows.length - r);
