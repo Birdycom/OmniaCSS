@@ -1,6 +1,6 @@
 # Border Collapse
 
-Source: https://omniacss.eu/docs/tables/border-collapse (version 0.19.5)
+Source: https://omniacss.eu/docs/tables/border-collapse (version 0.19.6)
 
 Control whether table borders are collapsed into a single border or detached.
 

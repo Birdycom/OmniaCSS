@@ -1,6 +1,6 @@
 # Font Weight
 
-Source: https://omniacss.eu/docs/typography/font-weight (version 0.19.5)
+Source: https://omniacss.eu/docs/typography/font-weight (version 0.19.6)
 
 Utilities for controlling the font weight (thickness) of text.
 

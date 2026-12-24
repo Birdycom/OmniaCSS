@@ -1,6 +1,6 @@
 # Display
 
-Source: https://omniacss.eu/docs/layout/display (version 0.19.5)
+Source: https://omniacss.eu/docs/layout/display (version 0.19.6)
 
 Control the display box type of an element using `.block`, `.inline`, `.none`, and more.
 

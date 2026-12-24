@@ -1,6 +1,6 @@
 # Border-width
 
-Source: https://omniacss.eu/docs/borders/border-width (version 0.19.5)
+Source: https://omniacss.eu/docs/borders/border-width (version 0.19.6)
 
 **Border width** controls how thick the border is. Use `.border-none` to remove it, or `.border` (1px) up to `.border-12` (32px) for all sides. The same scale applies to one side (`.border-t`, `.border-b`, etc.), to horizontal or vertical pairs (`.border-h`, `.border-v`), or to combined sides (`.border-tl`, `.border-trl`, `.border-brl`, …). This section also includes **divider** classes: put `.divider-h` or `.divider-v` on a flex/grid parent to add lines between direct children. Always combine width with a style (e.g. `.border-solid`) and optionally a color. Values from `$bordersizes` and `$dividersizes` in `_variables_layout.scss`.
 

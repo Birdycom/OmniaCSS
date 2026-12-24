@@ -1,6 +1,6 @@
 # Position Types
 
-Source: https://omniacss.eu/docs/position/types (version 0.19.5)
+Source: https://omniacss.eu/docs/position/types (version 0.19.6)
 
 Control the positioning method of an element.
 

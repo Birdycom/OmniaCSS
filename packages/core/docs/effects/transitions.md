@@ -1,6 +1,6 @@
 # Transitions
 
-Source: https://omniacss.eu/docs/effects/transitions (version 0.19.5)
+Source: https://omniacss.eu/docs/effects/transitions (version 0.19.6)
 
 Animate the change between two states (for example normal → `:hover`) with `.transition-{property}`, `.duration-{ms}`, `.ease-{curve}` and `.delay-{ms}`. Nothing moves until a value changes: every demo below reacts when you hover it, focus it with the keyboard, or press its Run button.
 

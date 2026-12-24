@@ -1,6 +1,6 @@
 # Editor extension
 
-Source: https://omniacss.eu/docs/editor (version 0.19.5)
+Source: https://omniacss.eu/docs/editor (version 0.19.6)
 
 OmniaCSS IntelliSense for VS Code and Cursor: autocomplete for every utility, variant and OmniaUI class, the generated CSS on hover, color swatches and linting with quick fixes.
 

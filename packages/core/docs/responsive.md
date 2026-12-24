@@ -1,6 +1,6 @@
 # Responsive, Dark Mode & State Variants
 
-Source: https://omniacss.eu/docs/responsive (version 0.19.5)
+Source: https://omniacss.eu/docs/responsive (version 0.19.6)
 
 Use prefix-based modifiers to apply utilities conditionally. Responsive (sm:/md:/lg:), dark mode (dark:/auto-dark:), states (hover:/focus:/active:) and group hover (group-hover:).
 

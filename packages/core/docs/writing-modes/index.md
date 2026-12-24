@@ -1,6 +1,6 @@
 # Writing Modes & Logical Properties
 
-Source: https://omniacss.eu/docs/writing-modes/ (version 0.19.5)
+Source: https://omniacss.eu/docs/writing-modes/ (version 0.19.6)
 
 Control the direction in which text flows (`writing-mode`, `direction`) and use **logical** inset and sizing utilities that follow that flow. In a right-to-left page `.start-0` sticks to the right edge automatically. See [MDN: Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values).
 

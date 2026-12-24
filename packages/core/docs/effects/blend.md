@@ -1,6 +1,6 @@
 # Blend Modes
 
-Source: https://omniacss.eu/docs/effects/blend (version 0.19.5)
+Source: https://omniacss.eu/docs/effects/blend (version 0.19.6)
 
 Control how an element's content blends with its background using `.mix-blend-{mode}`, and how an element's own background layers blend with `.bg-blend-{mode}`.
 

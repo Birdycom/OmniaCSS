@@ -1,6 +1,6 @@
 # Font Style
 
-Source: https://omniacss.eu/docs/typography/font-style (version 0.19.5)
+Source: https://omniacss.eu/docs/typography/font-style (version 0.19.6)
 
 Utilities for controlling the style of a font (italic or oblique).
 

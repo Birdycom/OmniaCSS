@@ -1,6 +1,6 @@
 # Grid Columns
 
-Source: https://omniacss.eu/docs/flex-grid/grid-cols (version 0.19.5)
+Source: https://omniacss.eu/docs/flex-grid/grid-cols (version 0.19.6)
 
 Define the column tracks of a grid with `.grid-cols-{n}`.
 

@@ -1,6 +1,6 @@
 # Anchor Positioning
 
-Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.5)
+Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.6)
 
 Position an element relative to another element (the _anchor_) without JavaScript — ideal for tooltips, menus and popovers. Put `.anchor-{name}` on the trigger and `.anchored-{name}` plus an `.anchor-area-*` class on an `.absolute` or `.fixed` element. Available names: `oc`, `trigger`, `menu`, `tooltip`. See [MDN: CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning).
 
@@ -31,17 +31,17 @@ HTML:
 
 ```html
 <!-- .peer on the button, peer-hover: / peer-focus-visible: on the tooltip that follows it -->
-<div class="relative flex gap-4">
+<div class="relative flex gap-4 pt-3">
   <span class="anchor-scope-all">
-    <button type="button" class="oc-btn anchor-tooltip" aria-describedby="ap-tip-1">Save</button>
+    <button type="button" class="oc-btn anchor-tooltip peer" aria-describedby="ap-tip-1">Save</button>
     <span id="ap-tip-1" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100">Save the draft</span>
   </span>
   <span class="anchor-scope-all">
-    <button type="button" class="oc-btn oc-btn--outline anchor-tooltip" aria-describedby="ap-tip-2">Share</button>
+    <button type="button" class="oc-btn oc-btn--outline anchor-tooltip peer" aria-describedby="ap-tip-2">Share</button>
     <span id="ap-tip-2" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100">Copy a link</span>
   </span>
   <span class="anchor-scope-all">
-    <button type="button" class="oc-btn oc-btn--outline anchor-tooltip" aria-describedby="ap-tip-3">Delete</button>
+    <button type="button" class="oc-btn oc-btn--outline anchor-tooltip peer" aria-describedby="ap-tip-3">Delete</button>
     <span id="ap-tip-3" role="tooltip" class="absolute anchored-tooltip anchor-area-top opacity-0 pointer-events-none transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100">Move to the bin</span>
   </span>
   <!-- without anchor-scope-all every tooltip would sit above the last button (Delete) -->
