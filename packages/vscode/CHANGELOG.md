@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.6
+
+- The new classes of OmniaCSS 0.19.6: `.bg-clip-border-area`, the `.anchor-area-*-span-*` positions, `.anchor-try-flip-x`, `-flip-y`, `-flip-start`, `.decoration-spelling-error` and `.decoration-grammar-error`.
+- The new variants `vt-active:` and `vt-type-[name]:`.
+
 ## 0.19.5
 
 - Completion and hover show the corrected sizes: `sm:`, `md:` and `lg:` spacing is the same as the plain class (`md:p-1` = 1rem).
