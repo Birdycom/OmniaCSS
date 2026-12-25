@@ -24,6 +24,7 @@ const PSEUDO_CLASS = {
   "first-of-type": ":first-of-type", "last-of-type": ":last-of-type", "only-of-type": ":only-of-type",
   open: ":is([open], :popover-open, :open)", "popover-open": ":popover-open", inert: ":is([inert], [inert] *)",
   modal: ":modal", fullscreen: ":fullscreen", pip: ":picture-in-picture", "navigation-source": ":navigation-source",
+  "target-before": ":target-before", "target-after": ":target-after", "interest-source": ":interest-source", "interest-target": ":interest-target", heading: ":heading"
 };
 /**
  * Media-element states (<audio>/<video>): :playing, :paused … (Safari 15.4+, Firefox 150+, Chrome/Edge 158+).
@@ -47,6 +48,8 @@ const PSEUDO_ELEMENT = {
   picker: "::picker(select)", checkmark: "::checkmark", "picker-icon": "::picker-icon",
   // multi-column: one box per column (scroll-snap on columns, Chrome 135+)
   column: "::column",
+  // text that find in page highlights, Chrome 144+
+  "search-text": "::search-text"
 };
 
 const MEDIA = {
@@ -56,6 +59,7 @@ const MEDIA = {
   "pointer-fine": "(pointer: fine)", "pointer-coarse": "(pointer: coarse)", "pointer-none": "(pointer: none)",
   "any-pointer-fine": "(any-pointer: fine)", "any-pointer-coarse": "(any-pointer: coarse)", "any-pointer-none": "(any-pointer: none)",
   "hover-capable": "(hover: hover)", noscript: "(scripting: none)", "auto-dark": "(prefers-color-scheme: dark)",
+  folded: "(device-posture: folded)", "fold-x": "(horizontal-viewport-segments: 2)", "fold-y": "(vertical-viewport-segments: 2)"
 };
 
 /**
@@ -85,6 +89,7 @@ export const VARIANT_FORMS = {
   customState: "state-[name]: (:state(name), custom-element states)",
   styleQuery: "style-[--name:value]: / style-[--name:value]/container: (@container style(...))",
   viewTransitionType: "vt-type-[name]: (:active-view-transition-type(name), a running view transition of that type)",
+  anchoredQuery: "anchored-[flip-block]: (@container anchored(fallback: ...), inside .container-anchored)"
 };
 
 const DARK_EXPLICIT = ':where(.dark, [data-theme="dark"], :root:has(.oc-theme-switch input[value="dark"]:checked))';
@@ -230,6 +235,12 @@ export function applyVariant(name, branches) {
     const cond = a.replace(/^(--[\w-]+)\s*:\s*/, "$1: ").trim();
     return wrap(`@container ${m[2] ? m[2] + " " : ""}style(${cond})`);
   }
+  // anchored queries: anchored-[flip-block]: -> the position-try fallback that is in use (Chrome 143+)
+  if ((m = name.match(/^anchored-(\[[\s\S]+\])$/))) {
+    const a = arbitrary(m[1]);
+    if (!/^(--)?[a-z][\w-]*( [a-z][\w-]*)*$/i.test(a)) return null;
+    return wrap(`@container anchored(fallback: ${a})`);
+  }
   // custom states of custom elements: state-[loading]: / state-loading: -> :state(loading)
   if ((m = name.match(/^state-(.+)$/))) {
     const a = arbitrary(m[1]);
@@ -333,7 +344,7 @@ export function rankOf(variants) {
     else if (/^vt-(active$|type-\[)/.test(v)) r = 950;
     else if (/^max-/.test(v)) r = 1000 - Object.keys(BREAKPOINTS).indexOf(v.slice(4)) * 10;
     else if (Object.hasOwn(BREAKPOINTS, v) || /^min-/.test(v)) r = 1100 + Object.keys(BREAKPOINTS).indexOf(v.replace(/^min-/, "")) * 10;
-    else if (/^style-\[/.test(v)) r = 1900; // style queries sit with the container queries, before size queries
+    else if (/^(style|anchored)-\[/.test(v)) r = 1900; // style queries sit with the container queries, before size queries
     else r = 2000;
     rank += r;
   }

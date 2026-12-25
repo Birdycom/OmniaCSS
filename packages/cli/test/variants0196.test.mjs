@@ -26,3 +26,17 @@ test("vt variants rank after starting: and before the screens", () => {
     assert.ok(rankOf([v]) < rankOf(["md"]), v);
   }
 });
+
+test("newest CSS: one test per variant of a single engine", () => {
+  assert.deepEqual(sels(["target-before"]), ["&:target-before"]);
+  assert.deepEqual(sels(["target-after"]), ["&:target-after"]);
+  assert.deepEqual(sels(["interest-source"]), ["&:interest-source"]);
+  assert.deepEqual(sels(["interest-target"]), ["&:interest-target"]);
+  assert.deepEqual(sels(["heading"]), ["&:heading"]);
+  assert.deepEqual(sels(["search-text"]), ["&::search-text"]);
+  assert.deepEqual(resolveVariants(["folded"]).map((b) => b.at), [["@media (device-posture: folded)"]]);
+  assert.deepEqual(resolveVariants(["fold-x"]).map((b) => b.at), [["@media (horizontal-viewport-segments: 2)"]]);
+  assert.deepEqual(resolveVariants(["fold-y"]).map((b) => b.at), [["@media (vertical-viewport-segments: 2)"]]);
+  assert.deepEqual(resolveVariants(["anchored-[flip-block]"]).map((b) => b.at), [["@container anchored(fallback: flip-block)"]]);
+  assert.equal(resolveVariants(["anchored-[a;b]"]), null);
+});
