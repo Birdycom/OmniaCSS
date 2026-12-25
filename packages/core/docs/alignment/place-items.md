@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/place-items (version 0.19.6)
 
 Shorthand for `align-items` and `justify-items`: align grid items on both axes inside their cells.
 
+### Place Items — what it does
+
 **In one sentence:** `place-items` sets `align-items` (top to bottom) and `justify-items` (left to right) at once, so every grid item moves inside **its own cell**; in flexbox only the top-to-bottom part works.
+
+**When to use:** Center the content of every grid cell, in both directions.
+
+**Gotchas:** A flex container only uses the `align-items` half and ignores `justify-items`.
 
 `.place-items-center` is the shortest way to centre content in every cell, for example icon tiles, logos, or a single child (`.grid.place-items-center`). One value is used for both axes. To move the whole block of tracks instead, use [`.place-*`](./place-content.md). See [MDN: place-items](https://developer.mozilla.org/en-US/docs/Web/CSS/place-items).
 
@@ -68,7 +74,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

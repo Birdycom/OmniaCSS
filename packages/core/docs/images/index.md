@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/images/ (version 0.19.6)
 
 Control how replaced elements (`<img>`, `<video>`) fill their box with `object-fit` and `object-position`, how they are scaled with `image-rendering`, and how bright HDR content may get with `dynamic-range-limit`. See [MDN: object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit).
 
+### Images & Object Fit — what it does
+
+`object-fit` decides how an image fills a box with another shape: keep all of it, cut it off, or stretch it.
+
+**When to use:** Photos of any shape in cards, avatars and banners of one size.
+
+**Gotchas:** The image needs a width and a height; without them there is nothing to fit.
+
 ### Object fit
 
 `object-fit` is to `<img>` and `<video>` what `background-size` is to backgrounds: it decides how the picture is resized inside a box whose size is fixed by CSS. `cover` fills the box and crops the overflow (hero images, avatars, cards), `contain` shows the whole picture with empty bars, `fill` stretches it (distorts), `none` keeps the natural size and `scale-down` picks the smaller of `none` and `contain`. Gotcha: the box needs both dimensions (or `.aspect-*`), otherwise there is nothing to fit. See [MDN: object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit).
@@ -177,7 +185,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

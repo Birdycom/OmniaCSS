@@ -2,7 +2,90 @@
 
 Source: https://omniacss.eu/docs/experimental-css/ (version 0.19.6)
 
-The newest CSS features, most of them shipped in one browser engine so far. Every class is a **progressive enhancement**: browsers without support ignore it. Check the support table below before relying on them. See [MDN: CSS gaps](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_gaps).
+The newest CSS features, most of them shipped in one browser engine so far. Every class is a **progressive enhancement**: browsers without support ignore it. Check the overview below before relying on them. See [MDN: CSS gaps](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_gaps).
+
+### Can I use it?
+
+Every feature on this page in every browser. Click a name for the explanation and the example.
+
+| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`rule`](./index.md#gap-decorations) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`row-rule`](./index.md#gap-decorations) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`column-rule-break`](./index.md#gap-decorations) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`rule-inset-cap`](./index.md#gap-decorations) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`rule-inset-junction`](./index.md#gap-decorations) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`rule-visibility-items`](./index.md#rule-visibility) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
+| [`column-wrap`](./index.md#gap-decorations) | ✓ 145 | ✓ 145 | ✕ | ✕ | ✓ 129 | ✓ 145 | ✕ | ✕ | ✓ 31.0 | ✓ 96 |
+| [`::column`](./index.md#column-variant) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`caret-shape`](./index.md#caret) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✓ 31.0 | ✓ 95 |
+| [`caret-animation`](./index.md#caret) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`interactivity`](./index.md#caret) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+| [`interest-delay`](./index.md#caret) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`scroll-initial-target`](./index.md#scroll-reading) | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
+| [`scroll-target-group`](./index.md#scroll-reading) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`reading-order`](./index.md#scroll-reading) | ✓ 137 | ✓ 137 | ✕ | ✕ | ✓ 121 | ✓ 137 | ✕ | ✕ | ✓ 30.0 | ✓ 90 |
+| [`overlay`](./index.md#scroll-reading) | ✓ 117 | ✓ 117 | ✕ | ✕ | ✓ 103 | ✓ 117 | ✕ | ✕ | ✓ 24.0 | ✓ 78 |
+| [`text-size-adjust`](./index.md#text-newest) | ✓ 54 | ✓ 79 | ✕ | ✕ | ✓ 41 | ✓ 54 | ◐ 49 | ◐ 1 | ✓ 6.0 | ✓ 41 |
+| [`text-fit`](./index.md#text-newest) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`text-fit: per-line`](./index.md#text-newest) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`text-decoration-inset`](./index.md#text-newest) | ✓ 157 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✓ 140 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✕ | ✓ 105 |
+| [`white-space-trim`](./index.md#text-newest) | ✕ | ✕ | ✕ | ✓ 27.3 | ✕ | ✕ | ✕ | ✓ 27.3 | ✕ | ✕ |
+| [`object-view-box`](./index.md#text-newest) | ✓ 104 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 90 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 20.0 | ✓ 71 |
+| [`view-transition-group`](./index.md#text-newest) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
+| [`corner-top-left-shape`](./index.md#text-newest) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
+| [`mask-border`](./index.md#text-newest) | ◐ 1 | ◐ 79 | ✕ | ✓ 17.2 (earlier ◐ 3.1) | ◐ 15 | ◐ 18 | ✕ | ✓ 17.2 (earlier ◐ 2) | ◐ 1.0 | ◐ 14 |
+| [`font-width`](./index.md#text-newest) | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ |
+| [`flex-wrap: balance`](./index.md#flex-balance) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`flex-line-count`](./index.md#flex-balance) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`border-shape`](./index.md#border-shape) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
+| [`scroll-axis-lock`](./index.md#axis-lock-frame) | ✓ 153 | ✓ 153 | ✕ | ✕ | ✓ 137 | ✓ 153 | ✕ | ✕ | ✕ | ✓ 103 |
+| [`frame-sizing`](./index.md#axis-lock-frame) | ✓ 154 | ✓ 154 | ✕ | ✕ | ✓ 138 | ✓ 154 | ✕ | ✕ | ✕ | ✓ 103 |
+| [`timeline-trigger`](./index.md#scroll-triggers) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
+| [`animation-trigger`](./index.md#scroll-triggers) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
+| [`trigger-scope`](./index.md#scroll-triggers) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
+| [`@container anchor_position_queries`](./index.md#anchored-query) | ✓ 143 | ✓ 143 | ✕ | ✕ | ✓ 127 | ✓ 143 | ✕ | ✕ | ✓ 30.0 | ✓ 94 |
+| [`::target-before`](./index.md#scroll-steps) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`::target-after`](./index.md#scroll-steps) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`display: grid-lanes`](./index.md#grid-lanes) | ✕ | ✕ | ◷ Preview | ✓ 26.4 | ✕ | ✕ | ✕ | ✓ 26.4 | ✕ | ✕ |
+| [`::interest-source`](./index.md#new-variants) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`::interest-target`](./index.md#new-variants) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
+| [`:heading`](./index.md#new-variants) | ✕ | ✕ | ✓ 162 | ✓ 27 | ✕ | ✕ | ✓ 162 | ✓ 27 | ✕ | ✕ |
+| [`::search-text`](./index.md#new-variants) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✓ 31.0 | ✓ 95 |
+| [`@media device-posture`](./index.md#new-variants) | ✓ 132 | ✓ 132 | ✕ | ✕ | ✓ 117 | ✓ 132 | ✕ | ⚑ 27.1 | ✓ 16.2 | ✓ 87 |
+| [`@media horizontal-viewport-segments`](./index.md#new-variants) | ✓ 138 | ✓ 138 | ✕ | ✕ | ✓ 122 | ✓ 138 | ✕ | ⚑ 27.1 | ✓ 30.0 | ✓ 91 |
+| [`@media vertical-viewport-segments`](./index.md#new-variants) | ✓ 138 | ✓ 138 | ✕ | ✕ | ✓ 122 | ✓ 138 | ✕ | ⚑ 27.1 | ✓ 30.0 | ✓ 91 |
+| [`calc-mix()`](./index.md#new-values) | ✕ | ✕ | ✕ | ✓ 27.3 | ✕ | ✕ | ✕ | ✓ 27.3 | ✕ | ✕ |
+| [`random-item()`](./index.md#new-values) | ✕ | ✕ | ◷ Preview | ✓ 27.3 | ✕ | ✕ | ✕ | ✓ 27.3 | ✕ | ✕ |
+| [`random()`](./index.md#new-values) | ✓ 156 | ✓ 156 | ✓ 161 | ✓ 26.2 | ✓ 140 | ✓ 156 | ✓ 161 | ✓ 26.2 | ✕ | ✓ 104 |
+| [`@function`](./index.md#new-values) | ✓ 139 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
+| [`if()`](./index.md#new-values) | ✓ 137 | ✓ 137 | ✕ | ✓ 27.3 | ✓ 121 | ✓ 137 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 90 |
+| [`color-mix() with one or more color arguments`](./index.md#new-values) | ✕ | ✕ | ✓ 150 | ✓ 27 | ✕ | ✕ | ✓ 150 | ✓ 27 | ✕ | ✕ |
+| [`Preferred text zoom variable preferred-text-scale`](./index.md#new-values) | ✓ 138 | ✓ 138 | ✕ | ✕ | ✓ 122 | ✓ 138 | ✕ | ✕ | ✓ 30.0 | ✓ 91 |
+| [`integrity() modifier`](./index.md#new-values) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
+| [`align-items: flow-start`](./index.md#new-values) | ✓ 158 | ✓ 158 | ✕ | ✕ | ✓ 141 | ✓ 158 | ✕ | ✕ | ✕ | ✓ 105 |
+
+Notes:
+
+- text-size-adjust, Firefox Android: with -webkit- prefix
+- text-size-adjust, Safari iOS: with -webkit- prefix
+- mask-border, Chrome: as -webkit-mask-box-image
+- mask-border, Edge: as -webkit-mask-box-image
+- mask-border, Opera: as -webkit-mask-box-image
+- mask-border, Chrome Android: as -webkit-mask-box-image
+- mask-border, Samsung Internet: as -webkit-mask-box-image
+- mask-border, Opera Android: as -webkit-mask-box-image
+- @media device-posture, Safari iOS: behind flag DevicePostureEnabled
+- @media horizontal-viewport-segments, Safari iOS: behind flag ViewportSegmentsEnabled
+- @media vertical-viewport-segments, Safari iOS: behind flag ViewportSegmentsEnabled
+
+- ✓ Supported
+- ◐ Partial support
+- ◷ Coming: in preview / beta
+- ⚑ Behind a flag
+- ✕ Not supported
+
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ### Gap decorations
 
@@ -16,6 +99,7 @@ Draw lines in the gaps of grid, flex and multi-column layouts — no borders or 
 | `.rule-break-{none\|spanning-item\|intersection}` | rule-break |
 | `.column-rule-break-intersection / .row-rule-break-intersection` | column-rule-break / row-rule-break |
 | `.rule-inset-{0\|2} / .column-rule-inset-0.5 / .row-rule-inset-0.5` | rule-inset |
+| `.rule-inset-cap-{0\|2} / .rule-inset-junction-{0\|2}` | rule-inset-cap (only the outer ends) / rule-inset-junction (only where lines cross) |
 | `.rule-overlap-{row\|column}` | rule-overlap |
 | `.rule-visibility-{all\|around\|between\|normal}` | rule-visibility-items |
 | `.column-rule-solid-1` | column-rule: 1px solid currentcolor |
@@ -287,6 +371,8 @@ Mobile text inflation, auto-fitting text, underline insets, cropping images and 
 | --- | --- |
 | `.text-size-adjust-{none\|auto\|100}` | text-size-adjust |
 | `.text-fit-{grow\|shrink}` | text-fit |
+| `.text-fit-{grow\|shrink}-per-line` | text-fit: grow per-line / shrink per-line (every line gets its own size) |
+| `.whitespace-trim-{before\|after\|inner}` | white-space-trim (Safari 27.3) |
 | `.decoration-inset-{0\|auto\|2}` | text-decoration-inset |
 | `.decoration-skip-spaces-{all\|none}` | text-decoration-skip-spaces |
 | `.font-synthesis-position-none` | font-synthesis-position: none |
@@ -554,61 +640,103 @@ CSS:
 }
 ```
 
-## Browser support
+### A tooltip that knows it flipped
 
-These features are new; see per row which browsers already ship them. Unsupported browsers simply keep the default rendering.
+`.anchor-try-flip-block` moves a tooltip to the other side when there is no room. With `.container-anchored` on the tooltip, its content can react: `anchored-[flip-block]:` only counts while that fallback is in use, for example to turn an arrow around. Chrome 143.
 
-| Feature | Chrome | Edge | Firefox | Safari | Opera | Chrome Android | Firefox Android | Safari iOS | Samsung Internet | Opera Android |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
-| [`row-rule`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-rule) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
-| [`column-rule-break`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-break) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
-| [`column-wrap`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap) | ✓ 145 | ✓ 145 | ✕ | ✕ | ✓ 129 | ✓ 145 | ✕ | ✕ | ✓ 31.0 | ✓ 96 |
-| [`caret-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape) | ✓ 144 | ✓ 144 | ✕ | ✕ | ✓ 128 | ✓ 144 | ✕ | ✕ | ✓ 31.0 | ✓ 95 |
-| [`caret-animation`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-animation) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
-| [`interactivity`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interactivity) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
-| [`interest-delay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay) | ✓ 142 | ✓ 142 | ✕ | ✕ | ✓ 126 | ✓ 142 | ✕ | ✕ | ✓ 30.0 | ✓ 93 |
-| [`scroll-initial-target`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-initial-target) | ✓ 133 | ✓ 133 | ✕ | ✕ | ✓ 118 | ✓ 133 | ✕ | ✕ | ✓ 29.0 | ✓ 88 |
-| [`scroll-target-group`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-target-group) | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
-| [`reading-order`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/reading-order) | ✓ 137 | ✓ 137 | ✕ | ✕ | ✓ 121 | ✓ 137 | ✕ | ✕ | ✓ 30.0 | ✓ 90 |
-| [`overlay`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overlay) | ✓ 117 | ✓ 117 | ✕ | ✕ | ✓ 103 | ✓ 117 | ✕ | ✕ | ✓ 24.0 | ✓ 78 |
-| [`text-size-adjust`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-size-adjust) | ✓ 54 | ✓ 79 | ✕ | ✕ | ✓ 41 | ✓ 54 | ◐ 49 | ◐ 1 | ✓ 6.0 | ✓ 41 |
-| [`text-fit`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-fit) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| [`text-decoration-inset`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset) | ✓ 157 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✓ 140 | ✓ 157 | ✓ 146 | ✓ 27.3 | ✕ | ✕ |
-| [`object-view-box`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-view-box) | ✓ 104 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 90 | ✓ 104 | ✕ | ✓ 27.3 | ✓ 20.0 | ✓ 71 |
-| `view-transition-group` | ✓ 140 | ✓ 140 | ✕ | ✕ | ✓ 124 | ✓ 140 | ✕ | ✕ | ✓ 30.0 | ✓ 92 |
-| [`corner-top-left-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape) | ✓ 139 | ✓ 139 | ◷ Preview | ✓ 27.3 | ✓ 123 | ✓ 139 | ✕ | ✓ 27.3 | ✓ 30.0 | ✓ 91 |
-| [`mask-border`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border) | ◐ 1 | ◐ 79 | ✕ | ✓ 17.2 (earlier ◐ 3.1) | ◐ 15 | ◐ 18 | ✕ | ✓ 17.2 (earlier ◐ 2) | ◐ 1.0 | ◐ 14 |
-| [`font-width`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width) | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ | ✓ 155 | ✓ 18.4 | ✕ | ✕ |
-| [`rule-visibility-items`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rule-visibility-items) | ✓ 149 | ✓ 149 | ✕ | ✕ | ✓ 133 | ✓ 149 | ✕ | ✕ | ✕ | ✓ 100 |
-| `flex-wrap: balance` | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| [`flex-line-count`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-line-count) | ✓ 150 | ✓ 150 | ✕ | ✕ | ✓ 134 | ✓ 150 | ✕ | ✕ | ✕ | ✓ 101 |
-| `scroll-axis-lock` | ✓ 153 | ✓ 153 | ✕ | ✕ | ✓ 137 | ✓ 153 | ✕ | ✕ | ✕ | ✓ 103 |
-| [`frame-sizing`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/frame-sizing) | ✓ 154 | ✓ 154 | ✕ | ✕ | ✓ 138 | ✓ 154 | ✕ | ✕ | ✕ | ✓ 103 |
-| [`border-shape`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-shape) | ✓ 147 | ✓ 147 | ✕ | ✕ | ✓ 131 | ✓ 147 | ✕ | ✕ | ✓ 31.0 | ✓ 98 |
-| [`timeline-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/timeline-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
-| [`animation-trigger`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-trigger) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
-| [`trigger-scope`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/trigger-scope) | ✓ 146 | ✓ 146 | ✕ | ✕ | ✓ 130 | ✓ 146 | ✕ | ✕ | ✓ 31.0 | ✓ 97 |
-| [`::column`](https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::column) | ✓ 135 | ✓ 135 | ✕ | ✕ | ✓ 120 | ✓ 135 | ✕ | ✕ | ✓ 29.0 | ✓ 89 |
+#### container-anchored + anchored-[flip-block]: (Chromium)
 
-Notes:
+HTML:
 
-- text-size-adjust, Firefox Android: with -webkit- prefix
-- text-size-adjust, Safari iOS: with -webkit- prefix
-- mask-border, Chrome: as -webkit-mask-box-image
-- mask-border, Edge: as -webkit-mask-box-image
-- mask-border, Opera: as -webkit-mask-box-image
-- mask-border, Chrome Android: as -webkit-mask-box-image
-- mask-border, Samsung Internet: as -webkit-mask-box-image
-- mask-border, Opera Android: as -webkit-mask-box-image
+```html
+<div class="ex-anch ex-anch--low">
+  <button type="button" class="oc-btn oc-btn--secondary ex-anch-a">Order 1</button>
+  <div class="ex-anch-tip ex-anch-tip--a container-anchored anchor-area-top anchor-try-flip-block">
+    <span class="anchored-[flip-block]:d-none">Paid ↓</span>
+    <span class="d-none anchored-[flip-block]:inline">↑ Paid</span>
+  </div>
+</div>
+<div class="ex-anch ex-anch--high">
+  <button type="button" class="oc-btn oc-btn--secondary ex-anch-b">Order 2</button>
+  <div class="ex-anch-tip ex-anch-tip--b container-anchored anchor-area-top anchor-try-flip-block">
+    <span class="anchored-[flip-block]:d-none">Open ↓</span>
+    <span class="d-none anchored-[flip-block]:inline">↑ Open</span>
+  </div>
+</div>
+```
 
-- ✓ Supported
-- ◐ Partial support
-- ◷ Coming: in preview / beta
-- ⚑ Behind a flag
-- ✕ Not supported
+### Steps before and after the current one
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+In a list of links with `.scroll-target-group-auto` the browser knows which section is in view. `target-before:` styles the links before it, `target-after:` the ones after it. Chrome 142.
+
+#### target-before: and target-after: (Chromium)
+
+HTML:
+
+```html
+<nav class="ex-steps scroll-target-group-auto" aria-label="Steps of the order">
+  <a class="text-foreground target-before:line-through target-after:opacity-60" href="#ex-step-1">1. Cart</a>
+  <a class="text-foreground target-before:line-through target-after:opacity-60" href="#ex-step-2">2. Address</a>
+  <a class="text-foreground target-before:line-through target-after:opacity-60" href="#ex-step-3">3. Payment</a>
+</nav>
+<div class="ex-steps-box" tabindex="0" role="region" aria-label="Order">
+  <div id="ex-step-1">Cart: Product 1</div>
+  <div id="ex-step-2">Address: Company 1</div>
+  <div id="ex-step-3">Payment: invoice</div>
+</div>
+```
+
+### Grid lanes (masonry)
+
+`.grid-lanes` packs items of different height in columns, without gaps below the short ones. Safari 26.4. Other browsers show a normal grid.
+
+#### grid-lanes (Safari)
+
+HTML:
+
+```html
+<div class="ex-lanes grid-lanes grid-cols-3 align-items-start gap-1">
+  <div>Order 1</div>
+  <div>Order 2</div>
+  <div>Order 3</div>
+  <div>Order 4</div>
+  <div>Order 5</div>
+  <div>Order 6</div>
+</div>
+```
+
+### New variants
+
+Put them before any class, for example `search-text:bg-yellow-20`. A browser that does not know the selector skips the rule.
+
+| Variant | When it counts | Browsers |
+| --- | --- | --- |
+| `interest-source:` | The button or link whose hint is open (`interestfor`) | Chrome 142 |
+| `interest-target:` | The hint or panel that such a button opened | Chrome 142 |
+| `heading:` | Any heading, from h1 to h6 | Safari 27 |
+| `search-text:` | The words that find in page highlights; only colors, text decoration and text shadow work here | Chrome 144 |
+| `folded:` | A foldable device that is half open | Chrome 132 |
+| `fold-x: / fold-y:` | The window spans two screen parts, side by side or one above the other | Chrome 138 |
+
+### New functions and values
+
+These need no class: write them in your own CSS or between square brackets.
+
+| CSS | What it does | Browsers |
+| --- | --- | --- |
+| `calc-mix()` | Blends two sizes, as color-mix() does with colors | Safari 27.3 |
+| `random-item()` | Picks one value from a list | Safari 27.3 |
+| `random()` | A random number between two limits | Chrome 156, Firefox 161, Safari 26.2 |
+| `@function --name()` | Your own CSS function | Chrome 139, Safari 27.3 |
+| `if()` | Another value when a condition is true | Chrome 137, Safari 27.3 |
+| `color-mix()` with three or more colors | Blends more than two colors at once | Firefox 150, Safari 27 |
+| `env(preferred-text-scale)` | The text size somebody set in the system | Chrome 138 |
+| `url(… integrity())` | Refuses a file that was changed | Chrome 150 |
+| `align-items: flow-start` | New start and end values for every align and justify property | Chrome 158 |
+
+### Browser support
+
+The [overview at the top](./index.md#can-i-use-it) shows every feature per browser. Browsers without support keep the default look, so the page still works.
 
 ## Source & Further Reading
 

@@ -17,9 +17,9 @@ const match = source.match(/^<!--oc-page (.*?)-->\r?\n?/);
 if (!match && source.startsWith("<!--oc-page")) throw new Error(`${route}: the oc-page meta must be on the first line (no raw line breaks; use \\n inside strings)`);
 const meta = match ? JSON.parse(match[1]) : {};
 // Shared parts: <!--oc-include name--> is replaced by src/partials/name.html (the "Our story" parts on the home and /story.html);
-// <!--oc-version-minor--> becomes the MAJOR.MINOR of package.json (VERSION in lib/site.mjs).
+// <!--oc-version-minor--> becomes the MAJOR.MINOR of package.json (VERSION in lib/site.mjs); <!--oc-version-part-0--> (1, 2) one of its three numbers.
 // Partials live outside src/content, so they never become pages of their own.
-const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/docs/src/partials", `${name}.html`), "utf8")).replace(/<!--oc-version-minor-->/g, VERSION.split(".").slice(0, 2).join("."));
+const raw = (match ? source.slice(match[0].length) : source).replace(/<!--oc-include ([a-z0-9-]+)-->/g, (_, name) => fs.readFileSync(path.join(REPO, "apps/docs/src/partials", `${name}.html`), "utf8")).replace(/<!--oc-version-minor-->/g, VERSION.split(".").slice(0, 2).join(".")).replace(/<!--oc-version-part-(\d)-->/g, (_, i) => VERSION.split(".")[i]);
 // head: the robots and extra head tags of the page, so the "Copy page" buttons follow the same rule as the .md twins.
 const page = transform(raw, route, { head: (meta.robots ? `<meta name="robots" content="${meta.robots}">` : "") + (meta.head || []).join("\n") });
 // Old /ui/... links in the content point to the OmniaUI site now (base URL: OMNIAUI_URL in lib/site.mjs).
@@ -41,7 +41,7 @@ const isSidebar = meta.layout === "sidebar";
 // on-demand site build (only the classes the site uses). "\b" matters: "ral-colors.json" in a text is not colors.js.
 const fullCss = import.meta.env.DEV || /colors\.js\b|data-oc-full-css/.test(raw) || /^\/?docs\/colors\//.test(route);
 const utilities = fullCss ? "/css/omnia_main.min.css" : "/css/omnia-site.css";
-const stylesheets = [utilities, ...(meta.colors ? ["/css/oc-colors.min.css"] : []), "/css/oc-components.css", "/css/oc-code-syntax.css", "/css/oc-blocks.css", "/css/oc-layout-module.css", "/css/omnia_site.css", "/css/oc-docs-shell.css", "/fonts/docs/docs-fonts.css", "/css/oc-docs-v2.css"];
+const stylesheets = [utilities, ...(meta.colors ? ["/css/oc-colors.min.css"] : []), "/css/oc-components.css", "/css/oc-code-syntax.css", "/css/oc-blocks.css", "/css/oc-layout-module.css", "/css/omnia_site.css", "/css/oc-docs-shell.css", "/fonts/docs/docs-fonts.css", "/css/oc-docs-v2.css", ...(/class="ocp /.test(html) ? ["/css/oc-page-parts.css", "/css/oc-docs-tool.css"] : [])];
 
 // Keep the left menu where it was after navigating (and make sure the active item is visible).
 const keepNav = `(() => { const nav = document.currentScript.previousElementSibling; const key = "oc-nav-scroll"; try { const y = sessionStorage.getItem(key); if (y !== null) nav.scrollTop = +y; } catch {} const act = [...nav.querySelectorAll('[data-ocd-active="true"]')].pop(); if (act) { const a = act.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (a.top < n.top || a.bottom > n.bottom) nav.scrollTop += a.top - n.top - n.height / 3; } addEventListener("pagehide", () => { try { sessionStorage.setItem(key, nav.scrollTop); } catch {} }); })();`;
@@ -100,6 +100,7 @@ const github = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9
     addEventListener("DOMContentLoaded", () => { const t = document.documentElement.dataset.theme || "system"; const r = document.querySelector(`.ocm-theme input[value="${t}"]`); if (r) r.checked = true; syncDemos(); });
   </script>
   <script is:inline src="/js/oc-docs-v2.js" defer></script>
+  {/data-oc-docs-tool/.test(html) && <script is:inline src="/js/oc-docs-tool.js" defer></script>}
   <Fragment set:html={(meta.head || []).join("\n")} />
 </head>
 <body class={meta.bodyClass || undefined}>

@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/variables/ (version 0.19.6)
 
+### Variables (Custom Properties) — what it does
+
 Custom properties (`--name: value`, read with `var(--name, fallback)`) inherit through the DOM, can be changed per element, per state or per media query, and are live: change one and everything that uses it updates. All OmniaCSS colors are variables (`--color-{name}-{step}`), the theme is built on `--oc-*` tokens, and several utilities read a variable you can override (`--oc-stagger`, `--oc-fan`). See [MDN: Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
+
+**When to use:** One value you use in many places, such as a brand color or the space in a card.
+
+**Gotchas:** A variable that does not exist makes the whole declaration invalid. Give a fallback: `var(--name, 1rem)`.
 
 ### OmniaCSS variables
 
@@ -184,7 +190,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

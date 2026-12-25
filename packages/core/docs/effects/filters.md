@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/effects/filters (version 0.19.6)
 
 Apply Gaussian blur effects to elements using `.blur-{size}`.
 
-**What it does:** `filter` applies graphical effects (blur, color shifts, shadows) to an element and everything inside it, after it is rendered. **When to use:** image treatments, disabled/hover states, quick duotone-ish looks, icon recoloring. **Gotchas:** each utility sets the whole `filter` property, so classes on one element do _not_ stack (the last one wins); a filter creates a stacking context and a containing block for fixed descendants; heavy blurs on large areas cost GPU time. To take a filter away on hover or keyboard focus use `hover:filter-none`, `focus-visible:filter-none`, or `group-hover:filter-none` / `group-focus-visible:filter-none` inside a `.group`, faded with `.transition-filter`, as the practical examples below show. See [MDN: filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter).
+### Blur Filters — what it does
+
+`filter` applies graphical effects (blur, color shifts, shadows) to an element and everything inside it, after it is rendered.
+
+**When to use:** Image treatments, disabled/hover states, quick duotone-ish looks, icon recoloring.
+
+**Gotchas:** Each utility sets the whole `filter` property, so classes on one element do _not_ stack (the last one wins); a filter creates a stacking context and a containing block for fixed descendants; heavy blurs on large areas cost GPU time. To take a filter away on hover or keyboard focus use `hover:filter-none`, `focus-visible:filter-none`, or `group-hover:filter-none` / `group-focus-visible:filter-none` inside a `.group`, faded with `.transition-filter`, as the practical examples below show. See [MDN: filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter).
 
 Every example uses the same test picture: a flat landscape above a strip of six colors and a grey ramp from white to black. The strip shows what a filter does to color, the ramp shows what it does to light and dark.
 
@@ -448,7 +454,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

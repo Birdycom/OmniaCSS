@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/corner-shape (version 0.19.6)
 
 **Corner shape** changes how the corners look inside the area defined by `border-radius`. Use it together with a radius utility (e.g. `.round-6`). Options: `round` (default), `scoop`, `bevel`, `notch`, `square`, `squircle`. Handy for distinctive cards or buttons. This is an experimental CSS feature — see [MDN: corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape) and check browser support.
 
-**What it does:** `corner-shape` changes the _geometry_ of a corner while `border-radius` keeps controlling its _size_: `round` is the classic arc, `scoop` is concave, `bevel` is a straight cut, `notch` is a square cut-out, `square` ignores the radius and `squircle` is the smooth iOS-style curve. **When to use:** tickets, badges, buttons and cards with a distinct character, or app-icon style avatars. **Gotchas:** without a `border-radius` nothing happens; borders, outlines, shadows and backgrounds all follow the shape (that is the big win over `clip-path`); it is new (Chrome 139+), so browsers without it fall back to round corners and the design must still look fine. See [MDN: corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape) and the `superellipse()` function for custom curves.
+### Corner shape — what it does
+
+`corner-shape` changes the _geometry_ of a corner while `border-radius` keeps controlling its _size_: `round` is the classic arc, `scoop` is concave, `bevel` is a straight cut, `notch` is a square cut-out, `square` ignores the radius and `squircle` is the smooth iOS-style curve.
+
+**When to use:** Tickets, badges, buttons and cards with a distinct character, or app-icon style avatars.
+
+**Gotchas:** Without a `border-radius` nothing happens; borders, outlines, shadows and backgrounds all follow the shape (that is the big win over `clip-path`); it is new (Chrome 139+), so browsers without it fall back to round corners and the design must still look fine. See [MDN: corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape) and the `superellipse()` function for custom curves.
 
 ### CSS classes
 
@@ -172,7 +178,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

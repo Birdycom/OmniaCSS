@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/border-width (version 0.19.6)
 
 **Border width** controls how thick the border is. Use `.border-none` to remove it, or `.border` (1px) up to `.border-12` (32px) for all sides. The same scale applies to one side (`.border-t`, `.border-b`, etc.), to horizontal or vertical pairs (`.border-h`, `.border-v`), or to combined sides (`.border-tl`, `.border-trl`, `.border-brl`, …). This section also includes **divider** classes: put `.divider-h` or `.divider-v` on a flex/grid parent to add lines between direct children. Always combine width with a style (e.g. `.border-solid`) and optionally a color. Values from `$bordersizes` and `$dividersizes` in `_variables_layout.scss`.
 
-**What it does:** `border-width` sets how thick the border is. The size classes (`.border`, `.border-1` … `.border-12`) use rem so they scale with the font size; the side variants (`.border-t1`, `.border-h1`, …) set individual sides. **When to use:** 1px lines for cards and inputs, thicker borders for emphasis, one-sided borders for dividers and accents. **Gotchas:** borders add to the element size unless `box-sizing: border-box` applies (it does by default in OmniaCSS); a border only shows with a style (`.border-solid`); to avoid layout shift on hover keep the same width and just change the color (or use an outline). See [MDN: border-width](https://developer.mozilla.org/en-US/docs/Web/CSS/border-width).
+### Border-width — what it does
+
+`border-width` sets how thick the border is. The size classes (`.border`, `.border-1` … `.border-12`) use rem so they scale with the font size; the side variants (`.border-t1`, `.border-h1`, …) set individual sides.
+
+**When to use:** 1px lines for cards and inputs, thicker borders for emphasis, one-sided borders for dividers and accents.
+
+**Gotchas:** Borders add to the element size unless `box-sizing: border-box` applies (it does by default in OmniaCSS); a border only shows with a style (`.border-solid`); to avoid layout shift on hover keep the same width and just change the color (or use an outline). See [MDN: border-width](https://developer.mozilla.org/en-US/docs/Web/CSS/border-width).
 
 ### CSS classes
 
@@ -174,7 +180,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

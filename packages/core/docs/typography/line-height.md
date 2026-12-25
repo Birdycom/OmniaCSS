@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/line-height (version 0.19.6)
 
 Utilities for controlling the vertical spacing between lines of text.
 
+### Line Height — what it does
+
+The height of one line of text, and so the space between the lines. A number without a unit is a multiple of the font size.
+
+**When to use:** Loose for running text, tight for large titles.
+
+**Gotchas:** The fixed heights in rem do not grow with the text, so large letters can overlap.
+
 | Class | line-height |
 | --- | --- |
 | `.lineheight-none` | 1 (grows with the font size) |
@@ -67,7 +75,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

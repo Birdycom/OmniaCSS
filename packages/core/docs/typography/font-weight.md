@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/font-weight (version 0.19.6)
 
 Utilities for controlling the font weight (thickness) of text.
 
+### Font Weight — what it does
+
+The weight is how thick the letters are, from 100 (thin) to 900 (black). Normal text is 400, bold is 700.
+
+**When to use:** Headings, labels and the one word that matters in a sentence.
+
+**Gotchas:** The font must have the weight. If not, the browser shows the nearest one, so two classes can look the same.
+
 | Class | Value |
 | --- | --- |
 | `.font-thin` | font-weight: 100 |
@@ -54,7 +62,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

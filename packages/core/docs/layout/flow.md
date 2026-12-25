@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/flow (version 0.19.6)
 
 Utilities for controlling Floats, Object Fit, Order, and Multi-column layouts.
 
-**What it does:** floats take an element out of the normal flow and push it to one side so text wraps around it; multi-column utilities flow content into newspaper-style columns. **When to use:** images inside articles and long text that should be read in columns. For page layout use flex or grid instead. **Gotchas:** floats do not give the parent height (use `.flow-root`), `.float-start/-end` follow the writing direction while `.float-left/-right` do not, and columns balance their height so very short content can look uneven. See [MDN: float](https://developer.mozilla.org/en-US/docs/Web/CSS/float) and [MDN: columns](https://developer.mozilla.org/en-US/docs/Web/CSS/columns).
+### Layout Flow — what it does
+
+Floats take an element out of the normal flow and push it to one side so text wraps around it; multi-column utilities flow content into newspaper-style columns.
+
+**When to use:** Images inside articles and long text that should be read in columns. For page layout use flex or grid instead.
+
+**Gotchas:** Floats do not give the parent height (use `.flow-root`), `.float-start/-end` follow the writing direction while `.float-left/-right` do not, and columns balance their height so very short content can look uneven. See [MDN: float](https://developer.mozilla.org/en-US/docs/Web/CSS/float) and [MDN: columns](https://developer.mozilla.org/en-US/docs/Web/CSS/columns).
 
 ### Floats
 
@@ -93,7 +99,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

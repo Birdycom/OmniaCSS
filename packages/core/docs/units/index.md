@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/units/ (version 0.19.6)
 
+### CSS Units — what it does
+
 Lengths can be absolute (`px`, `cm`), relative to the font (`em`, `rem`, `ch`, `cap`, `ic`, `lh`, `rlh`), to the viewport (`vw`, `svh`, `lvh`, `dvh`) or to a container (`cqi`, `cqb`). OmniaCSS uses `rem` for its scale (`.size-1` = 1rem) and has dedicated utilities for line-height and viewport units. See [MDN: Values and units](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units).
+
+**When to use:** Text that grows with the setting of the user, or a panel as high as the screen of a phone.
+
+**Gotchas:** On a phone `100vh` is higher than the visible part while the address bar shows. Use `dvh` or `svh`.
 
 ### All length units
 
@@ -244,7 +250,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

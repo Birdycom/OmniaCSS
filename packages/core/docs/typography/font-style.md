@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/font-style (version 0.19.6)
 
 Utilities for controlling the style of a font (italic or oblique).
 
+### Font Style — what it does
+
+Sets text upright or slanted. `italic` uses the drawn italic letters of the font; `oblique` slants the normal ones.
+
+**When to use:** Titles of books and films, foreign words, or a quote.
+
+**Gotchas:** A font without italic letters gets slanted ones made by the browser, which look less good.
+
 | Class | Value |
 | --- | --- |
 | `.font-normal` | font-style: normal (also font-weight: 400) |
@@ -46,7 +54,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

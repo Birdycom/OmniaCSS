@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/colors/palettes (version 0.19.6)
 
+### Color-mix (Transparent) — what it does
+
 Support for `color-mix(in oklch, color step%, transparent)` across all families.
+
+**When to use:** Light and dark steps of one brand color, for a background, a border and a hover state.
+
+**Gotchas:** The steps are see-through: on a dark background they turn dark instead of light.
 
 | Class Pattern | Effect / Output |
 | --- | --- |
@@ -152,7 +158,7 @@ Live interactive preview from `color-properties.json`. Hover a swatch to see its
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

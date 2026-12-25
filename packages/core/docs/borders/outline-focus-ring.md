@@ -4,9 +4,15 @@ Source: https://omniacss.eu/docs/borders/outline-focus-ring (version 0.19.6)
 
 An **outline** is a line drawn around an element _outside_ its border, without taking up layout space. It is the standard way to show keyboard focus. Combine the `.outline-*` width, style, color and offset utilities into a visible focus ring. See [MDN: outline](https://developer.mozilla.org/en-US/docs/Web/CSS/outline).
 
-### Anatomy of a focus ring
+### Outline & focus ring — what it does
 
-**What it does:** a focus ring tells keyboard and switch users which element is active. It is made of four independent parts: a width (`.outline-2`, 4px), a style (`.outline-solid`), a color (`.outline-royalblue-50` or any Omnia color) and a gap (`.outline-offset-1`, 2px). **When to use:** on every interactive element, shown only for keyboard focus with `:focus-visible`. **Gotchas:** never remove the outline (`outline: none`) without a visible replacement; a 3:1 contrast against the surrounding background is the WCAG minimum for the indicator; the outline follows `border-radius` in current browsers but not in older ones; and because it takes no space, neighbouring elements may overlap it. Add the `focus-visible:` variant to each class so the ring only shows for keyboard focus.
+A focus ring tells keyboard and switch users which element is active. It is made of four independent parts: a width (`.outline-2`, 4px), a style (`.outline-solid`), a color (`.outline-royalblue-50` or any Omnia color) and a gap (`.outline-offset-1`, 2px).
+
+**When to use:** On every interactive element, shown only for keyboard focus with `:focus-visible`.
+
+**Gotchas:** Never remove the outline (`outline: none`) without a visible replacement; a 3:1 contrast against the surrounding background is the WCAG minimum for the indicator; the outline follows `border-radius` in current browsers but not in older ones; and because it takes no space, neighbouring elements may overlap it. Add the `focus-visible:` variant to each class so the ring only shows for keyboard focus.
+
+### Anatomy of a focus ring
 
 | Part | Classes |
 | --- | --- |
@@ -123,7 +129,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

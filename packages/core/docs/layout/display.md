@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/display (version 0.19.6)
 
 Control the display box type of an element using `.block`, `.inline`, `.none`, and more.
 
-**What it does:** `display` decides how an element takes part in layout: as a full-width _block_, as a flowing _inline_ piece of text, as an _inline-block_ (flows like text, sizes like a box), or not at all (`none`). **When to use:** switch an element between these roles, hide things responsibly, or clear floats with `flow-root`. **Gotchas:** `.none` removes the element from the accessibility tree and layout (use `.invisible` to keep its space); width, height and vertical margins are ignored on `inline` elements; and `contents` removes the box but keeps the children, which has had accessibility bugs on buttons and tables. Flex and grid have their own pages. See [MDN: display](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
+### Display — what it does
+
+`display` decides how an element takes part in layout: as a full-width _block_, as a flowing _inline_ piece of text, as an _inline-block_ (flows like text, sizes like a box), or not at all (`none`).
+
+**When to use:** Switch an element between these roles, hide things responsibly, or clear floats with `flow-root`.
+
+**Gotchas:** `.none` removes the element from the accessibility tree and layout (use `.invisible` to keep its space); width, height and vertical margins are ignored on `inline` elements; and `contents` removes the box but keeps the children, which has had accessibility bugs on buttons and tables. Flex and grid have their own pages. See [MDN: display](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
 
 | Class | Value |
 | --- | --- |
@@ -171,7 +177,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

@@ -37,9 +37,9 @@ npx omniacss init
 
 ```html
 <!-- jsDelivr (unpkg works the same: https://unpkg.com/@birdycom/...) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniacss@0.12.1/dist/omnia.starter.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.12.1/dist/components.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniaui-blocks@0.12.1/dist/blocks.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniacss@0.19/dist/omnia.starter.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniaui@0.19/dist/components.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@birdycom/omniaui-blocks@0.19/dist/blocks.min.css">
 ```
 
 **Prototyping:** the CDN starter bundle (`omnia.starter.min.css`, about 96 KB, 15 KB gzip) covers the most used utilities: reset, layout (display, flex, grid, position, overflow), spacing, sizing, typography, borders, radius, shadows, transitions, container-query variants (`cq-xs:` to `cq-xl:`) and the Omnia colors with `hover:`/`focus:` states. Components and blocks add about 116 KB (20 KB gzip).

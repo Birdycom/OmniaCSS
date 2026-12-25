@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/direction (version 0.19.6)
 
 Set the main axis of a flex container with `.flex-row` and `.flex-col` (and their reverse variants).
 
+### Flex Direction — what it does
+
 `flex-direction` defines the main axis and the order items follow it. `row` (default) runs along the inline direction, `column` stacks items. The `-reverse` variants only reverse the _visual_ order: tab order and screen readers still follow the DOM, so use them sparingly. Combine with a breakpoint prefix (`.flex-col md:flex-row`) for layouts that stack on small screens. See [MDN: flex-direction](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction).
+
+**When to use:** Stack items on a phone and put them side by side on a wide screen.
+
+**Gotchas:** The reverse classes only change what you see: Tab and screen readers keep the order of the HTML.
 
 | Class | Direction |
 | --- | --- |
@@ -101,7 +107,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

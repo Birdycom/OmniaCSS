@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/outline-offset (version 0.19.6)
 
 **Outline offset** is the gap between the element’s border and the outline. Use `.outline-offset-none` (0) or `.outline-offset-1` … `.outline-offset-12` to add space. Handy for focus rings so the outline doesn’t sit on the border. Values from `$outlineoffsets` in `_variables_layout.scss`.
 
-**What it does:** `outline-offset` sets the gap between the border edge and the outline; a negative value draws the outline inside the box. An outline (unlike a border) takes no space, so changing the offset never moves anything. **When to use:** focus rings that breathe (2px to 4px is a good default), selection frames and highlight effects. **Gotchas:** the offset is not part of the `outline` shorthand: `outline: 2px solid` leaves the offset as it was, so set it separately; a large offset can overlap neighbours or get clipped by a parent with `overflow: hidden`. See [MDN: outline-offset](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-offset).
+### Outline-offset — what it does
+
+`outline-offset` sets the gap between the border edge and the outline; a negative value draws the outline inside the box. An outline (unlike a border) takes no space, so changing the offset never moves anything.
+
+**When to use:** Focus rings that breathe (2px to 4px is a good default), selection frames and highlight effects.
+
+**Gotchas:** The offset is not part of the `outline` shorthand: `outline: 2px solid` leaves the offset as it was, so set it separately; a large offset can overlap neighbours or get clipped by a parent with `overflow: hidden`. See [MDN: outline-offset](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-offset).
 
 ### CSS classes
 
@@ -131,7 +137,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

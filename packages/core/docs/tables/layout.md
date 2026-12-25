@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/tables/layout (version 0.19.6)
 
 Choose the algorithm used to size table columns: content driven or fixed.
 
+### Table Layout — what it does
+
 With `.table-auto` (default) the browser reads the whole table to size the columns, so widths follow the content but the table can jump while loading. `.table-fixed` uses only the first row and the table width: columns are equal unless you set widths on cells, rendering is faster and predictable, and long content is clipped or wraps inside its column instead of widening it. Fixed layout needs a table width (e.g. `.w-full`). Combine it with `.truncate` for ellipsised cells. See [MDN: table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout).
+
+**When to use:** `fixed` for columns that keep their width, also while the data changes.
+
+**Gotchas:** `fixed` needs a width on the table, and long words can run out of their cell.
 
 | Class | Value |
 | --- | --- |
@@ -125,7 +131,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

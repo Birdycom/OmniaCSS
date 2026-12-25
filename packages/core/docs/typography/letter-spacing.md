@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/letter-spacing (version 0.19.6)
 
 Utilities for controlling the tracking (horizontal spacing) between characters.
 
+### Letter Spacing — what it does
+
+Adds or removes space between all letters. The value is in `em`, so it grows with the text.
+
+**When to use:** Small labels in capitals (wider) and very large titles (tighter).
+
+**Gotchas:** Do not use it on running text: words become harder to recognise.
+
 | Class | letter-spacing |
 | --- | --- |
 | `.letterspacing-4` | -0.1em |
@@ -65,7 +73,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

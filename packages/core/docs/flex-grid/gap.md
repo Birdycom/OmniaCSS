@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/gap (version 0.19.6)
 
 Space between rows and columns of flex and grid containers.
 
+### Gap — what it does
+
 `gap` adds space _between_ items only (never at the outer edge), which removes the need for margin hacks on the first or last child. It works in grid, flexbox and multi-column layouts. `.gap-x-*` sets the column gap, `.gap-y-*` the row gap. The scale is rem based: `.gap-1` is 1rem. The digit after the dot is not a decimal but a step of eighths and quarters: `.gap-0.3` is 0.375rem, `.gap-0.5` is 0.5rem and `.gap-1.2` is 1.25rem (see the table). Gotcha: in a wrapping flexbox the row gap only appears between lines. See [MDN: gap](https://developer.mozilla.org/en-US/docs/Web/CSS/gap).
+
+**When to use:** Space between buttons, cards or fields that stand together.
+
+**Gotchas:** It only works on a flex, grid or multi-column container, not on the items.
 
 | Class | CSS Output |
 | --- | --- |
@@ -156,7 +162,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/place-self (version 0.19.6)
 
 Shorthand for `align-self` and `justify-self`: place one grid item inside its cell on both axes.
 
+### Place Self — what it does
+
 **In one sentence:** `place-self` moves **one** grid item on both axes (top to bottom and left to right) inside its own cell; put it on the child.
+
+**When to use:** Center one item of a grid in its cell, such as a badge or a close button.
+
+**Gotchas:** A flex item only uses the `align-self` half.
 
 It sets `align-self` and `justify-self` in one class. It is the quickest way to pin one element to a corner of its cell (`.place-self-end`) or to centre a lone badge. For flex items only the top-to-bottom part is used. See [MDN: place-self](https://developer.mozilla.org/en-US/docs/Web/CSS/place-self).
 
@@ -74,7 +80,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

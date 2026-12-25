@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/justify-self (version 0.19.6)
 
 Align one grid item along the inline axis inside its cell with `.justify-self-{value}`.
 
+### Justify Self — what it does
+
 **In one sentence:** `justify-self` moves **one** grid item along the **inline axis** (left to right) inside its own cell; put it on the child. In flexbox it does nothing: use `.ml-auto` there.
+
+**When to use:** One item in a grid has to sit differently from the others.
+
+**Gotchas:** Flex items ignore it. Use an `auto` margin to push one flex item away.
 
 It overrides the grid's `justify-items` for a single item. Flex items share one main axis, so there is no cell to move in; an auto inline margin (`.ml-auto`) pushes a flex item to the end instead. See [MDN: justify-self](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-self).
 
@@ -94,7 +100,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

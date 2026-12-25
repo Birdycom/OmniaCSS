@@ -1,19 +1,22 @@
-<!--oc-page {"title":"Release notes — OmniaCSS and OmniaUI","description":"Every release of OmniaCSS and OmniaUI, newest first: what is new, what improved and what was fixed in each version, with the date and the version number.","layout":"plain","shell":null,"shellClass":null,"bodyClass":"oc-home oc-home--css","footer":"site","head":["<link rel=\"stylesheet\" href=\"/css/oc-home.css\">","<link rel=\"stylesheet\" href=\"/css/oc-release-notes.css\">"]}-->
+<!--oc-page {"title":"Release notes — OmniaCSS and OmniaUI","description":"Every release of OmniaCSS and OmniaUI, newest first: what is new, what improved and what was fixed in each version, with the date and the version number.","layout":"plain","shell":null,"shellClass":null,"bodyClass":"oc-home oc-home--css","footer":"site","head":["<link rel=\"stylesheet\" href=\"/css/oc-home.css\">","<link rel=\"stylesheet\" href=\"/css/oc-release-notes.css\">","<link rel=\"stylesheet\" href=\"/css/oc-home-color.css\">"]}-->
 <!-- File: apps/docs/src/content/release-notes.html | "Release notes" page of omniacss.eu (menu item in src/lib/site.mjs, also on
      omniaui.eu, which links here: both packages share one version number). Drawn like the home (/css/oc-home.css, hm-*)
      with the release parts of /css/oc-release-notes.css (rn-*). The releases come from docs/release-history.json
      (<oc-release-notes>, src/lib/release-notes.mjs); "npm run release" adds the next one.
      Map: 00 intro -> 01 filter + jump list + every release, newest first. -->
-<main class="hm" id="top">
+<main class="hm hp2" id="top">
 
   <!-- 00 Intro -->
-  <section class="hm-band hm-band--grid rn-hero" aria-labelledby="rn-title">
+  <section class="hm-band hm-band--grid rn-hero hp-blue" aria-labelledby="rn-title">
     <div class="oc-container hm-frame">
       <p class="hm-label"><span class="hm-num">00</span> Release notes <span class="hm-ref" aria-hidden="true">OmniaCSS · OmniaUI</span></p>
+      <div class="hm-hero-grid">
       <div class="hm-head">
         <h1 id="rn-title">What changed, <span class="hm-mark">version by version</span>.</h1>
         <p class="hm-lead">OmniaCSS and OmniaUI share one version number. Each release below lists what is new, what improved and what was fixed, newest first. Every version has its own link, so you can point to it.</p>
         <ul class="hm-specs" aria-label="At a glance"><li>Semantic versions · MAJOR.MINOR.PATCH</li><li>Packages on npm and Packagist</li><li>Newest first</li></ul>
+      </div>
+      <figure class="vd" aria-label="Version <!--oc-version-part-0-->.<!--oc-version-part-1-->.<!--oc-version-part-2-->: major, minor, patch"><div class="vd-row" aria-hidden="true"><div class="vd-cell"><span class="vd-num"><!--oc-version-part-0--></span><span class="hm-dim"></span><small><b>major</b>breaks</small></div><div class="vd-cell"><span class="vd-num"><span>.</span><!--oc-version-part-1--></span><span class="hm-dim"></span><small><b>minor</b>adds</small></div><div class="vd-cell"><span class="vd-num"><span>.</span><!--oc-version-part-2--></span><span class="hm-dim"></span><small><b>patch</b>fixes</small></div></div></figure>
       </div>
     </div>
   </section>
@@ -22,28 +25,45 @@
   <section class="hm-band" aria-labelledby="rn-all-title">
     <div class="oc-container hm-frame">
       <p class="hm-label"><span class="hm-num">01</span> <span id="rn-all-title">All releases</span> <span class="hm-ref" aria-hidden="true">v0.1.0 → today</span></p>
+      <div class="rn-tools">
       <label class="rn-filter">
         <span>Filter the release notes</span>
         <input type="search" placeholder="A class, a component or a version, e.g. glass or 0.16" autocomplete="off" spellcheck="false" data-rn-filter>
       </label>
+      <div class="hm-chips" role="group" aria-label="Show"><button type="button" data-rn-show="" aria-pressed="true">Everything</button><button type="button" data-rn-show="new" aria-pressed="false">New</button><button type="button" data-rn-show="improved" aria-pressed="false">Improved</button><button type="button" data-rn-show="changed" aria-pressed="false">Check when you update</button><button type="button" data-rn-show="fixed" aria-pressed="false">Fixed</button></div>
+      </div>
       <oc-release-notes></oc-release-notes>
     </div>
   </section>
 
 </main>
 <script>
-  // Filter: hides the releases whose text does not contain every word typed. Without JavaScript every release shows.
+  // Filter: hides the releases whose text does not contain every word typed, or that have no list of the chosen kind.
+  // Without JavaScript every release shows.
   (() => {
-    const input = document.querySelector("[data-rn-filter]");
-    const releases = [...document.querySelectorAll(".rn-release")];
-    const empty = document.querySelector("[data-rn-empty]");
+    const input = document.querySelector("[data-rn-filter]"), list = document.querySelector("[data-rn-list]");
+    const releases = [...document.querySelectorAll(".rn-release")], empty = document.querySelector("[data-rn-empty]");
     if (!input || !releases.length) return;
     const texts = releases.map((r) => r.textContent.toLowerCase());
-    input.addEventListener("input", () => {
+    let kind = "";
+    const draw = () => {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
-      releases.forEach((r, i) => { const hit = words.every((w) => texts[i].includes(w)); r.hidden = !hit; if (hit) shown++; });
+      releases.forEach((r, i) => {
+        const hit = words.every((w) => texts[i].includes(w)) && (!kind || r.querySelector(`.rn-list--${kind}`));
+        r.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (kind) list.dataset.show = kind; else delete list.dataset.show;
       if (empty) empty.hidden = shown > 0;
+    };
+    input.addEventListener("input", draw);
+    document.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-rn-show]");
+      if (!chip) return;
+      kind = chip.dataset.rnShow;
+      for (const c of chip.parentElement.children) c.setAttribute("aria-pressed", String(c === chip));
+      draw();
     });
   })();
 </script>

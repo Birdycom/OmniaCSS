@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/pagination/ (version 0.19.6)
 
+### Pagination — what it does
+
 Pagination splits content over pages. For the links, mark the current page with `aria-current="page"` and style it with the `aria-[current=page]:` variant, so the visual state and the accessible state can never disagree. Newer CSS can even **generate** the page buttons (`::scroll-marker`), and `@page` paginates printed documents. See [MDN: aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current).
+
+**When to use:** A long list of orders, twenty on a page.
+
+**Gotchas:** Newer CSS can generate page buttons (`::scroll-marker`), but support is still limited.
 
 ### Markup and classes
 
@@ -221,7 +227,7 @@ Link-based pagination works everywhere. `::scroll-marker` pagination is Chromium
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

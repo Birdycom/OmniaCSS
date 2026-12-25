@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.6)
 
+### Anchor Positioning — what it does
+
 Position an element relative to another element (the _anchor_) without JavaScript — ideal for tooltips, menus and popovers. Put `.anchor-{name}` on the trigger and `.anchored-{name}` plus an `.anchor-area-*` class on an `.absolute` or `.fixed` element. Available names: `oc`, `trigger`, `menu`, `tooltip`. See [MDN: CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning).
+
+**When to use:** A tooltip, menu or hint that has to stay next to a button, without JavaScript.
+
+**Gotchas:** The anchored element needs `.absolute` or `.fixed`, and both the trigger and the anchored element need matching names.
 
 ### Anchor name & position anchor
 
@@ -69,6 +75,14 @@ Places the element in one of the nine cells of the grid around the anchor (top-l
 | `.anchor-area-block-end` | position-area: block-end |
 | `.anchor-area-inline-start` | position-area: inline-start |
 | `.anchor-area-inline-end` | position-area: inline-end |
+| `.anchor-area-top-span-left` | position-area: top span-left |
+| `.anchor-area-bottom-span-left` | position-area: bottom span-left |
+| `.anchor-area-top-span-all` | position-area: top span-all |
+| `.anchor-area-bottom-span-all` | position-area: bottom span-all |
+| `.anchor-area-left-span-top` | position-area: left span-top |
+| `.anchor-area-left-span-bottom` | position-area: left span-bottom |
+| `.anchor-area-right-span-top` | position-area: right span-top |
+| `.anchor-area-right-span-bottom` | position-area: right span-bottom |
 
 The grey box is the anchor. Every colored label around it is one `.anchor-area-*` class (the label shows the part after `anchor-area-`). Side cells in teal, corner cells in purple. `.anchor-area-center` would sit on top of the anchor itself.
 
@@ -128,6 +142,9 @@ Fallback positions when the element would overflow its containing block, and whe
 | `.anchor-try-flip-block` | position-try-fallbacks: flip-block |
 | `.anchor-try-flip-inline` | position-try-fallbacks: flip-inline |
 | `.anchor-try-flip-both` | position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline |
+| `.anchor-try-flip-x` | position-try-fallbacks: flip-x |
+| `.anchor-try-flip-y` | position-try-fallbacks: flip-y |
+| `.anchor-try-flip-start` | position-try-fallbacks: flip-start |
 | `.anchor-try-order-normal` | position-try-order: normal |
 | `.anchor-try-order-most-width` | position-try-order: most-width |
 | `.anchor-try-order-most-height` | position-try-order: most-height |
@@ -298,7 +315,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/border-style (version 0.19.6)
 
 **Border style** sets how the border line is drawn: `solid`, `dashed`, `dotted`, `double`, or 3D-like `groove`, `ridge`, `inset`, `outset`. Use `.border-none` or `.border-hidden` when you need no visible border. Always combine with a width class (e.g. `.border-2`) and optionally a color so the border shows. Values from `$borderstyles` in `_variables_layout.scss`.
 
-**What it does:** `border-style` sets the line pattern of the border: `solid`, `dashed`, `dotted`, `double`, the 3D `groove`/`ridge`/`inset`/`outset`, or `none`/`hidden`. It is required: the default style is `none`, so no border appears without it. **When to use:** `solid` for almost everything, `dashed` for drop zones and placeholders, `dotted` for subtle separators. **Gotchas:** `hidden` wins over a neighbour in collapsed table borders while `none` loses; dashed and dotted patterns differ slightly between browsers; and the 3D styles depend on the color brightness. See [MDN: border-style](https://developer.mozilla.org/en-US/docs/Web/CSS/border-style).
+### Border-style — what it does
+
+`border-style` sets the line pattern of the border: `solid`, `dashed`, `dotted`, `double`, the 3D `groove`/`ridge`/`inset`/`outset`, or `none`/`hidden`. It is required: the default style is `none`, so no border appears without it.
+
+**When to use:** `solid` for almost everything, `dashed` for drop zones and placeholders, `dotted` for subtle separators.
+
+**Gotchas:** `hidden` wins over a neighbour in collapsed table borders while `none` loses; dashed and dotted patterns differ slightly between browsers; and the 3D styles depend on the color brightness. See [MDN: border-style](https://developer.mozilla.org/en-US/docs/Web/CSS/border-style).
 
 ### CSS classes
 
@@ -147,7 +153,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

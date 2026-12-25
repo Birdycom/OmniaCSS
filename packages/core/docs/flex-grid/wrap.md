@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/wrap (version 0.19.6)
 
 Decide whether flex items stay on one line or wrap onto multiple lines.
 
+### Flex Wrap — what it does
+
 By default a flex container keeps all items on one line and shrinks them (`nowrap`). With `.flex-wrap` (alias `.wrap`) items that do not fit move to the next line. `wrap-reverse` stacks the new lines upwards. Gotcha: wrapped lines are independent, so items in different lines do not align in columns; use grid for that. The distance between lines is controlled by `.align-*` (align-content) and the gap utilities. See [MDN: flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap).
+
+**When to use:** Tags, chips and buttons that may continue on the next line.
+
+**Gotchas:** Items on the last line do not line up with the columns above. Use a grid for that.
 
 | Class | Behavior |
 | --- | --- |
@@ -99,7 +105,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

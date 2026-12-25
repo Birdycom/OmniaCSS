@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/functions/ (version 0.19.6)
 
+### CSS Functions — what it does
+
 CSS can calculate. From `calc()` via `clamp()` to `progress()`, stepped values (`round()`, `mod()`), exponents and trigonometry, tree counting (`sibling-index()`, `sibling-count()`), typed `attr()`, inline conditions with `if()`, `calc-size()` and `random()`. OmniaCSS ships utilities on top of them (`.delay-stagger`, `.fan`, `.text-fluid-*`), and you can use every function in your own CSS next to the tokens. Color functions are on [Color functions](../colors/functions.md). See [MDN: CSS functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions).
+
+**When to use:** A size between a minimum and a maximum, or a delay that grows with every item in a list.
+
+**Gotchas:** OmniaCSS ships utilities on top of them (`.delay-stagger`, `.fan`, `.text-fluid-*`), so you rarely write the functions yourself.
 
 ### Function families
 
@@ -744,7 +750,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

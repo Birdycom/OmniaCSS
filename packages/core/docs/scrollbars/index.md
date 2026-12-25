@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/scrollbars/ (version 0.19.6)
 
+### Scrollbars — what it does
+
 Style scrollbars with standard CSS: make them thin or hidden, reserve space so layouts do not shift, and set thumb and track colors. See [MDN: scrollbar-color](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color).
+
+**When to use:** A thin scrollbar in a side menu, or space kept free so the page does not jump.
+
+**Gotchas:** A hidden scrollbar still scrolls, but people no longer see that there is more. Show it in another way.
 
 ### Scrollbar width
 
@@ -313,7 +319,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

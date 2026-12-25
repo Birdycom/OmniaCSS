@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/flex-grid/display (version 0.19.6)
 
 Choose how an element generates its box: block-level or inline-level flex and grid containers.
 
+### Display — what it does
+
 Setting `display` to `flex` or `grid` turns an element into a container: its direct children become flex or grid items. The block-level versions (`.flex`, `.grid`) take the full available width, the `inline-*` versions only as much as their content and sit in the text flow like a word. Only direct children are affected; nested containers need their own class. `.contents` removes the box itself so its children take part in the parent layout. See [MDN: display](https://developer.mozilla.org/en-US/docs/Web/CSS/display).
+
+**When to use:** Lay out buttons, cards or fields next to each other or in columns.
+
+**Gotchas:** The block-level versions (`.flex`, `.grid`) take the full available width; the inline-* versions only as much as their content.
 
 | Class | Render Mode |
 | --- | --- |
@@ -120,7 +126,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

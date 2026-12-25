@@ -37,7 +37,7 @@ test("/html/: the version badge sits on the demo titles, not under the page titl
   for (const s of sections) {
     if (!/<oc-demo\b/.test(s)) continue;
     withDemo++;
-    assert.match(s, /^<h3[^>]*>[^\n]*<span class="oc-badge-version">v0\.19\.0<\/span><\/h3>/, s.slice(0, 120));
+    assert.match(s, /^<h3[^>]*>[^\n]*<span class="oc-badge-version">v\d+\.\d+\.\d+<\/span><\/h3>/, s.slice(0, 120));
   }
   assert.ok(withDemo >= 8, `${withDemo} demo sections`);
 });

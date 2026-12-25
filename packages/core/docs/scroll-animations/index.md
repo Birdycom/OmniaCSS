@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/scroll-animations/ (version 0.19.6)
 
+### Scroll-driven Animations — what it does
+
 Drive CSS animations by scroll progress instead of time. Use a ready-made preset (`.animate-view-fade-in`, `.animate-scroll-progress`) or combine your own animation with `.timeline-*` and `.animate-range-*`. Presets are wrapped in `@supports`, so content stays visible in browsers without support. See [MDN: Scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations).
+
+**When to use:** A progress bar above an article, or cards that fade in while you scroll.
+
+**Gotchas:** Presets are wrapped in `@supports`, so content stays visible in browsers without support.
 
 ### Presets
 
@@ -312,7 +318,7 @@ Presets are wrapped in `@supports (animation-timeline: scroll())`: browsers with
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

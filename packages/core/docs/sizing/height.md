@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/height (version 0.19.6)
 
 Utilities for setting the height of an element using rem-based scales, percentages, intrinsic keywords or viewport units.
 
+### Height — what it does
+
 Height utilities set `height`. Unlike width, a percentage height only works when the parent has a definite height; otherwise it falls back to `auto`, which is the number one reason `.h-full` "does not work". Prefer letting content define the height and use `min-height` for floors. See [MDN: height](https://developer.mozilla.org/en-US/docs/Web/CSS/height).
+
+**When to use:** Bars, avatars and areas with a height that is known in advance.
+
+**Gotchas:** A percentage needs a parent with a height of its own. Text can run out of a fixed height.
 
 ### Scale Classes
 
@@ -185,7 +191,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

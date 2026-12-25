@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/starting-style/ (version 0.19.6)
 
+### Entry & Exit Animations — what it does
+
 Animate elements when they appear — popovers, dialogs, newly inserted items — and animate to `height: auto`, mostly without JavaScript (only the example that adds rows to the page needs a few lines). `.starting-*` classes set the state _before_ the first render via `@starting-style`; combine them with a transition utility such as `.transition-all .duration-300`. See [MDN: @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style).
+
+**When to use:** A dialog or a new row that fades in when it appears.
+
+**Gotchas:** It only sets the first look. Without a transition on the element nothing moves.
 
 ### Starting style
 
@@ -226,7 +232,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

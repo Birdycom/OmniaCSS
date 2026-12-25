@@ -232,7 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
-| `0.19.6` | 2026-12-24 | Documentatiesite: kleiner CSS-bestand op homepage en Our story, werkend tooltipvoorbeeld, menubalk op één regel, release notes leesbaar op gsm, browserstatus van HTML-functies bijgewerkt |
+| `0.19.6` | 2026-12-25 | Nieuwe vormgeving van de documentatiesite, nieuwe CSS (gradiëntrand, ankerposities, spellinglijn, vt-active:) en HTML-nieuws, vijf fouten in de docs hersteld |
 | `0.19.5` | 2026-12-23 | Patch: sm/md/lg-ruimtes op de gewone maat, papiertint papyrus, beveiligingsupdates |
 | `0.19.4` | 2026-12-22 | Patch: webicons zoeken en werkbalk op de nieuwe maatschaal |
 | `0.19.3` | 2026-12-20 | Patch: Combobox- en Command-lijst geen tabstop, filled-form select hover |

@@ -198,3 +198,8 @@
   });
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 })();
+
+// Browser tables: a table has hundreds of cells, so a cell only becomes a tooltip when the pointer reaches it.
+document.addEventListener("pointerover", (e) => {
+  e.target.closest?.(".oc-compat__cell[data-tooltip]:not(.oc-tooltip)")?.classList.add("oc-tooltip", "oc-tooltip--multiline");
+});

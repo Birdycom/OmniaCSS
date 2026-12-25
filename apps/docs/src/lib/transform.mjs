@@ -23,9 +23,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { compatTable, hasCompat, mdnLink, supportSummary } from "./compat.mjs";
 import { REPO, CONTENT } from "./site.mjs";
-import { whatsNewHtml } from "./whats-new.mjs";
+import { whatsNewHtml, freshHtml } from "./whats-new.mjs";
 import { releaseNotesHtml } from "./release-notes.mjs";
 import { countOf } from "./counts.mjs";
+import { docsHead } from "./docs-parts.mjs";
 import { isMarkdownPage } from "../../../../scripts/lib/page-md.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
@@ -358,11 +359,16 @@ export function transform(content, route = "", { head = "" } = {}) {
   const demoMarkup = [...body.querySelectorAll("oc-demo")].map((d) => d.innerHTML).join(" ");
 
   // 0. <oc-whats-new>: the latest release and the new CSS of the newest version (lib/whats-new.mjs).
-  for (const el of [...body.querySelectorAll("oc-whats-new")]) replaceWithHtml(document, el, whatsNewHtml());
+  for (const el of [...body.querySelectorAll("oc-whats-new")]) {
+    const scope = el.getAttribute("scope");
+    replaceWithHtml(document, el, scope === "html" ? whatsNewHtml(freshHtml(), "html") : whatsNewHtml());
+  }
   // 0a. <oc-release-notes>: every release from docs/release-history.json (lib/release-notes.mjs, /release-notes.html).
   for (const el of [...body.querySelectorAll("oc-release-notes")]) replaceWithHtml(document, el, releaseNotesHtml());
   // 0b. <oc-count of="components">: totals of OmniaUI (lib/counts.mjs).
   for (const el of [...body.querySelectorAll("oc-count")]) el.replaceWith(document.createTextNode(countOf(el.getAttribute("of"))));
+  // 0c. Docs pages about CSS: "what it does", the interactive drawing and the facts under the title (lib/docs-parts.mjs).
+  docsHead(body, route);
 
   // 1. Demo panels: a bar (title, Preview | code tabs, preview widths) -> preview -> one code panel per tab.
   //    Every <oc-code> child becomes a tab (HTML, CSS, Vue, React, Blade …); without one, code comes from the preview.
@@ -448,9 +454,11 @@ export function transform(content, route = "", { head = "" } = {}) {
   const isDocsCss = route.startsWith("docs/") && !NON_CSS_PAGES.has(route);
   if (isDocsCss) {
     // 3a. Collect every explicit browser support block (heading + intro + table) wherever the author put it.
+    //     An overview of the page itself (with links="…") stays where it is and replaces the table at the end.
+    const overviewTable = body.querySelector("oc-compat[links]");
     const keys = [];
     const intros = [];
-    for (const el of [...body.querySelectorAll("oc-compat")]) {
+    for (const el of [...body.querySelectorAll("oc-compat:not([links])")]) {
       keys.push(...(el.getAttribute("features") || "").split(/\s+/).filter(Boolean));
       const prev = el.previousElementSibling;
       if (prev?.localName === "p" && prev.classList.contains("oc-section-content__desc") && isBrowserSupportHeading(prev.previousElementSibling)) {
@@ -462,12 +470,12 @@ export function transform(content, route = "", { head = "" } = {}) {
     }
     // 3b. No explicit list: derive from what the page documents (overview pages: from their whole group).
     let all = [...new Set(keys)];
-    if (!all.length) {
+    if (!all.length && !overviewTable) {
       const overview = page === "index" && folder;
       const own = detectFeatures(body, pageKey, demoMarkup, overview ? 4 : 10, folder);
       all = [...new Set(overview ? [...own, ...groupFeatures(folder)] : own)].slice(0, overview ? 14 : 10);
     }
-    for (const k of EXTRA_FEATURES[`${folder}/${page}`] || EXTRA_FEATURES[folder] || []) if (hasCompat(k) && !all.includes(k)) all.push(k);
+    if (!overviewTable) for (const k of EXTRA_FEATURES[`${folder}/${page}`] || EXTRA_FEATURES[folder] || []) if (hasCompat(k) && !all.includes(k)) all.push(k);
     const title = body.querySelector(".oc-section-header__title, h1")?.textContent.replace(/\s+/g, " ").trim() || "this";
     // 3c. Footer: keep the page's own, else generate one; browser support goes right above it.
     let footer = pageFooter(body);
@@ -597,7 +605,9 @@ export function transform(content, route = "", { head = "" } = {}) {
     }
   }
   for (const el of [...body.querySelectorAll("oc-compat")]) {
-    replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean)));
+    // links="id id …" and notes="text|text|…" (same order as features) turn the table into an overview of the page itself.
+    const links = el.getAttribute("links")?.split(/\s+/).filter(Boolean);
+    replaceWithHtml(document, el, compatTable((el.getAttribute("features") || "").split(/\s+/).filter(Boolean), { links, notes: el.getAttribute("notes")?.split("|") }));
   }
 
   // 4. "Show more" tables without JavaScript
@@ -649,7 +659,8 @@ export function transform(content, route = "", { head = "" } = {}) {
   const toc = [];
   const used = new Set([...body.querySelectorAll("[id]")].map((e) => e.id));
   for (const h of body.querySelectorAll("h2, h3")) {
-    const text = h.textContent.replace(/\s+/g, " ").trim();
+    // The version badge of a heading is no part of its name.
+    const text = (h.querySelector(".oc-badge-version") ? [...h.childNodes].filter((n) => !n.classList?.contains("oc-badge-version")).map((n) => n.textContent).join("") : h.textContent).replace(/\s+/g, " ").trim();
     if (!text || h.closest(".oc-demo, .oc-compat, .oc-preview, header, nav") || (h.localName === "h3" && h.closest(".oc-section-footer, section#source"))) continue;
     if (!h.id) {
       let id = slug(text);

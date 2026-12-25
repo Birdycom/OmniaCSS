@@ -17,9 +17,11 @@ export function introducedIn(src) {
   return m ? m[1] : "";
 }
 
-/** Every version a badge on the page names ("0.12.6" for a new demo of an older component). */
+/** Every version a badge on the page names ("0.12.6" for a new demo of an older component), and "updated" in the meta
+ *  (line 1): a page that changed without a new class or demo. */
 export function versionsOn(src) {
-  return [...src.matchAll(/oc-badge-version">v(\d+\.\d+\.\d+)</g)].map((m) => m[1]);
+  const updated = src.match(/^<!--oc-page .*?"updated"\s*:\s*"(\d+\.\d+\.\d+)"/);
+  return [...src.matchAll(/oc-badge-version">v(\d+\.\d+\.\d+)</g)].map((m) => m[1]).concat(updated ? updated[1] : []);
 }
 
 /** "new" when the newest release brought the page, "updated" when it added something to an older page, else "". */

@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/tables/border-spacing (version 0.19.6)
 
 Set the distance between the borders of adjacent cells in a separated-borders table.
 
+### Border Spacing — what it does
+
 `border-spacing` adds space _between_ cells (and between the cells and the table edge), like a gap for tables. It only works with `.border-separate`: collapsed tables ignore it. It is inherited, so set it on the table. The scale is the padding scale in rem (since 0.19.1, before: quarters), so `.border-spacing-0.2` is a quarter of a rem as listed below. For a spacing between rows only, use two values in custom CSS (`border-spacing: 0 0.5rem`) to make "card rows". See [MDN: border-spacing](https://developer.mozilla.org/en-US/docs/Web/CSS/border-spacing).
+
+**When to use:** Cells that stand apart, such as a calendar or a seat plan.
+
+**Gotchas:** It only works with `.border-separate`, and it also adds space around the outside.
 
 | Class | Value |
 | --- | --- |
@@ -167,7 +173,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

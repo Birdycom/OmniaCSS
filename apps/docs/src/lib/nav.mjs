@@ -18,6 +18,17 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const DOCS_DIR = path.join(REPO, "apps/docs/src/content/docs");
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".html") ? [path.join(dir, d.name)] : []);
 let docsNewest;
+let htmlNewest;
+let htmlSource;
+
+/** Badge markup helper for both freshBadge and htmlBadge. */
+function badgeMarkup(version, type) {
+  const cls = type === "new" ? "ocd-nav-new" : "ocd-nav-updated";
+  const label = type === "new" ? "New" : "Updated";
+  const tooltip = type === "new" ? `New in v${version}` : `Updated in v${version}`;
+  return `<span class="oc-sidebar-menu-badge ${cls} oc-tooltip" data-tooltip="${tooltip}">${label}</span>`;
+}
+
 /** "New in vX" / "Updated in vX" badge for a docs page (same markup as the OmniaUI site sidebar), "" when neither. */
 function freshBadge(href) {
   const rel = String(href || "").replace(/^\/?docs\//, "").replace(/#.*$/, "");
@@ -26,9 +37,23 @@ function freshBadge(href) {
   const file = [rel, rel.endsWith("/") ? rel + "index.html" : rel + ".html"].map((r) => path.join(DOCS_DIR, r)).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (!file) return "";
   const fresh = freshness(fs.readFileSync(file, "utf8"), docsNewest);
-  if (fresh === "new") return `<span class="oc-sidebar-menu-badge ocd-nav-new oc-tooltip" data-tooltip="New in v${docsNewest}">New</span>`;
-  if (fresh === "updated") return `<span class="oc-sidebar-menu-badge ocd-nav-updated oc-tooltip" data-tooltip="Updated in v${docsNewest}">Updated</span>`;
+  if (fresh === "new") return badgeMarkup(docsNewest, "new");
+  if (fresh === "updated") return badgeMarkup(docsNewest, "updated");
   return "";
+}
+
+/** The badge of an item in the HTML menu, from the version badges in its heading: only the newest version = New, the newest
+ *  next to an older one = Updated. The page itself (no "#") is Updated. */
+function htmlBadge(item) {
+  htmlSource ??= fs.readFileSync(path.join(REPO, "apps/docs/src/content/html/index.html"), "utf8");
+  htmlNewest ??= newestOnPages([htmlSource]);
+  if (!htmlNewest) return "";
+  const id = String(item.href || "").split("#")[1];
+  if (!id) return badgeMarkup(htmlNewest, "updated");
+  const heading = htmlSource.match(new RegExp(`<h3[^>]*id="${id}"[^>]*>(.*?)</h3>`, "i"))?.[1] || "";
+  const versions = [...heading.matchAll(/oc-badge-version">v(\d+\.\d+\.\d+)</g)].map((m) => m[1]);
+  if (!versions.includes(htmlNewest)) return "";
+  return badgeMarkup(htmlNewest, versions.length === 1 ? "new" : "updated");
 }
 
 function navData(section) {
@@ -69,7 +94,7 @@ export function leftSidebar(section, route) {
           return `<li><a class="oc-sidebar-menu-button" href="${esc(childHref)}"${childActive}>${esc(child.label || "")}${isDocs ? freshBadge(folder ? `${folder}/${child.href}` : child.href) : ""}</a></li>`;
         }).join("")}</ul>`;
       }
-      return `<li><a${active.includes("class=") ? "" : ' class="oc-sidebar-menu-button"'} href="${esc(href)}"${active}>${esc(item.label)}${isDocs ? freshBadge(item.href) : ""}</a>${children}</li>`;
+      return `<li><a${active.includes("class=") ? "" : ' class="oc-sidebar-menu-button"'} href="${esc(href)}"${active}>${esc(item.label)}${isDocs ? freshBadge(item.href) : section === "html" ? htmlBadge(item) : ""}</a>${children}</li>`;
     }).join("");
     return `<p class="oc-sidebar-group-label">${esc(group.title)}</p><ul class="oc-sidebar-menu">${items}</ul>`;
   }).join("");

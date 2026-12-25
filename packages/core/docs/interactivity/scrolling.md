@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.6)
 
+### Scrolling & touch — what it does
+
 Smooth scrolling, scroll snapping, CSS carousels with scroll markers, scroll anchoring and touch gestures. [All interactivity utilities](./index.md).
+
+**When to use:** Links that glide to a section, or a row of photos that stops at every photo.
+
+**Gotchas:** Set `scroll-behavior: smooth` on the scroll container (often `html`), not on every element.
 
 ### Scroll Behavior
 
@@ -210,7 +216,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

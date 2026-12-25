@@ -35,7 +35,7 @@ function pageLabel(src, rel) {
 }
 
 /** The new CSS of the newest version found in the docs content:
- *  { version, sections: [{ label, page, href }], pages: [{ label, href }] }, or null when no page has a version badge.
+ *  { version, sections: [{ label, page, href, older }], pages: [{ label, href }] }, or null when no page has a version badge.
  *  dir is the docs content folder (default apps/docs/src/content/docs); urls start with base (default "/docs/"). */
 export function freshCss(dir = path.join(CONTENT, "docs"), base = "/docs/") {
   const pages = htmlFiles(dir).map((file) => {
@@ -50,14 +50,18 @@ export function freshCss(dir = path.join(CONTENT, "docs"), base = "/docs/") {
   if (!version) return null;
   const v = reEsc(version);
   const badge = new RegExp(`<span class="oc-badge-version">v${v}</span>`);
+  const anyBadge = /<span class="oc-badge-version">v\d+\.\d+\.\d+<\/span>/g;
   const sections = [];
   const changed = [];
   for (const p of [...pages].sort((a, b) => a.rel.localeCompare(b.rel))) {
     for (const m of p.body.matchAll(/<h([2-4])\b([^>]*)>([\s\S]*?)<\/h\1>/g)) {
       const id = (m[2].match(/\bid="([^"]+)"/) || [])[1];
       if (!id || !badge.test(m[3])) continue;
-      const label = unesc(m[3].replace(badge, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
-      if (label) sections.push({ label, page: p.label, href: `${p.href}#${id}` });
+      // Remove ALL version badges from the heading, not just the newest one.
+      const label = unesc(m[3].replace(anyBadge, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+      // A heading has an older badge if it contains a version badge that is not the newest.
+      const older = new RegExp(`<span class="oc-badge-version">v(?!${v}<)`).test(m[3]);
+      if (label) sections.push({ label, page: p.label, href: `${p.href}#${id}`, older });
     }
     // A page changed in this version: a badge, or the version named in a row or a sentence ("(v0.18.0)", "(0.18.0)").
     if (new RegExp(`oc-badge-version">v${v}<|\\(v?${v}[),]|, v${v}\\)`).test(p.body)) changed.push({ label: p.label, href: p.href });
@@ -65,14 +69,28 @@ export function freshCss(dir = path.join(CONTENT, "docs"), base = "/docs/") {
   return { version, sections, pages: changed };
 }
 
-export function whatsNewHtml(fresh = freshCss()) {
+/** Fresh data for the HTML page: same as freshCss but pages=[], no "page" on sections, and an extra "updated" list. */
+export function freshHtml() {
+  const fresh = freshCss(path.join(CONTENT, "html"), "/html/");
+  if (!fresh) return null;
+  return {
+    version: fresh.version,
+    sections: fresh.sections.filter((s) => !s.older).map(({ label, href }) => ({ label, href })),
+    updated: fresh.sections.filter((s) => s.older).map(({ label, href }) => ({ label, href })),
+    pages: [],
+  };
+}
+
+export function whatsNewHtml(fresh = freshCss(), scope = "docs") {
   const latest = RELEASES[0];
   if (!latest) return "";
   const version = fresh?.version || "";
   const byLabel = (a, b) => a.label.localeCompare(b.label);
   const chip = (i) => `<a class="dx-new-chip" href="${esc(i.href)}">${esc(i.label)}${i.page ? `<small>${esc(i.page)}</small>` : ""}</a>`;
   const group = (title, items) => items.length ? `<div class="dx-new-group"><h3>${title} <small>${items.length}</small></h3><div class="dx-new-chips">${[...items].sort(byLabel).map(chip).join("")}</div></div>` : "";
-  const groups = fresh ? [group("New in the CSS", fresh.sections), group("Updated docs pages", fresh.pages)].join("") : "";
+  const groups = fresh && scope === "html"
+    ? [group("New on this page", fresh.sections), group("Updated on this page", fresh.updated)].join("")
+    : fresh ? [group("New in the CSS", fresh.sections), group("Updated docs pages", fresh.pages)].join("") : "";
   return `<aside class="dx-new" id="whats-new" aria-labelledby="whats-new-title">
           <div class="dx-new-head"><span class="dx-new-badge">New</span><h2 id="whats-new-title">What is new${version ? ` in v${esc(version)}` : ""}</h2>
           <p>Latest release <a href="/release-notes.html#v${esc(latest.version.replace(/\./g, "-"))}"><b>v${esc(latest.version)}</b></a> on ${esc(date(latest.date))}. <a href="/docs/css-catalog.html">CSS catalog</a> · <a href="/release-notes.html">All release notes</a></p></div>

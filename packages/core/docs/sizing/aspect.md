@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/sizing/aspect (version 0.19.6)
 
 Utilities for setting the preferred aspect ratio of an element.
 
+### Aspect Ratio — what it does
+
 `aspect-ratio` keeps width and height in proportion, so media boxes reserve their space before an image or video loads (no layout shift) and cards stay uniform. It needs one _auto_ dimension: if both width and height are set, the ratio is ignored. The ratio is a preferred value: content that is taller than the box (or `min-height`) makes it grow, unless you add `.overflow-hidden` and a fixed size. For replaced elements like `<img>` and `<video>`, `.aspect-auto` uses the intrinsic ratio of the file. See [MDN: aspect-ratio](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio).
+
+**When to use:** Images, videos and cards that keep their shape at every width.
+
+**Gotchas:** With both a width and a height set, the ratio is ignored. Content that is too tall also stretches the box.
 
 | Class | Value |
 | --- | --- |
@@ -109,7 +115,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

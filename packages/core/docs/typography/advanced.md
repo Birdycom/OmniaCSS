@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/typography/advanced (version 0.19.6)
 
+### Advanced Typography — what it does
+
 Utilities for complex text behavior including line clamping, truncation, and orphans control.
+
+**When to use:** A title that stops after two lines, or a file name on one line with dots at the end.
+
+**Gotchas:** The hidden part stays in the HTML: a screen reader still reads all of it.
 
 ### Line clamp
 
@@ -133,7 +139,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

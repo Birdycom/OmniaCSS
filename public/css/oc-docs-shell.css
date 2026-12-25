@@ -310,9 +310,9 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 }
 
 /* Icons / Borders pages: only left sidebar, no right column */
-.ocd-shell.ocd-shell--no-right,
-.oc-docs-shell.oc-docs-shell--no-right {
-  grid-template-columns: 280px 1fr;
+@media (min-width: 900.02px) { /* below that the left menu is a drawer and the page is one column */
+  .ocd-shell.ocd-shell--no-right,
+  .oc-docs-shell.oc-docs-shell--no-right { grid-template-columns: 280px 1fr; }
 }
 .oc-docs-shell.oc-docs-shell--no-right .oc-docs-sidebar-right {
   display: none;
@@ -569,6 +569,9 @@ p, li { color: var(--text-soft); line-height: 1.55; }
   cursor: help;
 }
 
+/* A browser table has hundreds of cells with a tooltip: draw the two pseudo-elements only for the cell under the pointer. */
+.oc-compat__cell.oc-tooltip:not(:hover)::before,
+.oc-compat__cell.oc-tooltip:not(:hover)::after { display: none; }
 .oc-compat__icon {
   display: block;
   font-size: 0.75rem;
@@ -1081,6 +1084,7 @@ p, li { color: var(--text-soft); line-height: 1.55; }
 .dx-new-head h2 { margin: 0; font: 600 1.15rem var(--ocd-display); }
 .dx-new-head p { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--oc-muted-foreground); }
 .dx-new-badge { padding: 0.15rem 0.5rem; border-radius: 999px; font: 700 0.65rem var(--ocd-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white-50); background: linear-gradient(135deg, var(--color-green-70), var(--color-teal-70)); }
+.dx-new-notes { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.9rem; list-style: disc; }
 .dx-new-group h3 { margin: 0 0 0.5rem; font: 600 0.72rem var(--ocd-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-muted-foreground); }
 .dx-new-group h3 small { font-weight: 500; }
 .dx-new-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }

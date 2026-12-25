@@ -1,6 +1,6 @@
 /* File: public/css/oc-release-notes.css | The release notes page (/release-notes.html, rn-*), on top of /css/oc-home.css (hm-*).
    Releases come from <oc-release-notes> (apps/docs/src/lib/release-notes.mjs). Flat and calm: lines, mono labels, no tiles.
-   Map: intro + filter -> jump list per minor series -> one release (meta column + notes) -> responsive. */
+   Map: intro + filter -> jump list per minor series -> one release (meta column + notes) -> responsive -> version drawing (vd) + filter chips. */
 
 /* ---- Intro ---- */
 .rn-hero .hm-head { margin-block-end: 0; }
@@ -51,3 +51,24 @@
   .rn-meta { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
   .rn-meta p { margin: 0; }
 }
+
+/* ---- Version drawing: the three numbers of the newest release with what each one means ---- */
+.rn-hero .hm-hero-grid { align-items: center; gap: 3rem 4rem; }
+.vd { margin: 0; }
+.vd-row { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; font: 800 clamp(4.5rem, 13vw, 12rem)/1 var(--hm-display); letter-spacing: -0.04em; }
+.vd-cell { display: grid; grid-template-rows: auto 11px auto; justify-items: center; gap: 0.75rem; }
+.vd-cell .hm-dim { position: relative; inline-size: calc(100% - 1rem); }
+.vd-cell small { font: 500 0.78rem/1.4 var(--hm-mono); letter-spacing: 0; text-align: center; }
+.vd-cell small b { display: block; font-weight: 700; }
+.vd-num { display: flex; }
+.rn-hero .oc-page-actions { color: var(--oc-foreground); }
+.rn-tools { display: grid; grid-template-columns: minmax(0, 34rem) auto; align-items: end; gap: 1rem 2rem; margin-block-end: 2rem; }
+.rn-tools .rn-filter { margin: 0; }
+.rn-tools .hm-chips { padding: 0; }
+.rn-tools .hm-chips button { padding: 0.6rem 0.75rem; font-size: 0.8rem; }
+[data-rn-list][data-show] .rn-list { display: none; }
+[data-rn-list][data-show="new"] .rn-list--new,
+[data-rn-list][data-show="improved"] .rn-list--improved,
+[data-rn-list][data-show="changed"] .rn-list--changed,
+[data-rn-list][data-show="fixed"] .rn-list--fixed { display: block; }
+@media (max-width: 60rem) { .rn-tools { grid-template-columns: minmax(0, 1fr); } }

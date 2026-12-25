@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/alignment/place-content (version 0.19.6)
 
 Shorthand for `align-content` and `justify-content`: position content on both axes at once.
 
+### Place Content — what it does
+
 **In one sentence:** `place-content` sets `align-content` (top to bottom) and `justify-content` (left to right) in one class, so it moves the **whole block** of grid tracks or flex lines on both axes at once.
+
+**When to use:** Center everything in a box, in both directions, with one class.
+
+**Gotchas:** It moves the tracks of the grid as a group, not the items inside their cells. That is `place-items`.
 
 The classic use is centring: `.grid.place-center` centres the tracks horizontally and vertically. It acts on the tracks as a group, not on the items inside their cells (that is [`.place-items-*`](./place-items.md)), so the container must be bigger than its content. A class with one word uses that value on both axes; a class with two words gives the vertical value first. See [MDN: place-content](https://developer.mozilla.org/en-US/docs/Web/CSS/place-content).
 
@@ -83,7 +89,7 @@ HTML:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

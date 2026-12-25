@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/typography/text-transform (version 0.19.6)
 
 Utilities for controlling the capitalization of text.
 
+### Text Transform — what it does
+
+Changes how the letters are shown, in capitals or small letters. The text in the HTML stays the same.
+
+**When to use:** Short labels and buttons that have to be in capitals.
+
+**Gotchas:** `capitalize` changes every word, also small ones such as "of" and "the".
+
 | Class | Value |
 | --- | --- |
 | `.uppercase` | text-transform: uppercase (all capitals) |
@@ -49,7 +57,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

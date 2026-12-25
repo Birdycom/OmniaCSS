@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/typography/variants (version 0.19.6)
 
+### Font Variants & Text Effects — what it does
+
 OpenType features (small caps, ligatures, sub/superscript glyphs, emoji presentation), variable font axes, fallback-font tuning with `font-size-adjust`, hyphenation details, text stroke/fill effects, ruby annotations and MathML styles. Numeric variants are `.font-num-*` on the [Font Style](./font-style.md) page. See [MDN: font-variant](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant).
+
+**When to use:** Small capitals in a title, or real superscript letters.
+
+**Gotchas:** The font must contain the feature. If it does not, nothing changes.
 
 ### Caps, ligatures & position
 
@@ -199,7 +205,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

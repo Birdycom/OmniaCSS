@@ -1,0 +1,125 @@
+/* File: public/css/oc-docs-tool.css */
+/* The interactive drawing at the top of a docs page (lib/docs-parts.mjs), on top of .ocp-* from oc-page-parts.css.
+   Colors as in the browser DevTools: green = padding, orange = margin, purple = gap or empty space, blue = the element.
+   Map: tokens -> facts in a row -> legend -> stage -> boxes and marks -> areas -> text, table, image -> output -> small screens -> HTML overview */
+.dt, .dt-lead {
+  --dt-el: light-dark(var(--color-vividblue-95), var(--color-vividblue-90));
+  --dt-el-fg: var(--color-white-50);
+  --dt-pad-1: light-dark(color-mix(in oklch, var(--color-green-20) 20%, var(--color-white-50)), oklch(from var(--color-green-80) 0.26 0.06 h));
+  --dt-pad-2: light-dark(color-mix(in oklch, var(--color-green-20) 50%, var(--color-white-50)), oklch(from var(--color-green-80) 0.35 0.10 h));
+  --dt-pad-edge: light-dark(var(--color-green-60), var(--color-green-20));
+  --dt-mar-1: light-dark(color-mix(in oklch, var(--color-orange-50) 25%, var(--color-white-50)), oklch(from var(--color-orange-90) 0.27 0.05 h));
+  --dt-mar-2: light-dark(color-mix(in oklch, var(--color-orange-50) 62%, var(--color-white-50)), oklch(from var(--color-orange-90) 0.37 0.08 h));
+  --dt-mar-edge: light-dark(var(--color-orange-90), var(--color-orange-50));
+  --dt-gap-1: light-dark(color-mix(in oklch, var(--color-mediumpurple-60) 14%, var(--color-white-50)), oklch(from var(--color-mediumpurple-60) 0.26 0.06 h));
+  --dt-gap-2: light-dark(color-mix(in oklch, var(--color-mediumpurple-60) 38%, var(--color-white-50)), oklch(from var(--color-mediumpurple-60) 0.36 0.10 h));
+  --dt-gap-edge: var(--color-mediumpurple-60);
+}
+.dt-lead { margin-block: 1.25rem 3rem; }
+.dt-lead .ocp-tool > * { min-inline-size: 0; }
+.dt-facts--row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 2rem; border-block: 1px solid var(--ocp-rule); }
+.dt-facts--row div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.2rem; border: 0; }
+
+.dt-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0.25rem 1rem 1rem; font-size: 0.88rem; }
+.dt-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.dt-chip { inline-size: 1.75rem; block-size: 1.15rem; box-sizing: border-box; border-radius: 4px; }
+.dt-chip--el { background: var(--dt-el); }
+.dt-pad, .dt-chip--pad { border: 2px solid var(--dt-pad-edge); background: repeating-linear-gradient(135deg, var(--dt-pad-2) 0 6px, var(--dt-pad-1) 6px 12px); }
+.dt-mar, .dt-chip--mar { border: 2px dashed var(--dt-mar-edge); background: repeating-linear-gradient(135deg, var(--dt-mar-2) 0 6px, var(--dt-mar-1) 6px 12px); }
+.dt-area, .dt-chip--gap { border: 2px dashed var(--dt-gap-edge); background: repeating-linear-gradient(135deg, var(--dt-gap-2) 0 6px, var(--dt-gap-1) 6px 12px); }
+
+.dt-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-block-size: 18rem; box-sizing: border-box; padding: 2rem 1.25rem; border-block: 1px solid var(--ocp-rule); overflow: hidden; }
+.dt-stage:has([data-dt-mark]) { padding: 2.5rem 4.25rem; }
+
+/* The element, and the boxes with a value on every side */
+/* :where = no weight, so the class that is shown always wins */
+:where(.dt-el) { border-radius: 4px; }
+.dt-el { box-sizing: border-box; padding: 0.75rem 1rem; background-color: var(--dt-el); color: var(--dt-el-fg); font-weight: 700; text-align: center; }
+.dt-el--box { display: grid; place-items: center; inline-size: 10rem; block-size: 10rem; }
+.dt-el--line { display: grid; place-items: center; inline-size: min(100%, 14rem); block-size: 7rem; border-color: var(--dt-pad-edge); outline-color: var(--dt-pad-edge); background-color: var(--oc-card); color: var(--oc-foreground); }
+.dt-el--card { display: grid; place-items: center; inline-size: min(100%, 14rem); block-size: 8rem; background-color: var(--oc-card); color: var(--oc-foreground); }
+.dt-el--ratio { display: grid; place-items: center; inline-size: min(100%, 14rem); padding: 0; }
+.dt-pad, .dt-mar { position: relative; box-sizing: border-box; border-radius: 10px; }
+.dt-pad { inline-size: min(100%, 26rem); transition: padding 0.2s; }
+.dt-pad.box-content { box-sizing: content-box; }
+.dt-pad:is(.box-border, .box-content) { inline-size: 10rem; }
+.dt-pad:is(.box-border, .box-content) .dt-el { min-block-size: 4rem; padding-inline: 0; }
+.dt-mar { display: flow-root; inline-size: min(100%, 26rem); }
+.dt-pad > .dt-el, .dt-mar > .dt-el { display: grid; place-items: center; min-block-size: 6rem; }
+.dt-mar > .dt-el { transition: margin 0.2s; }
+.dt-mark { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.dt-mark[hidden] { display: none; }
+.dt-mark > span { padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--oc-card); color: light-dark(var(--color-green-80), var(--color-green-20)); font: 700 0.8rem/1.2 var(--ocp-mono); white-space: nowrap; box-shadow: 0 0 0 1px var(--dt-pad-edge); }
+.dt-mar .dt-mark > span { color: light-dark(oklch(from var(--color-orange-90) 0.45 c h), var(--color-orange-50)); box-shadow: 0 0 0 1px var(--dt-mar-edge); }
+.dt-mark--top { inset: 0 0 auto; block-size: var(--m); }
+.dt-mark--bottom { inset: auto 0 0; block-size: var(--m); }
+.dt-mark--left { inset: 0 auto 0 0; inline-size: var(--m); }
+.dt-mark--right { inset: 0 0 0 auto; inline-size: var(--m); }
+.dt-mark--top.is-out { inset-block: auto calc(100% + 0.5rem); block-size: auto; }
+.dt-mark--bottom.is-out { inset-block: calc(100% + 0.5rem) auto; block-size: auto; }
+.dt-mark--left.is-out { inset-inline: auto calc(100% + 0.5rem); inline-size: auto; }
+.dt-mark--right.is-out { inset-inline: calc(100% + 0.5rem) auto; inline-size: auto; }
+
+/* Containers with items: the hatched part is the gap or the empty space */
+.dt-area { inline-size: 100%; block-size: 12rem; box-sizing: border-box; border-radius: 10px; }
+.dt-area--fit { block-size: auto; min-block-size: 9rem; }
+.dt-area--tall { block-size: 14rem; }
+.dt-area--two { grid-template-columns: repeat(2, 4rem); }
+.dt-item { display: grid; place-items: center; min-inline-size: 3rem; min-block-size: 3rem; box-sizing: border-box; padding: 0.4rem 0.6rem; border-radius: 4px; background: var(--dt-el); color: var(--dt-el-fg); font-weight: 700; line-height: 1.25; text-align: center; }
+.dt-area--wide-items .dt-item { flex: 0 0 7rem; }
+.dt-area--wide-items.flex-nowrap .dt-item { flex-shrink: 1; min-inline-size: 0; }
+.dt-area--cells { grid-template-rows: minmax(0, 1fr); }
+.dt-area--cells .dt-item { min-inline-size: 2.5rem; }
+.dt-item--on { outline: 3px solid var(--dt-pad-edge); outline-offset: -3px; }
+.dt-stack { position: relative; inline-size: 13rem; block-size: 11rem; }
+.dt-stack .dt-item { position: absolute; inset: 0 auto auto 0; inline-size: 8rem; block-size: 7rem; }
+.dt-stack .dt-item:last-child { inset: 4rem 0 auto auto; background: var(--dt-gap-edge); }
+
+/* Text, table, list, image, effects */
+.dt-stage:has(> .dt-text) { font-size: 1.25rem; }
+.dt-text { margin: 0; max-inline-size: 100%; color: var(--oc-foreground); }
+:where(.dt-text) { font-size: inherit; line-height: 1.5; }
+.dt-stage:has(> .dt-text--long) { font-size: 1.05rem; }
+.dt-text--long { inline-size: min(100%, 26rem); }
+.dt-text--wide { inline-size: 100%; column-gap: 1.5rem; }
+.dt-text--box { inline-size: 11rem; block-size: 11rem; padding: 0.75rem; border: 1px dashed var(--oc-border-strong); }
+.dt-list { margin: 0; padding-inline-start: 2.5rem; font-size: 1.1rem; line-height: 1.8; }
+.dt-table { border: 0; background: repeating-linear-gradient(135deg, var(--dt-gap-2) 0 6px, var(--dt-gap-1) 6px 12px); }
+.dt-table td { padding: 0.75rem 1.5rem; border: 0; background: var(--dt-el); color: var(--dt-el-fg); font-weight: 700; text-align: center; }
+.dt-table--lines { background: none; }
+.dt-table--lines td { border: 2px solid var(--dt-el); background: none; color: var(--oc-foreground); }
+.dt-table--full { inline-size: 100%; }
+.dt-table--full td { padding-inline: 0.75rem; }
+.dt-table caption { padding: 0.5rem; }
+.dt-image { inline-size: 13rem; block-size: 13rem; border: 2px dashed var(--dt-gap-edge); background: repeating-linear-gradient(135deg, var(--dt-gap-2) 0 6px, var(--dt-gap-1) 6px 12px); }
+.dt-icon { color: var(--dt-el); }
+.dt-over { inline-size: 14rem; block-size: 6.5rem; box-sizing: border-box; padding: 0.75rem; border: 2px solid var(--dt-el); border-radius: 6px; }
+.dt-over p { margin: 0; line-height: 1.5; }
+.dt-check { padding: 1.5rem; border-radius: 10px; background: repeating-conic-gradient(var(--oc-border) 0 25%, transparent 0 50%) 0 0 / 1.5rem 1.5rem; }
+.dt-ghost { border: 2px dashed var(--oc-border-strong); border-radius: 6px; }
+.dt-blend { position: relative; isolation: isolate; inline-size: 14rem; block-size: 10rem; border-radius: 10px; background: linear-gradient(90deg, var(--color-red-40), var(--color-yellow-40), var(--color-green-40), var(--color-vividblue-90)); }
+.dt-blend__top { position: absolute; inset: 20% 15%; border-radius: 10px; background: var(--color-orange-50); }
+
+.dt-value[hidden] { display: none; }
+.dt-value, .dt-size { margin: 0; padding: 0.6rem 1rem; font: 500 0.78rem/1.5 var(--ocp-mono); color: var(--oc-muted-foreground); overflow-wrap: anywhere; }
+.dt-value .dt-n { font-weight: 700; color: light-dark(var(--color-green-80), var(--color-green-20)); }
+.dt-value + .dt-size { padding-block-start: 0; }
+.dt .ocp-code .dt-c { color: var(--color-vividblue-20); }
+.dt .ocp-code .dt-n { color: var(--color-green-20); }
+
+@media (max-width: 40rem) {
+  .dt-stage { padding-inline: 0.75rem; }
+  .dt-stage:has([data-dt-mark]) { padding: 2.5rem 3.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dt-pad, .dt-mar > .dt-el { transition: none; } }
+
+/* HTML page: the overview with every feature and browser (js/oc-html-overview.js) */
+.hx { margin-block-end: 3.5rem; }
+.hx .hx-filter { padding: 0 0 1rem; }
+.hx .hx-filter button { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+.hx .hx-filter i { font-style: normal; opacity: 0.75; }
+.oc-compat__note { display: block; margin-block-start: 0.2rem; font-weight: 400; font-size: 0.8rem; line-height: 1.4; color: var(--oc-muted-foreground); }
+@media (max-width: 40rem) {
+  .hx .oc-compat__table :is(.oc-compat__feature, .oc-compat__feature-head) { min-width: 0; inline-size: 8.5rem; max-inline-size: 8.5rem; white-space: normal; }
+  .hx .oc-compat__feature code { white-space: normal; overflow-wrap: anywhere; }
+}

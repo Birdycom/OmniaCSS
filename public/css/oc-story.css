@@ -1,6 +1,6 @@
 /* File: public/css/oc-story.css | The "Our story" parts (st-*): the screenshots of version 0.1.0 and the steps to now with
    old and new side by side. Used by the home (section 08) and /story.html, on top of /css/oc-home.css (hm-*).
-   Map: intro (story page) -> hurdles -> browser frame -> 2022 classes -> steps -> old/new compare -> responsive -> shots. */
+   Map: intro (story page) -> hurdles -> browser frame -> 2022 classes -> steps -> old/new compare -> responsive -> shots -> timeline (tl). */
 /* ---- Intro ---- */
 .st-hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); font-weight: 800; line-height: 1.02; max-inline-size: 16ch; }
 .st-hero .hm-head { margin-block-end: 0; gap: 1.5rem; }
@@ -137,3 +137,38 @@
 .st-sw--blue { --oc-swatch: hsl(240deg 100% 50%); }
 .st-sw--purple { --oc-swatch: hsl(300deg 100% 25%); }
 /* /historic-colors */
+
+/* ---- Timeline on a scale: --from and --to are percentages of 2016 – 2026 ---- */
+.tl { margin: 4rem 0 0; }
+.tl figcaption { margin-block-end: 1.25rem; font: 500 0.75rem var(--hm-mono); color: var(--hm-note); }
+.tl-bars { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tl-bar { display: grid; grid-template-columns: minmax(0, calc(var(--from) * 1%)) minmax(0, calc((var(--to) - var(--from)) * 1%)) minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
+.tl-bar::before { content: ""; grid-area: 1 / 2 / span 2; align-self: stretch; min-block-size: 3.25rem; border: 1px solid var(--hm-accent); }
+.tl-bar--work::before { background: var(--hm-accent); }
+.tl-bar--rest::before { background: repeating-linear-gradient(135deg, var(--hm-rule) 0 1px, transparent 1px 8px); }
+.tl-bar > * { color: var(--oc-foreground); grid-column: 1; justify-self: end; text-align: end; padding-inline-end: 1rem; }
+.tl-bar b { grid-row: 1; align-self: end; font: 700 1.15rem/1.2 var(--hm-display); }
+.tl-bar span { grid-row: 2; align-self: start; font: 500 0.75rem/1.4 var(--hm-mono); }
+.tl-bar em { grid-area: 1 / 2 / span 2; justify-self: center; padding: 0.15rem 0.4rem; font: 600 0.78rem/1.2 var(--hm-mono); }
+.tl-bar--work em { color: var(--hm-accent-fg); }
+.tl-bar--rest em { background: var(--oc-background); }
+.tl-bar--idea { grid-template-columns: minmax(0, calc(var(--to) * 1%)) minmax(0, 1fr); }
+.tl-bar--idea::before { grid-column: 1; }
+.tl-bar--idea > * { grid-column: 2; justify-self: start; text-align: start; padding-inline: 1rem 0; }
+.tl-bar--idea em { grid-column: 1; justify-self: center; padding: 0.15rem 0.4rem; }
+.tl-axis { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); margin-block-start: 0.75rem; border-block-start: 1px solid var(--hm-tick); font: 500 0.7rem/1 var(--hm-mono); }
+.tl-axis span { padding: 0.6rem 0 0 0.35rem; border-inline-start: 1px solid var(--hm-tick); }
+
+/* The intro of "Our story": the title over the full width, the text next to the dates */
+.st-hero.hp-blue .hm-head { max-inline-size: none; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 1.75rem 4rem; }
+.st-hero.hp-blue h1 { grid-column: 1 / -1; max-inline-size: 22ch; }
+.st-hero.hp-blue .hm-specs { display: grid; align-content: start; gap: 0; }
+.st-hero.hp-blue .hm-specs li { padding-block: 0.6rem; border-block-end: 1px solid var(--hm-rule); font-size: 0.85rem; }
+@media (max-width: 60rem) { .st-hero.hp-blue .hm-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 48rem) {
+  .tl-bar.tl-bar { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .tl-bar::before { grid-column: 1 !important; }
+  .tl-bar > *, .tl-bar--idea > * { grid-column: 2; justify-self: start; text-align: start; padding-inline: 1rem 0; }
+  .tl-bar em { grid-column: 1; justify-self: center; padding: 0.15rem 0.3rem; }
+  .tl-axis { display: none; }
+}

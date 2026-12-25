@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/layout/box-sizing (version 0.19.6)
 
 Control how the total width and height of an element is calculated.
 
-**What it does:** `box-sizing` sets what `width` and `height` measure. `border-box` includes padding and border (a 160px box stays 160px), `content-box` measures only the content (padding and border are added on top). **When to use:** `.box-border` is the sane default and is applied by the reset; use `.box-content` only when you deliberately want the content size fixed. **Gotchas:** mixing both in one layout makes widths hard to predict, and percentage widths plus `content-box` padding overflow their parent. See [MDN: box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing).
+### Box Sizing — what it does
+
+`box-sizing` sets what `width` and `height` measure. `border-box` includes padding and border (a 160px box stays 160px), `content-box` measures only the content (padding and border are added on top).
+
+**When to use:** `.box-border` is the sane default and is applied by the reset; use `.box-content` only when you deliberately want the content size fixed.
+
+**Gotchas:** Mixing both in one layout makes widths hard to predict, and percentage widths plus `content-box` padding overflow their parent. See [MDN: box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing).
 
 | Class | Value |
 | --- | --- |
@@ -53,7 +59,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

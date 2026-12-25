@@ -19,6 +19,9 @@ function load() {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+/** The engines that decide whether a feature works everywhere. */
+const ENGINES = ["chrome", "firefox", "safari", "chrome_android", "safari_ios"];
+
 const STATES = {
   yes: { icon: "✓", label: "Supported since" },
   partial: { icon: "◐", label: "Partial support since" },
@@ -57,11 +60,15 @@ function cell(browser, s, first) {
   const notes = [...(s.notes || []), ...(s.earlier ? [`earlier: ${s.earlier}`] : [])];
   if (notes.length) tip += " — " + notes.join("; ");
   const earlier = s.earlier ? `<span class="oc-compat__earlier">◐ ${esc(s.earlier.replace("partial since ", "").replace(" since ", " "))}</span>` : "";
-  return `<td class="${first ? "oc-compat__first-mobile " : ""}oc-compat__cell is-${s.state} oc-tooltip oc-tooltip--multiline" data-tooltip="${esc(tip)}"><span class="oc-compat__icon" aria-hidden="true">${st.icon}</span><span class="oc-compat__version">${esc(version)}</span>${earlier}<span class="sr-only">${esc(tip)}</span></td>`;
+  return `<td class="${first ? "oc-compat__first-mobile " : ""}oc-compat__cell is-${s.state}" data-tooltip="${esc(tip)}"><span class="oc-compat__icon" aria-hidden="true">${st.icon}</span><span class="oc-compat__version">${esc(version)}</span>${earlier}<span class="sr-only">${esc(tip)}</span></td>`;
 }
 
-/** @param {string[]} keys MDN browser-compat-data keys, e.g. ["css.properties.clip-path"] */
-export function compatTable(keys) {
+/**
+ * @param {string[]} keys MDN browser-compat-data keys, e.g. ["css.properties.clip-path"]
+ * @param {{ links?: string[], notes?: string[] }} [opts] Overview of a page, same order as keys: the id on this page each
+ *   name links to (instead of MDN; the row then also gets data-support="all" or "some"), and a short line under the name.
+ */
+export function compatTable(keys, opts = {}) {
   load();
   const desktop = data.browsers.filter((b) => b.group === "desktop");
   const mobile = data.browsers.filter((b) => b.group === "mobile");
@@ -72,12 +79,15 @@ export function compatTable(keys) {
     `<th scope="colgroup" colspan="${mobile.length}" class="oc-compat__group oc-compat__group--mobile">Mobile</th></tr><tr>` +
     ordered.map((b, i) => `<th scope="col" class="oc-compat__browser${i === desktop.length ? " oc-compat__first-mobile" : ""}">${logo(b.logo)}<span class="oc-compat__browser-name">${esc(b.name)}</span></th>`).join("") +
     "</tr>";
-  const rows = keys.map((key) => {
+  const rows = keys.map((key, n) => {
     const f = data.features[key] ?? (data.features[key] = bcdLib.featureEntry(key));
     if (!f) return `<tr><th scope="row">${esc(key)}</th><td colspan="${ordered.length}">No data — run npm run compat:build</td></tr>`;
     const badges = (f.status.experimental ? ' <span class="oc-compat__badge">experimental</span>' : "") + (f.status.deprecated ? ' <span class="oc-compat__badge oc-compat__badge--deprecated">deprecated</span>' : "");
-    const name = f.mdn ? `<a href="${esc(f.mdn)}" target="_blank" rel="noopener"><code>${esc(f.label)}</code></a>` : `<code>${esc(f.label)}</code>`;
-    return `<tr><th scope="row" class="oc-compat__feature">${name}${badges}</th>${ordered.map((b, i) => cell(b, { ...(f.support[b.id] || { state: "no" }), ...(OVERRIDES[key]?.[b.id] || {}) }, i === desktop.length)).join("")}</tr>`;
+    const link = opts.links?.[n];
+    const note = opts.notes?.[n] ? `<span class="oc-compat__note">${esc(opts.notes[n])}</span>` : "";
+    const support = opts.links ? ` data-support="${ENGINES.every((id) => f.support[id]?.state === "yes") ? "all" : "some"}"` : "";
+    const name = link ? `<a href="#${esc(link)}"><code>${esc(f.label)}</code></a>` : f.mdn ? `<a href="${esc(f.mdn)}" target="_blank" rel="noopener"><code>${esc(f.label)}</code></a>` : `<code>${esc(f.label)}</code>`;
+    return `<tr${support}><th scope="row" class="oc-compat__feature">${name}${badges}${note}</th>${ordered.map((b, i) => cell(b, { ...(f.support[b.id] || { state: "no" }), ...(OVERRIDES[key]?.[b.id] || {}) }, i === desktop.length)).join("")}</tr>`;
   }).join("");
   const legend = `<ul class="oc-compat__legend">${Object.entries(STATES).map(([k, v]) => `<li class="is-${k}"><span aria-hidden="true">${v.icon}</span> ${v.label.replace(" since", "")}</li>`).join("")}</ul>`;
   const source = `<p class="oc-compat__source">Version = first release with support. Hover a cell for notes. Data: <a href="https://github.com/mdn/browser-compat-data" target="_blank" rel="noopener">MDN browser-compat-data</a> ${esc(data.source.version)} (${esc(String(data.source.timestamp).slice(0, 10))}).</p>`;
@@ -94,14 +104,13 @@ export function compatTable(keys) {
  */
 export function supportSummary(keys) {
   load();
-  const engines = ["chrome", "firefox", "safari", "chrome_android", "safari_ios"];
   const missing = [];
   let known = 0;
   for (const key of keys) {
     const f = data.features[key] ?? (data.features[key] = bcdLib.featureEntry(key));
     if (!f) continue;
     known++;
-    if (!engines.every((id) => f.support[id]?.state === "yes")) missing.push(f.label);
+    if (!ENGINES.every((id) => f.support[id]?.state === "yes")) missing.push(f.label);
   }
   if (!known) return null;
   return { level: missing.length ? "newest" : "baseline", missing };

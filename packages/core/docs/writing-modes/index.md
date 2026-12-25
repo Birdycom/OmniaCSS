@@ -4,6 +4,14 @@ Source: https://omniacss.eu/docs/writing-modes/ (version 0.19.6)
 
 Control the direction in which text flows (`writing-mode`, `direction`) and use **logical** inset and sizing utilities that follow that flow. In a right-to-left page `.start-0` sticks to the right edge automatically. See [MDN: Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values).
 
+### Writing Modes & Logical Properties — what it does
+
+The writing mode sets the direction of the lines: from left to right, or from top to bottom as in Japanese or on a narrow label.
+
+**When to use:** Japanese and Chinese text, or a label along the side of a table.
+
+**Gotchas:** Width and height keep their meaning, but start and end turn along with the text.
+
 ### Writing mode
 
 Horizontal or vertical text flow. The older `.writingmode-*` classes from `_text.scss` stay available. **What:** `writing-mode` sets the direction in which lines are laid out and in which blocks stack; everything that is "logical" (inline-size, margin-inline, inset-inline-start) follows it. **When:** vertical labels in tables and charts, East Asian typography, sideways rotated headings without `transform`. **Gotcha:** `sideways-*` is newer than `vertical-*`, and a vertical box needs an explicit block size to avoid collapsing. More: [MDN: writing-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode).
@@ -202,7 +210,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

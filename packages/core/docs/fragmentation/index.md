@@ -2,7 +2,13 @@
 
 Source: https://omniacss.eu/docs/fragmentation/ (version 0.19.6)
 
+### Fragmentation — what it does
+
 Control how content breaks across pages (print) and columns: force or avoid breaks, keep a minimum number of lines together with `orphans`/`widows`, and decide how backgrounds and borders behave on a broken box with `box-decoration-break`. See [MDN: CSS fragmentation](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fragmentation).
+
+**When to use:** A table row or card that must not be cut in two when somebody prints the page.
+
+**Gotchas:** Break properties only work in multi-column layouts and paged media, not in normal flow.
 
 ### Break before
 
@@ -143,7 +149,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 

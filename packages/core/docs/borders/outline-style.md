@@ -4,7 +4,13 @@ Source: https://omniacss.eu/docs/borders/outline-style (version 0.19.6)
 
 **Outline style** sets how the outline is drawn: `solid`, `dashed`, `dotted`, `double`, or 3D-like options. Use `.outline-none` for no outline, or `.outline-hidden` for an invisible outline that keeps focus behaviour (2px solid transparent). Combine with outline width and color. Values from `$outlinestyles` in `_variables_layout.scss`.
 
-**What it does:** `outline-style` chooses the line pattern of an outline (same keywords as `border-style`, but `hidden` is not valid). **When to use:** `solid` for focus rings, `dashed` for drop targets. **Gotchas:** the default style is `none`; `.outline-hidden` in OmniaCSS is a transparent 2px outline so that it stays visible in Windows forced-colors (high contrast) mode, unlike `outline: none`; outline styles other than `solid` may render slightly differently across browsers. See [MDN: outline-style](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style).
+### Outline-style — what it does
+
+`outline-style` chooses the line pattern of an outline (same keywords as `border-style`, but `hidden` is not valid).
+
+**When to use:** `solid` for focus rings, `dashed` for drop targets.
+
+**Gotchas:** The default style is `none`; `.outline-hidden` in OmniaCSS is a transparent 2px outline so that it stays visible in Windows forced-colors (high contrast) mode, unlike `outline: none`; outline styles other than `solid` may render slightly differently across browsers. See [MDN: outline-style](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style).
 
 ### CSS classes
 
@@ -137,7 +143,7 @@ Notes:
 - ⚑ Behind a flag
 - ✕ Not supported
 
-Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.13 (2026-12-10).
+Version = first release with support. Data: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) 8.1.14 (2026-12-17).
 
 ## Source & Further Reading
 
