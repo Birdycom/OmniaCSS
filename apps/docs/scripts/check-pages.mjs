@@ -21,6 +21,9 @@ const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist
 // Same list as NON_CSS_PAGES in src/lib/transform.mjs: these pages have no browser support block.
 const NON_CSS_PAGES = new Set(["index.html", "configuration.html", "migrate.html", "editor.html", "ai.html", "css-catalog.html"]);
 
+// Pages with their browser table as an overview at the top, so without a separate support section at the end.
+const TABLE_ON_TOP = new Set(["experimental-css/index.html"]);
+
 // Page (relative to dist/docs) -> MDN feature names that must appear in its browser support table.
 // The names are matched against the feature labels in the table (the <code> text of each row).
 const REQUIRED_FEATURES = {
@@ -68,7 +71,8 @@ function checkPage(rel, html) {
   // Exactly one browser support section, directly before the source section.
   const isSupport = (s) => /^browser support$/i.test(s.querySelector(":scope > .oc-section-header > h2")?.textContent.trim() || "");
   const blocks = sections.filter(isSupport);
-  if (blocks.length !== 1) problems.push(`${blocks.length} browser support sections (expected 1)`);
+  const expected = TABLE_ON_TOP.has(rel) ? 0 : 1;
+  if (blocks.length !== expected) problems.push(`${blocks.length} browser support sections (expected ${expected})`);
   const tables = document.querySelectorAll(".oc-compat");
   if (tables.length !== 1) problems.push(`${tables.length} compat tables (expected 1)`);
   const block = blocks[0];
