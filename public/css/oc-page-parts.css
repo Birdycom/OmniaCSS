@@ -56,6 +56,14 @@
   .ocp-tool .ocp-facts div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .ocp-facts--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Phone: the height goes under the width, so the component gets the whole stage. */
+@container (max-width: 26rem) {
+  .ocp-stage { grid-template-columns: minmax(0, max-content); padding-inline: 0.9rem; }
+  .ocp-stage--wide { grid-template-columns: minmax(0, 1fr); }
+  .ocp-h { grid-area: 3 / 1; border: 0; }
+  .ocp-h::before { content: "height"; }
+  .ocp-h { grid-auto-flow: column; gap: 0.4rem; justify-content: center; }
+}
 @container (max-width: 44rem) {
   .ocp-tool { grid-template-columns: minmax(0, 1fr); }
 }
