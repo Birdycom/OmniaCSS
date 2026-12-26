@@ -1,8 +1,15 @@
 # Changelog
 
+## 0.19.7
+
+- The class index follows OmniaUI 0.19.7 (long tooltip texts wrap; no new classes).
+- This changelog now lists everything that was new in 0.19.6.
+
 ## 0.19.6
 
 - The new classes of OmniaCSS 0.19.6: `.bg-clip-border-area`, the `.anchor-area-*-span-*` positions, `.anchor-try-flip-x`, `-flip-y`, `-flip-start`, `.decoration-spelling-error` and `.decoration-grammar-error`.
+- Newest CSS, for browsers that already have it: `.grid-lanes`, `.rule-inset-cap-*`, `.rule-inset-junction-*`, `.text-fit-grow-per-line`, `.whitespace-trim-*` and `.container-anchored`.
+- Its variants: `anchored-[flip-block]:`, `target-before:`, `target-after:`, `interest-source:`, `interest-target:`, `heading:`, `search-text:`, `folded:`, `fold-x:` and `fold-y:`.
 - The new variants `vt-active:` and `vt-type-[name]:`.
 
 ## 0.19.5
