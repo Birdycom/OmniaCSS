@@ -1,6 +1,6 @@
 # View Transitions
 
-Source: https://omniacss.eu/docs/view-transitions/ (version 0.19.6)
+Source: https://omniacss.eu/docs/view-transitions/ (version 0.19.7)
 
 ### View Transitions — what it does
 

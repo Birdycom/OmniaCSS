@@ -160,6 +160,8 @@ const next = {};
 // for Herd, made by scripts/build-seo.mjs).
 const generated = new Map([[".htaccess", htaccess], ...(await seoFiles(path.join(root, "public"), siteUrl))]);
 for (const name of generated.keys()) files.delete(name);
+// A local page for comparing drafts: never online.
+files.delete("voorstellen.html");
 for (const [remote, local] of [...files, ...[...generated.keys()].map((name) => [name, null])]) {
   const body = local ? await contentOf(remote, local) : Buffer.from(generated.get(remote));
   const hash = crypto.createHash("sha1").update(body).digest("hex");

@@ -1,6 +1,6 @@
 # Selectors & Pseudo-classes
 
-Source: https://omniacss.eu/docs/selectors/ (version 0.19.6)
+Source: https://omniacss.eu/docs/selectors/ (version 0.19.7)
 
 ### Selectors & Pseudo-classes — what it does
 

@@ -1,6 +1,6 @@
 # Layering
 
-Source: https://omniacss.eu/docs/layout/layering (version 0.19.6)
+Source: https://omniacss.eu/docs/layout/layering (version 0.19.7)
 
 Control the stacking order (Z-index), visibility, and isolation of elements.
 

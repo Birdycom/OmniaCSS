@@ -1,6 +1,6 @@
 # Min/Max Height
 
-Source: https://omniacss.eu/docs/sizing/min-max-height (version 0.19.6)
+Source: https://omniacss.eu/docs/sizing/min-max-height (version 0.19.7)
 
 Set a floor or a ceiling for the height of an element.
 

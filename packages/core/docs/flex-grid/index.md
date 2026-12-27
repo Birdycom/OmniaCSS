@@ -1,6 +1,6 @@
 # Flexbox & Grid
 
-Source: https://omniacss.eu/docs/flex-grid/ (version 0.19.6)
+Source: https://omniacss.eu/docs/flex-grid/ (version 0.19.7)
 
 Complete utility-class reference for CSS Flexbox and Grid layout.
 

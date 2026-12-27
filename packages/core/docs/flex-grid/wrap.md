@@ -1,6 +1,6 @@
 # Flex Wrap
 
-Source: https://omniacss.eu/docs/flex-grid/wrap (version 0.19.6)
+Source: https://omniacss.eu/docs/flex-grid/wrap (version 0.19.7)
 
 Decide whether flex items stay on one line or wrap onto multiple lines.
 
