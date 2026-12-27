@@ -1,6 +1,6 @@
 # CSS Units
 
-Source: https://omniacss.eu/docs/units/ (version 0.19.6)
+Source: https://omniacss.eu/docs/units/ (version 0.19.7)
 
 ### CSS Units — what it does
 

@@ -1,6 +1,6 @@
 # Box Sizing
 
-Source: https://omniacss.eu/docs/layout/box-sizing (version 0.19.6)
+Source: https://omniacss.eu/docs/layout/box-sizing (version 0.19.7)
 
 Control how the total width and height of an element is calculated.
 
