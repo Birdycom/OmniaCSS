@@ -2,7 +2,7 @@
 
 ## 0.19.7
 
-- The class index follows OmniaUI 0.19.7 (long tooltip texts wrap; no new classes).
+- The class index follows OmniaUI 0.19.7 with the new button variant `.oc-btn--outline-destructive`, also in the prop completion.
 - This changelog now lists everything that was new in 0.19.6.
 
 ## 0.19.6
