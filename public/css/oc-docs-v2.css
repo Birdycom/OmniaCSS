@@ -357,7 +357,7 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
   background: var(--ocd-soft);
 }
 .oc-demo__title {
-  flex: 1 1 12rem;
+  flex: 1 1 6rem;
   min-inline-size: 0;
   margin: 0;
   overflow: hidden;
@@ -367,7 +367,9 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* Preview + up to six code tabs (HTML | React | Vue | Blade | Livewire …): on a narrow screen the bar scrolls sideways. */
+/* Next to both sidebars the bar is too narrow for one row: the title gets its own */
+@media (min-width: 64rem) and (max-width: 88rem) { .oc-demo__title { flex-basis: 16rem; } }
+/* Preview + up to six code tabs (HTML | React | Vue | Blade | Livewire | Blood): on a narrow screen the bar scrolls sideways. */
 .oc-demo--v2 .oc-demo__tablist { max-inline-size: 100%; padding: 3px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: oklch(from var(--oc-foreground) l c h / 0.06); }
 .oc-demo--v2 .oc-demo__tablist::-webkit-scrollbar { display: none; }
 .oc-demo--v2 .oc-demo__tab { flex: none; padding: 0.28rem 0.75rem; font-size: 0.8rem; white-space: nowrap; }
@@ -427,9 +429,22 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
 .oc-demo__pro-lock > p { max-inline-size: 34rem; margin: 0.75rem auto 1rem; font-size: 0.9rem; line-height: 1.55; }
 .oc-demo__pro-lock strong { color: var(--oc-foreground); }
 .oc-demo--v2 > .oc-demo__code { display: none; }
+/* Blood tab: a quiet line above the code that says it is experimental and where to report a problem */
+.oc-demo__beta {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--oc-muted-foreground);
+  background: var(--oc-background);
+  border-block-start: 1px solid var(--ocd-rule);
+}
+.oc-demo__beta strong { color: var(--oc-foreground); }
 .oc-demo--v2 > .oc-demo__code .oc-code-block { margin: 0; border: 0; border-radius: 0 0 var(--ocd-radius) var(--ocd-radius); }
 /* Tabs: show one code panel instead of the preview */
-.oc-demo--v2:has(> .oc-demo__bar input[value^="code-"]:checked) > .oc-demo__preview { display: none; }
+.oc-demo--v2:has(> .oc-demo__bar input[value^="code-"]:not([data-with-preview]):checked) > .oc-demo__preview { display: none; }
+/* Example and code together: the code closes the frame */
+.oc-demo--v2:has(> .oc-demo__bar input[data-with-preview]:checked) > .oc-demo__preview { border-radius: 0; }
 .oc-demo--v2:has(> .oc-demo__bar input[value="code-1"]:checked) > [data-code="1"],
 .oc-demo--v2:has(> .oc-demo__bar input[value="code-2"]:checked) > [data-code="2"],
 .oc-demo--v2:has(> .oc-demo__bar input[value="code-3"]:checked) > [data-code="3"],
@@ -439,7 +454,7 @@ html { scroll-padding-block: calc(var(--ocm-header-height) + 1rem) calc(var(--oc
 .oc-demo--v2:has(> .oc-demo__bar input[value="code-7"]:checked) > [data-code="7"],
 .oc-demo--v2:has(> .oc-demo__bar input[value="code-8"]:checked) > [data-code="8"] { display: block; }
 /* The width buttons only matter for the preview */
-.oc-demo--v2:has(> .oc-demo__bar input[value^="code-"]:checked) .oc-demo__widths { visibility: hidden; }
+.oc-demo--v2:has(> .oc-demo__bar input[value^="code-"]:not([data-with-preview]):checked) .oc-demo__widths { visibility: hidden; }
 /* Preview widths: the stage narrows and shows its edges */
 .oc-demo--v2:has(> .oc-demo__bar input[value="tablet"]:checked) > .oc-demo__preview,
 .oc-demo--v2:has(> .oc-demo__bar input[value="phone"]:checked) > .oc-demo__preview {

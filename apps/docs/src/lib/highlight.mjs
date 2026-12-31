@@ -268,6 +268,23 @@ function highlightLivewire(code) {
   return splitLivewire(code).map((p) => (p.lang === "php" ? highlightPhp(p.code) : highlightBlade(p.code))).join("\n");
 }
 
+// ---- Blood ---------------------------------------------------------------------------------------------
+/** Blood code: comments, strings and keywords; the markup inside html"""…""" as HTML. */
+function highlightBlood(code) {
+  return code.split(/(html(?:\.strict)?"""[\s\S]*?(?<!\\)""")/).map((part, i) => {
+    if (i % 2) {
+      const open = part.indexOf('"""') + 3;
+      return span("hl-keyword", part.slice(0, open)) + highlightHtml(part.slice(open, -3)) + span("hl-keyword", '"""');
+    }
+    let out = "", last = 0;
+    for (const m of part.matchAll(/\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|\b(?:pub|priv|fn|let|mut|match|if|else|return|namespace|struct|fails|needs)\b/g)) {
+      out += esc(part.slice(last, m.index)) + span(m[0].startsWith("//") ? "hl-comment" : m[0].startsWith('"') ? "hl-string" : "hl-keyword", m[0]);
+      last = m.index + m[0].length;
+    }
+    return out + esc(part.slice(last));
+  }).join("");
+}
+
 /** Remove common indentation and leading/trailing blank lines. */
 export function dedent(code) {
   const lines = code.replace(/\r\n?/g, "\n").replace(/\t/g, "  ").split("\n");
@@ -286,6 +303,7 @@ export function highlight(code, lang = detectLang(code)) {
   if (lang === "vue") return highlightVue(code);
   if (lang === "blade") return highlightBlade(code);
   if (lang === "livewire") return highlightLivewire(code);
+  if (lang === "blood") return highlightBlood(code);
   if (lang === "php") return /^\s*(<\?php|namespace\s|use\s|class\s)/m.test(code) ? highlightPhp(code) : highlightBlade(code);
   return esc(code);
 }

@@ -8,6 +8,7 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { BLOOD_VERSION, htmlToBlood } from "./blood.mjs";
 import { SITE, UI_SITE, tokensOf } from "./knowledge.mjs";
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -176,17 +177,23 @@ export function createServer(kb, { name = "omniacss", version = kb.version } = {
   server.registerTool("get_component", {
     title: "Get a component",
     description: "The reference HTML of one OmniaUI component or block, the packages it needs and the commands that add it to a " +
-      "project as HTML, React, Vue or Blade. Use this markup instead of writing the component yourself.",
+      "project as HTML, React, Vue or Blade. Use this markup instead of writing the component yourself. " +
+      'format "blood" gives the markup as a function in the Blood language (experimental, free components only).',
     inputSchema: {
       name: z.string().min(1).describe('Name from list_components, e.g. "modal" or "pricing-plans"'),
       kind: z.enum(["component", "block"]).optional().describe("Only when a name is both"),
+      format: z.enum(["html", "blood"]).optional().describe("html (default), or blood: a Blood html template (experimental)"),
     },
     annotations: READ_ONLY,
-  }, async ({ name, kind }) => {
+  }, async ({ name, kind, format }) => {
     const c = kb.getComponent(name, { kind });
     if (c.error) return fail(c.error);
     if (!c.html) return text(c);
     const { html, ...meta } = c;
+    if (format === "blood") {
+      return text(`${JSON.stringify(meta, null, 2)}\n\nExperimental: checked with Blood ${BLOOD_VERSION}. Replace my_app by the name of the package. Icons come from icons.blood: the first line has the command. Setup: ${UI_SITE}/ui/frameworks-blood. ` +
+        `Problems: https://github.com/Birdycom/OmniaUI/issues\n\n\`\`\`blood\n${htmlToBlood(html, { name: "example" })}\n\`\`\``);
+    }
     return text(`${JSON.stringify(meta, null, 2)}\n\n\`\`\`html\n${html}\n\`\`\``);
   });
 

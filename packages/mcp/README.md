@@ -17,7 +17,7 @@ and omniaui.eu.
 | `color_tokens` | Lists the theme tokens (`--oc-primary` …) with their light and dark colors, and the palette colors (`--color-*`) with their hex value |
 | `convert_tailwind` | Gives the native OmniaCSS class for a Tailwind class, or the CSS that the migrate plugin generates for it |
 | `list_components` | Finds OmniaUI components (modal, tabs …) and blocks (pricing, hero, dashboard …) by name or description |
-| `get_component` | The reference HTML of one component or block, the packages it needs, and the `npx omniaui add` command for HTML, React, Vue or Blade |
+| `get_component` | The reference HTML of one component or block, the packages it needs, and the `npx omniaui add` command for HTML, React, Vue or Blade. `format: "blood"` gives the markup as a Blood function (experimental) |
 | `get_component_api` | The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade, from the API of this version. Takes the docs name or a code name (`OcAccordionItem`, `x-oc::accordion`); `framework` for one flavour |
 | `search_docs` / `read_docs` | Finds documentation pages and sections on omniacss.eu and omniaui.eu, and reads one as text with its code examples |
 | `read_docs_md` | Reads one OmniaCSS, OmniaUI or blocks docs page as Markdown from the docs bundled with the server (this version, offline). Without a path it lists the pages; paths outside the docs are refused |

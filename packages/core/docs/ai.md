@@ -83,10 +83,14 @@ The assistant picks these itself. The server also sends a short guide on connect
 | `color_tokens` | Lists the theme tokens (`--oc-primary` …) with their light and dark colors, and the palette colors with their hex value |
 | `convert_tailwind` | Gives the native OmniaCSS class for a Tailwind class (`bg-blue-500` → `bg-vividblue-80`), or the CSS that [the migrate plugin](./migrate.md) generates for it |
 | `list_components` | Finds OmniaUI components (modal, tabs …) and blocks (pricing, hero, dashboard …) by name or description |
-| `get_component` | The reference HTML of one component or block, the packages it needs, and `npx omniaui add` for HTML, React, Vue or Blade |
+| `get_component` | The reference HTML of one component or block, the packages it needs, and `npx omniaui add` for HTML, React, Vue, Blade or Blood. With `format: "blood"` it returns the example as Blood code |
 | `get_component_api` | The props, events, v-model and slots of one OmniaUI component for React, Vue and Blade, from the API of this version. Blade also lists the views of the component folder as parts, each with its own props (`x-oc::toast.container` with `popover`). Takes the docs name or a code name (`OcAccordionItem`, `x-oc::accordion`, `x-oc::toast.container`); `framework` for one flavour |
 | `search_docs`, `read_docs` | Find pages and sections of the OmniaCSS and OmniaUI docs, and read one as text with its code examples |
 | `read_docs_md` | Reads one OmniaCSS, OmniaUI or blocks docs page as Markdown from the docs bundled with the server (this version, offline). Without a path it lists the pages; paths outside the docs are refused |
+
+### Blood examples (experimental)
+
+`get_component` with `format: "blood"` returns a component or block as Blood code, together with the command that prepares its icons. Blood is pre-alpha and can change with every release. See [OmniaUI in Blood](https://omniaui.eu/ui/frameworks-blood), and [report a problem on GitHub](https://github.com/Birdycom/OmniaUI/issues).
 
 ## In practice
 

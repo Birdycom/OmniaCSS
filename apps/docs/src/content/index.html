@@ -19,7 +19,7 @@
             <a class="oc-btn oc-btn--lg oc-btn--outline" href="/ui/components.html">Browse components</a>
           </div>
           <div class="hm-install"><span><b>npx</b> omniacss init</span><button type="button" data-hm-copy="npx omniacss init">Copy</button></div>
-          <p class="hm-trust"><span><b>HTML</b> · <b>Vue</b> · <b>React</b> · <b>Laravel</b> · <b>Livewire</b></span><span>Support tables from MDN on every page</span></p>
+          <p class="hm-trust"><span><b>HTML</b> · <b>Vue</b> · <b>React</b> · <b>Laravel</b> · <b>Livewire</b> · <b>Blood</b> (experimental)</span><span>Support tables from MDN on every page</span></p>
         </div>
 
         <div class="hm-hero-media hm-corners">
@@ -304,7 +304,7 @@
         <div class="hm-head">
           <h2 id="hm-fw-title">Same component. Every stack.</h2>
           <p class="hm-lead">Plain HTML works everywhere. For Vue, React and Laravel the wrappers render exactly the same markup, so the docs, the CSS and the accessibility stay the same.</p>
-          <ul class="hm-checks"><li>Vue 3 with <code>v-model:open</code></li><li>React with <code>open</code> and <code>onOpenChange</code></li><li>Blade components and Livewire state</li><li><a href="/ui/starter-kits.html">Laravel starter kits</a> for Livewire, Blade, React and Vue</li></ul>
+          <ul class="hm-checks"><li>Vue 3 with <code>v-model:open</code></li><li>React with <code>open</code> and <code>onOpenChange</code></li><li>Blade components and Livewire state</li><li><a href="/ui/frameworks-blood.html">Blood: a tab with every free example</a> (experimental)</li><li><a href="/ui/starter-kits.html">Laravel starter kits</a> for Livewire, Blade, React and Vue</li></ul>
         </div>
         <div class="hm-corners">
           <div class="oc-tabset">
@@ -314,6 +314,7 @@
               <label class="oc-tab-trigger"><input type="radio" name="hm-fw"> React</label>
               <label class="oc-tab-trigger"><input type="radio" name="hm-fw"> Blade</label>
               <label class="oc-tab-trigger"><input type="radio" name="hm-fw"> Livewire</label>
+              <label class="oc-tab-trigger"><input type="radio" name="hm-fw"> Blood</label>
             </div>
             <div class="oc-tab-panel"><oc-code lang="html">&lt;button class="oc-btn" command="show-modal" commandfor="invite"&gt;Invite&lt;/button&gt;
 &lt;dialog class="oc-modal" id="invite" closedby="any"&gt;
@@ -353,6 +354,17 @@ export function Invite() {
             <div class="oc-tab-panel"><oc-code lang="html">{{-- public bool $showInvite = false; --}}
 &lt;button class="oc-btn" wire:click="$set('showInvite', true)"&gt;Invite&lt;/button&gt;
 &lt;x-oc::wire.modal model="showInvite" title="Invite a colleague"&gt;…&lt;/x-oc::wire.modal&gt;</oc-code></div>
+<div class="oc-tab-panel"><oc-code lang="blood">pub fn invite() -&gt; html.Html {
+    html"""
+    &lt;button class="oc-btn" command="show-modal" commandfor="invite"&gt;Invite&lt;/button&gt;
+    &lt;dialog class="oc-modal" id="invite" closedby="any"&gt;
+      &lt;div class="oc-modal-content"&gt;
+        &lt;h2 class="oc-modal-title"&gt;Invite a colleague&lt;/h2&gt;
+        &lt;button class="oc-btn" command="close" commandfor="invite"&gt;Done&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/dialog&gt;
+    """
+}</oc-code></div>
           </div>
           <div class="hm-scale" aria-hidden="true"><span style="--x: 0">0</span><span style="--x: 128">8rem</span><span style="--x: 256">16rem</span><span style="--x: 384">24rem</span><span style="--x: 512">32rem</span><span style="--x: 640">40rem</span></div>
         </div>
