@@ -46,9 +46,11 @@ npx omniacss init
 
 **Laravel for Rust and Laravel for Go (beta)** : `npx omniacss init` recognizes a `Cargo.toml` or `go.mod` next to a `resources/` folder and scans `resources/views/**/*.html` (the server templates) and `resources/js/**/*.{js,ts,jsx,tsx,vue,svelte}`. The Vite plugin `@birdycom/omniacss-migrate/vite` uses the same globs. When no source files or no classes are found, the build prints a warning instead of writing empty CSS.
 
-**Blood (experimental)** : next to a `package.blood`, `npx omniacss init` scans `**/*.blood`. See [OmniaUI in Blood](https://omniaui.eu/ui/frameworks-blood).
-
 **Production:** run `npx @birdycom/omniacss-cli build` to generate only the CSS you use. The full utility build (`@birdycom/omniacss/min`, about 9 MB) is meant for tooling, not for a CDN link.
+
+### Blood (experimental)
+
+Next to a `package.blood`, `npx omniacss init` scans `**/*.blood`. See [OmniaUI in Blood](https://omniaui.eu/ui/frameworks-blood).
 
 ## Color tokens in your own CSS
 
