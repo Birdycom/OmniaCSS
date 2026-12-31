@@ -1,6 +1,6 @@
 # Scrollbars
 
-Source: https://omniacss.eu/docs/scrollbars/ (version 0.19.8)
+Source: https://omniacss.eu/docs/scrollbars/ (version 0.19.9)
 
 ### Scrollbars — what it does
 

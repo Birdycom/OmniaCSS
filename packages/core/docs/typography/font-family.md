@@ -1,6 +1,6 @@
 # Font Family
 
-Source: https://omniacss.eu/docs/typography/font-family (version 0.19.8)
+Source: https://omniacss.eu/docs/typography/font-family (version 0.19.9)
 
 ### Font Family — what it does
 

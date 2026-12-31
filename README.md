@@ -17,7 +17,7 @@ Modern CSS as utility classes and color tokens, generated for exactly what your 
 > part: utilities, tokens, SCSS, the on-demand engine, the CLI (`init` / `build` / `migrate` / `tokens`),
 > `@birdycom/omniacss-migrate` and the CSS docs. Both repositories share the **same version number**.
 
-**Version:** `0.19.8` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.9` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
 
 ## Why OmniaCSS
 
@@ -232,6 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.9` | 2026-12-31 | Blood: the MCP server gives every free OmniaUI component and block as Blood code (experimental) |
 | `0.19.8` | 2026-12-31 | Blood: OmniaCSS finds classes in .blood files and the VS Code extension completes them |
 | `0.19.7` | 2026-12-27 | Patch: lange tooltiptekst breekt af, tijd- en weekveld even hoog, omlijnde rode knop |
 | `0.19.6` | 2026-12-25 | Nieuwe vormgeving van de documentatiesite, nieuwe CSS (gradiëntrand, ankerposities, spellinglijn, vt-active:) en HTML-nieuws, vijf fouten in de docs hersteld |

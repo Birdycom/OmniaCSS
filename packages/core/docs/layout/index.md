@@ -1,6 +1,6 @@
 # Layout
 
-Source: https://omniacss.eu/docs/layout/ (version 0.19.8)
+Source: https://omniacss.eu/docs/layout/ (version 0.19.9)
 
 Core utilities for controlling document flow, element display, and layering.
 

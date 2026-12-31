@@ -1,6 +1,6 @@
 # At-rules
 
-Source: https://omniacss.eu/docs/at-rules/ (version 0.19.8)
+Source: https://omniacss.eu/docs/at-rules/ (version 0.19.9)
 
 ### At-rules — what it does
 

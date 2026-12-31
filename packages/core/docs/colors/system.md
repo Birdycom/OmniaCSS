@@ -1,6 +1,6 @@
 # Color Settings
 
-Source: https://omniacss.eu/docs/colors/system (version 0.19.8)
+Source: https://omniacss.eu/docs/colors/system (version 0.19.9)
 
 ### Color Settings — what it does
 

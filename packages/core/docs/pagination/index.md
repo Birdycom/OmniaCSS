@@ -1,6 +1,6 @@
 # Pagination
 
-Source: https://omniacss.eu/docs/pagination/ (version 0.19.8)
+Source: https://omniacss.eu/docs/pagination/ (version 0.19.9)
 
 ### Pagination — what it does
 

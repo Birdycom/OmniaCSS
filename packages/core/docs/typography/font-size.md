@@ -1,6 +1,6 @@
 # Font Size
 
-Source: https://omniacss.eu/docs/typography/font-size (version 0.19.8)
+Source: https://omniacss.eu/docs/typography/font-size (version 0.19.9)
 
 Utilities for setting the font size of an element using rem-based mapping.
 

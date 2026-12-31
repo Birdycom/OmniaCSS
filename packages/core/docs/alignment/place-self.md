@@ -1,6 +1,6 @@
 # Place Self
 
-Source: https://omniacss.eu/docs/alignment/place-self (version 0.19.8)
+Source: https://omniacss.eu/docs/alignment/place-self (version 0.19.9)
 
 Shorthand for `align-self` and `justify-self`: place one grid item inside its cell on both axes.
 

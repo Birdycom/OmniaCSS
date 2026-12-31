@@ -1,6 +1,6 @@
 # Scroll Snap
 
-Source: https://omniacss.eu/docs/scroll-snap/ (version 0.19.8)
+Source: https://omniacss.eu/docs/scroll-snap/ (version 0.19.9)
 
 ### Scroll Snap — what it does
 

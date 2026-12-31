@@ -1,6 +1,6 @@
 # Overflow
 
-Source: https://omniacss.eu/docs/layout/overflow (version 0.19.8)
+Source: https://omniacss.eu/docs/layout/overflow (version 0.19.9)
 
 Control how content behaves when it overflows an element's dimensions.
 

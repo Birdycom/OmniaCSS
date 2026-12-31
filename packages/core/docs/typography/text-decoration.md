@@ -1,6 +1,6 @@
 # Text Decoration
 
-Source: https://omniacss.eu/docs/typography/text-decoration (version 0.19.8)
+Source: https://omniacss.eu/docs/typography/text-decoration (version 0.19.9)
 
 Utilities for controlling the decoration (lines, styles, and thickness) of text.
 

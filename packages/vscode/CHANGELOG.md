@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.9
+
+- The class index follows OmniaUI 0.19.9 (no new classes).
+- The Marketplace page can be found with the keywords Blood and blood-lang.
+
 ## 0.19.8
 
 - Classes complete, show their CSS and are checked in `.blood` files too, once an extension for the Blood language is installed.
