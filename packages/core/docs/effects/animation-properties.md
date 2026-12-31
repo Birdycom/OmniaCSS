@@ -1,6 +1,6 @@
 # Animation Properties & Motion Path
 
-Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.7)
+Source: https://omniacss.eu/docs/effects/animation-properties (version 0.19.8)
 
 ### Animation Properties & Motion Path — what it does
 

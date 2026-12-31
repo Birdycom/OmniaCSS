@@ -1,6 +1,6 @@
 # Justify Items
 
-Source: https://omniacss.eu/docs/alignment/justify-items (version 0.19.7)
+Source: https://omniacss.eu/docs/alignment/justify-items (version 0.19.8)
 
 Align grid items along the **inline axis** inside their grid area using `.justify-items-{value}`.
 

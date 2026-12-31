@@ -1,6 +1,6 @@
 # CSS Functions
 
-Source: https://omniacss.eu/docs/functions/ (version 0.19.7)
+Source: https://omniacss.eu/docs/functions/ (version 0.19.8)
 
 ### CSS Functions — what it does
 

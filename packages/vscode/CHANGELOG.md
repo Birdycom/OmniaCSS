@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.8
+
+- Classes complete, show their CSS and are checked in `.blood` files too, once an extension for the Blood language is installed.
+- The class index follows OmniaUI 0.19.8 (no new classes).
+
 ## 0.19.7
 
 - The class index follows OmniaUI 0.19.7 with the new button variant `.oc-btn--outline-destructive`, also in the prop completion.

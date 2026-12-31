@@ -1,6 +1,6 @@
 # Scroll-driven Animations
 
-Source: https://omniacss.eu/docs/scroll-animations/ (version 0.19.7)
+Source: https://omniacss.eu/docs/scroll-animations/ (version 0.19.8)
 
 ### Scroll-driven Animations — what it does
 

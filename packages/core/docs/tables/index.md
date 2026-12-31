@@ -1,6 +1,6 @@
 # Tables
 
-Source: https://omniacss.eu/docs/tables/ (version 0.19.7)
+Source: https://omniacss.eu/docs/tables/ (version 0.19.8)
 
 Utilities for controlling the layout and behavior of table elements.
 

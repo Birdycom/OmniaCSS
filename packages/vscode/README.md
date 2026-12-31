@@ -105,7 +105,7 @@ Two editor settings help:
 }
 ```
 
-Blade files work as `php`, or as `blade` with a Blade extension installed.
+Blade files work as `php`, or as `blade` with a Blade extension installed. `.blood` files work with an extension for the Blood language installed.
 
 ## When something is missing
 

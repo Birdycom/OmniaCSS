@@ -1,6 +1,6 @@
 # Generated Content
 
-Source: https://omniacss.eu/docs/generated-content/ (version 0.19.7)
+Source: https://omniacss.eu/docs/generated-content/ (version 0.19.8)
 
 ### Generated Content — what it does
 

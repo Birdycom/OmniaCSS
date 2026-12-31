@@ -92,6 +92,8 @@ async function detectContent() {
   if (await exists("artisan")) return ["resources/views/**/*.blade.php", js];
   // Laravel for Rust (Cargo.toml) and Laravel for Go (go.mod): .html views in resources/views, frontend in resources/js.
   if (await exists("resources") && ((await exists("Cargo.toml")) || (await exists("go.mod")))) return ["resources/views/**/*.html", js];
+  // Blood: the markup is in html"""…""" strings in the source.
+  if (await exists("package.blood")) return ["**/*.blood"];
   if (await exists("astro.config.mjs")) return ["src/**/*.{astro,html,md,mdx,jsx,tsx,vue,svelte}"];
   if (await exists("nuxt.config.ts")) return ["{app,components,pages,layouts}/**/*.vue"];
   if (await exists("src")) return ["index.html", "src/**/*.{html,js,ts,jsx,tsx,vue,svelte}"];

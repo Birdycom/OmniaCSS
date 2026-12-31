@@ -17,7 +17,7 @@ const { loadApi, tagContextAt, propNameFor, propsToOffer, propAtWord } = require
 const CLASS_LANGUAGES = [
   "html", "php", "blade", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact",
   "markdown", "mdx", "twig", "handlebars", "erb", "django-html", "jinja-html", "nunjucks", "liquid", "razor",
-  "aspnetcorerazor", "edge", "templ", "gohtml", "html-eex", "heex", "elixir",
+  "aspnetcorerazor", "edge", "templ", "gohtml", "html-eex", "heex", "elixir", "blood",
 ];
 const CSS_LANGUAGES = ["css", "scss", "sass", "less", "postcss"];
 const TRIGGERS = ['"', "'", "`", " ", ":", "-", "!", "/", "[", "("];

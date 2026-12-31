@@ -1,6 +1,6 @@
 # Anchor Positioning
 
-Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.7)
+Source: https://omniacss.eu/docs/anchor-positioning/ (version 0.19.8)
 
 ### Anchor Positioning — what it does
 

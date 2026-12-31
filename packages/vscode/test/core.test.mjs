@@ -84,3 +84,7 @@ test("colors", () => {
   assert.ok(o.colors["bg-red-50"][0].startsWith("#"));
   assert.equal(o.colors["bg-red-50"][1], "--color-red-50");
 });
+
+test("classes in a Blood html template", () => {
+  assert.deepEqual(classes('html"""\n<button class="oc-btn mt-1">${icon("mdi:plus")} $label</button>\n"""'), ["oc-btn", "mt-1"]);
+});

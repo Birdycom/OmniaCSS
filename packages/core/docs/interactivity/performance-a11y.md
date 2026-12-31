@@ -1,6 +1,6 @@
 # Performance & accessibility
 
-Source: https://omniacss.eu/docs/interactivity/performance-a11y (version 0.19.7)
+Source: https://omniacss.eu/docs/interactivity/performance-a11y (version 0.19.8)
 
 ### Performance & accessibility — what it does
 

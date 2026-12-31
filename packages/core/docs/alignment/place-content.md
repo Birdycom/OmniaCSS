@@ -1,6 +1,6 @@
 # Place Content
 
-Source: https://omniacss.eu/docs/alignment/place-content (version 0.19.7)
+Source: https://omniacss.eu/docs/alignment/place-content (version 0.19.8)
 
 Shorthand for `align-content` and `justify-content`: position content on both axes at once.
 

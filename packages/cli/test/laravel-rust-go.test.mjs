@@ -52,3 +52,14 @@ test("build: files with classes give no warning", async () => {
   const r = run(dir, "build");
   assert.doesNotMatch(r.stderr, /warning/);
 });
+
+test("init: a Blood package scans the .blood files, and build finds the classes in them", async () => {
+  const dir = await project({ "package.blood": 'Package { name: "app" }', "main.blood": 'let h = html"""\n<p class="md:grid-cols-3 mt-2">x</p>\n"""\n' });
+  assert.equal(run(dir, "init").status, 0);
+  const config = JSON.parse(await fs.readFile(path.join(dir, "omnia.config.json"), "utf8"));
+  assert.ok(config.content.includes("**/*.blood"), config.content.join(", "));
+  assert.equal(run(dir, "build", "--no-components").status, 0);
+  const css = await fs.readFile(path.join(dir, config.output), "utf8");
+  assert.match(css, /md\\:grid-cols-3/);
+  assert.match(css, /\.mt-2/);
+});

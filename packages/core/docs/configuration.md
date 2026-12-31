@@ -1,6 +1,6 @@
 # Configuration
 
-Source: https://omniacss.eu/docs/configuration (version 0.19.7)
+Source: https://omniacss.eu/docs/configuration (version 0.19.8)
 
 All base settings are now documented directly in new docs with source snippets and usage patterns.
 
@@ -45,6 +45,8 @@ npx omniacss init
 **Prototyping:** the CDN starter bundle (`omnia.starter.min.css`, about 96 KB, 15 KB gzip) covers the most used utilities: reset, layout (display, flex, grid, position, overflow), spacing, sizing, typography, borders, radius, shadows, transitions, container-query variants (`cq-xs:` to `cq-xl:`) and the Omnia colors with `hover:`/`focus:` states. Components and blocks add about 116 KB (20 KB gzip).
 
 **Laravel for Rust and Laravel for Go (beta)** : `npx omniacss init` recognizes a `Cargo.toml` or `go.mod` next to a `resources/` folder and scans `resources/views/**/*.html` (the server templates) and `resources/js/**/*.{js,ts,jsx,tsx,vue,svelte}`. The Vite plugin `@birdycom/omniacss-migrate/vite` uses the same globs. When no source files or no classes are found, the build prints a warning instead of writing empty CSS.
+
+**Blood (experimental)** : next to a `package.blood`, `npx omniacss init` scans `**/*.blood`. See [OmniaUI in Blood](https://omniaui.eu/ui/frameworks-blood).
 
 **Production:** run `npx @birdycom/omniacss-cli build` to generate only the CSS you use. The full utility build (`@birdycom/omniacss/min`, about 9 MB) is meant for tooling, not for a CDN link.
 

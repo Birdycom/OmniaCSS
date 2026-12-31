@@ -1,6 +1,6 @@
 # Modern Typography
 
-Source: https://omniacss.eu/docs/typography/modern (version 0.19.7)
+Source: https://omniacss.eu/docs/typography/modern (version 0.19.8)
 
 ### Modern Typography — what it does
 
