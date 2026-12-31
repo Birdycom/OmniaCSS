@@ -44,3 +44,7 @@ Every color is an Omnia palette token, light first, dark second.
   With your own theme: `npx omniacss tokens --source my-semantic.json --format python` (see `@birdycom/omniacss-cli`).
 
 Docs: https://github.com/Birdycom/OmniaCSS#readme — MIT
+
+## Blood (experimental)
+
+OmniaCSS also works in web apps written in [Blood](https://github.com/anomalyco/blood) (blood-lang): the build reads the classes in your `.blood` files. See the [Blood guide](https://omniaui.eu/ui/frameworks-blood).

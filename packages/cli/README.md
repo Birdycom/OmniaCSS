@@ -45,3 +45,7 @@ npx omniaui list -f vue
 `omniacss build` still includes the OmniaUI CSS when `@birdycom/omniaui` (and, with `"blocks": true` in
 `omnia.config.json`, `@birdycom/omniaui-blocks`) is installed, and the OmniaUI Pro CSS when `@birdycom/omniaui-pro`
 is installed (`"pro": false` turns that off). Turn the components off with `--no-components`.
+
+## Blood (experimental)
+
+Next to a `package.blood`, `omniacss init` scans `**/*.blood`. See the [Blood guide](https://omniaui.eu/ui/frameworks-blood).
