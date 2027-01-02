@@ -1,6 +1,6 @@
 # Table Display
 
-Source: https://omniacss.eu/docs/tables/display (version 0.19.11)
+Source: https://omniacss.eu/docs/tables/display (version 0.19.12)
 
 Give any element the layout behaviour of a table, row or cell.
 

@@ -1,6 +1,6 @@
 # Flex Basis
 
-Source: https://omniacss.eu/docs/flex-grid/basis (version 0.19.11)
+Source: https://omniacss.eu/docs/flex-grid/basis (version 0.19.12)
 
 Set the initial main-size of a flex item before free space is distributed.
 

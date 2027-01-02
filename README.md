@@ -17,7 +17,7 @@ Modern CSS as utility classes and color tokens, generated for exactly what your 
 > part: utilities, tokens, SCSS, the on-demand engine, the CLI (`init` / `build` / `migrate` / `tokens`),
 > `@birdycom/omniacss-migrate` and the CSS docs. Both repositories share the **same version number**.
 
-**Version:** `0.19.11` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
+**Version:** `0.19.12` — the same value in `package.json`, every `@birdycom/omniacss*` package and the OmniaUI repository (`MAJOR.MINOR.PATCH`).
 
 ## Why OmniaCSS
 
@@ -232,6 +232,7 @@ Newest first.
 
 | Version | Date | Changes |
 |--------|-------|-----|
+| `0.19.12` | 2027-01-02 | Blood guide complete and tested with Blood 0.0.30 |
 | `0.19.11` | 2027-01-02 | Blood, Rust and Go guides: component scripts start, and Blood blocks get a namespace that follows their folder |
 | `0.19.10` | 2027-01-02 | The example stays in view above the code of every tab, and the page slides to the code under a tall example |
 | `0.19.9` | 2026-12-31 | Blood: the MCP server gives every free OmniaUI component and block as Blood code (experimental) |

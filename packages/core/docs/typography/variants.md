@@ -1,6 +1,6 @@
 # Font Variants & Text Effects
 
-Source: https://omniacss.eu/docs/typography/variants (version 0.19.11)
+Source: https://omniacss.eu/docs/typography/variants (version 0.19.12)
 
 ### Font Variants & Text Effects — what it does
 

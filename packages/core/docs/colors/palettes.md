@@ -1,6 +1,6 @@
 # Color-mix (Transparent)
 
-Source: https://omniacss.eu/docs/colors/palettes (version 0.19.11)
+Source: https://omniacss.eu/docs/colors/palettes (version 0.19.12)
 
 ### Color-mix (Transparent) — what it does
 
