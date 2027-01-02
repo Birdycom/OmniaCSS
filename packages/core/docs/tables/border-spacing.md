@@ -1,6 +1,6 @@
 # Border Spacing
 
-Source: https://omniacss.eu/docs/tables/border-spacing (version 0.19.9)
+Source: https://omniacss.eu/docs/tables/border-spacing (version 0.19.10)
 
 Set the distance between the borders of adjacent cells in a separated-borders table.
 

@@ -1,6 +1,6 @@
 # Inset
 
-Source: https://omniacss.eu/docs/position/inset (version 0.19.9)
+Source: https://omniacss.eu/docs/position/inset (version 0.19.10)
 
 Utilities for controlling the distance of positioned elements from their parent container.
 

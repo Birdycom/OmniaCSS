@@ -1,6 +1,6 @@
 # Column Span
 
-Source: https://omniacss.eu/docs/flex-grid/grid-col-span (version 0.19.9)
+Source: https://omniacss.eu/docs/flex-grid/grid-col-span (version 0.19.10)
 
 Let a grid item cover more than one column track with `.col-span-{n}`.
 

@@ -1,6 +1,6 @@
 # Effects & Motion
 
-Source: https://omniacss.eu/docs/effects/ (version 0.19.9)
+Source: https://omniacss.eu/docs/effects/ (version 0.19.10)
 
 Reference for **opacity**, **box-shadow**, **blur**, **filters**, **backdrop filters**, **blend modes**, **transitions**, **transforms**, and **animations**.
 

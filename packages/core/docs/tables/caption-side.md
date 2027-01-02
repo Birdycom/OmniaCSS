@@ -1,6 +1,6 @@
 # Caption Side
 
-Source: https://omniacss.eu/docs/tables/caption-side (version 0.19.9)
+Source: https://omniacss.eu/docs/tables/caption-side (version 0.19.10)
 
 Choose whether a table caption is shown above or below the table.
 

@@ -1,6 +1,6 @@
 # Alignment
 
-Source: https://omniacss.eu/docs/alignment/ (version 0.19.9)
+Source: https://omniacss.eu/docs/alignment/ (version 0.19.10)
 
 Complete reference for positioning items along the main and cross axes.
 

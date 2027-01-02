@@ -1,6 +1,6 @@
 # Form controls
 
-Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.9)
+Source: https://omniacss.eu/docs/interactivity/forms (version 0.19.10)
 
 ### Form controls — what it does
 

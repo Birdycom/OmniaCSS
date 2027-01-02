@@ -1,6 +1,6 @@
 # Cursor, selection & pointer
 
-Source: https://omniacss.eu/docs/interactivity/cursor-selection (version 0.19.9)
+Source: https://omniacss.eu/docs/interactivity/cursor-selection (version 0.19.10)
 
 ### Cursor, selection & pointer — what it does
 

@@ -1,6 +1,6 @@
 # Position
 
-Source: https://omniacss.eu/docs/position/ (version 0.19.9)
+Source: https://omniacss.eu/docs/position/ (version 0.19.10)
 
 Utilities for controlling the placement and stacking order of elements.
 

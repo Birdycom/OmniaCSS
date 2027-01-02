@@ -1,6 +1,6 @@
 # Advanced Typography
 
-Source: https://omniacss.eu/docs/typography/advanced (version 0.19.9)
+Source: https://omniacss.eu/docs/typography/advanced (version 0.19.10)
 
 ### Advanced Typography — what it does
 

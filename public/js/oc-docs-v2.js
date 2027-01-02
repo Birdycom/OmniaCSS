@@ -1,6 +1,6 @@
 // File: public/js/oc-docs-v2.js
 // Docs v2 behaviour, shared by the OmniaCSS and OmniaUI sites (identical copy in both repos). Loaded with "defer".
-// Map: no hover while scrolling -> menus in demos follow the click -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> Escape closes the mobile menu -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
+// Map: no hover while scrolling -> menus in demos follow the click -> a code tab slides to its code -> copy buttons on code blocks -> page as Markdown (Copy page, Copy prompt) -> Escape closes the mobile menu -> search dialog (Ctrl K, "/", the top bar button) over /data/search-index.json
 // Everything else on the docs pages (demo tabs, widths, theme switch, tabs, accordions) works without JavaScript.
 (() => {
   // ---- No hover effects while scrolling ----
@@ -39,6 +39,19 @@
     }
     // An empty "#" link in a demo is a placeholder: it must never jump the page to the top.
     if (link.getAttribute("href") === "#") e.preventDefault();
+  });
+
+  // ---- Code tab under a tall example: slide the page until the code starts in view ----
+  // Only for a mouse or touch click (detail > 0): with the arrow keys the focus stays on the tabs, so the page stays too.
+  document.addEventListener("click", (e) => {
+    const tab = e.detail > 0 && e.target.closest(".oc-demo__tab");
+    if (!tab) return;
+    requestAnimationFrame(() => {
+      const code = [...tab.closest(".oc-demo").querySelectorAll(":scope > .oc-demo__code")].find((c) => c.getClientRects().length);
+      if (!code || code.getBoundingClientRect().top < innerHeight * 0.7) return;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      code.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    });
   });
 
   // ---- Copy buttons on code blocks ----

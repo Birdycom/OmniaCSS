@@ -1,6 +1,6 @@
 # Blur Filters
 
-Source: https://omniacss.eu/docs/effects/filters (version 0.19.9)
+Source: https://omniacss.eu/docs/effects/filters (version 0.19.10)
 
 Apply Gaussian blur effects to elements using `.blur-{size}`.
 
