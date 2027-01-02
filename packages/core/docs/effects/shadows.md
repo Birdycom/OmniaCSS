@@ -1,6 +1,6 @@
 # Box Shadows
 
-Source: https://omniacss.eu/docs/effects/shadows (version 0.19.10)
+Source: https://omniacss.eu/docs/effects/shadows (version 0.19.11)
 
 Elevation effects using `.shadow-{size}`, tinted with `.shadow-{color}` or any `--oc-shadow-color`.
 

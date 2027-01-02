@@ -1,6 +1,6 @@
 # Practical Examples
 
-Source: https://omniacss.eu/docs/colors/examples (version 0.19.10)
+Source: https://omniacss.eu/docs/colors/examples (version 0.19.11)
 
 Common utility combinations and real-world scenarios.
 

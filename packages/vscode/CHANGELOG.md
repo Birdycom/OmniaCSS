@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.11
+
+- The class index follows OmniaCSS and OmniaUI 0.19.11 (no new classes).
+
 ## 0.19.10
 
 - The class index follows OmniaCSS and OmniaUI 0.19.10 (no new classes).

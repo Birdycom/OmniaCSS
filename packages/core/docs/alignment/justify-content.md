@@ -1,6 +1,6 @@
 # Justify Content
 
-Source: https://omniacss.eu/docs/alignment/justify-content (version 0.19.10)
+Source: https://omniacss.eu/docs/alignment/justify-content (version 0.19.11)
 
 Distribute free space along the **main axis** of a flex or grid container using `.justify-{value}`.
 

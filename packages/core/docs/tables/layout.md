@@ -1,6 +1,6 @@
 # Table Layout
 
-Source: https://omniacss.eu/docs/tables/layout (version 0.19.10)
+Source: https://omniacss.eu/docs/tables/layout (version 0.19.11)
 
 Choose the algorithm used to size table columns: content driven or fixed.
 

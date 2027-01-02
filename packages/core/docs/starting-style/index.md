@@ -1,6 +1,6 @@
 # Entry & Exit Animations
 
-Source: https://omniacss.eu/docs/starting-style/ (version 0.19.10)
+Source: https://omniacss.eu/docs/starting-style/ (version 0.19.11)
 
 ### Entry & Exit Animations — what it does
 

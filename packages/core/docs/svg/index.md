@@ -1,6 +1,6 @@
 # SVG
 
-Source: https://omniacss.eu/docs/svg/ (version 0.19.10)
+Source: https://omniacss.eu/docs/svg/ (version 0.19.11)
 
 ### SVG — what it does
 

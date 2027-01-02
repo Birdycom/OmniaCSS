@@ -1,6 +1,6 @@
 # Color Functions
 
-Source: https://omniacss.eu/docs/colors/functions (version 0.19.10)
+Source: https://omniacss.eu/docs/colors/functions (version 0.19.11)
 
 ### Color Functions — what it does
 

@@ -1,6 +1,6 @@
 # Fragmentation
 
-Source: https://omniacss.eu/docs/fragmentation/ (version 0.19.10)
+Source: https://omniacss.eu/docs/fragmentation/ (version 0.19.11)
 
 ### Fragmentation — what it does
 

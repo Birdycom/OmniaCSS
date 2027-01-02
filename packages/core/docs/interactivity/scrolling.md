@@ -1,6 +1,6 @@
 # Scrolling & touch
 
-Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.10)
+Source: https://omniacss.eu/docs/interactivity/scrolling (version 0.19.11)
 
 ### Scrolling & touch — what it does
 

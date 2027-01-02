@@ -1,6 +1,6 @@
 # Margin
 
-Source: https://omniacss.eu/docs/spacing/margin (version 0.19.10)
+Source: https://omniacss.eu/docs/spacing/margin (version 0.19.11)
 
 Utilities for controlling the margin (outer space) of an element.
 

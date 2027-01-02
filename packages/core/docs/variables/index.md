@@ -1,6 +1,6 @@
 # Variables (Custom Properties)
 
-Source: https://omniacss.eu/docs/variables/ (version 0.19.10)
+Source: https://omniacss.eu/docs/variables/ (version 0.19.11)
 
 ### Variables (Custom Properties) — what it does
 
