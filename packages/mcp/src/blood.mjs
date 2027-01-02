@@ -2,7 +2,7 @@
 // Map: split off scripts, comments and templates -> icons to calls -> escape for Blood -> indent -> function
 
 /** The Blood version the examples are checked with (npm run check:blood). */
-export const BLOOD_VERSION = "0.0.28";
+export const BLOOD_VERSION = "0.0.30";
 
 // Blood leaves a value out without an error inside <template>, <script> and comments: icons stay markup there.
 const RAW = /(<script\b[\s\S]*?<\/script\s*>|<template\b[\s\S]*?<\/template\s*>|<!--[\s\S]*?-->)/i;
